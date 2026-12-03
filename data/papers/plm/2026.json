@@ -5,9 +5,258 @@
   "sortKey": 2026.0,
   "yearLabel": "2026",
   "examType": "Regular",
-  "sourcePdf": "2026 - Programmable Logic & Microcontroller.pdf",
+  "sourcePdf": "PL_Microcontroller_Sem2026.pdf",
   "hasDiagram": false,
   "parts": [
+    {
+      "partLabel": "PART I",
+      "refCode": "Ex/EE/PC/B/T/316/2026",
+      "headerLines": [
+        "B.E. ELECTRICAL ENGINEERING 3RD YEAR 1ST SEMESTER EXAMINATION, 2026",
+        "SUBJECT: - PROGRAMMABLE LOGIC AND MICROCONTROLLER"
+      ],
+      "timeText": "Time: Three hours",
+      "marksText": "Full Marks 100",
+      "subMarksText": "(50 marks for each part)",
+      "scriptNote": "Use a separate Answer-Script for each part",
+      "instructions": "Answer all questions.",
+      "sharedNote": null,
+      "footerNote": "[ Turn over",
+      "rows": [
+        {
+          "kind": "group",
+          "label": "1. Compare (any TWO) · 5+5 marks"
+        },
+        {
+          "kind": "question",
+          "questionId": "plm-2026-part1-1a",
+          "qNum": "1a",
+          "marks": "5",
+          "co": "CO1-K1",
+          "topic": "Fixed-function IC and ASIC",
+          "textLatex": "Fixed function IC and ASIC",
+          "solution": "| Basis | Fixed-function IC | ASIC |\n| --- | --- | --- |\n| Purpose | Implements a predefined standard function for many uses. | Designed for a specific application. |\n| Design | Users select a standard part with the required behavior. | Designers specify the logic and interfaces needed for the application. |\n| Example | A standard gate or counter IC. | A custom IC for a particular signal-processing or control task. |\n| Trade-off | Off-the-shelf availability. | Can integrate application functions on one chip, with higher initial design effort. |",
+          "note_ref": {
+            "pdf_file": "Programmable_ Logic_ Devices.pdf",
+            "pages": "PDF pp. 2–3",
+            "section": "Fixed-function ICs and application-specific integrated circuits"
+          },
+          "images": []
+        },
+        {
+          "kind": "question",
+          "questionId": "plm-2026-part1-1b",
+          "qNum": "1b",
+          "marks": "5",
+          "co": "CO1-K1",
+          "topic": "Programmable switching technologies",
+          "textLatex": "One Time Programmable (OTP) and Reprogrammable (RP) switch",
+          "solution": "| Basis | OTP switch | Reprogrammable switch |\n| --- | --- | --- |\n| Programming | Permanently changes the selected connection. | Allows the selected connection to be changed again. |\n| Examples | Programming opens a fuse or closes an antifuse. | A rewritable SRAM bit controls a pass switch. EPROM and EEPROM use erasable floating-gate cells. |\n| Retention | Fuse and antifuse states persist without power. | SRAM needs a reload at power-up. EPROM and EEPROM retain their configuration. |",
+          "note_ref": {
+            "pdf_file": "Programmable_ Logic_ Devices.pdf",
+            "pages": "PDF pp. 7–12, 35–37",
+            "section": "Programmable switches and the technology comparison"
+          },
+          "images": []
+        },
+        {
+          "kind": "question",
+          "questionId": "plm-2026-part1-1c",
+          "qNum": "1c",
+          "marks": "5",
+          "co": "CO1-K1",
+          "topic": "CPLD and FPGA architecture",
+          "textLatex": "CPLD and FPGA",
+          "solution": "| Basis | CPLD | FPGA |\n| --- | --- | --- |\n| Organization | PAL-like logic blocks and macrocells connected by a programmable interconnect. | A larger array of configurable logic blocks and programmable routing. |\n| Logic | Commonly uses product terms, with optional output registers. | Often uses LUTs and flip-flops. The notes also show transistor-pair and multiplexer-based blocks. |\n| Timing | Fixed block organization often makes logic delay more predictable. | Delay depends strongly on the placement and routing of the design. |\n| Configuration | The MAX 7000 example uses nonvolatile EPROM or EEPROM configuration. | SRAM devices reload at power-up. Antifuse devices retain permanent connections. |\n| Typical use | Control and decoding logic. | Larger digital designs and parallel logic. |",
+          "note_ref": {
+            "pdf_file": "Programmable_ Logic_ Devices.pdf",
+            "pages": "PDF pp. 27–29, 34–38, 43–48",
+            "section": "CPLD organization, FPGA logic blocks and routing"
+          },
+          "images": []
+        },
+        {
+          "kind": "group",
+          "label": "2. Answer either alternative"
+        },
+        {
+          "kind": "question",
+          "questionId": "plm-2026-part1-2",
+          "qNum": "2",
+          "marks": "10",
+          "co": "CO2-K1",
+          "topic": "Decoder and diode-switch matrix",
+          "textLatex": "Draw a complete matrix including diodes, programmable switches and decoders to implement the Boolean function: $Y=\\sum m(0,1,2,3,5,6)$.",
+          "solution": "Use input order $A_2A_1A_0$. A 2-to-4 decoder driven by $A_1A_0$ selects one row. A 1-to-2 decoder driven by $A_2$ selects one column sense circuit.\n\n~~~text\nA1,A0 → 2-to-4 decoder → row drivers R0–R3\n                               ↓\n                         4 × 2 diode matrix → column sense → read enable → Y\n                               ↑\nA2    → 1-to-2 decoder → selects column C0 or C1\n\nAt each crosspoint: row Ri ─ switch ─ |>| ─ column Cj\n~~~\n\n| Row (A1 A0) | C0, A2 = 0 | C1, A2 = 1 |\n| --- | --- | --- |\n| R0 (00) | m0 closed | m4 open |\n| R1 (01) | m1 closed | m5 closed |\n| R2 (10) | m2 closed | m6 closed |\n| R3 (11) | m3 closed | m7 open |\n\nEnable read. For each address only one row and column are selected. A closed switch lets its diode carry the high row level to the sensed column, producing 1. An open switch gives 0. The note's four-input matrix is reduced here to three inputs.",
+          "note_ref": {
+            "pdf_file": "Programmable_ Logic_ Devices.pdf",
+            "pages": "PDF pp. 4–6",
+            "section": "Figs. 1–4, decoder selection and the diode-switch PLD"
+          },
+          "images": []
+        },
+        {
+          "kind": "or",
+          "label": "OR"
+        },
+        {
+          "kind": "question",
+          "questionId": "plm-2026-part1-2-or",
+          "qNum": "2 (OR)",
+          "marks": "10",
+          "co": "CO2-K1",
+          "topic": "FPGA transistor-pair logic",
+          "textLatex": "Using array of transistor pairs, implement the following Boolean function showing all the necessary connections and working principle: $Y=\\overline a + b\\cdot c$.",
+          "solution": "Use the complementary switches of the lecture's transistor pairs. The upper primed switch closes for a 0. The lower unprimed switch closes for a 1. Relabel the note's first two inputs as $b,c$ and its final control input as $a$.\n\n~~~text\n+5 V ──┬──[1′: b=0]──┬── M ──[1: b=1]──[2: c=1]── GND\n       └──[2′: c=0]──┘\n\n+5 V ──┬──[4′: M=0]──┬── Y ──[4: M=1]──[5: a=1]── GND\n       └──[5′: a=0]──┘\n\nHold pair 3/3′ off to separate the two stages.\n~~~\n\nThe first stage pulls $M$ down only when $b=c=1$, giving $M=\\overline{bc}$. The second stage pulls $Y$ down only when $M=a=1$. Thus $Y=\\overline{Ma}=bc+\\overline a$.",
+          "note_ref": {
+            "pdf_file": "Programmable_ Logic_ Devices.pdf",
+            "pages": "PDF pp. 38–40",
+            "section": "Crosspoint Solutions transistor pairs and the switch connections in Figs. 50–56"
+          },
+          "images": []
+        },
+        {
+          "kind": "group",
+          "label": "3. Answer either alternative"
+        },
+        {
+          "kind": "question",
+          "questionId": "plm-2026-part1-3",
+          "qNum": "3",
+          "marks": "10",
+          "co": "CO3-K2",
+          "topic": "CAD system and configuration",
+          "textLatex": "Describe the steps of developing, simulating and downloading program for a configurable hardware using CAD system.",
+          "solution": "### CAD flow for an SPLD\n\n```text\n Design entry → Merge and translate → Optimize equations\n      ▲                                      │\n      │                                      ▼\n      └───────── Fix errors ─────────── Device fitter\n                          ▲                  │\n                          │                  ▼\n                          └─────────── Simulate SPLD\n                                             │\n                                             ▼\n                                     Configuration file\n                                             │\n                                             ▼\n                                      Programming unit\n```\n\n1. **Design entry.** Enter the required logic as an HDL description, a schematic, or a combination of both.\n2. **Merge and translate.** Combine the design inputs and convert them to a representation suitable for the next stage.\n3. **Equation optimization.** Simplify the logic equations and reduce required gates, flip-flops and connections where possible.\n4. **Device fitting.** Map the equations into the target device's available logic and route the connections. Check pin assignments and timing constraints. Fitting determines the configuration bits that specify the switch states and reports any constraints it cannot meet.\n5. **Simulation.** Apply testbench inputs and check the resulting waveforms against the intended operation. Correct any errors before programming. The notes also permit an earlier functional simulation after design entry.\n6. **Configuration and download.** Send the configuration file or fuse map to the programming unit to configure the device. For a device supporting in-system programming, the notes show downloading through its JTAG port.\n\n**Synthesis and simulation.** Translation and optimization form the logic implementation from the design. The fitter maps it onto target resources and checks implementation constraints. Simulation applies test inputs and compares the waveforms with the required behavior. Functional simulation can run before fitting. A fitted-design simulation can also check timing if the simulator supports delay models.",
+          "note_ref": {
+            "pdf_file": "Programmable_ Logic_ Devices.pdf",
+            "pages": "PDF pp. 31–34",
+            "section": "Design entry, translation, optimization, fitting, simulation and JTAG download"
+          },
+          "images": []
+        },
+        {
+          "kind": "or",
+          "label": "OR"
+        },
+        {
+          "kind": "group",
+          "label": "Write answers to the point"
+        },
+        {
+          "kind": "question",
+          "questionId": "plm-2026-part1-3a",
+          "qNum": "3a",
+          "marks": "6",
+          "co": "CO3-K2",
+          "topic": "Device fitting constraints",
+          "textLatex": "What are the constraints that may be considered during device fitting of configurable hardware? Explain in brief.",
+          "solution": "- **Pin constraints.** Reserve specific input and output pins to match board wiring or pin functions. The fitter must assign those signals to the reserved pins.\n- **Timing constraints.** Specify the maximum permissible pin-to-pin delay or the required clock period. The fitter chooses logic and routing to meet those limits.\n- **Available resources.** The implementation must fit within the selected device's logic cells, routing and I/O. These are capacity limits of the target.\n\nIf fitting fails, revise the mapping, relax a permitted constraint or choose a different part and fit again.",
+          "note_ref": {
+            "pdf_file": "Programmable_ Logic_ Devices.pdf",
+            "pages": "PDF pp. 32–33",
+            "section": "Device fitting, pin and timing constraints and fit failure"
+          },
+          "images": []
+        },
+        {
+          "kind": "question",
+          "questionId": "plm-2026-part1-3b",
+          "qNum": "3b",
+          "marks": "4",
+          "co": "CO3-K2",
+          "topic": "JTAG and in-system programming",
+          "textLatex": "What is the purpose of using JTAG ports and cable? Write the name of pins associated with the JTAG system.",
+          "solution": "A JTAG cable links the host programmer to the board's JTAG test access port (TAP). For a compatible part, the programmer transfers the CAD-generated configuration or fuse map through the serial JTAG path with the target still soldered in place.\n\n| Signal | Function |\n| :--- | :--- |\n| `TCK` | Test clock from the programmer. |\n| `TMS` | Test Mode Select, which controls TAP state transitions. |\n| `TDI` | Serial test data into the target, including instructions or configuration data. |\n| `TDO` | Serial data from the target to the programmer, including data shifted out for checking. |\n| `VCC` | Supply or target-voltage reference connection. |\n| `GND` | Common reference ground. |\n\nPhysical connector pin numbers and whether an adapter senses or supplies the reference voltage depend on the cable and target.",
+          "note_ref": {
+            "pdf_file": "Programmable_ Logic_ Devices.pdf",
+            "pages": "PDF pp. 33–34",
+            "section": "In-system programming, JTAG signals and programming cable"
+          },
+          "images": []
+        },
+        {
+          "kind": "group",
+          "label": "4. Answer either alternative"
+        },
+        {
+          "kind": "question",
+          "questionId": "plm-2026-part1-4",
+          "qNum": "4",
+          "marks": "10",
+          "co": "CO4-K3",
+          "topic": "XNOR in VHDL",
+          "textLatex": "Write a complete program in VHDL to develop one XNOR gate.",
+          "solution": "The output is 1 when the inputs are equal. Use the note's BIT gate entity and concurrent assignment pattern.\n\n| x | y | z |\n| --- | --- | --- |\n| 0 | 0 | 1 |\n| 0 | 1 | 0 |\n| 1 | 0 | 0 |\n| 1 | 1 | 1 |\n\n~~~vhdl\nlibrary ieee;\nuse ieee.std_logic_1164.all;\n\nentity xnor21 is\n    port(x,y: in BIT; z: out BIT);\nend entity xnor21;\n\narchitecture exm1 of xnor21 is\nbegin\n    z <= not (x xor y);\nend architecture exm1;\n~~~",
+          "note_ref": {
+            "pdf_file": "VHDL_BjB.pdf",
+            "pages": "PDF pp. 3–7",
+            "section": "BIT gate entities and concurrent assignments adapted to XNOR"
+          },
+          "images": []
+        },
+        {
+          "kind": "or",
+          "label": "OR"
+        },
+        {
+          "kind": "question",
+          "questionId": "plm-2026-part1-4-or",
+          "qNum": "4 (OR)",
+          "marks": "10",
+          "co": "CO4-K3",
+          "topic": "AND and NOT gates with testbench",
+          "textLatex": "Write complete program in VHDL to develop one AND gate and one NOT gate. Write their testbench program also.",
+          "solution": "Use separate gate entities and a portless testbench. The testbench instantiates both gates and drives them through concurrent timed assignments.\n\n~~~vhdl\nlibrary ieee;\nuse ieee.std_logic_1164.all;\n\nentity and21 is\n    port(x,y: in BIT; z: out BIT);\nend entity and21;\n\narchitecture exm1 of and21 is\nbegin\n    z <= x and y;\nend architecture exm1;\n\nlibrary ieee;\nuse ieee.std_logic_1164.all;\n\nentity not1 is\n    port(x: in BIT; z: out BIT);\nend entity not1;\n\narchitecture exm1 of not1 is\nbegin\n    z <= not x;\nend architecture exm1;\n\nentity test_gates is\nend entity test_gates;\n\narchitecture io of test_gates is\n    signal a,b,c,d: BIT;\nbegin\n    g1: entity WORK.and21(exm1) port map(x=>a, y=>b, z=>c);\n    g2: entity WORK.not1(exm1) port map(x=>a, z=>d);\n    a <= '0', '1' after 200 ns;\n    b <= '0', '1' after 100 ns, '0' after 200 ns, '1' after 300 ns;\nend architecture io;\n~~~\n\n| From time (ns) | a | b | AND output c | NOT output d |\n| --- | --- | --- | --- | --- |\n| 0 | 0 | 0 | 0 | 1 |\n| 100 | 0 | 1 | 0 | 1 |\n| 200 | 1 | 0 | 0 | 0 |\n| 300 | 1 | 1 | 1 | 0 |",
+          "note_ref": {
+            "pdf_file": "VHDL_BjB.pdf",
+            "pages": "PDF pp. 3–7",
+            "section": "AND and NOT gate examples, direct instantiation and timed testbench inputs"
+          },
+          "images": []
+        },
+        {
+          "kind": "group",
+          "label": "5. Answer either alternative"
+        },
+        {
+          "kind": "question",
+          "questionId": "plm-2026-part1-5",
+          "qNum": "5",
+          "marks": "10",
+          "co": "CO5-K4",
+          "topic": "PLA architecture and circuits",
+          "textLatex": "Draw neatly the complete block diagram of one PLA. Show appropriate circuits that are used to realize each of the blocks. Describe in brief the working principle of the circuits.",
+          "solution": "~~~text\nInputs → buffers with true/complement outputs\n              ↓\n         Programmable diode AND plane\n              ↓ product terms\n         Programmable transistor OR plane\n              ↓ sums\n         Invert/non-invert circuit → output buffer → outputs\n\nAND link: +VCC ─ pull-up R ─ P ─ |>| ─ link ─ literal\nOR link:  P → NPN base; collector → +VCC\n          emitter ─ link ─ S ─ pull-down R ─ GND\nPolarity: S and programmable invert bit → XOR → output buffer\n~~~\n\n1. **Input buffer.** It isolates the source from the array load and supplies both $A$ and $\\overline A$ for each input.\n2. **AND plane.** Retain the diode links for the selected literals. Any low selected literal conducts and pulls the column low. The pull-up holds the product high when all selected literals are high.\n3. **OR plane.** A high product activates the corresponding transistor. A closed emitter link then raises the sum line. The pull-down holds the output low if no connected product is high.\n4. **Output stage.** With the programmed XOR control at 0, the sum passes through. With control at 1, it is inverted. An output buffer drives the pin.\n\nFor example, program $P_0=A\\overline B$ and $P_1=C$, then close the two OR links to get $S=A\\overline B+C$.",
+          "note_ref": {
+            "pdf_file": "Programmable_ Logic_ Devices.pdf",
+            "pages": "PDF pp. 13–21",
+            "section": "PLA block diagram, input buffers, AND and OR circuits and programmable polarity"
+          },
+          "images": []
+        },
+        {
+          "kind": "or",
+          "label": "OR"
+        },
+        {
+          "kind": "question",
+          "questionId": "plm-2026-part1-5-or",
+          "qNum": "5 (OR)",
+          "marks": "10",
+          "co": "CO5-K4",
+          "topic": "Macrocell programmable paths",
+          "textLatex": "Draw neatly a macrocell. Show how it works depending on the status of programmable switches.",
+          "solution": "A macrocell sits between the OR plane and the output pin. One selector chooses the immediate OR result or the output of a D flip-flop. Another selects the output polarity. An enable term controls the output buffer, and the feedback MUX returns the register or pin signal to the logic array.\n\n```text\nOR plane ─┬─ direct ─┐\n          └─ D FF ───┴─ Path MUX → Polarity select → Enabled buffer → pin\n              Register / pin → Feedback MUX → Logic array\n```\n\n**Example.** In Fig. 39, opening both switches gives the direct, non-inverted combinational output (form d). Leaving both intact selects the registered, inverted output (form a). The same physical cell can therefore provide a combinational output or a clocked state signal with feedback.\n\n| Selected path | Non-inverted setting | Inverted setting |\n| --- | --- | --- |\n| Combinational | Immediate OR result | Complement of immediate OR result |\n| Registered | Flip-flop output | Complement of flip-flop output |\n\nThe clock controls when the register captures its input. Output enable controls whether the pin is driven, and the feedback selection determines the signal returned to the logic array.",
+          "note_ref": {
+            "pdf_file": "Programmable_ Logic_ Devices.pdf",
+            "pages": "PDF pp. 23–26",
+            "section": "Feedback and the four switch-controlled macrocell forms, particularly Fig. 39"
+          },
+          "images": []
+        }
+      ]
+    },
     {
       "partLabel": "PART II",
       "refCode": "EX/EE/PC/B/T/316/2026",
@@ -20,7 +269,7 @@
       "subMarksText": "(50 marks for each part)",
       "scriptNote": "Use a separate Answer-Script for each part",
       "instructions": "Please note that in present case, ‘Microcontroller’ refers to ATmega2560 in particular.",
-      "sharedNote": "<strong>Source coverage.</strong> The supplied scan contains Part II only. Question 2(a) concerns general processor power reduction, outside the listed syllabus topics.",
+      "sharedNote": "<strong>Syllabus coverage.</strong> Part II Question 2(a) concerns general processor power reduction, outside the listed syllabus topics.",
       "footerNote": null,
       "rows": [
         {
@@ -338,7 +587,7 @@
     }
   ],
   "sourceNotes": [
-    "The supplied two-page scan contains Part II, questions 1–5. The second scan page is numbered 3 in print.",
+    "The three-page scan contains Part I and both pages of Part II.",
     "Question 2(a) on techniques for reducing processor power consumption is outside the listed syllabus topics.",
     "Question 5(a) says “Three switches” and specifies two pins. Both quantities are preserved as printed."
   ]

@@ -122,7 +122,8 @@ def rebuild() -> None:
                         elif kind == "question":
                             q_count += 1
                             has_solutions = has_solutions or bool(row.get("solution") or row.get("solutionLatex"))
-                            base_qid = f"{paper['id']}-p{p_idx}-{slug_qnum(row.get('qNum'), q_count)}"
+                            # Existing IDs are used by saved question progress.
+                            base_qid = row.get("questionId") or f"{paper['id']}-p{p_idx}-{slug_qnum(row.get('qNum'), q_count)}"
                             qid = base_qid
                             suffix = 2
                             while qid in used_ids:

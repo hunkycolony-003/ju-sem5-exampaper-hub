@@ -3,7 +3,7 @@
   "university": "Jadavpur University",
   "program": "B.E. Electrical Engineering · 3rd Year 1st Semester",
   "assetsDir": "data/assets",
-  "updatedAt": "2026-11-26T21:36:36+00:00",
+  "updatedAt": "2026-12-03T10:18:21+00:00",
   "subjects": [
     {
       "order": 1,
@@ -427,11 +427,11 @@
           "sortKey": 2026.0,
           "yearLabel": "2026",
           "examType": "Regular",
-          "sourcePdf": "2026 - Programmable Logic & Microcontroller.pdf",
+          "sourcePdf": "PL_Microcontroller_Sem2026.pdf",
           "hasDiagram": false,
           "hasSolutions": true,
-          "partCount": 1,
-          "questionCount": 13,
+          "partCount": 2,
+          "questionCount": 25,
           "path": "data/papers/plm/2026.json"
         },
         {
