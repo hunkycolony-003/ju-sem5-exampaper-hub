@@ -39,7 +39,15 @@
           "diagramCaption": null,
           "images": [],
           "sourcePage": 1,
-          "questionId": "em3-2023-p1-1a"
+          "questionId": "em3-2023-p1-1a",
+          "repeat_tag": "5x Repeat (2023–2026)",
+          "note_ref": {
+            "pdf_file": "AD/Single Phase Induction Motor.pdf",
+            "pages": "pp. 2–7",
+            "section": "Principle of Operation: Double-Field Revolving Theory & Rotor Slip",
+            "verified_diagram": "Figs. 4–7: Revolving flux resolution, torque-slip curves & forward/backward rotor circuits"
+          },
+          "solution": "**1. Why Single-Phase Induction Motors Have No Starting Torque (Double-Field Revolving Theory):**\nWhen the main stator winding of a single-phase induction motor is connected to a single-phase AC supply, it produces an alternating, pulsating air-gap flux fixed in space:\n$$\\phi = \\phi_m \\cos(\\omega t)$$\nBy the **Double-Field Revolving Theory**, an alternating sinusoidal flux of peak value $\\phi_m$ is equivalent to **two revolving fluxes**, each of constant amplitude $\\frac{\\phi_m}{2}$, rotating in opposite directions at synchronous speed $N_s = \\frac{120f}{P}$ ($\\omega = 2\\pi f$):\n* **Proof by Vector Resolution:**\n  * $X$-component: $\\frac{\\phi_m}{2}\\cos\\omega t + \\frac{\\phi_m}{2}\\cos\\omega t = \\phi_m\\cos\\omega t$\n  * $Y$-component: $\\frac{\\phi_m}{2}\\sin\\omega t - \\frac{\\phi_m}{2}\\sin\\omega t = 0$\n  * Resultant flux: $\\sqrt{(\\phi_m\\cos\\omega t)^2 + 0^2} = \\phi_m\\cos\\omega t$ along the stator winding axis.\n\n![Fig. 4 (AD): Forward and backward revolving flux components of equal amplitude ϕₘ/2.](data/assets/em3/solutions/p1_drft_vectors.jpg)\n*Fig. 4 (AD): Forward and backward revolving flux components of equal amplitude ϕₘ/2.*\n\nLet $\\phi_f$ be the forward (say, anticlockwise) flux producing torque $T_f$, and $\\phi_b$ be the backward (clockwise) flux producing torque $T_b$. At **standstill** ($N = 0$):\n$$s_f = \\frac{N_s - 0}{N_s} = 1, \\qquad s_b = \\frac{N_s - (-0)}{N_s} = 1$$\nSince $s_f = s_b = 1$, both forward and backward rotor circuits have identical impedance $\\left(\\frac{R'_2}{2} + j\\frac{X'_2}{2}\\right)$, carrying equal rotor currents ($I_{2f} = I_{2b}$). Thus, the two oppositely directed torques are equal in magnitude and cancel out:\n$$T_f\\Big|_{s=1} = T_b\\Big|_{s=1} \\implies T_{\\text{net}} = T_f - T_b = 0$$\nHence, a single-phase induction motor produces **zero starting torque** and is not self-starting.\n\n![Fig. 5 (AD): Resultant air-gap flux at successive instants of an AC cycle (zero net rotation at standstill).](data/assets/em3/solutions/p1_drft_resultant_flux.jpg)\n*Fig. 5 (AD): Resultant air-gap flux at successive instants of an AC cycle (zero net rotation at standstill).*\n\n**2. Justification: A Single-Phase Motor Can Be Forced to Run in Either Direction:**\nSuppose the rotor is given an initial mechanical push (or started by an auxiliary circuit) in **either** direction at speed $N$:\n1. **If started in the forward direction ($+N$):**\n   The slip relative to the forward flux is $s_f = \\frac{N_s - N}{N_s} = s < 1$, whereas the slip relative to the backward flux is:\n   $$s_b = \\frac{N_s - (-N)}{N_s} = \\frac{N_s + N}{N_s} = 2 - s > 1$$\n   Because rotor current $I_{2b}$ (at high slip $2 - s > 1$) is larger and at a much lower power factor than $I_{2f}$, its demagnetizing MMF strongly weakens the backward flux $\\phi_b$ while the forward flux $\\phi_f$ increases. Moreover, for normal rotor $R/X$ ratios, torque at slip $s < 1$ is much greater than torque at slip $(2 - s) > 1$:\n   $$T_f > T_b \\implies T_{\\text{net}} = T_f - T_b > 0$$\n   The motor accelerates in the forward direction until it settles just below $N_s$.\n2. **If started in the reverse direction ($-N$):**\n   By complete symmetry, the reverse-rotating field now sees slip $s < 1$ while the forward field sees $(2 - s) > 1$, so $T_b > T_f$ and the motor accelerates and continues to run stably in the **reverse** direction.\n\n![Fig. 6 (AD): Forward (Tf), backward (Tb), and resultant (Tres) torque–slip characteristics showing zero starting torque (s = 1) and stable running torque in either direction.](data/assets/em3/solutions/p1_drft_torque_slip.png)\n*Fig. 6 (AD): Forward (Tf), backward (Tb), and resultant (Tres) torque–slip characteristics showing zero starting torque (s = 1) and stable running torque in either direction.*"
         },
         {
           "kind": "question",
@@ -52,7 +60,15 @@
           "diagramCaption": null,
           "images": [],
           "sourcePage": 1,
-          "questionId": "em3-2023-p1-1b"
+          "questionId": "em3-2023-p1-1b",
+          "repeat_tag": "5x Repeat (2023–2026)",
+          "note_ref": {
+            "pdf_file": "AD/Single Phase Induction Motor.pdf",
+            "pages": "pp. 12–14",
+            "section": "10. Shaded-Pole Motor Construction, Principle of Operation & Characteristics",
+            "verified_diagram": "Figs. 19–21: Salient-pole shading ring, flux-shift intervals (OA, AB, BC) & T-N curve"
+          },
+          "solution": "**1. Definition & Construction:**\nA **shaded-pole motor** is a small fractional-power single-phase induction motor (typically up to $30\\text{--}40\\text{ W}$, $< 0.05\\text{ HP}$) known for its extremely simple construction and absence of a centrifugal switch.\n* **Stator:** Salient-pole stator excited by a single-phase winding. A slot is cut across each pole face, and a portion of each pole ($\\sim \\frac{1}{3}$ of pole face) is encircled by a short-circuited copper strap called the **shading coil**.\n* **Rotor:** Standard **squirrel-cage rotor** placed inside the air gap.\n\n![Fig. 19 (AD): Salient-pole stator with shading coil covering ~1/3 of pole face and squirrel-cage rotor.](data/assets/em3/solutions/p1_shaded_pole_construction.jpg)\n*Fig. 19 (AD): Salient-pole stator with shading coil covering ~1/3 of pole face and squirrel-cage rotor.*\n\n**2. Working Principle (Flux-Shifting Action Over an AC Half-Cycle):**\nConsider one salient pole carrying alternating main flux across three intervals of the AC cycle:\n1. **Portion $OA$ (Flux Increasing):** As the main flux begins to increase, an EMF is induced in the short-circuited shading coil. By **Lenz's law**, the resulting circulating current in the shading coil opposes the increase of flux through it. Thus, flux in the **shaded portion is weakened** while flux in the **unshaded portion is strengthened** (magnetic axis lies in the unshaded region).\n2. **Portion $AB$ (Flux Near Peak):** Near the peak of the AC cycle, the rate of change of flux is nearly zero ($\\frac{d\\phi}{dt} \\approx 0$). Negligible current flows in the shading coil, so the flux distributes **uniformly** across the pole face (magnetic axis shifts to the pole center).\n3. **Portion $BC$ (Flux Decreasing):** As the main flux decreases, the current induced in the shading coil reverses to oppose the decrease in flux. Consequently, flux in the **shaded portion is strengthened** while flux in the **unshaded portion is weakened** (magnetic axis shifts to the shaded region).\n\n**Result:** The shading coil causes the air-gap flux to sweep continuously across each pole face **from the unshaded portion to the shaded portion**, acting like a weak rotating magnetic field. This moving field induces currents in the squirrel-cage rotor and develops a small starting torque; once rotation starts, single-phase induction-motor action accelerates the rotor to just below synchronous speed. (Direction of rotation is fixed from unshaded to shaded portion.)\n\n![Flux-shifting across the shaded and unshaded pole face during intervals OA, AB, and BC (AD Fig. 20).](data/assets/em3/solutions/p1_shaded_pole_flux_shift.png)\n*Flux-shifting across the shaded and unshaded pole face during intervals OA, AB, and BC (AD Fig. 20).*\n\n**3. Applications:**\nBecause starting torque, efficiency, and power factor are low, shaded-pole motors are suited for light, low-power loads:\n* Small desk/table fans and exhaust fans\n* Hair dryers\n* Toys, electric clocks, and small blowers.\n\n![Fig. 21 (AD): Typical torque–speed characteristic of a shaded-pole induction motor.](data/assets/em3/solutions/p1_shaded_pole_tn.jpg)\n*Fig. 21 (AD): Typical torque–speed characteristic of a shaded-pole induction motor.*"
         },
         {
           "kind": "group",
@@ -69,7 +85,15 @@
           "diagramCaption": null,
           "images": [],
           "sourcePage": 1,
-          "questionId": "em3-2023-p1-2a"
+          "questionId": "em3-2023-p1-2a",
+          "repeat_tag": "5x Repeat (2023–2026)",
+          "note_ref": {
+            "pdf_file": "AD/Single Phase Induction Motor.pdf",
+            "pages": "pp. 19–21",
+            "section": "12. Equivalent Circuit of a Single Phase Induction Motor (via DRFT)",
+            "verified_diagram": "Figs. 24–27: Standstill to running forward/backward series equivalent circuit"
+          },
+          "solution": "**1. Standstill Equivalent Circuit (Single Winding Excited):**\nWhen the rotor is stationary and only the main stator winding ($M$) is energized with supply voltage $V_m$, the motor behaves as a single-phase transformer with its secondary short-circuited:\n* $R_{1m}, X_{1m}$: resistance and leakage reactance of the main stator winding\n* $X_M$: magnetizing reactance\n* $R'_2, X'_2$: standstill rotor resistance and leakage reactance referred to the main stator winding\n* $I_m$: main stator winding current; core loss is assumed lumped with friction, windage, and stray losses as rotational loss $p_{\\text{rot}}$.\n\n![Fig. 24 (AD): Standstill transformer-equivalent circuit with only the main winding excited.](data/assets/em3/solutions/p1_equiv_standstill_xfmr.jpg)\n*Fig. 24 (AD): Standstill transformer-equivalent circuit with only the main winding excited.*\n\nBy **Double-Field Revolving Theory**, the pulsating air-gap flux at standstill is resolved into two equal and opposite rotating fluxes ($\\frac{\\phi_m}{2}$ each), inducing forward and backward EMFs $E_{mf}$ and $E_{mb}$ in the main stator winding:\n$$E_m = E_{mf} + E_{mb}$$\nEach rotating field sees half of the magnetizing reactance ($\\frac{X_M}{2}$) and half of the standstill rotor impedance $\\left(\\frac{R'_2}{2} + j\\frac{X'_2}{2}\\right)$ connected in parallel. At standstill ($s = 1$), $E_{mf} = E_{mb}$.\n\n![Fig. 25 (AD): Standstill equivalent circuit split into equal forward and backward blocks (s = 1).](data/assets/em3/solutions/p1_equiv_drft_standstill.jpg)\n*Fig. 25 (AD): Standstill equivalent circuit split into equal forward and backward blocks (s = 1).*\n\n**2. Running Equivalent Circuit on Main Winding Alone (Slip $s$):**\nWhen running at speed $N$ (with auxiliary winding opened after starting):\n* Slip w.r.t. the **forward rotating flux** is $s_f = s$. The effective referred forward rotor resistance becomes $\\frac{R'_2}{2s}$, giving forward impedance:\n  $$Z_f = R_f + jX_f = \\left(\\frac{R'_2}{2s} + j\\frac{X'_2}{2}\\right) \\parallel \\left(j\\frac{X_M}{2}\\right) = \\frac{\\left(\\frac{R'_2}{2s} + j\\frac{X'_2}{2}\\right)\\left(j\\frac{X_M}{2}\\right)}{\\frac{R'_2}{2s} + j\\left(\\frac{X'_2}{2} + \\frac{X_M}{2}\\right)}$$\n* Slip w.r.t. the **backward rotating flux** is $s_b = 2 - s$. The effective referred backward rotor resistance becomes $\\frac{R'_2}{2(2-s)}$, giving backward impedance:\n  $$Z_b = R_b + jX_b = \\left(\\frac{R'_2}{2(2-s)} + j\\frac{X'_2}{2}\\right) \\parallel \\left(j\\frac{X_M}{2}\\right) = \\frac{\\left(\\frac{R'_2}{2(2-s)} + j\\frac{X'_2}{2}\\right)\\left(j\\frac{X_M}{2}\\right)}{\\frac{R'_2}{2(2-s)} + j\\left(\\frac{X'_2}{2} + \\frac{X_M}{2}\\right)}$$\n\n![Fig. 26 (AD): Running equivalent circuit at slip s showing forward Rf(s) and backward Rb(2 − s) blocks.](data/assets/em3/solutions/p1_equiv_drft_running.jpg)\n*Fig. 26 (AD): Running equivalent circuit at slip s showing forward Rf(s) and backward Rb(2 − s) blocks.*\n\n**3. Complete Equivalent Circuit & Stator Current:**\nThe complete equivalent circuit connects the main stator impedance $Z_{1m} = R_{1m} + jX_{1m}$ in **series** with the forward block $Z_f$ and the backward block $Z_b$:\n$$Z_{\\text{in}} = Z_{1m} + Z_f + Z_b = (R_{1m} + jX_{1m}) + Z_f + Z_b$$\n$$I_m = \\frac{V_m}{Z_{1m} + Z_f + Z_b}$$\n\n![Fig. 27 (AD): Simplified series equivalent circuit Zin = Z1m + Zf + Zb.](data/assets/em3/solutions/p1_equiv_simplified.jpg)\n*Fig. 27 (AD): Simplified series equivalent circuit Zin = Z1m + Zf + Zb.*"
         },
         {
           "kind": "question",
@@ -82,7 +106,15 @@
           "diagramCaption": null,
           "images": [],
           "sourcePage": 1,
-          "questionId": "em3-2023-p1-2b"
+          "questionId": "em3-2023-p1-2b",
+          "repeat_tag": "5x Repeat (2023–2026)",
+          "note_ref": {
+            "pdf_file": "AD/Single Phase Induction Motor.pdf",
+            "pages": "pp. 23–25",
+            "section": "14. Determination of Equivalent Circuit Parameters (Blocked-Rotor & No-Load Tests)",
+            "verified_diagram": "Figs. 28–29: Simplified equivalent circuits for Blocked-Rotor and No-Load tests"
+          },
+          "solution": "**1. Experimental Tests (Auxiliary Winding Open):**\nExcept for permanent-capacitor-run motors, both tests are carried out with the auxiliary/starting winding kept **open-circuited** (main stator resistance $R_{1m}$ is measured separately via DC test):\n\n1. **Blocked-Rotor (Short-Circuit) Test ($s = 1$):**\n   * **Procedure:** Lock the rotor mechanically ($N = 0, s = 1$). Apply a reduced voltage $V_{sc}$ so rated current $I_{sc}$ flows in the main winding, and measure input power $P_{sc}$.\n   * **Analysis:** At $s = 1$, magnetizing branch reactance $\\frac{X_M}{2}$ is very large compared with rotor impedance $\\left(\\frac{R'_2}{2} + j\\frac{X'_2}{2}\\right)$ and is neglected:\n     $$Z_e = \\frac{V_{sc}}{I_{sc}}, \\qquad R_e = \\frac{P_{sc}}{I_{sc}^2} = R_{1m} + \\frac{R'_2}{2} + \\frac{R'_2}{2} = R_{1m} + R'_2$$\n     $$\\implies R'_2 = R_e - R_{1m} = \\frac{P_{sc}}{I_{sc}^2} - R_{1m}$$\n     $$X_e = \\sqrt{Z_e^2 - R_e^2} = X_{1m} + \\frac{X'_2}{2} + \\frac{X'_2}{2} = X_{1m} + X'_2$$\n     Assuming equal stator and referred rotor leakage reactances ($X_{1m} = X'_2$):\n     $$X_{1m} = X'_2 = \\frac{1}{2} X_e = \\frac{1}{2}\\sqrt{Z_e^2 - R_e^2}$$\n\n![Fig. 28 (AD): Simplified equivalent circuit under the Blocked-Rotor Test (s = 1).](data/assets/em3/solutions/p1_test_blocked_rotor.jpg)\n*Fig. 28 (AD): Simplified equivalent circuit under the Blocked-Rotor Test (s = 1).*\n\n2. **No-Load Test ($s \\approx 0$):**\n   * **Procedure:** Run the motor uncoupled at rated voltage $V_0$ and rated frequency, measuring $V_0, I_0, P_0$.\n   * **Analysis:** At no load, $s \\approx 0$:\n     * In the forward branch, $\\frac{R'_2}{2s} \\to \\infty$ (much larger than $\\frac{X_M}{2}$), so the forward rotor branch acts as an open circuit leaving $j\\frac{X_M}{2}$.\n     * In the backward branch, $\\frac{R'_2}{2(2-s)} \\approx \\frac{R'_2}{4}$ is very small compared with $\\frac{X_M}{2}$, so the magnetizing branch current in the backward block is negligible, leaving $\\left(\\frac{R'_2}{4} + j\\frac{X'_2}{2}\\right)$.\n     $$\\cos\\varphi_0 = \\frac{P_0}{V_0 I_0}, \\qquad Z_0 = \\frac{V_0}{I_0}, \\qquad X_0 = Z_0\\sin\\varphi_0 = Z_0\\sqrt{1 - \\cos^2\\varphi_0}$$\n     From the no-load equivalent circuit:\n     $$X_0 = X_{1m} + \\frac{X_M}{2} + \\frac{X'_2}{2} = X_e + \\frac{X_M}{2} \\implies X_M = 2(X_0 - X_e)$$\n     And total rotational (core + friction + windage + stray) loss is:\n     $$p_{\\text{rot}} = P_0 - I_0^2\\left(R_{1m} + \\frac{R'_2}{4}\\right)$$\n\n![Fig. 29 (AD): Simplified equivalent circuit under the No-Load Test (s ≈ 0).](data/assets/em3/solutions/p1_test_no_load.jpg)\n*Fig. 29 (AD): Simplified equivalent circuit under the No-Load Test (s ≈ 0).*\n\n**2. Assumptions Made:**\n1. Core loss is lumped with mechanical (friction, windage, stray) losses as rotational loss $p_{\\text{rot}}$ rather than modeled by a separate shunt core resistance.\n2. In the blocked-rotor test, $\\frac{X_M}{2} \\gg \\left|\\frac{R'_2}{2} + j\\frac{X'_2}{2}\\right|$ so magnetizing current is neglected.\n3. Stator and referred rotor leakage reactances are equal ($X_{1m} = X'_2 = \\frac{1}{2}X_e$).\n4. At no load, slip $s \\approx 0$ ($\\frac{R'_2}{2s} \\to \\infty$ open circuit in forward branch) and backward magnetizing branch $\\frac{X_M}{2}$ is neglected because $\\left|\\frac{R'_2}{4} + j\\frac{X'_2}{2}\\right| \\ll \\frac{X_M}{2}$."
         },
         {
           "kind": "group",
@@ -99,7 +131,15 @@
           "diagramCaption": null,
           "images": [],
           "sourcePage": 1,
-          "questionId": "em3-2023-p1-3a"
+          "questionId": "em3-2023-p1-3a",
+          "repeat_tag": "3x Repeat (2023, 2025, 2026)",
+          "note_ref": {
+            "pdf_file": "AD/Single Phase Induction Motor.pdf",
+            "pages": "pp. 8–9, 15–17",
+            "section": "7. Split-Phase Induction Motor & 11. Maximum Starting Torque (Resistor-Split-Phase)",
+            "verified_diagram": "Figs. 9–11 & Fig. 22: Circuit, semi-circular Ia locus & torque-speed curve"
+          },
+          "solution": "**1. Working Principle of Resistor-Split-Phase Induction Motor:**\nThe stator is equipped with **two windings** displaced by $90^\\circ$ electrical in space:\n* **Main (Running) Winding ($M$):** Low resistance $r_m$ and high inductive reactance $X_m$ $\\implies$ current $I_m$ lags supply voltage $V_1$ by a large angle $\\theta_m$.\n* **Auxiliary (Starting) Winding ($A$):** Made of finer wire with high resistance $r_a$ and low reactance $X_a$ $\\implies$ current $I_a$ lags $V_1$ by a smaller angle $\\theta_a$.\n\nBecause $I_a$ and $I_m$ have a time phase difference $\\beta = \\theta_m - \\theta_a$ ($25^\\circ\\text{--}30^\\circ$) while the windings are $90^\\circ$ apart in space, a weak rotating magnetic field is produced, generating starting torque $T_s = k\\, I_m I_a \\sin(\\theta_m - \\theta_a)$. At $\\sim 75\\%$ of synchronous speed, a **centrifugal switch** opens the starting winding circuit and the motor runs on the main winding alone.\n\n![Fig. 9 (AD): Schematic connection of a resistor split-phase induction motor with centrifugal switch.](data/assets/em3/solutions/p1_split_phase_circuit.jpg)\n*Fig. 9 (AD): Schematic connection of a resistor split-phase induction motor with centrifugal switch.*\n\n![Fig. 10 (AD): Phasor diagram showing phase displacement α between main current Im and starting current Is.](data/assets/em3/solutions/p1_split_phase_phasor.jpg)\n*Fig. 10 (AD): Phasor diagram showing phase displacement α between main current Im and starting current Is.*\n\n**2. Derivation of Total Starting-Winding Resistance ($r_a$) for Maximum Starting Torque:**\nThe main winding design is fixed for optimum running performance, so $I_m$ is constant and lags $V_1$ by fixed angle $\\theta_m = \\tan^{-1}\\!\\left(\\frac{X_m}{r_m}\\right)$.\n* In the auxiliary winding (fixed reactance $X_a$), as resistance $r_a$ varies from $0$ to $\\infty$, the tip of current phasor $I_a$ traces a **semi-circular locus** of diameter $\\frac{V_1}{X_a}$ along the $-90^\\circ$ axis (center $f$ at $of = \\frac{V_1}{2X_a}$).\n* Extending $I_m$ (at lag $\\theta_m$) to meet the circle at $c$, starting torque is proportional to $I_m I_a \\sin\\beta$, i.e., the perpendicular component $bd = I_a \\sin\\beta$ onto extended $I_m$.\n* By circle geometry, $bd$ is **maximum** when the perpendicular to extended $I_m$ passes through the circle center $f$, making $ob = bc$ and $\\angle bco = \\angle boe = \\theta_a$.\n* Since $\\angle bco = \\angle bod = \\beta = \\theta_a$, the exterior angle gives:\n  $$\\theta_m = \\angle doe = \\theta_a + \\beta = 2\\theta_a \\implies \\theta_a = \\frac{1}{2}\\theta_m$$\n\nTaking $\\tan$ of both sides and using $\\tan\\frac{\\theta_m}{2} = \\frac{\\sin\\theta_m}{1 + \\cos\\theta_m}$:\n$$\\tan\\theta_a = \\frac{X_a}{r_a} = \\frac{\\sin\\theta_m}{1 + \\cos\\theta_m}$$\nSubstituting $\\sin\\theta_m = \\frac{X_m}{Z_m}$ and $\\cos\\theta_m = \\frac{r_m}{Z_m}$ (where $Z_m = \\sqrt{r_m^2 + X_m^2}$):\n$$\\frac{X_a}{r_a} = \\frac{X_m / Z_m}{1 + r_m / Z_m} = \\frac{X_m}{r_m + Z_m}$$\nSolving for total starting-winding resistance $r_a$:\n$$\\boxed{r_a = \\left(\\frac{X_a}{X_m}\\right)(r_m + Z_m) = \\left(\\frac{N_a}{N_m}\\right)^2 (r_m + Z_m)}$$\n*(External resistance to be added in series = total $r_a$ minus the inherent auxiliary winding resistance.)*\n\n![Fig. 22 (AD): Semi-circular current locus of Is showing optimal starting resistance Rs for maximum starting torque.](data/assets/em3/solutions/p1_res_split_locus.jpg)\n*Fig. 22 (AD): Semi-circular current locus of Is showing optimal starting resistance Rs for maximum starting torque.*"
         },
         {
           "kind": "question",
@@ -112,7 +152,15 @@
           "diagramCaption": null,
           "images": [],
           "sourcePage": 1,
-          "questionId": "em3-2023-p1-3b"
+          "questionId": "em3-2023-p1-3b",
+          "repeat_tag": "5x Repeat (2023–2026)",
+          "note_ref": {
+            "pdf_file": "AD/Single Phase Induction Motor.pdf",
+            "pages": "pp. 19, 21–23",
+            "section": "13. Performance Calculations, Induced Torque & Rotational Loss Accounting",
+            "verified_diagram": "Fig. 27: Simplified equivalent circuit for air-gap power & mechanical power conversion"
+          },
+          "solution": "**1. Resultant Electromagnetic (Induced) Torque at Slip $s$:**\nFrom the simplified running equivalent circuit of a single-phase induction motor ($Z_{\\text{in}} = Z_{1m} + Z_f + Z_b$, where $Z_f = R_f + jX_f$ and $Z_b = R_b + jX_b$):\n\n![Fig. 7 (AD): Equivalent rotor circuits for forward field (slip s) and backward field (slip 2 − s).](data/assets/em3/solutions/p1_drft_rotor_circuits.jpg)\n*Fig. 7 (AD): Equivalent rotor circuits for forward field (slip s) and backward field (slip 2 − s).*\n\n* **Air-gap power for the forward field:**\n  $$P_{gf} = I_m^2 R_f, \\qquad \\text{where } R_f = \\operatorname{Re}\\left\\{\\frac{\\left(\\frac{R'_2}{2s} + j\\frac{X'_2}{2}\\right)\\left(j\\frac{X_M}{2}\\right)}{\\frac{R'_2}{2s} + j\\left(\\frac{X'_2 + X_M}{2}\\right)}\\right\\}$$\n* **Air-gap power for the backward field:**\n  $$P_{gb} = I_m^2 R_b, \\qquad \\text{where } R_b = \\operatorname{Re}\\left\\{\\frac{\\left(\\frac{R'_2}{2(2-s)} + j\\frac{X'_2}{2}\\right)\\left(j\\frac{X_M}{2}\\right)}{\\frac{R'_2}{2(2-s)} + j\\left(\\frac{X'_2 + X_M}{2}\\right)}\\right\\}$$\n\nBecause the torque of the backward field opposes that of the forward field, the net air-gap power is:\n$$P_g = P_{gf} - P_{gb} = I_m^2 (R_f - R_b)$$\nThe individual torques produced by the forward and backward fields are:\n$$\\tau_f = \\frac{P_{gf}}{\\omega_s} = \\frac{P_{gf}}{2\\pi n_s}, \\qquad \\tau_b = \\frac{P_{gb}}{\\omega_s} = \\frac{P_{gb}}{2\\pi n_s}$$\nwhere $\\omega_s = 2\\pi n_s$ is the synchronous angular velocity in rad/s. Therefore, the **resultant electromagnetic torque** is:\n$$\\tau_{md} = \\tau_f - \\tau_b = \\frac{P_g}{\\omega_s} = \\frac{1}{\\omega_s}(P_{gf} - P_{gb}) = \\frac{I_m^2 (R_f - R_b)}{\\omega_s}\\;\\text{ N}\\cdot\\text{m}$$\n\n*(Rotor copper losses: $p_{rcf} = s P_{gf}$ and $p_{rcb} = (2 - s)P_{gb}$, so total rotor copper loss is $p_{rc} = s P_{gf} + (2 - s)P_{gb}$.)*\n\n![Fig. 6 (AD): Individual and resultant torque–slip curves of a single-phase induction motor.](data/assets/em3/solutions/p1_drft_torque_slip.png)\n*Fig. 6 (AD): Individual and resultant torque–slip curves of a single-phase induction motor.*\n\n**2. Accounting for Core Losses in Determining Shaft Power Output:**\nThe power converted from electrical to mechanical form is:\n$$P_{\\text{mech}} = P_{\\text{conv}} = \\omega\\, \\tau_{md} = (1 - s)\\omega_s \\tau_{md} = (1 - s)(P_{gf} - P_{gb}) = I_m^2 (R_f - R_b)(1 - s)$$\nIn the standard single-phase induction motor equivalent circuit (without a separate core-loss shunt resistor), **core loss is assumed to be lumped together with mechanical (friction and windage) and stray losses as rotational loss $p_{\\text{rot}}$**:\n$$p_{\\text{rot}} = P_{\\text{core}} + P_{\\text{friction + windage}} + P_{\\text{stray}}$$\nThis $p_{\\text{rot}}$ is subtracted from the converted mechanical power $P_{\\text{conv}}$ to obtain the net shaft output power:\n$$P_{\\text{out}} = P_{\\text{conv}} - p_{\\text{rot}} = (1 - s)(P_{gf} - P_{gb}) - (\\text{core loss} + \\text{mechanical loss} + \\text{stray loss})$$\n*(Experimentally, $p_{\\text{rot}} = P_0 - I_0^2\\left(R_{1m} + \\frac{R'_2}{4}\\right)$ is obtained from the No-Load test.)*"
         },
         {
           "kind": "group",
@@ -129,7 +177,15 @@
           "diagramCaption": null,
           "images": [],
           "sourcePage": 2,
-          "questionId": "em3-2023-p1-4a"
+          "questionId": "em3-2023-p1-4a",
+          "repeat_tag": "5x Repeat (2023–2026)",
+          "note_ref": {
+            "pdf_file": "AD/AC Commutator Machines.pdf",
+            "pages": "pp. 8–9, 12–15",
+            "section": "Torque Production, Single Phase Series Motor & Phasor Diagram",
+            "verified_diagram": "Figs. 7, 11 & 12: Torque production, AC series schematic & complete phasor diagram"
+          },
+          "solution": "**1. Definition & Working Principle:**\nA **single-phase AC series motor** is a commutator-type series motor constructed with laminated stator poles and yoke so it operates on single-phase AC (fractional-kW versions designed for both AC and DC are *Universal Motors*).\n* Because the field and armature windings are in series, both carry the same instantaneous current $i(t) = I_m\\sin\\omega t$, producing alternating field flux $\\phi_d(t) = \\Phi_m\\sin\\omega t$ and armature cross-flux $\\phi_q(t)$.\n* During each half-cycle, current reverses in **both** field and armature simultaneously, so the instantaneous electromagnetic torque remains **unidirectional** (pulsating at twice supply frequency $2\\omega$):\n  $$T_{e,\\text{inst}} = \\frac{\\sqrt{2}}{4\\pi}\\frac{ZP}{a}\\phi_m I\\cos\\alpha\\left[\\cos\\psi - \\cos(2\\omega t \\pm \\psi)\\right], \\qquad T_s = 0.11254\\frac{ZP}{a}\\phi_m I\\cos\\alpha\\cos\\psi$$\n\n![Fig. 11 (AD): Unidirectional pulsating torque waveform at twice supply frequency (2f).](data/assets/em3/solutions/p1_ac_series_torque.jpg)\n*Fig. 11 (AD): Unidirectional pulsating torque waveform at twice supply frequency (2f).*\n\n* **Design modifications over DC series motors:** Thin silicon-steel laminations for poles and yoke (to cut eddy-current losses); reduced field turns and uniform air gap in larger sizes (to limit field reactance $x_f$); skewed rotor slots; and a compensating winding for larger ratings.\n\n**2. Phasor Diagram of Single-Phase Series Motor (Fig. 12):**\nDraw main field flux $\\phi_d$ horizontally as the reference:\n1. **Exciting & Commutation Currents:**\n   * Exciting current $I_m$ leads $\\phi_d$ by small hysteretic advance angle $\\beta$ ($I_m\\cos\\beta$ magnetizing; $I_m\\sin\\beta$ supplies core + F&W losses).\n   * In coils short-circuited by brushes, $\\phi_d$ induces transformer EMF $E_{td}$ (lagging $\\phi_d$ by $90^\\circ$) and $\\phi_q$ induces rotational EMF $E_{rq}$ (in phase with $\\phi_q$). Their resultant $E_{sc}$ drives circulating current $I_{sc}$ (lagging $E_{sc}$ by $\\sigma$), so total supply current is $\\mathbf{I} = \\mathbf{I}_m - \\mathbf{I}_{sc}$.\n\n![Fig. 10 (AD): Induced EMF components (reactance, rotational, and transformer EMFs) in coils undergoing commutation.](data/assets/em3/solutions/p1_ac_commutation_emfs.jpg)\n*Fig. 10 (AD): Induced EMF components (reactance, rotational, and transformer EMFs) in coils undergoing commutation.*\n\n2. **Brush & Terminal Voltages:**\n   * **$\\mathbf{E}_{rad}$ (Rotational / Counter EMF):** Induced across brushes by rotation in $\\phi_d$; anti-phase to $\\phi_d$.\n   * **$\\mathbf{E}_{taq}$ (Transformer EMF across brushes):** Induced by alternating armature flux $\\phi_q$; lags $\\phi_q$ by $90^\\circ$.\n   * **$\\mathbf{E}_{tsd}$ (Field Transformer EMF):** Induced in stator field winding by $\\phi_d$; lags $\\phi_d$ by $90^\\circ$.\n   * **Leakage Impedance Drops:** $\\mathbf{I}(r_a + jx_a)$ and $\\mathbf{I}(r_f + jx_f)$.\n3. **Complete Terminal Voltage Phasor Equation:**\n   $$\\mathbf{V}_t = \\mathbf{I}\\left[(r_a + r_f) + j(x_a + x_f)\\right] + (-\\mathbf{E}_{taq}) + (-\\mathbf{E}_{rad}) + (-\\mathbf{E}_{tsd})$$\n   $$= \\underbrace{\\left[\\mathbf{I}(r_f + jx_f) + (-\\mathbf{E}_{tsd})\\right]}_{\\text{Field drop}} + \\underbrace{\\left[\\mathbf{I}(r_a + jx_a) + (-\\mathbf{E}_{taq}) + (-\\mathbf{E}_{rad})\\right]}_{\\text{Armature drop}}$$\n   The angle between $\\mathbf{V}_t$ and $\\mathbf{I}$ is $\\theta$, giving operating power factor $\\cos\\theta$. At starting, $E_{rad} = 0$, so $\\theta$ is large and PF is poor; as speed rises, $E_{rad}$ grows and $\\cos\\theta$ improves.\n\n![Fig. 12 (AD): Complete phasor diagram of a single-phase AC series motor.](data/assets/em3/solutions/p1_ac_series_phasor.jpg)\n*Fig. 12 (AD): Complete phasor diagram of a single-phase AC series motor.*"
         },
         {
           "kind": "question",
@@ -142,7 +198,15 @@
           "diagramCaption": null,
           "images": [],
           "sourcePage": 2,
-          "questionId": "em3-2023-p1-4b"
+          "questionId": "em3-2023-p1-4b",
+          "repeat_tag": "5x Repeat (2023–2026)",
+          "note_ref": {
+            "pdf_file": "AD/AC Commutator Machines.pdf",
+            "pages": "pp. 10–16",
+            "section": "Commutation in AC Machines & Compensated AC Series Motor",
+            "verified_diagram": "Figs. 9–10, 12–13: Commutation EMFs (E1, E2, E3) & Conductive/Inductive compensation"
+          },
+          "solution": "**1. How a Compensating Winding Works (Conductive & Inductive Compensation):**\nIn an uncompensated AC series motor, armature current produces a strong alternating $q$-axis cross-flux $\\phi_q$. A distributed **compensating winding** placed in stator slots along the brush axis neutralizes armature reaction MMF so $\\phi_q \\to 0$:\n* **Conductively Compensated (Fig. 13(a)):** Connected directly in series with the armature and field winding (works on both AC and DC).\n* **Inductively Compensated (Fig. 13(b)):** Disconnected from the main circuit and short-circuited on itself; acts as the short-circuited secondary of a transformer with the armature as primary (works on AC only).\n\n![Fig. 13 (AD): Conductively compensated and inductively compensated AC series motor connections.](data/assets/em3/solutions/p1_ac_comp_winding.jpg)\n*Fig. 13 (AD): Conductively compensated and inductively compensated AC series motor connections.*\n\n**2. Phasor-Diagram Proof of Performance Improvements:**\nFrom the AC series motor phasor equation:\n$$\\mathbf{V}_t = \\mathbf{I}\\left[(r_a + r_f) + j(x_a + x_f)\\right] + (-\\mathbf{E}_{taq}) + (-\\mathbf{E}_{rad}) + (-\\mathbf{E}_{tsd})$$\nWhen the compensating winding cancels armature reaction MMF ($\\phi_q \\approx 0$):\n1. **Better Power Factor Operation:**\n   In the phasor diagram (Fig. 12), the large quadrature drop $(-\\mathbf{E}_{taq})$ caused by $\\phi_q$—together with most of $j I x_a$—is **eliminated** (only small leakage reactance remains). Consequently, the vertical reactive leg of the phasor triangle shrinks sharply, reducing the phase angle $\\theta$ between $\\mathbf{V}_t$ and $\\mathbf{I}$ and raising $\\cos\\theta$ substantially.\n\n![Phasor comparison: uncompensated vs. compensated AC series motor showing reduced reactive drop and improved power factor cos φ.](data/assets/em3/solutions/p1_ac_series_comp_comparison.png)\n*Phasor comparison: uncompensated vs. compensated AC series motor showing reduced reactive drop and improved power factor cos φ.*\n\n2. **Better Speed-Torque Characteristics:**\n   With $(-\\mathbf{E}_{taq})$ and armature cross-reactance removed, less applied terminal voltage $\\mathbf{V}_t$ is wasted across internal quadrature drops. For a given current $I$ (and torque $T_s$), a larger portion of $\\mathbf{V}_t$ is available to balance the speed EMF $(-\\mathbf{E}_{rad})$, yielding higher speed at heavy loads and a much steeper, higher speed-torque characteristic.\n\n![Fig. 7 (AKS): Speed–torque characteristics comparing DC, compensated AC, and uncompensated AC series operation.](data/assets/em3/solutions/p1_ac_series_speed_torque.jpg)\n*Fig. 7 (AKS): Speed–torque characteristics comparing DC, compensated AC, and uncompensated AC series operation.*\n\n3. **Improved Commutation:**\n   In an AC commutator motor, the coil short-circuited by the brushes sees three EMFs:\n   * Reactance EMF $E_1 = L_c \\frac{\\partial i}{t_c}$ (in phase with $\\phi_d$),\n   * Rotational EMF $E_2 = \\sqrt{2}\\pi f_r N_c \\phi_q$ (in phase with $\\phi_q$, i.e. $E_{rq}$),\n   * Transformer EMF $E_3 = \\sqrt{2}\\pi f N_c \\phi_{dm}$ (lagging $\\phi_d$ by $90^\\circ$, i.e. $E_{td}$),\n   giving resultant $E_{RT} = \\sqrt{(E_1 + E_2)^2 + E_3^2}$. By neutralizing $\\phi_q$, the compensating winding eliminates $E_2$ ($E_{rq}$) and reduces armature coil inductance $L_c$ (lowering $E_1$), cutting circulating brush current $I_{sc}$ and sparking (while interpoles/commutating poles can further neutralize $E_3$)."
         },
         {
           "kind": "group",
@@ -159,7 +223,15 @@
           "diagramCaption": null,
           "images": [],
           "sourcePage": 2,
-          "questionId": "em3-2023-p1-5a"
+          "questionId": "em3-2023-p1-5a",
+          "repeat_tag": "4x Repeat Cluster (2023, 2024S, 2025, 2026)",
+          "note_ref": {
+            "pdf_file": "AD/Single Phase Induction Motor.pdf",
+            "pages": "pp. 9–11, 17–19",
+            "section": "8. Capacitor-Start Motor & 11. Capacitor-Split-Phase Maximum Starting Torque",
+            "verified_diagram": "Figs. 12–14 & Fig. 23: Circuit diagram, circular Ia locus & starting phasor"
+          },
+          "solution": "**Given Standstill Impedances ($V_1 = 230\\text{ V},\\; f = 50\\text{ Hz},\\; 4\\text{-pole}$):**\n* Main winding: $r_m = 1.7\\ \\Omega,\\quad X_m = 4.5\\ \\Omega$\n* Starting (auxiliary) winding: $r_a = 2.2\\ \\Omega,\\quad X_a = 5.5\\ \\Omega$\n\n![Fig. 12 (AD): Capacitor-start motor schematic with auxiliary winding capacitive reactance XC.](data/assets/em3/solutions/p1_cap_start_circuit.jpg)\n*Fig. 12 (AD): Capacitor-start motor schematic with auxiliary winding capacitive reactance XC.*\n\n**Step 1: Main Winding Impedance & Phase Angle**\n$$Z_m = \\sqrt{r_m^2 + X_m^2} = \\sqrt{(1.7)^2 + (4.5)^2} = \\sqrt{2.89 + 20.25} = \\sqrt{23.14} = 4.8104\\ \\Omega$$\n$$\\theta_m = \\tan^{-1}\\left(\\frac{X_m}{r_m}\\right) = \\tan^{-1}\\left(\\frac{4.5}{1.7}\\right) = 69.30^\\circ$$\n\n**Step 2: Derivation of Capacitance for Maximum Starting Torque (Circular Current Locus)**\nFrom the circular locus of auxiliary current $I_a$ (leading $V_1$ by angle $\\theta_a$ when $x_c > X_a$), starting torque is proportional to $I_m I_a \\sin(\\theta_a + \\theta_m)$. By perpendicular projection from the circle center onto extended $I_m$, maximum starting torque occurs when $\\theta_m + 2\\theta_a = 90^\\circ \\implies \\theta_a = \\frac{90^\\circ - \\theta_m}{2}$:\n$$\\tan\\theta_a = \\sqrt{\\frac{1 - \\cos 2\\theta_a}{1 + \\cos 2\\theta_a}} = \\sqrt{\\frac{1 - \\sin\\theta_m}{1 + \\sin\\theta_m}}$$\nSubstituting $\\tan\\theta_a = \\frac{x_c - X_a}{r_a}$ and $\\sin\\theta_m = \\frac{X_m}{Z_m}$:\n$$\\frac{x_c - X_a}{r_a} = \\sqrt{\\frac{Z_m - X_m}{Z_m + X_m}} = \\frac{r_m}{Z_m + X_m} \\implies x_c = X_a + \\frac{r_a r_m}{Z_m + X_m}$$\n*(Equivalently, $x_c = X_a + \\frac{r_a}{r_m}(Z_m - X_m)$.)*\n\n![Fig. 23 (AD): Circular current locus determining optimal Xc for maximum starting torque.](data/assets/em3/solutions/p1_cap_split_locus.jpg)\n*Fig. 23 (AD): Circular current locus determining optimal Xc for maximum starting torque.*\n\n**Step 3: Numerical Evaluation**\n$$x_c = 5.5 + \\frac{2.2 \\times 1.7}{4.8104 + 4.5} = 5.5 + \\frac{3.74}{9.3104} = 5.5 + 0.4017 = 5.9017\\ \\Omega$$\n$$C = \\frac{1}{2\\pi f\\, x_c} = \\frac{1}{2\\pi \\times 50 \\times 5.9017} = 5.3935 \\times 10^{-4}\\text{ F} = \\mathbf{539.35\\ \\mu F}$$"
         },
         {
           "kind": "question",
@@ -172,7 +244,15 @@
           "diagramCaption": null,
           "images": [],
           "sourcePage": 2,
-          "questionId": "em3-2023-p1-5b"
+          "questionId": "em3-2023-p1-5b",
+          "repeat_tag": "3x Repeat (2023, 2024S, 2025)",
+          "note_ref": {
+            "pdf_file": "AD/Single Phase Induction Motor.pdf",
+            "pages": "pp. 23–25",
+            "section": "14. Determination of Equivalent Circuit Parameters (Blocked-Rotor & No-Load Tests)",
+            "verified_diagram": "Figs. 28–29: Simplified equivalent circuits for Blocked-Rotor and No-Load tests"
+          },
+          "solution": "**Given Test Data ($V_m = 230\\text{ V}$, slip $s = 0.5$):**\n* No-Load Test: $V_0 = 220\\text{ V},\\; P_0 = 350\\text{ W},\\; I_0 = 6\\text{ A}$\n* Blocked-Rotor Test: $V_{sc} = 125\\text{ V},\\; P_{sc} = 580\\text{ W},\\; I_{sc} = 15\\text{ A}$\n* Main stator resistance: $R_{1m} = 1.2\\ \\Omega$\n\n**Step 1: Parameters from Blocked-Rotor Test**\n$$Z_e = \\frac{V_{sc}}{I_{sc}} = \\frac{125}{15} = 8.3333\\ \\Omega, \\qquad R_e = \\frac{P_{sc}}{I_{sc}^2} = \\frac{580}{15^2} = 2.5778\\ \\Omega$$\n$$R'_2 = R_e - R_{1m} = 2.5778 - 1.2 = 1.3778\\ \\Omega$$\n$$X_e = \\sqrt{Z_e^2 - R_e^2} = \\sqrt{(8.3333)^2 - (2.5778)^2} = 7.9246\\ \\Omega, \\qquad X_{1m} = X'_2 = \\frac{1}{2}X_e = 3.9623\\ \\Omega$$\n\n![Fig. 28 (AD): Blocked-rotor equivalent circuit (s = 1) used in Step 1.](data/assets/em3/solutions/p1_test_blocked_rotor.jpg)\n*Fig. 28 (AD): Blocked-rotor equivalent circuit (s = 1) used in Step 1.*\n\n**Step 2: Magnetizing Reactance & Rotational Loss from No-Load Test**\n$$\\cos\\varphi_0 = \\frac{P_0}{V_0 I_0} = \\frac{350}{220 \\times 6} = 0.26515, \\qquad Z_0 = \\frac{V_0}{I_0} = \\frac{220}{6} = 36.6667\\ \\Omega$$\n$$X_0 = Z_0\\sqrt{1 - \\cos^2\\varphi_0} = 36.6667\\sqrt{1 - (0.26515)^2} = 35.3542\\ \\Omega$$\n$$X_M = 2(X_0 - X_e) = 2(35.3542 - 7.9246) = 54.8593\\ \\Omega$$\n$$p_{\\text{rot}} = P_0 - I_0^2\\left(R_{1m} + \\frac{R'_2}{4}\\right) = 350 - 36\\left(1.2 + \\frac{1.3778}{4}\\right) = 350 - 55.60 = 294.40\\text{ W}$$\n\n![Fig. 29 (AD): No-load equivalent circuit (s ≈ 0) used in Step 2.](data/assets/em3/solutions/p1_test_no_load.jpg)\n*Fig. 29 (AD): No-load equivalent circuit (s ≈ 0) used in Step 2.*\n\n**Step 3: Forward & Backward Impedances at $s = 0.5$**\nWith $\\frac{X_M}{2} = 27.4297\\ \\Omega$ and $\\frac{X'_2}{2} = 1.9812\\ \\Omega$:\n* Forward ($s = 0.5$, $\\frac{R'_2}{2s} = 1.3778\\ \\Omega$):\n  $$Z_f = \\frac{(1.3778 + j1.9812)(j27.4297)}{1.3778 + j29.4108} = 1.1958 + j1.9037\\ \\Omega \\quad (|Z_f| = 2.2481\\ \\Omega)$$\n* Backward ($2 - s = 1.5$, $\\frac{R'_2}{2(2-s)} = 0.4593\\ \\Omega$):\n  $$Z_b = \\frac{(0.4593 + j1.9812)(j27.4297)}{0.4593 + j29.4108} = 0.3994 + j1.8539\\ \\Omega \\quad (|Z_b| = 1.8965\\ \\Omega)$$\n\n**Step 4: Input Current, Power Factor, Output, Efficiency & Flux Ratio at $V_m = 230\\text{ V}$**\n$$Z_{\\text{in}} = (1.2 + j3.9623) + (1.1958 + j1.9037) + (0.3994 + j1.8539) = 2.7952 + j7.7200\\ \\Omega = 8.2104\\angle 70.10^\\circ\\ \\Omega$$\n$$I_m = \\frac{230}{8.2104} = 28.013\\text{ A}$$\n1. **Power Factor:** $\\cos(70.10^\\circ) = \\mathbf{0.3404\\text{ lagging}}$\n2. **Converted & Shaft Output Power:**\n   $$P_{gf} = I_m^2 R_f = (28.013)^2(1.1958) = 938.38\\text{ W}, \\qquad P_{gb} = I_m^2 R_b = (28.013)^2(0.3994) = 313.40\\text{ W}$$\n   $$P_{\\text{conv}} = (1 - s)(P_{gf} - P_{gb}) = 0.5(938.38 - 313.40) = 312.49\\text{ W}$$\n   $$P_{\\text{out}} = P_{\\text{conv}} - p_{\\text{rot}} = 312.49 - 294.40 = \\mathbf{18.09\\text{ W}}$$\n3. **Efficiency:**\n   $$P_{\\text{in}} = V_m I_m \\cos\\phi = 230 \\times 28.013 \\times 0.3404 = 2193.48\\text{ W}$$\n   $$\\eta = \\frac{P_{\\text{out}}}{P_{\\text{in}}} \\times 100\\% = \\frac{18.09}{2193.48} \\times 100\\% = \\mathbf{0.82\\%}$$\n   *(Note: At high slip $s = 0.5$, current is $28\\text{ A}$ and $P_{\\text{conv}}$ barely exceeds $p_{\\text{rot}}$, yielding low efficiency; at normal running slip $s = 0.05$, efficiency is normal.)*\n4. **Ratio of Forward to Backward Fluxes ($\\phi_f / \\phi_b$):**\n   Since $E_{mf} = I_m Z_f \\propto \\phi_f$ and $E_{mb} = I_m Z_b \\propto \\phi_b$:\n   $$\\frac{\\phi_f}{\\phi_b} = \\frac{|E_{mf}|}{|E_{mb}|} = \\frac{|Z_f|}{|Z_b|} = \\frac{2.2481}{1.8965} = \\mathbf{1.1854}$$"
         }
       ]
     },
@@ -207,7 +287,15 @@
           "diagramCaption": null,
           "images": [],
           "sourcePage": 3,
-          "questionId": "em3-2023-p2-6a"
+          "questionId": "em3-2023-p2-6a",
+          "repeat_tag": "4x Repeat (2023, 2024, 2024S, 2026)",
+          "note_ref": {
+            "pdf_file": "DC/Lec_DC_Machines_III_F2.pdf",
+            "pages": "pp. 3–4 (also DC/DC Notes.pdf, p. 3)",
+            "section": "Turbo vs. Hydro Alternator Construction & D/L Ratio",
+            "verified_diagram": "Cylindrical solid rotor vs. salient-pole rotor cross-sections"
+          },
+          "solution": "The electromagnetic output power of a 3-phase synchronous machine is given by:\n$$P \\propto D^2 L \\cdot n_s \\cdot B_{\\text{av}} \\cdot q$$\nwhere $D$ is stator bore diameter, $L$ is active core length, and $n_s$ is synchronous speed in rps.\n\n1. **Turbo-Alternators (Cylindrical Rotor):**\n   * Driven by high-speed steam or gas turbines ($P = 2$ or $4$ poles, $N_s = 3000\\text{ or }1500\\text{ rpm}$ at $50\\text{ Hz}$).\n   * To keep peripheral velocity $v = \\pi D n_s$ and centrifugal stress ($\\sigma \\propto \\omega^2 D^2$) within safe mechanical yield limits of solid alloy-steel forgings ($v \\le 175\\text{ m/s}$), the diameter $D$ must be kept **small** ($D \\approx 1.0\\text{--}1.2\\text{ m}$).\n   * To achieve the required $D^2 L$ volume for high MVA ratings, the axial core length $L$ must be made **very large** ($L \\approx 4\\text{--}6\\text{ m}$). Hence, turbo-alternators have high operating speed and a **small $D/L$ ratio** ($D/L \\approx 0.2\\text{--}0.3 \\ll 1$).\n\n2. **Hydro-Alternators (Salient-Pole):**\n   * Driven by low-speed hydraulic turbines ($100\\text{--}500\\text{ rpm}$), requiring a large number of poles ($P = 12\\text{--}60$).\n   * A **large diameter $D$** ($5\\text{--}12\\text{ m}$) is needed to accommodate many salient poles with adequate winding and ventilation space; centrifugal stresses are low due to low speed, so axial length $L$ is kept **short** ($D/L \\approx 3\\text{--}6 \\gg 1$)."
         },
         {
           "kind": "question",
@@ -220,7 +308,15 @@
           "diagramCaption": null,
           "images": [],
           "sourcePage": 3,
-          "questionId": "em3-2023-p2-6b"
+          "questionId": "em3-2023-p2-6b",
+          "repeat_tag": "4x Repeat (2023, 2024, 2025, 2026)",
+          "note_ref": {
+            "pdf_file": "SKC/4. synchronous mc phasor dia of CR  mc.pdf",
+            "pages": "pp. 10–14 (also DC/Lec_DC_Machines_III_F2.pdf, pp. 14–18)",
+            "section": "Zero Power Factor Characteristic (ZPFC) & Potier Triangle",
+            "verified_diagram": "OCC & ZPFC curves showing Potier triangle and non-zero intercept If_sc"
+          },
+          "solution": "The **Zero Power Factor Characteristic (ZPFC)** is the plot of terminal voltage $V_t$ against field excitation current $I_f$ while the alternator supplies rated armature current $I_a = I_{\\text{rated}}$ to a purely inductive load ($\\cos\\phi = 0\\text{ lag}$).\n\nWhen terminal voltage $V_t = 0$, the armature terminals are **dead short-circuited**. To circulate rated current $I_{\\text{rated}}$ against the machine's internal leakage reactance drop ($I_{\\text{rated}} X_{al}$) and the purely **demagnetizing** zero-power-factor armature reaction MMF ($F_{ar}$), a definite non-zero field current $I_{f,\\text{sc}}$ is required:\n$$I_f\\Big|_{V_t=0} = I_{f,\\text{sc}} = I_{f,al} + I_{f,ar} > 0$$\nwhere $I_{f,al}$ generates leakage EMF $I_{\\text{rated}} X_{al}$ and $I_{f,ar}$ neutralizes $F_{ar}$. Because $I_{f,\\text{sc}} > 0$ at $V_t = 0$, the ZPFC begins on the horizontal $I_f$-axis at $(I_{f,\\text{sc}}, 0)$ and **does not start from the origin**.\n\n![OCC vs. ZPFC showing horizontal shift If,sc and vertical leakage drop Ia·Xal at If,rated.](data/assets/em3/solutions/p2_potier_triangle.png)\n*OCC vs. ZPFC showing horizontal shift If,sc and vertical leakage drop Ia·Xal at If,rated.*"
         },
         {
           "kind": "question",
@@ -233,7 +329,15 @@
           "diagramCaption": null,
           "images": [],
           "sourcePage": 3,
-          "questionId": "em3-2023-p2-6c"
+          "questionId": "em3-2023-p2-6c",
+          "repeat_tag": "4x Repeat (2023, 2024, 2025, 2026)",
+          "note_ref": {
+            "pdf_file": "SKC/4. synchronous mc phasor dia of CR  mc.pdf",
+            "pages": "pp. 7–9 (also DC/Lec_DC_Machines_III_F2.pdf, pp. 13–14)",
+            "section": "Open-Circuit & Short-Circuit Tests, Speed Dependence & SCR",
+            "verified_diagram": "OCC, air-gap line, SCC & short-circuit phasor diagram"
+          },
+          "solution": "1. **Why OCC Must Be Performed at Synchronous (Rated) Speed:**\n   During the Open-Circuit Test, the induced per-phase EMF is:\n   $$E_0 = 4.44\\, k_w f\\, \\Phi_{\\text{pole}} T_{\\text{ph}} = \\left(\\frac{4.44\\, k_w P T_{\\text{ph}}}{120}\\right) N \\cdot \\Phi_{\\text{pole}}(I_f)$$\n   Because $E_0 \\propto N$ directly, any deviation from synchronous speed $N_s$ scales the entire Open-Circuit Characteristic vertically ($E_0' = E_0 \\frac{N'}{N_s}$), and iron-core saturation/eddy effects depend on frequency. Hence OCC shifts with speed and must be recorded at rated synchronous speed.\n\n2. **Why SCC Remains Almost Fixed / Can Be Performed Below Rated Speed:**\n   Under short circuit ($V_t = 0$), the armature current is:\n   $$I_{\\text{sc}} = \\frac{E_0}{\\sqrt{r_a^2 + X_s^2}} = \\frac{K_1 \\omega}{\\sqrt{r_a^2 + (\\omega L_s)^2}}$$\n   In practical alternators, $X_s = \\omega L_s \\gg r_a$ (typically $10\\text{--}30\\times r_a$). Neglecting $r_a$:\n   $$I_{\\text{sc}} \\approx \\frac{K_1 \\omega}{\\omega L_s} = \\frac{K_1}{L_s} = \\text{Constant (independent of speed)}$$\n   Thus, provided speed is not so low that $\\omega L_s$ becomes comparable to $r_a$ (typically $N \\ge 25\\%\\text{--}30\\%$ of $N_s$), SCC stays practically invariant with speed.\n\n![OCC (proportional to speed) and SCC (almost independent of speed above low frequencies).](data/assets/em3/solutions/p2_occ_scc.jpg)\n*OCC (proportional to speed) and SCC (almost independent of speed above low frequencies).*"
         },
         {
           "kind": "question",
@@ -246,7 +350,15 @@
           "diagramCaption": null,
           "images": [],
           "sourcePage": 3,
-          "questionId": "em3-2023-p2-6d"
+          "questionId": "em3-2023-p2-6d",
+          "repeat_tag": "2x Repeat (2023, 2026)",
+          "note_ref": {
+            "pdf_file": "DC/Lec_DC_Machines_III_F2.pdf",
+            "pages": "pp. 3–4 (also SKC/16. Synchronous Machine Reactance.pdf, pp. 1–4)",
+            "section": "Rotor Construction, Damper Bars & Sub-transient Behaviour",
+            "verified_diagram": "Salient pole shoe damper bars & end rings vs. solid cylindrical rotor"
+          },
+          "solution": "1. **Why Damper Bars Are Provided in Salient-Pole Machines:**\n   Salient-pole rotors have laminated pole shoes with open pole faces and no continuous solid conducting path between poles. Copper/brass **damper bars** (short-circuited by end rings, forming a squirrel-cage winding in pole-shoe slots) are essential to:\n   * **Damp out hunting / rotor oscillations** during sudden load changes by developing induction-motor damping torque whenever rotor speed deviates from $N_s$.\n   * **Provide induction starting torque** for salient-pole synchronous motors.\n   * **Suppress negative-sequence harmonic fields** during unbalanced faults/loads.\n\n2. **Why Damper Bars Are Not Provided in Cylindrical Rotor Alternators:**\n   * Cylindrical rotors (turbo-alternators) are machined from a **solid forged alloy-steel cylinder** with heavy metallic slot wedges. Eddy currents induced directly in the solid iron rotor surface and slot wedges naturally provide strong inherent damping against hunting, making dedicated copper damper bars unnecessary.\n   * Moreover, high centrifugal stresses ($3000\\text{ rpm}$) make brazed copper damper-bar end rings mechanically vulnerable in cylindrical rotors."
         },
         {
           "kind": "question",
@@ -259,7 +371,15 @@
           "diagramCaption": null,
           "images": [],
           "sourcePage": 3,
-          "questionId": "em3-2023-p2-6e"
+          "questionId": "em3-2023-p2-6e",
+          "repeat_tag": "3x Slip-Test Justification (2023, 2024S, 2025)",
+          "note_ref": {
+            "pdf_file": "SKC/17. Two Reaction Theory.pdf",
+            "pages": "pp. 6–9 (also DC/Lec_DC_Machines_III_F2.pdf, pp. 30–31)",
+            "section": "Slip Test for Xd & Xq Determination and Sources of Error",
+            "verified_diagram": "Oscillograms of armature current, terminal voltage & induced field EMF"
+          },
+          "solution": "The **Slip Test** estimates $X_d = \\frac{V_{\\max}}{I_{\\min}}$ and $X_q = \\frac{V_{\\min}}{I_{\\max}}$ by applying reduced 3-phase voltage ($20\\%\\text{--}25\\%$ rated) to the stator while driving the rotor (with field **open-circuited**) at a small slip ($s \\approx 1\\%\\text{--}2\\%$, **not** at synchronous speed) so the stator RMF slowly sweeps past both $d$- and $q$-axes.\n\n1. **Why Slip Test Is Not Performed at Synchronous Speed:**\n   If the rotor rotated at exact synchronous speed ($s = 0$), the stator RMF would remain stationary relative to one fixed rotor axis, yielding only a single static impedance reading instead of cyclic variation between $d$-axis (minimum reluctance) and $q$-axis (maximum reluctance). A small relative slip is mandatory to obtain the modulation envelopes $V_{\\max}, V_{\\min}, I_{\\max}, I_{\\min}$.\n\n2. **Why Slip Test Is Performed at Reduced Voltage:**\n   At full rated voltage with no DC field excitation, the large magnetizing current would heavily saturate the iron and cause excessive stator heating; furthermore, the high $q$-axis current ($V/X_q$) and induced high-voltage slip-frequency EMF in the open field winding could damage insulation. Reduced voltage ($20\\%\\text{--}25\\%$) keeps operation in the **unsaturated linear region** and limits armature/field stresses.\n\n![Slip-test oscillograms of armature voltage and current envelopes at small slip.](data/assets/em3/solutions/p2_slip_test_oscillogram.jpg)\n*Slip-test oscillograms of armature voltage and current envelopes at small slip.*\n\n3. **Why Parameters Obtained Are Not Exact (Sources of Error):**\n   * **Non-uniform rotor speed:** Reluctance torque pulsations cause the prime-mover speed to fluctuate around the $d$-axis, distorting the current/voltage waveforms.\n   * **Eddy currents in pole shoes / damper bars:** Even at small slip, induced currents partially oppose $q$-axis flux, slightly lowering measured $X_q$.\n   * **Neglect of $r_a$ and meter inertia:** Pointer damping underestimates peak swings unless a high-speed oscillograph is used, and neglecting $r_a$ introduces phase error at $I_{\\min}$."
         },
         {
           "kind": "question",
@@ -272,7 +392,15 @@
           "diagramCaption": null,
           "images": [],
           "sourcePage": 3,
-          "questionId": "em3-2023-p2-6f"
+          "questionId": "em3-2023-p2-6f",
+          "repeat_tag": "2x Repeat (2023, 2024)",
+          "note_ref": {
+            "pdf_file": "DC/synchronous machine notes.pdf",
+            "pages": "pp. 1, 7–8, 36",
+            "section": "Absence of Starting Torque & Synchronous Motor Starting Techniques",
+            "verified_diagram": "Pulsating bidirectional torque at standstill & damper-winding induction start"
+          },
+          "solution": "A 3-phase synchronous motor is **not inherently self-starting** for two fundamental reasons:\n1. When 3-phase AC is applied to the stator, it sets up a magnetic field rotating at full synchronous speed $N_s = \\frac{120f}{P}$.\n2. Because the rotor has substantial mechanical inertia, it is stationary ($N = 0$) at the instant of starting while the DC-excited rotor poles remain fixed in space.\n   * During the first half-cycle of stator field sweep, a North stator pole passes a rotor North pole, producing an instantaneous **backward (repulsive)** torque.\n   * Half a cycle later ($10\\text{ ms}$ at $50\\text{ Hz}$), a South stator pole passes the same rotor North pole, producing an equal **forward (attractive)** torque.\nBecause the torque reverses sign at supply frequency ($50\\text{ Hz}$), the average starting torque over a cycle is **identically zero** ($T_{\\text{avg}} = 0$), and the rotor merely vibrates without rotating."
         },
         {
           "kind": "question",
@@ -285,7 +413,15 @@
           "diagramCaption": null,
           "images": [],
           "sourcePage": 3,
-          "questionId": "em3-2023-p2-7a"
+          "questionId": "em3-2023-p2-7a",
+          "repeat_tag": "1x Appearance (2023)",
+          "note_ref": {
+            "pdf_file": "SKC/4. synchronous mc phasor dia of CR  mc.pdf",
+            "pages": "pp. 7–9 (also DC/Lec_DC_Machines_III_F2.pdf, pp. 13–14)",
+            "section": "Open-Circuit & Short-Circuit Tests, Speed Dependence & SCR",
+            "verified_diagram": "OCC, air-gap line, SCC & short-circuit phasor diagram"
+          },
+          "solution": "**1. Definition of Synchronous Reactance ($X_s$):**\nIn a cylindrical-rotor synchronous machine, the **synchronous reactance** $X_s$ is a fictitious reactance that combines two distinct physical effects:\n$$X_s = X_{al} + X_{ar}$$\nwhere:\n* **$X_{al}$ (Armature Leakage Reactance):** Accounts for the actual voltage drop caused by armature slot, tooth-tip, and overhang leakage fluxes.\n* **$X_{ar}$ (Magnetizing / Armature Reaction Reactance):** Accounts for the induced EMF change caused by the air-gap armature reaction MMF $F_a$ (since in a uniform air-gap machine $E_{ar} = -j I_a X_{ar}$).\nTogether with effective armature resistance $r_a$, it forms the **synchronous impedance** $Z_s = r_a + jX_s$.\n\n![Per-phase equivalent circuit of a cylindrical-rotor alternator.](data/assets/em3/solutions/p2_cyl_equiv_circuit.jpg)\n*Per-phase equivalent circuit of a cylindrical-rotor alternator.*\n\n**2. Experimental Determination for a Cylindrical Rotor Machine:**\n1. **Open-Circuit Test (OCC):** Run the alternator at rated synchronous speed with armature open-circuited. Vary field current $I_f$ and record line voltage $V_{oc}$ to plot $E_{\\text{ph}} = V_{oc}/\\sqrt{3}$ vs. $I_f$. Also draw the linear **Air-Gap Line** tangent to the initial straight portion.\n2. **Short-Circuit Test (SCC):** Short-circuit the armature terminals through ammeters at rated (or reduced) speed, gradually raise $I_f$, and plot $I_{\\text{sc}}$ vs. $I_f$ (a straight line through origin).\n\n![OCC and SCC curves for computing unsaturated and saturated synchronous reactance Xs.](data/assets/em3/solutions/p2_occ_scc.jpg)\n*OCC and SCC curves for computing unsaturated and saturated synchronous reactance Xs.*\n\n3. **Calculation of $Z_s$ and $X_s$:**\n   At any chosen field current $I_f$:\n   $$Z_s = \\frac{E_{\\text{ph}} \\text{ (from OCC at } I_f\\text{)}}{I_{\\text{sc}} \\text{ (from SCC at same } I_f\\text{)}}$$\n   * *Unsaturated $X_s$:* Read $E_{\\text{ph}}$ from the **Air-Gap Line** at $I_f$.\n   * *Saturated $X_s$:* Read $E_{\\text{ph}}$ from the **OCC** at $I_f$ corresponding to rated voltage (or rated $I_{\\text{sc}}$).\n   Measuring DC/effective $r_a$:\n   $$X_s = \\sqrt{Z_s^2 - r_a^2} \\approx Z_s \\;\\; (\\text{since } X_s \\gg r_a)$$"
         },
         {
           "kind": "or",
@@ -302,7 +438,15 @@
           "diagramCaption": null,
           "images": [],
           "sourcePage": 3,
-          "questionId": "em3-2023-p2-7b"
+          "questionId": "em3-2023-p2-7b",
+          "repeat_tag": "5x Repeat (2023–2026)",
+          "note_ref": {
+            "pdf_file": "SKC/17. Two Reaction Theory.pdf",
+            "pages": "pp. 1–5 (also DC/Lec_DC_Machines_III_F2.pdf, pp. 26–28)",
+            "section": "Blondel's Two-Reaction Theory & Salient-Pole Phasor Diagrams",
+            "verified_diagram": "d-axis / q-axis decomposition & lagging/leading phasor diagrams"
+          },
+          "solution": "**1. Why Cylindrical Rotor Theory Is Inapplicable to Salient-Pole Machines:**\nCylindrical-rotor theory assumes a **uniform air gap** and equal magnetic reluctance along every radial direction around the rotor periphery, allowing armature reaction MMF $\\vec{F}_a$ to be combined with field MMF $\\vec{F}_f$ using a single synchronous reactance $X_s$.\nIn a **salient-pole machine**, the air gap is small along the pole axis (**direct axis, $d$-axis**) and very large in the interpolar space (**quadrature axis, $q$-axis**). Consequently, magnetic reluctance varies strongly with rotor position, and $\\vec{F}_a$ produces unequal flux per ampere along the $d$- and $q$-axes ($X_d > X_q$). A single reactance $X_s$ cannot describe this anisotropy.\n\n**2. Blondel's Two-Reaction Theory:**\nProposed by André Blondel, the armature current $\\vec{I}_a$ (and its MMF $\\vec{F}_a$) is resolved into two orthogonal spatial components locked to the rotor axes:\n* **Direct-Axis Component ($\\vec{I}_d$):** Acts along the pole axis ($90^\\circ$ lagging or leading $\\vec{E}_f$), encountering **minimum reluctance** and producing flux modeled by $X_{ad}$. Total $d$-axis synchronous reactance is $X_d = X_{al} + X_{ad}$.\n* **Quadrature-Axis Component ($\\vec{I}_q$):** Acts along the interpolar axis (in phase/anti-phase with $\\vec{E}_f$), encountering **maximum reluctance** and producing flux modeled by $X_{aq}$. Total $q$-axis synchronous reactance is $X_q = X_{al} + X_{aq}$ (typically $X_q \\approx 0.6\\text{--}0.7\\,X_d$).\n\n**3. Phasor Diagram & Voltage Equations (Salient-Pole Alternator):**\nThe fundamental voltage balance equation is:\n$$\\vec{E}_f = \\vec{V}_t + \\vec{I}_a r_a + j\\vec{I}_d X_d + j\\vec{I}_q X_q$$\nNote that $\\vec{I}_a = \\vec{I}_q + \\vec{I}_d$. Rewriting $j\\vec{I}_d X_d = j\\vec{I}_d X_q + j\\vec{I}_d (X_d - X_q)$ locates the virtual excitation axis $\\vec{E}'_q = \\vec{V}_t + \\vec{I}_a(r_a + jX_q)$ along $\\vec{E}_f$, enabling immediate determination of load angle $\\delta$:\n\n* **Lagging Power Factor ($\\phi$ lag):**\n  $$\\tan\\delta = \\frac{I_a X_q \\cos\\phi - I_a r_a \\sin\\phi}{V_t + I_a r_a \\cos\\phi + I_a X_q \\sin\\phi}, \\qquad \\psi = \\delta + \\phi$$\n  $$I_d = I_a \\sin\\psi, \\quad I_q = I_a \\cos\\psi, \\quad E_f = V_t \\cos\\delta + I_q r_a + I_d X_d$$\n\n![Blondel two-reaction phasor diagram of a salient-pole alternator under lagging power factor.](data/assets/em3/solutions/p2_salient_lagging_phasor.jpg)\n*Blondel two-reaction phasor diagram of a salient-pole alternator under lagging power factor.*\n\n* **Leading Power Factor ($\\phi$ lead):**\n  $$\\tan\\delta = \\frac{I_a X_q \\cos\\phi + I_a r_a \\sin\\phi}{V_t + I_a r_a \\cos\\phi - I_a X_q \\sin\\phi}, \\qquad \\psi = \\delta - \\phi$$\n  $$I_d = I_a \\sin\\psi \\text{ (magnetizing if } \\psi < 0\\text{)}, \\quad I_q = I_a \\cos\\psi, \\quad E_f = V_t \\cos\\delta + I_q r_a + I_d X_d$$"
         },
         {
           "kind": "question",
@@ -315,7 +459,15 @@
           "diagramCaption": null,
           "images": [],
           "sourcePage": 3,
-          "questionId": "em3-2023-p2-8a"
+          "questionId": "em3-2023-p2-8a",
+          "repeat_tag": "2x Variant Cluster (2023, 2026)",
+          "note_ref": {
+            "pdf_file": "SKC/10. Power Angle Characteristics of a Cylindrical Rotor Synchronous Machine.pdf",
+            "pages": "pp. 1–3 (also DC/Lec_DC_Machines_III_F2.pdf, pp. 21–24)",
+            "section": "Cylindrical Rotor Power-Angle Characteristics (with & without ra)",
+            "verified_diagram": "P-delta curve and synchronising power coefficient slope"
+          },
+          "solution": "**Given ($100\\text{ kVA}$, 3-phase Y-connected alternator):**\n* $V_t = \\frac{6600}{\\sqrt{3}} = 3810.51\\text{ V/ph}$, $\\quad E_f = \\frac{6200}{\\sqrt{3}} = 3579.57\\text{ V/ph}$\n* $Z_s = 1 + j10\\ \\Omega \\implies |Z_s| = \\sqrt{1^2 + 10^2} = 10.0499\\ \\Omega$, $\\quad \\theta_s = \\arctan(10) = 84.289^\\circ$\n\n---\n\n**(i) Armature Current and Load Angle at Unity Power Factor ($\\cos\\phi = 1$):**\nTaking $\\vec{V}_t = 3810.51\\angle 0^\\circ\\text{ V}$ and $\\vec{I}_a = I_a \\angle 0^\\circ$ (generator at unity power factor):\n$$\\vec{E}_f = \\vec{V}_t + I_a(r_a + jX_s) = (V_t + I_a r_a) + j(I_a X_s)$$\nTaking magnitudes squared:\n$$|Z_s|^2 I_a^2 + (2 V_t r_a) I_a + (V_t^2 - E_f^2) = 0$$\nSubstituting the printed values ($E_f = 3579.57\\text{ V} < V_t = 3810.51\\text{ V}$):\n$$101\\,I_a^2 + 7621.02\\,I_a + (14{,}520{,}000 - 12{,}813{,}333) = 0$$\n$$101\\,I_a^2 + 7621.02\\,I_a + 1{,}706{,}667 = 0$$\nDiscriminant $\\Delta = (7621.02)^2 - 4(101)(1{,}706{,}667) = -6.314 \\times 10^8 < 0$:\n* **Mathematical/Physical Proof:** Because the alternator is **under-excited** ($E_f = 6.2\\text{ kV} < V_t = 6.6\\text{ kV}$) and $r_a = 1\\ \\Omega > 0$, $|V_t + I_a r_a + j I_a X_s| > V_t > E_f$ for every $I_a \\ge 0$. **No real solution exists for generator operation at unity power factor**—an under-excited alternator must operate at a **leading power factor** (or draw reactive power) to maintain $V_t = 6.6\\text{ kV}$.\n* *(Exam Note):* If operating at rated $100\\text{ kVA}$ ($I_a = \\frac{100{,}000}{\\sqrt{3}\\times 6600} = 8.748\\text{ A}$), the under-excited alternator must run at a **leading** power factor; even in motoring mode ($\\vec{V}_t = \\vec{E}_f + I_a Z_s$), no unity-PF operating point exists for $E_f = 6.2\\text{ kV}$ with $V_t = 6.6\\text{ kV}$ at substantial load. Thus Part (i) strictly has no unity-PF generator solution with the printed $E_f < V_t$.\n\n---\n\n**(ii) Armature Current and Power Factor at Maximum Power Condition:**\nMaximum active power delivered by the alternator occurs at load angle:\n$$\\delta = \\theta_s = \\mathbf{84.29^\\circ}$$\n$$P_{\\text{ph,max}} = \\frac{E_f V_t}{|Z_s|} - \\frac{V_t^2 r_a}{|Z_s|^2} = \\frac{3579.57 \\times 3810.51}{10.0499} - \\frac{(3810.51)^2 \\times 1}{101} = 1{,}357{,}230 - 143{,}762 = 1.2135\\text{ MW/ph}$$\n$$P_{3\\phi,\\max} = 3 \\times 1.2135 = 3.6404\\text{ MW}$$\nAt $\\delta = 84.289^\\circ$, $\\vec{E}_f = 3579.57\\angle 84.289^\\circ = 356.17 + j3561.81\\text{ V}$:\n$$\\vec{E}_f - \\vec{V}_t = (356.17 - 3810.51) + j3561.81 = -3454.34 + j3561.81 = 4961.75\\angle 134.12^\\circ\\text{ V}$$\n$$\\vec{I}_a = \\frac{\\vec{E}_f - \\vec{V}_t}{Z_s} = \\frac{4961.75\\angle 134.12^\\circ}{10.0499\\angle 84.29^\\circ} = \\mathbf{493.71\\text{ A}} \\angle (+49.83^\\circ)$$\n$$\\text{Power Factor} = \\cos(49.83^\\circ) = \\mathbf{0.6450\\text{ leading}}$$"
         },
         {
           "kind": "or",
@@ -332,7 +484,15 @@
           "diagramCaption": null,
           "images": [],
           "sourcePage": 3,
-          "questionId": "em3-2023-p2-8b"
+          "questionId": "em3-2023-p2-8b",
+          "repeat_tag": "3x V-Curve Cluster (2023, 2024, 2026)",
+          "note_ref": {
+            "pdf_file": "SKC/9. Physical Concepts of Synchronous Machine Operation.pdf",
+            "pages": "pp. 3–5 (also DC/Lec_DC_Machines_III_F2.pdf, pp. 41–43)",
+            "section": "Over/Under-Excited Synchronous Machine Phasors & V-Curves",
+            "verified_diagram": "Motor/alternator phasor diagrams and family of V-curves"
+          },
+          "solution": "**1. Phasor Diagrams of a Synchronous Motor (Under-Excited vs. Over-Excited):**\nNeglecting armature resistance $r_a$, the per-phase motor voltage equation is $\\vec{V}_t = \\vec{E}_f + j \\vec{I}_a X_s$, where $\\vec{E}_f$ lags $\\vec{V}_t$ by load angle $\\delta$ and active power is $P = \\frac{E_f V_t}{X_s}\\sin\\delta = V_t I_a \\cos\\phi$:\n1. **Normal Excitation ($E_f \\cos\\delta = V_t$, Unity PF):**\n   $j\\vec{I}_a X_s$ is perpendicular to $\\vec{V}_t$, so $\\vec{I}_a$ is **in phase** with $\\vec{V}_t$ ($\\phi = 0, \\cos\\phi = 1$). Armature current is purely active and at its **minimum value**.\n2. **Under-Excited Condition ($E_f < V_t$, $E_f \\cos\\delta < V_t$):**\n   The phasor $\\vec{V}_t - \\vec{E}_f$ points along $+\\vec{V}_t$, so $\\vec{I}_a = \\frac{\\vec{V}_t - \\vec{E}_f}{jX_s}$ **lags** $\\vec{V}_t$ ($\\phi$ lagging). The motor draws lagging reactive current from the supply to assist its weak field.\n3. **Over-Excited Condition ($E_f > V_t$, $E_f \\cos\\delta > V_t$):**\n   The phasor $\\vec{V}_t - \\vec{E}_f$ tilts backward relative to $\\vec{V}_t$, so $\\vec{I}_a$ **leads** $\\vec{V}_t$ ($\\phi$ leading). An over-excited synchronous motor supplies lagging VARs to the grid (acts as a **synchronous condenser**).\n\n![Phasor diagrams of a synchronous motor under normal, under-excited, and over-excited conditions.](data/assets/em3/solutions/p2_motor_over_under_phasor.jpg)\n*Phasor diagrams of a synchronous motor under normal, under-excited, and over-excited conditions.*\n\n**2. Nature of Armature Current Under Varying Excitation (V-Curves):**\nWhen mechanical shaft load $P$ is held constant, the active power component $I_a \\cos\\phi = \\frac{P}{3 V_t}$ stays constant, so the tip of phasor $\\vec{I}_a$ moves along a **vertical locus** perpendicular to $\\vec{V}_t$:\n* Starting from **low excitation** (under-excited), $I_a$ is large and **lagging**.\n* As $I_f$ increases, the reactive component shrinks and $I_a$ decreases until it reaches a sharp **minimum** at **unity power factor** ($\\cos\\phi = 1$).\n* Increasing $I_f$ further (over-excited) causes $I_a$ to rise again, now at a **leading** power factor.\n\nPlotting $I_a$ vs. $I_f$ at constant $P$ yields the characteristic **V-curves** (shifted upward and to the right for higher loads $P_2 > P_1 > P_0$). The locus of all minimum-current points forms the **unity-power-factor compounding curve**.\n\n![Synchronous motor V-curves (Ia vs. If) at constant shaft loads showing the unity PF locus.](data/assets/em3/solutions/p2_motor_v_curve.jpg)\n*Synchronous motor V-curves (Ia vs. If) at constant shaft loads showing the unity PF locus.*"
         },
         {
           "kind": "question",
@@ -345,7 +505,15 @@
           "diagramCaption": null,
           "images": [],
           "sourcePage": 4,
-          "questionId": "em3-2023-p2-9a"
+          "questionId": "em3-2023-p2-9a",
+          "repeat_tag": "4x Repeat (2023, 2024S, 2025, 2026)",
+          "note_ref": {
+            "pdf_file": "SKC/11. synchronizing.pdf",
+            "pages": "pp. 1–3 & SKC/13. parallel operation of synchronous generator.pdf, pp. 1–2",
+            "section": "Synchronization Conditions, Methods & Synchronizing Power Coefficient",
+            "verified_diagram": "Three-dark-lamp / two-bright-one-dark / synchroscope connections"
+          },
+          "solution": "**1. Synchronizing Power & Synchronizing Torque:**\nWhen an alternator operates in parallel with an infinite bus at steady load angle $\\delta_0$, any momentary disturbance shifting $\\delta$ by $\\Delta\\delta$ alters the active power exchanged with the bus. The incremental restoring power tending to pull the rotor back to synchronism is **synchronizing power** ($\\Delta P_s$), and the corresponding restoring torque is **synchronizing torque** ($T_s = \\frac{\\Delta P_s}{\\omega_s}$).\n\n**2. Derivation of Synchronizing Power Coefficient ($P_r$ or $K_s$):**\nFor a cylindrical-rotor machine (neglecting $r_a$), 3-phase power is:\n$$P = \\frac{3 E_f V_t}{X_s} \\sin\\delta$$\nFor a small angular displacement $\\Delta\\delta$ around equilibrium $\\delta_0$, linearizing via Taylor series:\n$$\\Delta P_s = \\left.\\frac{dP}{d\\delta}\\right|_{\\delta=\\delta_0} \\Delta\\delta = \\left(\\frac{3 E_f V_t}{X_s} \\cos\\delta_0\\right) \\Delta\\delta$$\nThe **synchronizing power coefficient** (power per electrical radian) is:\n$$P_r = \\frac{dP}{d\\delta} = \\frac{3 E_f V_t}{X_s} \\cos\\delta_0 \\;\\text{ W/elec. rad}$$\n*(Per phase: $\\frac{E_f V_t}{X_s}\\cos\\delta_0$; at no-load $\\delta_0 = 0$: $P_r = \\frac{3 E_f V_t}{X_s}$.)*\n*(For a salient-pole machine: $P_r = \\frac{3 E_f V_t}{X_d}\\cos\\delta_0 + 3 V_t^2 \\left(\\frac{1}{X_q} - \\frac{1}{X_d}\\right)\\cos 2\\delta_0$.)*\n**Importance:** $P_r > 0$ ($\\delta < 90^\\circ$ for cylindrical) is the necessary condition for **steady-state stability**; a larger $P_r$ means stiffer coupling to the grid and higher natural oscillation frequency.\n\n![Phasor diagram for incremental angular displacement Δδ and restoring synchronizing current ΔIs.](data/assets/em3/solutions/p2_sync_power_phasor.jpg)\n*Phasor diagram for incremental angular displacement Δδ and restoring synchronizing current ΔIs.*\n\n**3. Conditions & Methods for Grid Synchronization of an Alternator:**\nBefore closing the synchronizing breaker onto a live bus, four conditions must be satisfied:\n1. **Equal Voltage Magnitude:** Incoming alternator terminal voltage must equal bus voltage ($V_{\\text{alt}} = V_{\\text{bus}}$).\n2. **Equal Frequency:** Incoming frequency must match bus frequency ($f_{\\text{alt}} = f_{\\text{bus}}$).\n3. **Same Phase Sequence:** $R\\text{--}Y\\text{--}B$ sequence of machine must match the bus (checked once via 3-lamp or phase-sequence meter).\n4. **Zero Phase Difference:** Corresponding phase voltages must be in phase ($\\theta = 0^\\circ$) at the instant of closure.\n\n**Synchronizing Methods:**\n* **Three-Dark-Lamp Method:** Lamps connected across $R\\text{--}R', Y\\text{--}Y', B\\text{--}B'$; all 3 flicker together at beat frequency $|f_1 - f_2|$ if phase sequence matches, and breaker is closed in the middle of the dark period.\n* **Two-Bright, One-Dark Lamp Method (Siemens-Halske):** Transposes two phases ($Y\\text{--}B', B\\text{--}Y'$); gives sharper phase sensitivity near synchronism when $R\\text{--}R'$ is dark and the other two lamps are equally bright.\n* **Synchroscope:** Precision rotating-pointer instrument indicating both frequency difference (fast/slow rotation) and exact zero-phase instant (pointer vertically at 12 o'clock).\n\n![Synchronizing lamp schemes (three-dark, two-bright one-dark) and synchroscope wiring for paralleling alternators.](data/assets/em3/solutions/p2_synchronizing_lamps.jpg)\n*Synchronizing lamp schemes (three-dark, two-bright one-dark) and synchroscope wiring for paralleling alternators.*"
         },
         {
           "kind": "or",
@@ -362,7 +530,15 @@
           "diagramCaption": null,
           "images": [],
           "sourcePage": 4,
-          "questionId": "em3-2023-p2-9b"
+          "questionId": "em3-2023-p2-9b",
+          "repeat_tag": "3x Repeat (2023, 2025, 2026)",
+          "note_ref": {
+            "pdf_file": "SKC/17. Two Reaction Theory.pdf",
+            "pages": "pp. 10–14 (also DC/Lec_DC_Machines_III_F2.pdf, pp. 27–29)",
+            "section": "Salient-Pole Power-Angle Characteristics & Synchronizing Power",
+            "verified_diagram": "Synchronous, reluctance & resultant power-angle curves"
+          },
+          "solution": "**1. Derivation of Active Power-Angle Equation (Neglecting $r_a$):**\nFor a salient-pole synchronous machine (generator or motor, with $r_a = 0$), resolving armature current into $d$-axis ($I_d$) and $q$-axis ($I_q$) components:\n* **For Alternator (Generator):**\n  $$V_t \\sin\\delta = I_q X_q \\implies I_q = \\frac{V_t \\sin\\delta}{X_q}, \\qquad E_f - V_t \\cos\\delta = I_d X_d \\implies I_d = \\frac{E_f - V_t \\cos\\delta}{X_d}$$\n  Active power per phase is $P = V_t I_q \\cos\\delta + V_t I_d \\sin\\delta$:\n  $$P_{\\text{ph}} = V_t \\left(\\frac{V_t \\sin\\delta}{X_q}\\right)\\cos\\delta + V_t \\left(\\frac{E_f - V_t \\cos\\delta}{X_d}\\right)\\sin\\delta$$\n  Using $\\sin\\delta \\cos\\delta = \\frac{1}{2}\\sin 2\\delta$:\n  $$P_{\\text{ph}} = \\underbrace{\\frac{E_f V_t}{X_d} \\sin\\delta}_{\\text{Synchronous (Excitation) Power}} + \\underbrace{\\frac{V_t^2}{2}\\left(\\frac{1}{X_q} - \\frac{1}{X_d}\\right)\\sin 2\\delta}_{\\text{Reluctance Power}}$$\n  *(For a **Salient-Pole Synchronous Motor**, $\\delta$ is positive when $\\vec{V}_t$ leads $\\vec{E}_f$, and the exact same formula gives electrical power input = mechanical power developed: $P_{\\text{ph}} = \\frac{E_f V_t}{X_d}\\sin\\delta + \\frac{V_t^2(X_d - X_q)}{2 X_d X_q}\\sin 2\\delta$.)*\n\n![Two-reaction phasor diagram of a salient-pole synchronous motor.](data/assets/em3/solutions/p2_salient_motor_phasor.jpg)\n*Two-reaction phasor diagram of a salient-pole synchronous motor.*\n\n**2. Sketch & Load Angle for Maximum Power ($\\delta_{\\max} < 90^\\circ$):**\nDifferentiating $P_{\\text{ph}}$ with respect to $\\delta$ and setting $\\frac{dP_{\\text{ph}}}{d\\delta} = 0$:\n$$\\frac{E_f V_t}{X_d}\\cos\\delta + V_t^2\\left(\\frac{1}{X_q} - \\frac{1}{X_d}\\right)\\cos 2\\delta = 0$$\nUsing $\\cos 2\\delta = 2\\cos^2\\delta - 1$:\n$$2 V_t^2\\left(\\frac{1}{X_q} - \\frac{1}{X_d}\\right)\\cos^2\\delta + \\frac{E_f V_t}{X_d}\\cos\\delta - V_t^2\\left(\\frac{1}{X_q} - \\frac{1}{X_d}\\right) = 0$$\nBecause $X_d > X_q \\implies \\left(\\frac{1}{X_q} - \\frac{1}{X_d}\\right) > 0$, taking the positive physical root gives $\\cos\\delta_{\\max} > 0$:\n$$\\cos\\delta_{\\max} = -\\frac{E_f X_q}{4 V_t(X_d - X_q)} + \\sqrt{\\left[\\frac{E_f X_q}{4 V_t(X_d - X_q)}\\right]^2 + \\frac{1}{2}} > 0$$\nSince $\\cos\\delta_{\\max} > 0$ (specifically $0 < \\cos\\delta_{\\max} < \\frac{1}{\\sqrt{2}}$, i.e., $45^\\circ < \\delta_{\\max} < 90^\\circ$), **maximum power always occurs at a load angle strictly LESS than $90^\\circ$** (typically $\\delta_{\\max} \\approx 65^\\circ\\text{--}75^\\circ$). Physically, the second-harmonic reluctance term $\\sin 2\\delta$ peaks at $\\delta = 45^\\circ$ and turns negative for $\\delta > 90^\\circ$, pulling the combined peak forward below $90^\\circ$.\n\n![Salient-pole power–angle characteristic decomposed into excitation (sin δ) and reluctance (sin 2δ) terms, shifting δm.](data/assets/em3/solutions/p2_power_angle_salient.jpg)\n*Salient-pole power–angle characteristic decomposed into excitation (sin δ) and reluctance (sin 2δ) terms, shifting δm.*\n\n**3. Synchronizing Power Coefficient:**\n$$P_r = \\frac{dP_{3\\phi}}{d\\delta} = \\frac{3 E_f V_t}{X_d}\\cos\\delta + 3 V_t^2\\left(\\frac{1}{X_q} - \\frac{1}{X_d}\\right)\\cos 2\\delta \\;\\text{ W/elec. rad}$$\nNotice that saliency increases the machine's stiffness (higher $P_r$) at normal operating angles ($\\delta < 45^\\circ$) compared to a cylindrical rotor machine."
         },
         {
           "kind": "question",
@@ -375,7 +551,15 @@
           "diagramCaption": null,
           "images": [],
           "sourcePage": 4,
-          "questionId": "em3-2023-p2-10a"
+          "questionId": "em3-2023-p2-10a",
+          "repeat_tag": "2x Variant Cluster (2023, 2024S)",
+          "note_ref": {
+            "pdf_file": "SKC/17. Two Reaction Theory.pdf",
+            "pages": "pp. 1–5 (also DC/Lec_DC_Machines_III_F2.pdf, pp. 26–28)",
+            "section": "Blondel's Two-Reaction Theory & Salient-Pole Phasor Diagrams",
+            "verified_diagram": "d-axis / q-axis decomposition & lagging/leading phasor diagrams"
+          },
+          "solution": "**Given (20 MVA, 3-phase Y-connected Salient-Pole Synchronous Motor):**\n* $V_t = \\frac{11000}{\\sqrt{3}} = 6350.85\\text{ V/ph}$, $\\quad I_a = \\frac{20 \\times 10^6}{\\sqrt{3} \\times 11000} = 1049.73\\text{ A}$\n* $X_d = 5\\ \\Omega$, $\\quad X_q = 3\\ \\Omega$, $\\quad r_a = 0$, $\\quad \\cos\\phi = 0.8\\text{ lag} \\implies \\sin\\phi = 0.6\\; (\\phi = 36.87^\\circ)$\n\n![Reference two-reaction phasor diagram for salient-pole synchronous motor at lagging PF.](data/assets/em3/solutions/p2_salient_motor_phasor.jpg)\n*Reference two-reaction phasor diagram for salient-pole synchronous motor at lagging PF.*\n\n**Step 1: Load Angle $\\delta$ (Salient-Pole Motor, Lagging Power Factor)**\nFor a salient-pole synchronous motor operating at lagging PF ($I_a$ lags $V_t$ by $\\phi$, and $E_f$ lags $V_t$ by $\\delta$):\n$$\\tan\\delta = \\frac{I_a X_q \\cos\\phi}{V_t - I_a X_q \\sin\\phi}$$\n$$I_a X_q \\cos\\phi = 1049.73 \\times 3 \\times 0.8 = 2519.35\\text{ V}$$\n$$I_a X_q \\sin\\phi = 1049.73 \\times 3 \\times 0.6 = 1889.51\\text{ V}$$\n$$\\tan\\delta = \\frac{2519.35}{6350.85 - 1889.51} = \\frac{2519.35}{4461.34} = 0.5647 \\implies \\delta = \\mathbf{29.45^\\circ}$$\n\n**Step 2: Direct- and Quadrature-Axis Currents**\nThe internal angle between $\\vec{I}_a$ and $\\vec{E}_f$ is $\\psi = \\phi - \\delta = 36.870^\\circ - 29.454^\\circ = 7.416^\\circ$ (since $\\vec{I}_a$ lags $\\vec{E}_f$, the motor is under-excited with magnetizing $I_d$):\n$$I_q = I_a \\cos(\\phi - \\delta) = 1049.73 \\times \\cos(7.416^\\circ) = 1040.95\\text{ A}$$\n$$I_d = -I_a \\sin(\\phi - \\delta) = -1049.73 \\times \\sin(7.416^\\circ) = -135.50\\text{ A}$$\n\n**Step 3: Excitation Voltage $E_f$**\n$$E_f = V_t \\cos\\delta + I_d X_d = 6350.85 \\cos(29.454^\\circ) + (-135.50)(5) = 5530.05 - 677.50 = 4852.55\\text{ V/ph}$$\n$$E_{f,\\text{line}} = \\sqrt{3} \\times 4852.55 = \\mathbf{8.405\\text{ kV}}$$\n*(Verification: $P_{3\\phi} = 3\\left[\\frac{E_f V_t}{X_d}\\sin\\delta + \\frac{V_t^2(X_d - X_q)}{2 X_d X_q}\\sin 2\\delta\\right] = 16.00\\text{ MW} = 20\\text{ MVA} \\times 0.8$, exact match.)*"
         },
         {
           "kind": "or",
@@ -392,7 +576,15 @@
           "diagramCaption": null,
           "images": [],
           "sourcePage": 4,
-          "questionId": "em3-2023-p2-10b"
+          "questionId": "em3-2023-p2-10b",
+          "repeat_tag": "3x Repeat (2023, 2024, 2025)",
+          "note_ref": {
+            "pdf_file": "DC/synchronous machine notes.pdf",
+            "pages": "pp. 1, 7–8, 36",
+            "section": "Absence of Starting Torque & Synchronous Motor Starting Techniques",
+            "verified_diagram": "Pulsating bidirectional torque at standstill & damper-winding induction start"
+          },
+          "solution": "**1. Why Synchronous Motors Have No Starting Torque:**\nWhen 3-phase AC energizes the stator, the air-gap magnetic field rotates at full synchronous speed $N_s$. Because of rotor inertia, the DC-excited rotor poles cannot accelerate instantaneously from standstill ($N = 0$). As alternate stator North and South poles sweep past a fixed rotor pole every half-cycle, the electromagnetic torque reverses direction at $50\\text{ Hz}$, giving **zero average starting torque**.\n\n![Synchronous motor starting schemes: damper-winding induction start, pony-motor coupling, and VFD frequency ramping.](data/assets/em3/solutions/p2_sync_motor_starting.png)\n*Synchronous motor starting schemes: damper-winding induction start, pony-motor coupling, and VFD frequency ramping.*\n\n**2. Starting Techniques of Synchronous Motors:**\n1. **Using Damper Winding (Induction-Motor Starting — Most Common):**\n   * Copper/brass **damper bars** embedded in the salient pole faces and short-circuited by end rings act as a squirrel-cage rotor winding.\n   * **Step 1:** With the DC field winding shorted through a discharge resistor (to prevent high induced transformer voltage across slip rings) or open via a sectionalizing switch, 3-phase supply is applied (often at reduced voltage via autotransformer/star-delta starter).\n   * **Step 2:** The motor accelerates as an induction motor up to $\\sim 95\\%\\text{--}97\\%$ of $N_s$.\n   * **Step 3:** DC excitation is switched on; the rotor pulls into synchronism by reluctance + synchronous torque. Thereafter, damper bars carry zero current at steady state.\n2. **Using an Auxiliary Pony Motor:**\n   * A small external induction or DC motor mechanically coupled to the shaft accelerates the unloaded synchronous motor to $N_s$; the synchronous motor is then synchronized to the bus like an alternator, and the pony motor is disconnected.\n3. **Starting as a Slip-Ring Induction Motor (Simplex/Duplex Rotor):**\n   * In wound-rotor synchronous-induction motors, the rotor carries a 3-phase winding connected to external starting resistors via slip rings. The motor starts with high starting torque and low current; once near $N_s$, a DC exciter is switched into two/three rotor phases to pull it into step.\n4. **Variable-Frequency Drive (VFD / Soft Start):**\n   * Modern drives supply variable frequency starting near $0\\text{ Hz}$ and ramp $f$ smoothly so the rotor tracks the rotating field from standstill."
         }
       ]
     }

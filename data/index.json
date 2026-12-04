@@ -3,7 +3,7 @@
   "university": "Jadavpur University",
   "program": "B.E. Electrical Engineering · 3rd Year 1st Semester",
   "assetsDir": "data/assets",
-  "updatedAt": "2026-12-03T10:18:21+00:00",
+  "updatedAt": "2026-12-04T23:21:55+00:00",
   "subjects": [
     {
       "order": 1,
@@ -194,7 +194,7 @@
           "examType": "Regular",
           "sourcePdf": "2026 - Electrical Machines III.pdf",
           "hasDiagram": false,
-          "hasSolutions": false,
+          "hasSolutions": true,
           "partCount": 2,
           "questionCount": 23,
           "path": "data/papers/em3/2026.json"
@@ -207,7 +207,7 @@
           "examType": "Regular",
           "sourcePdf": "2025 - Electrical Machines - III.pdf",
           "hasDiagram": false,
-          "hasSolutions": false,
+          "hasSolutions": true,
           "partCount": 2,
           "questionCount": 23,
           "path": "data/papers/em3/2025.json"
@@ -220,7 +220,7 @@
           "examType": "Regular",
           "sourcePdf": "2024 - Electrical Machines III.pdf",
           "hasDiagram": false,
-          "hasSolutions": false,
+          "hasSolutions": true,
           "partCount": 2,
           "questionCount": 25,
           "path": "data/papers/em3/2024.json"
@@ -233,7 +233,7 @@
           "examType": "Supplementary",
           "sourcePdf": "2024 - Electrical Machines III S.pdf",
           "hasDiagram": false,
-          "hasSolutions": false,
+          "hasSolutions": true,
           "partCount": 2,
           "questionCount": 21,
           "path": "data/papers/em3/2024s.json"
@@ -246,7 +246,7 @@
           "examType": "Regular",
           "sourcePdf": "2023 - Electrical Machines III.pdf",
           "hasDiagram": false,
-          "hasSolutions": false,
+          "hasSolutions": true,
           "partCount": 2,
           "questionCount": 24,
           "path": "data/papers/em3/2023.json"
