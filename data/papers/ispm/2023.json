@@ -34,7 +34,14 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2023-p1-1a",
-          "images": []
+          "images": [],
+          "repeat_tag": "2x Repeat (2023, 2025)",
+          "note_ref": {
+            "pdf_file": "Prob/MM_01.pdf",
+            "pages": "pp. 16–18",
+            "section": "Kolmogorov's Axioms of Probability"
+          },
+          "solution": "Let $S$ be the sample space of a random experiment and $\\mathcal{F}$ be the collection of events (subsets of $S$). A real-valued set function $P(\\cdot)$ assigning a number $P(A)$ to each event $A \\in \\mathcal{F}$ is a valid **probability measure** if it satisfies the three **Kolmogorov Axioms**:\n\n1. **Axiom 1 (Non-negativity):**\n\n$$P(A) \\ge 0 \\quad \\text{for every event } A \\subseteq S.$$\n\n   *Explanation:* Probability can never be negative; $0$ represents an impossible event.\n\n2. **Axiom 2 (Certainty / Normalization):**\n\n$$P(S) = 1.$$\n\n   *Explanation:* Since the sample space $S$ contains all possible outcomes of the experiment, it is certain that one outcome in $S$ occurs on every trial.\n\n3. **Axiom 3 (Additivity for Mutually Exclusive Events):**\n   If $A$ and $B$ are mutually exclusive ($A \\cap B = \\emptyset$), then\n\n$$P(A \\cup B) = P(A) + P(B).$$\n\n   More generally, for a countable sequence of pairwise mutually exclusive events $A_1, A_2, \\dots$ ($A_i \\cap A_j = \\emptyset$ for $i \\neq j$):\n\n$$P\\left(\\bigcup_{i=1}^{\\infty} A_i\\right) = \\sum_{i=1}^{\\infty} P(A_i).$$\n\n   *Explanation:* The probability of a union of disjoint events equals the sum of their individual probabilities."
         },
         {
           "kind": "question",
@@ -46,7 +53,14 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2023-p1-1b",
-          "images": []
+          "images": [],
+          "repeat_tag": "1x Appearance (2023)",
+          "note_ref": {
+            "pdf_file": "Prob/MM_01.pdf",
+            "pages": "pp. 17–19",
+            "section": "Conditional Probability, Multiplication Rule & Total Probability"
+          },
+          "solution": "Let $W_1, W_2, W_3$ denote selecting a $10\\text{ W}$, $25\\text{ W}$, or $50\\text{ W}$ amplifier, respectively, and let $D$ be the event that the selected amplifier is defective.\n\nFrom the given inventory:\n- $10\\text{ W}$ units: $100$ units, $15\\%$ defective $\\implies P(D \\mid W_1) = 0.15$.\n- $25\\text{ W}$ units: $70$ units, $10\\%$ defective $\\implies P(D \\mid W_2) = 0.10$.\n- $50\\text{ W}$ units: $30$ units, $10\\%$ defective $\\implies P(D \\mid W_3) = 0.10$.\n- Total units on hand $= 100 + 70 + 30 = 200$.\n\n**i) Probability that an amplifier sold from the $10\\text{ W}$ units is defective:**\nThis is directly the conditional probability:\n\n$$P(D \\mid W_1) = \\boxed{0.15 \\; (15\\%)}.$$\n\n**ii) Probability of a randomly selected unit being $50\\text{ W}$ and defective (equal wattage likelihood):**\nGiven each wattage sells with equal likelihood, $P(W_1) = P(W_2) = P(W_3) = \\frac{1}{3}$. By the multiplication rule:\n\n$$P(W_3 \\cap D) = P(W_3)\\,P(D \\mid W_3) = \\frac{1}{3} \\times 0.10 = \\boxed{\\frac{1}{30} \\approx 0.0333}.$$\n\n**iii) Probability that a unit randomly selected for sale is defective:**\n- **Under the equal-likelihood selling assumption** from part (ii) ($P(W_i) = 1/3$):\n\n$$\\begin{aligned}\nP(D) &= P(W_1)P(D \\mid W_1) + P(W_2)P(D \\mid W_2) + P(W_3)P(D \\mid W_3) \\\\\n&= \\frac{1}{3}(0.15 + 0.10 + 0.10) = \\frac{0.35}{3} = \\boxed{\\frac{7}{60} \\approx 0.1167 \\; (11.67\\%)}.\n\\end{aligned}$$\n\n- *(Note: If instead drawn uniformly from the $200$ units in inventory, $P(W_1)=\\frac{100}{200}, P(W_2)=\\frac{70}{200}, P(W_3)=\\frac{30}{200}$, giving $P(D) = \\frac{15 + 7 + 3}{200} = \\frac{25}{200} = 0.125$.)*"
         },
         {
           "kind": "question",
@@ -58,7 +72,14 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2023-p1-2a",
-          "images": []
+          "images": [],
+          "repeat_tag": "1x Appearance (2023)",
+          "note_ref": {
+            "pdf_file": "Prob/MM_03.pdf",
+            "pages": "pp. 23–30",
+            "section": "Gaussian Distribution & Standard Normal CDF Table Lookup"
+          },
+          "solution": "A resistor of nominal value $1000\\,\\Omega$ with $\\pm 10\\%$ tolerance is **accepted** if its resistance $X$ lies in\n\n$$1000 \\pm 100\\,\\Omega \\implies 900\\,\\Omega \\le X \\le 1100\\,\\Omega,$$\n\nand **rejected** if $X < 900\\,\\Omega$ or $X > 1100\\,\\Omega$.\n\n![Gaussian resistor resistance distribution centered at 1000 Ohm vs shifted to 1050 Ohm.](data/assets/ispm/solutions/p1_resistor_tolerance_2023.png)\n*Accepted vs. rejected resistance regions for (i) centered $\\mu_X = 1000\\,\\Omega$ and (ii) shifted $\\mu_X = 1050\\,\\Omega$.*\n\n**i) Centered production ($\\mu_X = 1000\\,\\Omega$, $\\sigma_X = 40\\,\\Omega$):**\nStandardizing $Z = \\frac{X - \\mu_X}{\\sigma_X}$:\n\n$$z_1 = \\frac{900 - 1000}{40} = -2.50, \\qquad z_2 = \\frac{1100 - 1000}{40} = +2.50.$$\n\nFrom the attached standard normal table, $\\Phi(2.50) = 0.9938$. By symmetry:\n\n$$\\begin{aligned}\nP(\\text{Rejected}) &= P(X < 900) + P(X > 1100) \\\\\n&= \\Phi(-2.50) + [1 - \\Phi(2.50)] = 2[1 - \\Phi(2.50)] \\\\\n&= 2(1 - 0.9938) = \\boxed{0.0124 \\; (1.24\\%)}.\n\\end{aligned}$$\n\n**ii) Shifted production ($\\mu_X = 1050\\,\\Omega$, $\\sigma_X = 40\\,\\Omega$):**\nStandardizing the tolerance limits with the shifted mean:\n\n$$z_1 = \\frac{900 - 1050}{40} = -3.75, \\qquad z_2 = \\frac{1100 - 1050}{40} = +1.25.$$\n\nFrom the attached standard normal table, $\\Phi(1.25) = 0.8944$, and for $z_1 = -3.75$ (beyond $z = 2.99$, where $1 - \\Phi(2.99) = 0.0014$), $\\Phi(-3.75) \\approx 0.00009 \\approx 0$:\n\n$$\\begin{aligned}\nP(\\text{Rejected}) &= P(Z < -3.75) + P(Z > 1.25) \\\\\n&= \\Phi(-3.75) + [1 - \\Phi(1.25)] \\\\\n&\\approx 0 + (1 - 0.8944) = \\boxed{0.1056 \\; (10.56\\%)} \\quad (\\text{exact: } 0.1057).\n\\end{aligned}$$"
         },
         {
           "kind": "question",
@@ -70,7 +91,14 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2023-p1-2b",
-          "images": []
+          "images": [],
+          "repeat_tag": "1x Appearance (2023)",
+          "note_ref": {
+            "pdf_file": "Prob/MM_03.pdf",
+            "pages": "pp. 14–22",
+            "section": "Exponential & Gamma Distributions via Characteristic Functions"
+          },
+          "solution": "Let $X_1, X_2, \\dots, X_n$ be $n$ independent and identically distributed (i.i.d.) exponential random variables, each having rate $\\lambda > 0$ (or scale $\\beta = 1/\\lambda$) and PDF:\n\n$$f_{X_i}(x) = \\lambda e^{-\\lambda x} u(x) = \\frac{1}{\\beta}e^{-x/\\beta} u(x), \\qquad i = 1, 2, \\dots, n.$$\n\nDefine their sum:\n\n$$Y = X_1 + X_2 + \\cdots + X_n.$$\n\n**Proof via Characteristic Function (or MGF):**\n1. **Characteristic function of each $X_i$:**\n\n$$\\Phi_{X_i}(\\omega) = E\\big[e^{j\\omega X_i}\\big] = \\int_{0}^{\\infty} \\frac{1}{\\beta}e^{-x/\\beta} e^{j\\omega x}\\,dx = \\frac{1}{\\beta}\\int_{0}^{\\infty} e^{-(1/\\beta - j\\omega)x}\\,dx = \\frac{1}{1 - j\\omega\\beta} = (1 - j\\omega\\beta)^{-1}.$$\n\n2. **Characteristic function of the sum $Y$:**\n   Because $X_1, \\dots, X_n$ are mutually independent, the characteristic function of their sum equals the product of their individual characteristic functions:\n\n$$\\Phi_Y(\\omega) = E\\left[e^{j\\omega (X_1 + \\cdots + X_n)}\\right] = \\prod_{i=1}^{n} \\Phi_{X_i}(\\omega) = \\big[(1 - j\\omega\\beta)^{-1}\\big]^n = (1 - j\\omega\\beta)^{-n}.$$\n\n3. **Identification with the Gamma Distribution:**\n   From `MM_03.pdf` (pp. 19–22), a Gamma random variable with shape parameter $\\alpha$ and scale parameter $\\beta$ has PDF\n\n$$f(x) = \\frac{x^{\\alpha-1}}{\\Gamma(\\alpha)\\beta^\\alpha}e^{-x/\\beta}u(x)$$\n\n   and characteristic function $\\Phi(\\omega) = (1 - j\\omega\\beta)^{-\\alpha}$.\n   By the uniqueness theorem for characteristic functions, $\\Phi_Y(\\omega) = (1 - j\\omega\\beta)^{-n}$ uniquely identifies $Y$ as a **Gamma random variable** with shape parameter $\\alpha = n$ and scale parameter $\\beta = 1/\\lambda$:\n\n$$\\boxed{f_Y(y) = \\frac{y^{n-1}}{\\Gamma(n)\\beta^n}e^{-y/\\beta}u(y) = \\frac{\\lambda^n y^{n-1}}{(n-1)!}e^{-\\lambda y}u(y).}$$\n\n   *(Alternatively, for $n=2$, direct convolution yields $f_{X_1+X_2}(y) = \\lambda^2 y e^{-\\lambda y}u(y)$, and mathematical induction generalizes this to $n$ variables.)*"
         },
         {
           "kind": "question",
@@ -82,7 +110,14 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2023-p1-2c",
-          "images": []
+          "images": [],
+          "repeat_tag": "1x Appearance (2023)",
+          "note_ref": {
+            "pdf_file": "Prob/MM_02.pdf",
+            "pages": "pp. 33–35",
+            "section": "2.6.1 Chebyshev's Inequality"
+          },
+          "solution": "**Chebyshev's Theorem:** For any random variable (or dataset) with finite mean $\\mu$ and standard deviation $\\sigma > 0$, for any $k > 0$:\n\n$$P\\big(|X - \\mu| < k\\sigma\\big) \\ge 1 - \\frac{1}{k^2}, \\qquad \\text{or equivalently } P(\\mu - k\\sigma < X < \\mu + k\\sigma) \\ge 1 - \\frac{1}{k^2}.$$\n\n**Given:** $\\mu = 151$, $\\sigma = 14$, and interval $[123, 179]$.\nNotice that the interval is symmetric about the mean $\\mu = 151$:\n\n$$151 - 123 = 28, \\qquad 179 - 151 = 28.$$\n\nExpress the half-width in units of standard deviation $\\sigma$:\n\n$$k\\sigma = 28 \\implies k = \\frac{28}{14} = 2.$$\n\nApplying Chebyshev's inequality with $k = 2$:\n\n$$P(123 < X < 179) = P(|X - 151| < 2\\sigma) \\ge 1 - \\frac{1}{2^2} = 1 - \\frac{1}{4} = \\frac{3}{4} = 0.75.$$\n\n*(If endpoints are included, $P(123 \\le X \\le 179) \\ge P(|X - 151| < 28) \\ge 0.75$.)*\n\nHence, **at least $\\boxed{75\\%}$** of the values in the dataset fall between $123$ and $179$."
         },
         {
           "kind": "or"
@@ -97,7 +132,14 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2023-p1-2a-2",
-          "images": []
+          "images": [],
+          "repeat_tag": "3x Repeat (2023, 2024S, 2025)",
+          "note_ref": {
+            "pdf_file": "Prob/MM_03.pdf",
+            "pages": "pp. 4, 6–8",
+            "section": "Poisson Distribution as Limiting Case of Binomial Distribution"
+          },
+          "solution": "**Assumptions (Poisson Limit Conditions):**\nConsider a Binomial random variable $X \\sim \\operatorname{Binomial}(n, p)$ with PMF\n\n$$P(X = k) = \\binom{n}{k} p^k (1 - p)^{n-k}, \\qquad k = 0, 1, 2, \\dots, n.$$\n\nThe Poisson approximation holds when:\n1. The number of trials is very large: $n \\to \\infty$.\n2. The single-trial probability of success is very small: $p \\to 0$.\n3. The mean number of successes remains finite and constant: $\\lambda = np = \\text{constant} > 0$, so $p = \\frac{\\lambda}{n}$.\n\n**Proof:**\nSubstituting $p = \\frac{\\lambda}{n}$ into the Binomial PMF for a fixed $k \\ge 0$:\n\n$$\\begin{aligned}\nP(X = k) &= \\frac{n(n-1)(n-2)\\cdots(n-k+1)}{k!} \\left(\\frac{\\lambda}{n}\\right)^k \\left(1 - \\frac{\\lambda}{n}\\right)^{n-k} \\\\\n&= \\frac{\\lambda^k}{k!} \\left[\\frac{n}{n}\\cdot\\frac{n-1}{n}\\cdot\\frac{n-2}{n}\\cdots\\frac{n-k+1}{n}\\right] \\left(1 - \\frac{\\lambda}{n}\\right)^n \\left(1 - \\frac{\\lambda}{n}\\right)^{-k} \\\\\n&= \\frac{\\lambda^k}{k!} \\left[1\\left(1 - \\frac{1}{n}\\right)\\left(1 - \\frac{2}{n}\\right)\\cdots\\left(1 - \\frac{k-1}{n}\\right)\\right] \\left(1 - \\frac{\\lambda}{n}\\right)^n \\left(1 - \\frac{\\lambda}{n}\\right)^{-k}.\n\\end{aligned}$$\n\nNow take the limit as $n \\to \\infty$ (with $k$ and $\\lambda$ fixed):\n- Each factor $\\left(1 - \\frac{i}{n}\\right) \\to 1$ for $i = 1, \\dots, k-1$.\n- $\\left(1 - \\frac{\\lambda}{n}\\right)^{-k} \\to 1^{-k} = 1$.\n- Using the standard exponential limit $\\lim_{n\\to\\infty}\\left(1 - \\frac{\\lambda}{n}\\right)^n = e^{-\\lambda}$:\n\n$$\\lim_{n\\to\\infty} P(X = k) = \\frac{\\lambda^k}{k!} \\cdot 1 \\cdot e^{-\\lambda} \\cdot 1 = \\boxed{\\frac{e^{-\\lambda}\\lambda^k}{k!}, \\qquad k = 0, 1, 2, \\dots}$$\n\nwhich is precisely the **Poisson PMF** with parameter $\\lambda = np$."
         },
         {
           "kind": "question",
@@ -109,7 +151,14 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2023-p1-2b-2",
-          "images": []
+          "images": [],
+          "repeat_tag": "1x Appearance (2023)",
+          "note_ref": {
+            "pdf_file": "Prob/MM_03.pdf",
+            "pages": "pp. 3–8",
+            "section": "Binomial & Poisson Distributions"
+          },
+          "solution": "Let $X$ be the number of bit errors in $n = 10$ received digits with per-digit error probability $p = 0.01$ (assuming independent bit errors).\n\n**i) Exact Binomial Calculation:**\n$X \\sim \\operatorname{Binomial}(n = 10,\\, p = 0.01)$, with $q = 1 - p = 0.99$:\n\n$$\\begin{aligned}\nP(X > 1) &= 1 - P(X \\le 1) = 1 - \\big[P(X = 0) + P(X = 1)\\big] \\\\\n&= 1 - \\left[\\binom{10}{0}(0.01)^0(0.99)^{10} + \\binom{10}{1}(0.01)^1(0.99)^9\\right] \\\\\n&= 1 - \\big[0.904382 + 10(0.01)(0.913517)\\big] \\\\\n&= 1 - (0.904382 + 0.091352) = 1 - 0.995734 = \\boxed{0.004266 \\; (0.427\\%)}.\n\\end{aligned}$$\n\n**ii) Poisson Approximation:**\nSet $\\lambda = np = 10 \\times 0.01 = 0.1$:\n\n$$\\begin{aligned}\nP(X > 1) &\\approx 1 - \\big[P(X = 0) + P(X = 1)\\big] \\\\\n&= 1 - e^{-0.1}\\left(\\frac{0.1^0}{0!} + \\frac{0.1^1}{1!}\\right) \\\\\n&= 1 - 1.1\\,e^{-0.1} = 1 - 1.1(0.904837) = 1 - 0.995321 = \\boxed{0.004679 \\; (0.468\\%)}.\n\\end{aligned}$$\n\n*(Notice the Poisson approximation is close to the exact Binomial probability because $p = 0.01$ is small, though $n = 10$ is modest.)*"
         },
         {
           "kind": "question",
@@ -121,7 +170,14 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2023-p1-2c-2",
-          "images": []
+          "images": [],
+          "repeat_tag": "1x Appearance (2023)",
+          "note_ref": {
+            "pdf_file": "Prob/MM_02.pdf",
+            "pages": "pp. 28–31",
+            "section": "2.5 Expectation & Moments of Continuous RV"
+          },
+          "solution": "Given the PDF\n\n$$f_X(x) = \\begin{cases} \\dfrac{5}{4}(1 - x^4), & 0 < x \\le 1, \\\\ 0, & \\text{elsewhere.} \\end{cases}$$\n\n*(Quick check: $\\int_0^1 \\frac{5}{4}(1 - x^4)\\,dx = \\frac{5}{4}\\big[x - \\frac{x^5}{5}\\big]_0^1 = \\frac{5}{4}\\cdot\\frac{4}{5} = 1$.)*\n\n1. **Expectation $E[X]$:**\n\n$$E[X] = \\int_{0}^{1} x \\cdot \\frac{5}{4}(1 - x^4)\\,dx = \\frac{5}{4}\\int_{0}^{1}(x - x^5)\\,dx = \\frac{5}{4}\\left[\\frac{x^2}{2} - \\frac{x^6}{6}\\right]_{0}^{1} = \\frac{5}{4}\\left(\\frac{1}{2} - \\frac{1}{6}\\right) = \\frac{5}{4}\\cdot\\frac{1}{3} = \\boxed{\\frac{5}{12} \\approx 0.4167}.$$\n\n2. **Expectation $E[4X + 2]$:**\n   By linearity of expectation:\n\n$$E[4X + 2] = 4E[X] + 2 = 4\\left(\\frac{5}{12}\\right) + 2 = \\frac{5}{3} + 2 = \\boxed{\\frac{11}{3} \\approx 3.6667}.$$\n\n3. **Second Moment $E[X^2]$:**\n\n$$E[X^2] = \\int_{0}^{1} x^2 \\cdot \\frac{5}{4}(1 - x^4)\\,dx = \\frac{5}{4}\\int_{0}^{1}(x^2 - x^6)\\,dx = \\frac{5}{4}\\left[\\frac{x^3}{3} - \\frac{x^7}{7}\\right]_{0}^{1} = \\frac{5}{4}\\left(\\frac{1}{3} - \\frac{1}{7}\\right) = \\frac{5}{4}\\cdot\\frac{4}{21} = \\boxed{\\frac{5}{21} \\approx 0.2381}.$$"
         },
         {
           "kind": "question",
@@ -133,7 +189,15 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2023-p1-3a",
-          "images": []
+          "images": [],
+          "repeat_tag": "2x Repeat (2023, 2025)",
+          "note_ref": {
+            "pdf_file": "Prob/MM_04.pdf",
+            "pages": "pp. 10–12, 18–19",
+            "section": "4.4–4.5 Marginal Densities & Statistical Independence",
+            "verified_diagram": "Triangular support 0 < y < x < 2 integration strips"
+          },
+          "solution": "The joint PDF is non-zero over the triangular region $0 < y < x < 2$:\n\n$$f_{X,Y}(x, y) = \\frac{5}{16}x^2 y, \\qquad 0 < y < x < 2 \\quad (0 \\text{ elsewhere}).$$\n\n![Triangular joint support region 0 < y < x < 2 with marginal integration strips.](data/assets/ispm/solutions/p1_joint_triangle_support_2023.png)\n*Triangular joint support $0 < y < x < 2$ showing integration limits for $f_X(x)$ (vertical strip) and $f_Y(y)$ (horizontal strip).*\n\n**i) Marginal Density Functions:**\n- **Marginal PDF of $X$:** For a fixed $x \\in (0, 2)$, $y$ varies from $0$ to $x$:\n\n$$f_X(x) = \\int_{-\\infty}^{\\infty} f_{X,Y}(x, y)\\,dy = \\int_{0}^{x} \\frac{5}{16}x^2 y\\,dy = \\frac{5}{16}x^2\\left[\\frac{y^2}{2}\\right]_{0}^{x} = \\boxed{\\frac{5}{32}x^4, \\quad 0 < x < 2} \\quad (0 \\text{ elsewhere}).$$\n\n  *(Check: $\\int_0^2 \\frac{5}{32}x^4\\,dx = \\frac{5}{32}\\cdot\\frac{32}{5} = 1$.)*\n\n- **Marginal PDF of $Y$:** For a fixed $y \\in (0, 2)$, $x$ varies from $y$ to $2$:\n\n$$f_Y(y) = \\int_{-\\infty}^{\\infty} f_{X,Y}(x, y)\\,dx = \\int_{y}^{2} \\frac{5}{16}x^2 y\\,dx = \\frac{5}{16}y\\left[\\frac{x^3}{3}\\right]_{y}^{2} = \\boxed{\\frac{5}{48}y(8 - y^3), \\quad 0 < y < 2} \\quad (0 \\text{ elsewhere}).$$\n\n  *(Check: $\\int_0^2 \\frac{5}{48}(8y - y^4)\\,dy = \\frac{5}{48}\\big[4y^2 - \\frac{y^5}{5}\\big]_0^2 = \\frac{5}{48}\\big(16 - \\frac{32}{5}\\big) = \\frac{5}{48}\\cdot\\frac{48}{5} = 1$.)*\n\n**ii) Test for Statistical Independence:**\n$X$ and $Y$ are statistically independent if and only if $f_{X,Y}(x, y) = f_X(x)f_Y(y)$ for all $(x, y) \\in \\mathbb{R}^2$. Here:\n\n$$f_X(x)f_Y(y) = \\frac{25}{1536}x^4 y(8 - y^3) \\neq \\frac{5}{16}x^2 y = f_{X,Y}(x, y).$$\n\n*(Even simpler: the support $0 < y < x < 2$ is triangular, not a Cartesian rectangle, so $f_{X,Y}(x, y) = 0$ at points like $(x=0.5, y=1.5)$ where $f_X(0.5)f_Y(1.5) > 0$.)*\n\nTherefore, $X$ and $Y$ are **not statistically independent**."
         },
         {
           "kind": "question",
@@ -145,7 +209,14 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2023-p1-3b",
-          "images": []
+          "images": [],
+          "repeat_tag": "1x Appearance (2023)",
+          "note_ref": {
+            "pdf_file": "Prob/MM_04.pdf",
+            "pages": "pp. 7–9",
+            "section": "4.3 Properties of Joint Density Function"
+          },
+          "solution": "For $f_{X,Y}(x, y) = b e^{-(x+y)}$ on $0 < x < a,\\; 0 < y < \\infty$ ($0$ elsewhere) to be a valid joint PDF, it must satisfy $f_{X,Y}(x, y) \\ge 0$ (so $b > 0$ assuming $a > 0$) and integrate to unity over $\\mathbb{R}^2$:\n\n$$\\begin{aligned}\n1 &= \\int_{-\\infty}^{\\infty}\\int_{-\\infty}^{\\infty} f_{X,Y}(x, y)\\,dx\\,dy \\\\\n&= \\int_{0}^{a} \\int_{0}^{\\infty} b\\,e^{-x}e^{-y}\\,dy\\,dx \\\\\n&= b \\left(\\int_{0}^{a} e^{-x}\\,dx\\right)\\left(\\int_{0}^{\\infty} e^{-y}\\,dy\\right) \\\\\n&= b \\big[-e^{-x}\\big]_{0}^{a} \\cdot \\big[-e^{-y}\\big]_{0}^{\\infty} \\\\\n&= b\\left(1 - e^{-a}\\right)(1).\n\\end{aligned}$$\n\nSolving for $b$ (with $a > 0$):\n\n$$\\boxed{b = \\frac{1}{1 - e^{-a}} = \\frac{e^a}{e^a - 1}.}$$"
         },
         {
           "kind": "question",
@@ -157,7 +228,14 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2023-p1-3c",
-          "images": []
+          "images": [],
+          "repeat_tag": "2x Conditional Distribution Cluster (2023, 2025)",
+          "note_ref": {
+            "pdf_file": "Prob/MM_04.pdf",
+            "pages": "pp. 16–19",
+            "section": "4.5 Conditional Distribution & Density Functions"
+          },
+          "solution": "Given two random variables $X$ and $Y$ with joint CDF $F_{X,Y}(x, y)$ and joint PDF $f_{X,Y}(x, y)$:\n\n**1. Conditional Probability Distribution Function (Point Conditioning, $Y = y$):**\nFor continuous random variables, $P(Y = y) = 0$, so conditioning on $\\{Y = y\\}$ is defined via the limiting interval $\\{y - \\Delta y < Y \\le y + \\Delta y\\}$ as $\\Delta y \\to 0^+$:\n\n$$F_{X\\mid Y}(x \\mid y) = P(X \\le x \\mid Y = y) = \\lim_{\\Delta y \\to 0^+} \\frac{P(X \\le x,\\; y - \\Delta y < Y \\le y + \\Delta y)}{P(y - \\Delta y < Y \\le y + \\Delta y)}.$$\n\nDividing numerator and denominator by $2\\Delta y$ and taking the limit gives (for $f_Y(y) > 0$):\n\n$$F_{X\\mid Y}(x \\mid y) = \\frac{\\int_{-\\infty}^{x} f_{X,Y}(u, y)\\,du}{f_Y(y)} = \\int_{-\\infty}^{x} \\frac{f_{X,Y}(u, y)}{f_Y(y)}\\,du.$$\n\nSimilarly, if conditioning on an event $B = \\{y_1 < Y \\le y_2\\}$ with $P(B) > 0$:\n\n$$F_{X\\mid B}(x \\mid y_1 < Y \\le y_2) = \\frac{F_{X,Y}(x, y_2) - F_{X,Y}(x, y_1)}{F_Y(y_2) - F_Y(y_1)}.$$\n\n**2. Conditional Probability Density Function:**\nDifferentiating $F_{X\\mid Y}(x \\mid y)$ with respect to $x$ gives the conditional PDF of $X$ given $Y = y$:\n\n$$f_{X\\mid Y}(x \\mid y) = \\frac{\\partial F_{X\\mid Y}(x \\mid y)}{\\partial x} = \\frac{f_{X,Y}(x, y)}{f_Y(y)}, \\qquad f_Y(y) > 0.$$\n\nSymmetrically, for $f_X(x) > 0$:\n\n$$f_{Y\\mid X}(y \\mid x) = \\frac{f_{X,Y}(x, y)}{f_X(x)}.$$\n\n**3. Key Properties:**\n- $0 \\le F_{X\\mid Y}(x \\mid y) \\le 1$, non-decreasing in $x$, with $F_{X\\mid Y}(-\\infty \\mid y) = 0$ and $F_{X\\mid Y}(\\infty \\mid y) = 1$.\n- $f_{X\\mid Y}(x \\mid y) \\ge 0$ and $\\int_{-\\infty}^{\\infty} f_{X\\mid Y}(x \\mid y)\\,dx = 1$.\n- If $X$ and $Y$ are statistically independent, $f_{X\\mid Y}(x \\mid y) = f_X(x)$ and $F_{X\\mid Y}(x \\mid y) = F_X(x)$."
         },
         {
           "kind": "or"
@@ -172,7 +250,14 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2023-p1-3a-2",
-          "images": []
+          "images": [],
+          "repeat_tag": "2x Linear Correlation Variant (2023, 2026)",
+          "note_ref": {
+            "pdf_file": "Prob/MM_04.pdf",
+            "pages": "pp. 31–34",
+            "section": "4.8.3 Covariance & Correlation Coefficient"
+          },
+          "solution": "Given $Y = aX + b$ where $a \\neq 0$ and $b$ are real constants ($a$ can be positive or negative), let $\\mu_X = E[X]$ and $\\sigma_X > 0$ be the standard deviation of $X$.\n\nFirst, compute the mean and standard deviation of $Y$:\n\n$$\\mu_Y = E[Y] = E[aX + b] = a\\mu_X + b,$$\n\n$$\\sigma_Y^2 = \\operatorname{Var}(Y) = E\\big[(Y - \\mu_Y)^2\\big] = E\\big[(aX - a\\mu_X)^2\\big] = a^2\\sigma_X^2 \\implies \\sigma_Y = |a|\\sigma_X.$$\n\n**i) Covariance of $X$ and $Y$:**\n\n$$\\begin{aligned}\nC_{XY} = \\operatorname{Cov}(X, Y) &= E\\big[(X - \\mu_X)(Y - \\mu_Y)\\big] \\\\\n&= E\\big[(X - \\mu_X)(aX + b - a\\mu_X - b)\\big] \\\\\n&= a\\,E\\big[(X - \\mu_X)^2\\big] = \\boxed{a\\sigma_X^2.}\n\\end{aligned}$$\n\n**ii) Correlation Coefficient of $X$ and $Y$:**\n\n$$\\rho_{XY} = \\frac{C_{XY}}{\\sigma_X \\sigma_Y} = \\frac{a\\sigma_X^2}{\\sigma_X (|a|\\sigma_X)} = \\frac{a}{|a|} = \\boxed{\\operatorname{sgn}(a) = \\begin{cases} +1, & a > 0, \\\\ -1, & a < 0. \\end{cases}}$$\n\n**iii) Comment on Correlation:**\n- When $a > 0$, $\\rho_{XY} = +1$: $X$ and $Y$ are **perfectly positively linearly correlated** ($Y$ increases linearly with $X$).\n- When $a < 0$, $\\rho_{XY} = -1$: $X$ and $Y$ are **perfectly negatively (anti-)correlated** ($Y$ decreases linearly as $X$ increases).\n- Thus, $|\\rho_{XY}| = 1$ always holds for any non-degenerate linear relation $Y = aX + b$ ($a \\neq 0$), regardless of the shift $b$ or scale $|a|$."
         },
         {
           "kind": "question",
@@ -184,7 +269,14 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2023-p1-3b-2",
-          "images": []
+          "images": [],
+          "repeat_tag": "2x Variance Sum Variant (2022, 2023)",
+          "note_ref": {
+            "pdf_file": "Prob/MM_04.pdf",
+            "pages": "pp. 29–33",
+            "section": "4.8 Variance of Linear Combinations of Uncorrelated RVs"
+          },
+          "solution": "Let $X_1, X_2, \\dots, X_n$ be **uncorrelated** random variables with means $\\mu_i = E[X_i]$ and finite variances $\\sigma_i^2 = \\operatorname{Var}(X_i)$, and let $\\alpha_1, \\alpha_2, \\dots, \\alpha_n$ be real weights. Define the weighted sum:\n\n$$Y = \\sum_{i=1}^{n} \\alpha_i X_i.$$\n\n*(Note: The question states \"weighted sum of the variances\"; precisely, the weights get **squared** in the variance: $\\operatorname{Var}(Y) = \\sum_{i=1}^{n} \\alpha_i^2 \\operatorname{Var}(X_i)$.)*\n\n**Proof:**\nBy linearity of expectation:\n\n$$\\mu_Y = E[Y] = \\sum_{i=1}^{n} \\alpha_i E[X_i] = \\sum_{i=1}^{n} \\alpha_i \\mu_i.$$\n\nTherefore, $Y - \\mu_Y = \\sum_{i=1}^{n} \\alpha_i (X_i - \\mu_i)$, and the variance of $Y$ is:\n\n$$\\begin{aligned}\n\\operatorname{Var}(Y) &= E\\left[\\left(\\sum_{i=1}^{n} \\alpha_i (X_i - \\mu_i)\\right)^2\\right] \\\\\n&= \\sum_{i=1}^{n} \\alpha_i^2 E\\big[(X_i - \\mu_i)^2\\big] + \\sum_{i=1}^{n}\\sum_{\\substack{j=1 \\\\ j \\neq i}}^{n} \\alpha_i \\alpha_j E\\big[(X_i - \\mu_i)(X_j - \\mu_j)\\big] \\\\\n&= \\sum_{i=1}^{n} \\alpha_i^2 \\operatorname{Var}(X_i) + \\sum_{i=1}^{n}\\sum_{\\substack{j=1 \\\\ j \\neq i}}^{n} \\alpha_i \\alpha_j \\operatorname{Cov}(X_i, X_j).\n\\end{aligned}$$\n\nBecause $X_1, \\dots, X_n$ are uncorrelated, $\\operatorname{Cov}(X_i, X_j) = E[X_i X_j] - E[X_i]E[X_j] = 0$ for all $i \\neq j$. Hence all cross terms vanish:\n\n$$\\boxed{\\operatorname{Var}\\left(\\sum_{i=1}^{n} \\alpha_i X_i\\right) = \\sum_{i=1}^{n} \\alpha_i^2 \\operatorname{Var}(X_i).}$$\n\n*(In the special case of equal unit weights $\\alpha_i = 1$, $\\operatorname{Var}(\\sum X_i) = \\sum \\operatorname{Var}(X_i)$.)*"
         },
         {
           "kind": "question",
@@ -196,7 +288,14 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2023-p1-3c-2",
-          "images": []
+          "images": [],
+          "repeat_tag": "1x Appearance (2023)",
+          "note_ref": {
+            "pdf_file": "Prob/MM_02.pdf",
+            "pages": "pp. 36–38",
+            "section": "2.6.1 Characteristic Function of Linear Transformation"
+          },
+          "solution": "By definition, the **characteristic function** of a random variable $X$ is:\n\n$$\\Psi_X(\\omega) = E\\left[e^{j\\omega X}\\right].$$\n\nFor the linear transformation $Y = aX + b$ (where $a, b \\in \\mathbb{R}$ are constants):\n\n$$\\begin{aligned}\n\\Psi_Y(\\omega) &= E\\left[e^{j\\omega Y}\\right] \\\\\n&= E\\left[e^{j\\omega (aX + b)}\\right] \\\\\n&= E\\left[e^{j\\omega b} \\cdot e^{j(a\\omega)X}\\right] \\\\\n&= e^{j\\omega b}\\, E\\left[e^{j(a\\omega)X}\\right] \\\\\n&= \\boxed{e^{j\\omega b}\\, \\Psi_X(a\\omega).}\n\\end{aligned}$$"
         },
         {
           "kind": "question",
@@ -208,7 +307,14 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2023-p1-4",
-          "images": []
+          "images": [],
+          "repeat_tag": "3x Random Process Short Notes (2023, 2024, 2025)",
+          "note_ref": {
+            "pdf_file": "Prob/MM_05.pdf",
+            "pages": "pp. 19–32, 37–40, 42–49",
+            "section": "5.3–5.6 Stationarity, Ergodicity, Cross-Correlation & PSD"
+          },
+          "solution": "*(Exam requires any two; complete notes for all three parts are provided below.)*\n\n---\n\n### (i) Stationarity and Ergodicity\n1. **Stationarity:** A random process $X(t)$ is **strict-sense stationary (SSS)** if all its $n$-order joint PDFs are invariant to any time shift $\\Delta$:\n\n$$f_{X(t_1), \\dots, X(t_n)}(x_1, \\dots, x_n) = f_{X(t_1+\\Delta), \\dots, X(t_n+\\Delta)}(x_1, \\dots, x_n).$$\n\n   A weaker, practically useful condition is **wide-sense stationarity (WSS)**, which requires only first- and second-order time-invariance:\n   - Constant mean: $E[X(t)] = \\mu_X$ (independent of $t$),\n   - Shift-invariant autocorrelation: $R_{XX}(t_1, t_2) = E[X(t_1)X(t_2)] = R_{XX}(t_1 - t_2) = R_{XX}(\\tau)$ (depends only on lag $\\tau = t_2 - t_1$), with $E[X^2(t)] = R_{XX}(0) < \\infty$.\n   Every SSS process (with finite second moment) is WSS, though the converse holds in general only for Gaussian processes.\n\n2. **Ergodicity:** A stationary process is **ergodic** if time averages computed from a **single sample function** $x(t)$ over an infinite observation window equal the corresponding **ensemble (statistical) averages** with probability $1$:\n   - **Mean-ergodic:** $\\displaystyle \\bar{x} = \\lim_{T\\to\\infty} \\frac{1}{2T}\\int_{-T}^{T} x(t)\\,dt = E[X(t)]$.\n   - **Autocorrelation-ergodic:** $\\displaystyle \\mathcal{R}_{XX}(\\tau) = \\lim_{T\\to\\infty} \\frac{1}{2T}\\int_{-T}^{T} x(t)x(t+\\tau)\\,dt = R_{XX}(\\tau)$.\n   Ergodicity implies stationarity, but not all stationary processes are ergodic.\n\n---\n\n### (ii) Cross-Correlation Function and its Properties\nFor two real random processes $X(t)$ and $Y(t)$, the **cross-correlation function** is defined as:\n\n$$R_{XY}(t_1, t_2) = E[X(t_1)Y(t_2)].$$\n\nIf $X(t)$ and $Y(t)$ are **jointly WSS**, it depends only on the time lag $\\tau = t_2 - t_1$:\n\n$$R_{XY}(\\tau) = E[X(t)Y(t+\\tau)], \\qquad R_{YX}(\\tau) = E[Y(t)X(t+\\tau)].$$\n\n**Key Properties (Jointly WSS Real Processes):**\n1. **Symmetry:** $R_{XY}(-\\tau) = R_{YX}(\\tau)$ (not necessarily even in $\\tau$).\n2. **Cauchy–Schwarz Upper Bound:**\n\n$$|R_{XY}(\\tau)| \\le \\sqrt{R_{XX}(0)\\,R_{YY}(0)} \\le \\frac{1}{2}\\big[R_{XX}(0) + R_{YY}(0)\\big].$$\n\n3. **Uncorrelated Processes:** If $X(t)$ and $Y(t)$ are independent/uncorrelated, $R_{XY}(\\tau) = E[X(t)]E[Y(t+\\tau)] = \\mu_X \\mu_Y$.\n4. **Orthogonal Processes:** If $R_{XY}(\\tau) = 0$ for all $\\tau$, $X(t)$ and $Y(t)$ are orthogonal.\n\n---\n\n### (iii) Power Spectral Density (PSD) of a Random Process\nFor a stationary process $X(t)$, the sample functions have infinite energy, so the power spectrum is defined via the truncated realization $x_T(t) = x(t)$ on $[-T, T]$:\n\n$$S_{XX}(\\omega) = \\lim_{T\\to\\infty} \\frac{E\\big[|X_T(\\omega)|^2\\big]}{2T}.$$\n\nBy the **Wiener–Khintchine Theorem**, for any WSS process, the PSD and autocorrelation function form a Fourier transform pair:\n\n$$S_{XX}(\\omega) = \\int_{-\\infty}^{\\infty} R_{XX}(\\tau)e^{-j\\omega\\tau}\\,d\\tau, \\qquad R_{XX}(\\tau) = \\frac{1}{2\\pi}\\int_{-\\infty}^{\\infty} S_{XX}(\\omega)e^{j\\omega\\tau}\\,d\\omega.$$\n\n**Properties:** (1) $S_{XX}(\\omega)$ is real and non-negative ($S_{XX}(\\omega) \\ge 0$); (2) Even symmetry for real $X(t)$: $S_{XX}(-\\omega) = S_{XX}(\\omega)$; (3) Total average power is $\\frac{1}{2\\pi}\\int_{-\\infty}^{\\infty} S_{XX}(\\omega)\\,d\\omega = R_{XX}(0) = E[X^2(t)]$; (4) For an LTI filter $H(\\omega)$, output PSD is $S_{YY}(\\omega) = |H(\\omega)|^2 S_{XX}(\\omega)$."
         }
       ]
     },
@@ -237,7 +343,14 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2023-p2-1a",
-          "images": []
+          "images": [],
+          "repeat_tag": "4x Repeat (2023, 2023S, 2025, 2026)",
+          "note_ref": {
+            "pdf_file": "Stats/Notes 1 (1).pdf",
+            "pages": "pp. 10–11",
+            "section": "Joint Distribution of Xbar and S^2: Chi-Square Proof"
+          },
+          "solution": "Let $X_1, X_2, \\dots, X_n$ be an independent random sample from a normal population $\\mathcal{N}(\\mu, \\sigma^2)$, with sample mean $\\bar{X} = \\frac{1}{n}\\sum_{i=1}^n X_i$ and sample variance $S^2 = \\frac{1}{n-1}\\sum_{i=1}^n (X_i - \\bar{X})^2$.\n\n**Proof (`Notes 1 (1).pdf`, pp. 10–11):**\nStart with the algebraic identity for $y_i = x_i - \\mu$ ($\\bar{y} = \\bar{x} - \\mu$):\n\n$$\\sum_{i=1}^{n} (y_i - \\bar{y})^2 = \\sum_{i=1}^{n} y_i^2 - n\\bar{y}^2 \\implies \\sum_{i=1}^{n} (X_i - \\bar{X})^2 = \\sum_{i=1}^{n} (X_i - \\mu)^2 - n(\\bar{X} - \\mu)^2.$$\n\nRearranging and dividing every term by $\\sigma^2$:\n\n$$\\sum_{i=1}^{n} \\left(\\frac{X_i - \\mu}{\\sigma}\\right)^2 = \\frac{\\sum_{i=1}^{n}(X_i - \\bar{X})^2}{\\sigma^2} + \\left[\\frac{\\sqrt{n}(\\bar{X} - \\mu)}{\\sigma}\\right]^2 = \\frac{(n - 1)S^2}{\\sigma^2} + \\left[\\frac{\\sqrt{n}(\\bar{X} - \\mu)}{\\sigma}\\right]^2.$$\n\nNow examine each term:\n1. **Left-hand side:** Since $Z_i = \\frac{X_i - \\mu}{\\sigma}$ ($i = 1, \\dots, n$) are i.i.d. $\\mathcal{N}(0, 1)$, $\\sum_{i=1}^n Z_i^2 \\sim \\chi^2_n$ (Chi-square with $n$ degrees of freedom).\n2. **Second term on RHS:** Since $\\bar{X} \\sim \\mathcal{N}(\\mu, \\sigma^2/n)$, $Z = \\frac{\\sqrt{n}(\\bar{X} - \\mu)}{\\sigma} \\sim \\mathcal{N}(0, 1)$, so its square $Z^2 \\sim \\chi^2_1$ (Chi-square with $1$ degree of freedom).\n3. **Independence of $\\bar{X}$ and $S^2$ (Cochran / Helmert orthogonal transformation):** Because $\\bar{X}$ and $S^2$ are independent for a normal sample, the two terms on the RHS are independent.\n4. **MGF / Additive Property of $\\chi^2$:** For independent chi-square RVs, $\\chi^2_a + \\chi^2_b \\sim \\chi^2_{a+b}$ (equivalently via MGFs, $M_{\\text{LHS}}(t) = (1 - 2t)^{-n/2} = M_{\\frac{(n-1)S^2}{\\sigma^2}}(t) \\cdot (1 - 2t)^{-1/2} \\implies M_{\\frac{(n-1)S^2}{\\sigma^2}}(t) = (1 - 2t)^{-(n-1)/2}$).\n\nTherefore, by uniqueness of MGFs:\n\n$$\\boxed{\\frac{(n - 1)S^2}{\\sigma^2} \\sim \\chi^2_{n-1}.}$$"
         },
         {
           "kind": "question",
@@ -249,7 +362,14 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2023-p2-1b",
-          "images": []
+          "images": [],
+          "repeat_tag": "3x Repeat (2022, 2023, 2025)",
+          "note_ref": {
+            "pdf_file": "Stats/Notes 1 (1).pdf",
+            "pages": "p. 7",
+            "section": "Prob 3: Sample Size via CLT"
+          },
+          "solution": "Let $X_1, \\dots, X_n$ be independent measurements with mean $d$ and standard deviation $\\sigma = 2$ light years. By the Central Limit Theorem, $\\bar{X} \\approx \\mathcal{N}(d,\\, \\sigma^2/n)$ so $Z = \\frac{\\bar{X} - d}{2/\\sqrt{n}} \\approx \\mathcal{N}(0, 1)$.\n\nWe want $P(|\\bar{X} - d| \\le 0.5) \\ge 0.95$:\n\n$$P\\left(|Z| \\le \\frac{0.5}{2/\\sqrt{n}}\\right) = P\\left(|Z| \\le \\frac{\\sqrt{n}}{4}\\right) \\ge 0.95.$$\n\nFrom the standard normal table, $P(|Z| \\le 1.96) = 0.95$ ($z_{0.025} = 1.96$):\n\n$$\\frac{\\sqrt{n}}{4} \\ge 1.96 \\implies \\sqrt{n} \\ge 7.84 \\implies n \\ge (7.84)^2 = 61.4656.$$\n\nRounding up to an integer number of measurements:\n\n$$\\boxed{n = 62 \\text{ measurements.}}$$"
         },
         {
           "kind": "question",
@@ -261,7 +381,15 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2023-p2-2a",
-          "images": []
+          "images": [],
+          "repeat_tag": "4x Known-Variance CI Cluster (2022, 2023, 2024, 2024S)",
+          "note_ref": {
+            "pdf_file": "Stats/Prob and Stat_Lesson2_Parameter Estimation.pdf",
+            "pages": "pp. 5–7",
+            "section": "2.2 Interval Estimates: Normal Mean (Known Variance)",
+            "verified_diagram": "Two-sided vs one-sided normal CI"
+          },
+          "solution": "Let $X_1, \\dots, X_n \\stackrel{\\text{i.i.d.}}{\\sim} \\mathcal{N}(\\mu, \\sigma^2)$ where $\\mu$ is unknown and $\\sigma^2$ is **known**.\n\n1. The point estimator $\\bar{X} = \\frac{1}{n}\\sum_{i=1}^n X_i$ is normally distributed with mean $\\mu$ and variance $\\sigma^2/n$, so:\n\n$$Z = \\frac{\\sqrt{n}(\\bar{X} - \\mu)}{\\sigma} \\sim \\mathcal{N}(0, 1).$$\n\n2. For a desired confidence level $1 - \\alpha$, choose $z_{\\alpha/2}$ such that $P(Z > z_{\\alpha/2}) = \\alpha/2$. Then:\n\n$$P\\!\\left(-z_{\\alpha/2} < \\frac{\\sqrt{n}(\\bar{X} - \\mu)}{\\sigma} < z_{\\alpha/2}\\right) = 1 - \\alpha.$$\n\n3. Solving the inequality for $\\mu$:\n\n$$P\\!\\left(\\bar{X} - z_{\\alpha/2}\\frac{\\sigma}{\\sqrt{n}} < \\mu < \\bar{X} + z_{\\alpha/2}\\frac{\\sigma}{\\sqrt{n}}\\right) = 1 - \\alpha.$$\n\nSubstituting the observed sample mean $\\bar{x}$, the **$100(1-\\alpha)\\%$ two-sided confidence interval** is:\n\n$$\\boxed{\\left(\\bar{x} - z_{\\alpha/2}\\frac{\\sigma}{\\sqrt{n}},\\;\\; \\bar{x} + z_{\\alpha/2}\\frac{\\sigma}{\\sqrt{n}}\\right).}$$\n\n*(One-sided $100(1-\\alpha)\\%$ upper CI: from $P\\!\\left(\\frac{\\sqrt{n}(\\bar{X}-\\mu)}{\\sigma} < z_\\alpha\\right) = 1-\\alpha \\implies (\\bar{x} - z_\\alpha\\frac{\\sigma}{\\sqrt{n}},\\, \\infty)$; lower CI: $(-\\infty,\\, \\bar{x} + z_\\alpha\\frac{\\sigma}{\\sqrt{n}})$.)*\n\n![Two-sided and one-sided confidence intervals.](data/assets/ispm/solutions/p2_ci_two_sided_vs_upper.png)\n*Two-sided vs. one-sided upper confidence interval tail regions (`Lesson 2`, pp. 5–7).*"
         },
         {
           "kind": "question",
@@ -273,7 +401,14 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2023-p2-2b",
-          "images": []
+          "images": [],
+          "repeat_tag": "5x Signal CI Cluster (2023–2025)",
+          "note_ref": {
+            "pdf_file": "Stats/Prob and Stat_Lesson2_Parameter Estimation.pdf",
+            "pages": "pp. 8–9",
+            "section": "Prob 2.2a–2.2b: 95% Two-Sided & Upper CI for Signal Mean"
+          },
+          "solution": "Given $n = 9$ values: $5,\\; 8.5,\\; 12,\\; 15,\\; 7,\\; 9,\\; 7.5,\\; 6.5,\\; 10.5$, with known variance $\\sigma^2 = 4 \\implies \\sigma = 2$.\n\n**Sample Mean:**\n\n$$\\bar{x} = \\frac{5 + 8.5 + 12 + 15 + 7 + 9 + 7.5 + 6.5 + 10.5}{9} = \\frac{81}{9} = 9.0, \\qquad \\frac{\\sigma}{\\sqrt{n}} = \\frac{2}{\\sqrt{9}} = \\frac{2}{3} \\approx 0.6667.$$\n\n**1. $95\\%$ Two-Sided Confidence Interval for $\\mu$:**\nFor $95\\%$ confidence, $\\alpha = 0.05 \\implies z_{\\alpha/2} = z_{0.025} = 1.96$:\n\n$$\\bar{x} \\pm z_{0.025}\\frac{\\sigma}{\\sqrt{n}} = 9 \\pm 1.96\\left(\\frac{2}{3}\\right) = 9 \\pm 1.3067 = \\boxed{(7.6933,\\; 10.3067) \\approx (7.69,\\; 10.31).}$$\n\n**2. $99\\%$ One-Sided Upper Confidence Interval for $\\mu$:**\nFor a $99\\%$ one-sided upper CI, $\\alpha = 0.01$ and $P(Z > z_{0.01}) = 0.01 \\implies z_{0.01} \\approx 2.3263$ (or $2.33$ from a 2-decimal standard normal table):\n\n$$\\left(\\bar{x} - z_{0.01}\\frac{\\sigma}{\\sqrt{n}},\\;\\; \\infty\\right) = \\left(9 - 2.3263\\left(\\frac{2}{3}\\right),\\;\\; \\infty\\right) = \\boxed{(7.4491,\\; \\infty) \\quad \\big[\\text{or } (7.45,\\; \\infty)\\big].}$$\n\nThus we can assert with $99\\%$ confidence that $\\mu > 7.45$."
         },
         {
           "kind": "question",
@@ -285,7 +420,15 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2023-p2-3a",
-          "images": []
+          "images": [],
+          "repeat_tag": "4x Repeat (2023, 2024S, 2025, 2026)",
+          "note_ref": {
+            "pdf_file": "Stats/hypothesis-testing.pdf",
+            "pages": "pp. 4–6",
+            "section": "3.1.2–3.1.3 Type-II Error & Sample Size Determination",
+            "verified_diagram": "Type I (alpha) and Type II (beta) error curves"
+          },
+          "solution": "Consider testing $H_0: \\mu = \\mu_0$ against the two-sided alternative $H_1: \\mu \\neq \\mu_0$ at significance level $\\alpha$ for a normal population with known variance $\\sigma^2$.\nThe test does **not** reject $H_0$ if $\\left|\\frac{\\sqrt{n}(\\bar{X} - \\mu_0)}{\\sigma}\\right| < z_{\\alpha/2}$.\n\n![Hypothesis testing Type I and Type II errors.](data/assets/ispm/solutions/p2_hypothesis_type1_type2.png)\n*Distribution of $\\bar{X}$ under $H_0: \\mu=\\mu_0$ and $H_1: \\mu=\\mu_1$, illustrating Type I error $\\alpha$ and Type II error $\\beta(\\mu_1)$.*\n\n**1. Exact Type-II Error Function $\\beta(\\mu)$ (OC Curve):**\nIf the true mean is $\\mu = \\mu_1 \\neq \\mu_0$, then $\\frac{\\bar{X} - \\mu_1}{\\sigma/\\sqrt{n}} = Z \\sim \\mathcal{N}(0, 1)$, so the probability of committing a **Type-II error** (failing to reject $H_0$ when $\\mu = \\mu_1$) is:\n\n$$\\begin{aligned}\n\\beta(\\mu_1) &= P_{\\mu_1}\\!\\left(-z_{\\alpha/2} < \\frac{\\bar{X} - \\mu_0}{\\sigma/\\sqrt{n}} < z_{\\alpha/2}\\right) \\\\\n&= P_{\\mu_1}\\!\\left(-z_{\\alpha/2} < \\frac{\\bar{X} - \\mu_1}{\\sigma/\\sqrt{n}} + \\frac{\\mu_1 - \\mu_0}{\\sigma/\\sqrt{n}} < z_{\\alpha/2}\\right) \\\\\n&= \\Phi\\!\\left(\\frac{\\sqrt{n}(\\mu_0 - \\mu_1)}{\\sigma} + z_{\\alpha/2}\\right) - \\Phi\\!\\left(\\frac{\\sqrt{n}(\\mu_0 - \\mu_1)}{\\sigma} - z_{\\alpha/2}\\right).\n\\end{aligned}$$\n\n**2. Sample Size $n$ to Meet Target Type-II Error $\\beta$ at $\\mu = \\mu_1$:**\nWe seek $n$ such that $\\beta(\\mu_1) \\approx \\beta$ (typically $0 < \\beta < 0.5$), where $\\beta = \\Phi(-z_\\beta) = P(Z \\ge z_\\beta)$.\n- **Case $\\mu_1 > \\mu_0$:** Then $\\frac{\\sqrt{n}(\\mu_0 - \\mu_1)}{\\sigma} - z_{\\alpha/2} < -z_{\\alpha/2}$, so the second $\\Phi(\\cdot)$ term is at most $\\alpha/2$ and negligible ($\\approx 0$) for moderate/large $n$:\n\n$$\\beta \\approx \\Phi\\!\\left(\\frac{\\sqrt{n}(\\mu_0 - \\mu_1)}{\\sigma} + z_{\\alpha/2}\\right) = \\Phi(-z_\\beta).$$\n\n  Equating the arguments:\n\n$$\\frac{\\sqrt{n}(\\mu_0 - \\mu_1)}{\\sigma} + z_{\\alpha/2} \\approx -z_\\beta \\implies \\frac{\\sqrt{n}(\\mu_1 - \\mu_0)}{\\sigma} \\approx z_{\\alpha/2} + z_\\beta.$$\n\n  Squaring both sides gives the required sample size:\n\n$$\\boxed{n \\approx \\frac{(z_{\\alpha/2} + z_\\beta)^2\\,\\sigma^2}{(\\mu_1 - \\mu_0)^2}.}$$\n\n- **Case $\\mu_1 < \\mu_0$:** By symmetry (neglecting the upper tail $1 - \\Phi(\\frac{\\sqrt{n}(\\mu_0-\\mu_1)}{\\sigma} + z_{\\alpha/2}) \\approx 0$ and using $1 - \\Phi(u) = \\Phi(-u)$), the exact same formula results.\n- *(For a **one-sided** test at level $\\alpha$, replace $z_{\\alpha/2}$ by $z_\\alpha$: $n \\approx \\frac{(z_\\alpha + z_\\beta)^2\\sigma^2}{(\\mu_1 - \\mu_0)^2}$.)*"
         },
         {
           "kind": "question",
@@ -297,7 +440,14 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2023-p2-3b",
-          "images": []
+          "images": [],
+          "repeat_tag": "3x Repeat (2023, 2023S, 2024S)",
+          "note_ref": {
+            "pdf_file": "Stats/hypothesis-testing.pdf",
+            "pages": "p. 3",
+            "section": "Prob-3.1: Two-Sided Z-Test for Signal Mean"
+          },
+          "solution": "**Given:** $X_i \\sim \\mathcal{N}(\\mu, \\sigma^2 = 4) \\implies \\sigma = 2$ (known), $n = 5$, $\\bar{x} = 9.5$, significance level $\\alpha = 0.05$.\n\n**1. Hypotheses:**\n\n$$H_0: \\mu = 8 \\qquad \\text{vs.} \\qquad H_1: \\mu \\neq 8 \\quad (\\text{two-sided test, } \\mu_0 = 8).$$\n\n**2. Test Statistic:**\n\n$$Z_{\\text{obs}} = \\frac{\\sqrt{n}\\,|\\bar{x} - \\mu_0|}{\\sigma} = \\frac{\\sqrt{5}\\,|9.5 - 8|}{2} = \\frac{2.2361 \\times 1.5}{2} \\approx \\boxed{1.6771.}$$\n\n**3. Critical Value & Decision ($\\alpha = 0.05$):**\n\n$$z_{\\alpha/2} = z_{0.025} = 1.96.$$\n\nSince $|Z_{\\text{obs}}| = 1.6771 < 1.96$ (equivalently $p\\text{-value} = 2[1 - \\Phi(1.6771)] \\approx 0.0935 > 0.05$), the sample falls outside the critical region.\n\n**Conclusion:** $\\boxed{\\text{Do NOT reject } H_0}$ at the $5\\%$ significance level. There is insufficient statistical evidence to contradict that $\\mu = 8$."
         },
         {
           "kind": "question",
@@ -309,7 +459,15 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2023-p2-4a",
-          "images": []
+          "images": [],
+          "repeat_tag": "7x Repeat (2022–2026)",
+          "note_ref": {
+            "pdf_file": "Stats/Regression.pdf",
+            "pages": "pp. 1–2",
+            "section": "4.2 Least Squares Estimators of Regression Parameters",
+            "verified_diagram": "Simple linear regression OLS fit"
+          },
+          "solution": "Consider the simple linear regression model $Y_i = \\alpha + \\beta x_i + e_i$ ($i = 1, \\dots, n$, with at least two distinct $x_i$ so $S_{xx} = \\sum (x_i - \\bar{x})^2 > 0$).\n\n![Simple linear regression OLS fit and vertical residuals.](data/assets/ispm/solutions/p2_linear_regression_ols.png)\n*Least-squares line $\\hat{Y} = A + Bx$ minimizing vertical squared errors $\\sum_{i=1}^n (Y_i - A - Bx_i)^2$.*\n\nLet $A$ and $B$ be the estimators of $\\alpha$ and $\\beta$. The sum of squared residuals is:\n\n$$SS(A, B) = \\sum_{i=1}^{n} (Y_i - A - B x_i)^2.$$\n\nSetting the partial derivatives with respect to $A$ and $B$ to zero yields the **normal equations**:\n\n$$\\frac{\\partial SS}{\\partial A} = -2\\sum_{i=1}^{n} (Y_i - A - B x_i) = 0 \\implies \\sum_{i=1}^{n} Y_i = nA + B\\sum_{i=1}^{n} x_i,$$\n\n$$\\frac{\\partial SS}{\\partial B} = -2\\sum_{i=1}^{n} x_i(Y_i - A - B x_i) = 0 \\implies \\sum_{i=1}^{n} x_i Y_i = A\\sum_{i=1}^{n} x_i + B\\sum_{i=1}^{n} x_i^2.$$\n\nDividing the first equation by $n$ (with $\\bar{Y} = \\frac{1}{n}\\sum Y_i$, $\\bar{x} = \\frac{1}{n}\\sum x_i$):\n\n$$\\boxed{A = \\bar{Y} - B\\bar{x}.}$$\n\nSubstituting $A = \\bar{Y} - B\\bar{x}$ into the second normal equation:\n\n$$\\sum_{i=1}^{n} x_i Y_i = (\\bar{Y} - B\\bar{x})n\\bar{x} + B\\sum_{i=1}^{n} x_i^2 \\implies B\\left(\\sum_{i=1}^{n} x_i^2 - n\\bar{x}^2\\right) = \\sum_{i=1}^{n} x_i Y_i - n\\bar{x}\\bar{Y}.$$\n\nSolving for $B$ (and noting $\\sum_{i=1}^n x_i^2 - n\\bar{x}^2 = \\sum_{i=1}^n (x_i - \\bar{x})^2 = S_{xx}$ and $\\sum x_i Y_i - n\\bar{x}\\bar{Y} = \\sum (x_i - \\bar{x})Y_i$):\n\n$$\\boxed{B = \\frac{\\sum_{i=1}^{n} x_i Y_i - \\bar{x}\\sum_{i=1}^{n} Y_i}{\\sum_{i=1}^{n} x_i^2 - n\\bar{x}^2} = \\frac{\\sum_{i=1}^{n}(x_i - \\bar{x})Y_i}{\\sum_{i=1}^{n}(x_i - \\bar{x})^2}.}$$"
         },
         {
           "kind": "question",
@@ -321,7 +479,14 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2023-p2-4b",
-          "images": []
+          "images": [],
+          "repeat_tag": "7x Repeat (2022–2026)",
+          "note_ref": {
+            "pdf_file": "Stats/Regression.pdf",
+            "pages": "pp. 2–3",
+            "section": "4.3 Expected Values (Unbiasedness) of OLS Estimators"
+          },
+          "solution": "Under the simple linear regression assumptions $Y_i = \\alpha + \\beta x_i + e_i$ with $E[e_i] = 0$, we have $E[Y_i] = \\alpha + \\beta x_i$ for $i = 1, \\dots, n$. The OLS estimators are:\n\n$$B = \\frac{\\sum_{i=1}^{n} (x_i - \\bar{x})Y_i}{S_{xx}}, \\qquad A = \\bar{Y} - B\\bar{x}, \\qquad \\text{where } S_{xx} = \\sum_{i=1}^{n}(x_i - \\bar{x})^2.$$\n\n**1. Expected Value of Slope Estimator $B$:**\nSince $x_i$ are fixed constants:\n\n$$\\begin{aligned}\nE[B] &= \\frac{\\sum_{i=1}^{n}(x_i - \\bar{x})E[Y_i]}{S_{xx}} = \\frac{\\sum_{i=1}^{n}(x_i - \\bar{x})(\\alpha + \\beta x_i)}{S_{xx}} \\\\\n&= \\frac{\\alpha\\sum_{i=1}^{n}(x_i - \\bar{x}) + \\beta\\sum_{i=1}^{n}x_i(x_i - \\bar{x})}{S_{xx}}.\n\\end{aligned}$$\n\nUsing $\\sum_{i=1}^n (x_i - \\bar{x}) = 0$ and $\\sum_{i=1}^n x_i(x_i - \\bar{x}) = \\sum_{i=1}^n (x_i - \\bar{x})^2 = S_{xx}$:\n\n$$E[B] = \\frac{0 + \\beta S_{xx}}{S_{xx}} = \\boxed{\\beta.}$$\n\n**2. Expected Value of Intercept Estimator $A$:**\nFirst note $E[\\bar{Y}] = \\frac{1}{n}\\sum_{i=1}^n E[Y_i] = \\frac{1}{n}\\sum_{i=1}^n (\\alpha + \\beta x_i) = \\alpha + \\beta\\bar{x}$. Therefore:\n\n$$E[A] = E[\\bar{Y}] - \\bar{x}E[B] = (\\alpha + \\beta\\bar{x}) - \\bar{x}\\beta = \\boxed{\\alpha.}$$\n\nThus both $A$ and $B$ are **unbiased estimators** of $\\alpha$ and $\\beta$."
         },
         {
           "kind": "question",
@@ -333,7 +498,15 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2023-p2-5a",
-          "images": []
+          "images": [],
+          "repeat_tag": "5x Repeat (2023, 2023S, 2024, 2024S, 2025)",
+          "note_ref": {
+            "pdf_file": "Stats/Notes 1 (1).pdf",
+            "pages": "pp. 8–9",
+            "section": "Normal Approximation to Binomial & Continuity Correction",
+            "verified_diagram": "Continuity correction bar [4.5, 5.5] under normal PDF"
+          },
+          "solution": "**Definition of Continuity Correction:**\nWhen a **continuous** distribution (such as the Normal distribution) is used to approximate a **discrete** integer-valued distribution (such as the Binomial or Poisson distribution), each discrete integer point $k$ occupies a unit-width histogram bar centered at $k$, spanning the continuous interval $(k - 0.5,\\; k + 0.5)$. Adjusting discrete endpoints by $\\pm 0.5$ so that the continuous area properly covers the intended discrete bars is called a **continuity correction** (`Notes 1 (1).pdf`, p. 8).\n\n![Continuity correction bar Y=5 spanning [4.5, 5.5] under normal curve.](data/assets/ispm/solutions/p2_continuity_correction.png)\n*Discrete probability mass at $Y = 5$ corresponds to the continuous interval $4.5 < Y < 5.5$ under the Normal curve.*\n\n**Standard Endpoint Rules (for integer $k$):**\n- $P(Y = k) \\approx P(k - 0.5 < Y_{\\text{cont}} < k + 0.5)$\n- $P(Y \\le k) \\approx P(Y_{\\text{cont}} \\le k + 0.5)$\n- $P(Y < k) = P(Y \\le k - 1) \\approx P(Y_{\\text{cont}} \\le k - 0.5)$\n- $P(Y \\ge k) \\approx P(Y_{\\text{cont}} \\ge k - 0.5)$\n- $P(Y > k) = P(Y \\ge k + 1) \\approx P(Y_{\\text{cont}} \\ge k + 0.5)$\n\n**Suitable Example:**\nSuppose $Y \\sim \\operatorname{Binomial}(n = 15,\\, p = 0.4)$, so $\\mu = np = 6$ and $\\sigma = \\sqrt{np(1-p)} = \\sqrt{3.6} \\approx 1.8974$.\nTo approximate $P(Y = 5)$ (without continuity correction, $P(Y_{\\text{cont}} = 5) = 0$!):\n\n$$P(Y = 5) \\approx P(4.5 < Y_{\\text{cont}} < 5.5) = \\Phi\\!\\left(\\frac{5.5 - 6}{1.8974}\\right) - \\Phi\\!\\left(\\frac{4.5 - 6}{1.8974}\\right) = \\Phi(-0.2635) - \\Phi(-0.7906) \\approx 0.3961 - 0.2146 = 0.1815,$$\n\nwhich is very close to the exact Binomial probability $\\binom{15}{5}(0.4)^5(0.6)^{10} = 0.1859$."
         },
         {
           "kind": "question",
@@ -345,7 +518,14 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2023-p2-5b",
-          "images": []
+          "images": [],
+          "repeat_tag": "3x Repeat (2023, 2024S, 2025)",
+          "note_ref": {
+            "pdf_file": "Stats/Notes 1 (1).pdf",
+            "pages": "p. 9",
+            "section": "Prob 4: Normal Approximation to Binomial (College Attendance)"
+          },
+          "solution": "Let $X$ be the number of accepted students out of $n = 450$ who actually attend, each independently with probability $p = 0.30$ ($q = 0.70$). Then $X \\sim \\operatorname{Binomial}(n = 450,\\, p = 0.30)$.\n\n**1. Mean and Standard Deviation:**\n\n$$\\mu = np = 450(0.30) = 135, \\qquad \\sigma = \\sqrt{np(1 - p)} = \\sqrt{450(0.30)(0.70)} = \\sqrt{94.5} \\approx 9.7211.$$\n\n**2. Normal Approximation with Continuity Correction:**\nWe seek $P(X > 150) = P(X \\ge 151)$. Applying the **continuity correction** ($150.5$):\n\n$$P(X > 150) \\approx P(X_{\\text{norm}} \\ge 150.5) = P\\!\\left(Z \\ge \\frac{150.5 - 135}{9.7211}\\right) = P(Z \\ge 1.5945).$$\n\nFrom the standard normal table, $\\Phi(1.59) = 0.9441$, $\\Phi(1.60) = 0.9452$ ($\\Phi(1.5945) \\approx 0.9446$):\n\n$$P(X > 150) \\approx 1 - 0.9446 = \\boxed{0.0554 \\; (5.54\\%)}.$$\n\n*(Note: Without continuity correction, $z = 15/9.7211 = 1.543 \\implies 0.0614$, whereas exact Binomial is $0.0565$—continuity correction makes the approximation much closer.)*"
         },
         {
           "kind": "question",
@@ -357,7 +537,14 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2023-p2-5c",
-          "images": []
+          "images": [],
+          "repeat_tag": "1x Appearance (2023)",
+          "note_ref": {
+            "pdf_file": "Stats/Notes 1 (1).pdf",
+            "pages": "pp. 2, 9–10",
+            "section": "Variance of Sample Mean (Var(Xbar)) & Sample Variance (S^2)"
+          },
+          "solution": "Let $X_1, X_2, \\dots, X_n$ be an independent random sample of size $n$ from a population with mean $\\mu = E[X_i]$ and variance $\\sigma^2 = \\operatorname{Var}(X_i)$.\n\n**1. Variance of the Sample Mean $\\bar{X} = \\frac{1}{n}\\sum_{i=1}^n X_i$ of $n$ Samples (`Notes 1 (1).pdf`, p. 2):**\n\n$$\\begin{aligned}\n\\operatorname{Var}(\\bar{X}) &= \\operatorname{Var}\\left(\\frac{X_1 + X_2 + \\cdots + X_n}{n}\\right) \\\\\n&= \\frac{1}{n^2}\\operatorname{Var}(X_1 + X_2 + \\cdots + X_n) \\qquad \\big(\\text{using } \\operatorname{Var}(aW) = a^2\\operatorname{Var}(W)\\big) \\\\\n&= \\frac{1}{n^2}\\sum_{i=1}^{n} \\operatorname{Var}(X_i) \\qquad \\big(\\text{since } X_i \\text{ are independent}\\big) \\\\\n&= \\frac{n\\sigma^2}{n^2} = \\boxed{\\frac{\\sigma^2}{n}.}\n\\end{aligned}$$\n\n**2. Unbiased Sample Variance $S^2$ of $n$ Samples (`Notes 1 (1).pdf`, pp. 9–10):**\nFor completeness, the **sample variance** of $n$ observations is defined as:\n\n$$S^2 = \\frac{1}{n - 1}\\sum_{i=1}^{n} (X_i - \\bar{X})^2 = \\frac{1}{n - 1}\\left(\\sum_{i=1}^{n} X_i^2 - n\\bar{X}^2\\right),$$\n\nwhose expected value is:\n\n$$E[S^2] = \\frac{1}{n-1}\\left(n(\\sigma^2 + \\mu^2) - n\\left(\\frac{\\sigma^2}{n} + \\mu^2\\right)\\right) = \\frac{(n-1)\\sigma^2}{n-1} = \\sigma^2.$$"
         }
       ]
     }

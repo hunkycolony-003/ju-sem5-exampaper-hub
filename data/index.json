@@ -3,7 +3,7 @@
   "university": "Jadavpur University",
   "program": "B.E. Electrical Engineering · 3rd Year 1st Semester",
   "assetsDir": "data/assets",
-  "updatedAt": "2026-12-04T23:21:55+00:00",
+  "updatedAt": "2026-12-07T14:56:59+00:00",
   "subjects": [
     {
       "order": 1,
@@ -94,7 +94,7 @@
           "examType": "Regular",
           "sourcePdf": "2026 - Introduction to Statistical and Probabilistic Methods.pdf",
           "hasDiagram": false,
-          "hasSolutions": false,
+          "hasSolutions": true,
           "partCount": 2,
           "questionCount": 22,
           "path": "data/papers/ispm/2026.json"
@@ -107,7 +107,7 @@
           "examType": "Regular",
           "sourcePdf": "2025 - Introduction to Statistical and Probabilistic Methods.pdf",
           "hasDiagram": false,
-          "hasSolutions": false,
+          "hasSolutions": true,
           "partCount": 2,
           "questionCount": 23,
           "path": "data/papers/ispm/2025.json"
@@ -120,7 +120,7 @@
           "examType": "Regular",
           "sourcePdf": "2024 - Introduction to Statistical and Probabilistic Methods.pdf",
           "hasDiagram": false,
-          "hasSolutions": false,
+          "hasSolutions": true,
           "partCount": 2,
           "questionCount": 20,
           "path": "data/papers/ispm/2024.json"
@@ -133,7 +133,7 @@
           "examType": "Supplementary",
           "sourcePdf": "2024 - Introduction to Statistical and Probabilistic Methods S.pdf",
           "hasDiagram": false,
-          "hasSolutions": false,
+          "hasSolutions": true,
           "partCount": 2,
           "questionCount": 22,
           "path": "data/papers/ispm/2024s.json"
@@ -146,7 +146,7 @@
           "examType": "Regular",
           "sourcePdf": "2023 - Introduction to Statistical and Probabilstic Methods.pdf",
           "hasDiagram": false,
-          "hasSolutions": false,
+          "hasSolutions": true,
           "partCount": 2,
           "questionCount": 26,
           "path": "data/papers/ispm/2023.json"
@@ -159,7 +159,7 @@
           "examType": "Supplementary",
           "sourcePdf": "2023 - Introduction to Statistical and Probabilistic Methods.pdf",
           "hasDiagram": false,
-          "hasSolutions": false,
+          "hasSolutions": true,
           "partCount": 2,
           "questionCount": 20,
           "path": "data/papers/ispm/2023s.json"
@@ -172,7 +172,7 @@
           "examType": "Regular",
           "sourcePdf": "2022 - 4. Introduction to Statistical and Prbalistic Methods.pdf",
           "hasDiagram": false,
-          "hasSolutions": false,
+          "hasSolutions": true,
           "partCount": 2,
           "questionCount": 20,
           "path": "data/papers/ispm/2022.json"

@@ -34,7 +34,21 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2023s-p1-1a",
-          "images": []
+          "images": [],
+          "repeat_tag": "1x Appearance (2023S)",
+          "note_ref": {
+            "pdf_file": "Prob/MM_01.pdf",
+            "pages": "pp. 17–19",
+            "section": "Law of Total Probability & Bayes' Theorem"
+          },
+          "note_refs": [
+            {
+              "pdf_file": "Chapter_1_PYQ_Solutions.md",
+              "pages": "Problem 4",
+              "section": "Bayes' Theorem (Assembly Lines Rework)"
+            }
+          ],
+          "solution": "Let $A_1, A_2, A_3$ denote the events that a randomly chosen component was manufactured by assembly line $A_1, A_2, A_3$ respectively, and let $R$ be the event that the component needs rework.\n\n**Given Priors and Conditional Defect Probabilities:**\n- $P(A_1) = 0.50$, $\\quad P(R \\mid A_1) = 0.05$\n- $P(A_2) = 0.30$, $\\quad P(R \\mid A_2) = 0.08$\n- $P(A_3) = 0.20$, $\\quad P(R \\mid A_3) = 0.10$\n\n**Step 1: Total Probability of Rework $P(R)$:**\nSince $\\{A_1, A_2, A_3\\}$ partitions the sample space:\n\n$$\\begin{aligned}\nP(R) &= P(A_1)P(R \\mid A_1) + P(A_2)P(R \\mid A_2) + P(A_3)P(R \\mid A_3) \\\\\n&= (0.50)(0.05) + (0.30)(0.08) + (0.20)(0.10) \\\\\n&= 0.025 + 0.024 + 0.020 = 0.069 \\quad (6.9\\%).\n\\end{aligned}$$\n\n**Step 2: Posterior Probabilities via Bayes' Theorem:**\n\n$$P(A_i \\mid R) = \\frac{P(A_i)\\,P(R \\mid A_i)}{P(R)}, \\qquad i = 1, 2, 3.$$\n\n- **From line $A_1$:**\n\n$$P(A_1 \\mid R) = \\frac{0.025}{0.069} = \\boxed{\\frac{25}{69} \\approx 0.3623 \\; (36.23\\%)}.$$\n\n- **From line $A_2$:**\n\n$$P(A_2 \\mid R) = \\frac{0.024}{0.069} = \\frac{24}{69} = \\boxed{\\frac{8}{23} \\approx 0.3478 \\; (34.78\\%)}.$$\n\n- **From line $A_3$:**\n\n$$P(A_3 \\mid R) = \\frac{0.020}{0.069} = \\boxed{\\frac{20}{69} \\approx 0.2899 \\; (28.99\\%)}.$$\n\n*(Check: $\\frac{25}{69} + \\frac{24}{69} + \\frac{20}{69} = \\frac{69}{69} = 1$.)*"
         },
         {
           "kind": "question",
@@ -46,7 +60,15 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2023s-p1-1b",
-          "images": []
+          "images": [],
+          "repeat_tag": "2x CDF/PDF Properties Variant (2023S, 2024S)",
+          "note_ref": {
+            "pdf_file": "Prob/MM_02.pdf",
+            "pages": "pp. 12–21",
+            "section": "2.3–2.4 Properties of CDF & PDF (Discrete vs Continuous)",
+            "verified_diagram": "Staircase vs smooth CDF and impulse vs continuous PDF"
+          },
+          "solution": "*(Note on terminology: in Peebles / `MM_02.pdf`, \"probability distribution function (cdf)\" denotes $F_X(x) = P(X \\le x)$ and \"probability density function (pdf)\" denotes $f_X(x) = dF_X/dx$. Both sets of properties and their distinction are clearly given below.)*\n\n**1. Properties of the Cumulative Distribution Function (CDF), $F_X(x) = P(X \\le x)$:**\n1. **Bounds:** $0 \\le F_X(x) \\le 1$ for all $x \\in (-\\infty, \\infty)$.\n2. **Limits:** $\\lim_{x \\to -\\infty} F_X(x) = 0$ and $\\lim_{x \\to +\\infty} F_X(x) = 1$.\n3. **Monotonicity:** $F_X(x)$ is non-decreasing: if $x_1 < x_2$, then $F_X(x_1) \\le F_X(x_2)$.\n4. **Right-continuity:** $\\lim_{\\epsilon \\to 0^+} F_X(x + \\epsilon) = F_X(x)$.\n5. **Interval probability:** $P(x_1 < X \\le x_2) = F_X(x_2) - F_X(x_1)$, and $P(X > x) = 1 - F_X(x)$.\n\n**Properties of the Probability Density Function (PDF), $f_X(x)$:**\n1. $f_X(x) \\ge 0$ for all $x$.\n2. $\\int_{-\\infty}^{\\infty} f_X(x)\\,dx = 1$.\n3. $F_X(x) = \\int_{-\\infty}^{x} f_X(u)\\,du$, and $P(x_1 < X \\le x_2) = \\int_{x_1}^{x_2} f_X(x)\\,dx$.\n\n![Comparison of Discrete RV vs Continuous RV CDF and PDF.](data/assets/ispm/solutions/p1_discrete_vs_continuous_cdf_pdf.png)\n*Discrete RV (Dirac-impulse PDF and staircase CDF with jump discontinuities) vs. Continuous RV (smooth PDF and continuous CDF).*\n\n**2. Distinguishing Discrete vs. Continuous Random Variables:**\n- **Discrete RV:** $X$ takes countable isolated values $\\{x_i\\}$ with probabilities $P_i = P(X = x_i)$.\n  - Its **CDF** $F_X(x) = \\sum_{i} P_i\\, u(x - x_i)$ is a **staircase (step) function** with jump discontinuities of height $P_i$ at each $x_i$.\n  - Its **PDF** is a **train of weighted Dirac delta impulses**: $f_X(x) = \\sum_{i} P_i\\,\\delta(x - x_i)$.\n- **Continuous RV:** $X$ takes a continuum of values, with $P(X = x_0) = 0$ at every single point.\n  - Its **CDF** $F_X(x)$ is **continuous everywhere** (no jumps).\n  - Its **PDF** $f_X(x)$ is an ordinary non-negative integrable function (no impulses).\n\n**3. Deriving the PDF from the CDF:**\nDifferentiating the CDF $F_X(x)$ with respect to $x$ yields the PDF:\n\n$$f_X(x) = \\frac{dF_X(x)}{dx}.$$\n\n- Where $F_X(x)$ is smooth and differentiable (continuous RV), $\\frac{dF_X}{dx}$ yields the ordinary continuous PDF.\n- At any jump discontinuity $x_i$ of height $P_i = F_X(x_i) - F_X(x_i^-)$ (discrete or mixed RV), differentiating the step $P_i u(x - x_i)$ produces a Dirac impulse $P_i \\delta(x - x_i)$."
         },
         {
           "kind": "question",
@@ -58,7 +80,15 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2023s-p1-2a",
-          "images": []
+          "images": [],
+          "repeat_tag": "1x Appearance (2023S)",
+          "note_ref": {
+            "pdf_file": "Prob/MM_03.pdf",
+            "pages": "pp. 23–30",
+            "section": "Gaussian Distribution & Standard Normal Table Interpolation",
+            "verified_diagram": "Normal curve shaded interval and upper 15% tail"
+          },
+          "solution": "Given breakdown voltage $X \\sim \\mathcal{N}(\\mu = 40\\text{ V},\\; \\sigma = 1.5\\text{ V})$. Standardize via $Z = \\frac{X - 40}{1.5} \\sim \\mathcal{N}(0, 1)$.\n\n![Diode breakdown voltage Normal distribution showing P(39 <= X <= 42) and top 15% cutoff.](data/assets/ispm/solutions/p1_diode_breakdown_2023s.png)\n*Breakdown voltage distribution $\\mathcal{N}(40, 1.5^2)$ showing (i) $P(39 \\le X \\le 42)$ and (ii) upper $15\\%$ cutoff.*\n\n**(i) Probability $P(39 \\le X \\le 42)$:**\nCompute the standardized endpoints:\n\n$$z_1 = \\frac{39 - 40}{1.5} = -\\frac{2}{3} \\approx -0.6667, \\qquad z_2 = \\frac{42 - 40}{1.5} = +\\frac{4}{3} \\approx +1.3333.$$\n\nUsing the attached table and **linear interpolation**:\n- For $z = 0.6667$ between $0.66$ ($\\Phi = 0.7454$) and $0.67$ ($\\Phi = 0.7486$):\n\n$$\\Phi(0.6667) = 0.7454 + \\frac{0.6667 - 0.66}{0.67 - 0.66}(0.7486 - 0.7454) = 0.7454 + \\frac{2}{3}(0.0032) = 0.74753.$$\n\n  Hence $\\Phi(-0.6667) = 1 - 0.74753 = 0.25247$.\n- For $z = 1.3333$ between $1.33$ ($\\Phi = 0.9082$) and $1.34$ ($\\Phi = 0.9099$):\n\n$$\\Phi(1.3333) = 0.9082 + \\frac{1.3333 - 1.33}{1.34 - 1.33}(0.9099 - 0.9082) = 0.9082 + \\frac{1}{3}(0.0017) = 0.90877.$$\n\nTherefore:\n\n$$P(39 \\le X \\le 42) = \\Phi(1.3333) - \\Phi(-0.6667) = 0.90877 - 0.25247 = \\boxed{0.6563 \\; (65.63\\%)}.$$\n\n**(ii) Voltage $x_0$ exceeded by only $15\\%$ of diodes:**\nWe seek $x_0$ such that $P(X > x_0) = 0.15 \\implies P(X \\le x_0) = \\Phi(z_0) = 0.85$.\nFrom the attached standard normal table:\n\n$$\\Phi(1.03) = 0.8485, \\qquad \\Phi(1.04) = 0.8508.$$\n\nApplying **linear interpolation**:\n\n$$z_0 = 1.03 + \\frac{0.8500 - 0.8485}{0.8508 - 0.8485} \\times (1.04 - 1.03) = 1.03 + \\frac{0.0015}{0.0023} \\times 0.01 \\approx 1.03652.$$\n\nConverting back to voltage:\n\n$$x_0 = \\mu + z_0\\sigma = 40 + 1.5(1.03652) = \\boxed{41.555\\text{ V} \\approx 41.55\\text{ V}}.$$"
         },
         {
           "kind": "question",
@@ -70,7 +100,14 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2023s-p1-2b",
-          "images": []
+          "images": [],
+          "repeat_tag": "2x Repeat (2023S, 2024)",
+          "note_ref": {
+            "pdf_file": "Prob/MM_03.pdf",
+            "pages": "pp. 15–18",
+            "section": "Exponential Distribution & Memoryless Property"
+          },
+          "solution": "Let $X$ be an exponential random variable with rate parameter $\\lambda > 0$:\n\n$$f_X(x) = \\lambda e^{-\\lambda x} u(x), \\qquad F_X(x) = \\left(1 - e^{-\\lambda x}\\right)u(x),$$\n\nso the survival (tail) probability for any $x \\ge 0$ is\n\n$$P(X > x) = 1 - F_X(x) = e^{-\\lambda x}.$$\n\n**1. Proof of the Memoryless (\"Lack-of-Memory\") Property:**\nConsider two non-negative durations $t_1 \\ge 0$ and $t_2 \\ge 0$. We compute the conditional probability that the lifetime exceeds $t_1 + t_2$ given that it has already survived past $t_1$:\n\n$$\\begin{aligned}\nP(X > t_1 + t_2 \\mid X > t_1) &= \\frac{P\\big(\\{X > t_1 + t_2\\} \\cap \\{X > t_1\\}\\big)}{P(X > t_1)}.\n\\end{aligned}$$\n\nSince $t_1 + t_2 \\ge t_1$, the event $\\{X > t_1 + t_2\\}$ is a subset of $\\{X > t_1\\}$, so their intersection is $\\{X > t_1 + t_2\\}$:\n\n$$P(X > t_1 + t_2 \\mid X > t_1) = \\frac{P(X > t_1 + t_2)}{P(X > t_1)} = \\frac{e^{-\\lambda(t_1 + t_2)}}{e^{-\\lambda t_1}} = e^{-\\lambda t_2} = P(X > t_2).$$\n\nThus:\n\n$$\\boxed{P(X > t_1 + t_2 \\mid X > t_1) = P(X > t_2).}$$\n\n**2. Significance of the Memoryless Property:**\n- **No aging / wear-out:** The remaining lifetime distribution from time $t_1$ onward is identical to that of a brand-new component—the process \"forgets\" how long it has already operated without failing.\n- **Constant hazard rate:** The instantaneous failure rate $h(t) = \\frac{f_X(t)}{1 - F_X(t)} = \\lambda$ is constant over time (useful-life region of the bathtub curve for electronic components, or Poisson inter-arrival times of calls/packets/customers).\n- **Uniqueness:** The exponential distribution is the **only** continuous distribution with this memoryless property."
         },
         {
           "kind": "question",
@@ -82,7 +119,14 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2023s-p1-3a",
-          "images": []
+          "images": [],
+          "repeat_tag": "2x Bounds Cluster (2023S, 2024S)",
+          "note_ref": {
+            "pdf_file": "Prob/MM_02.pdf",
+            "pages": "pp. 33–36",
+            "section": "2.6.1 Chebyshev's & Markov's Inequalities"
+          },
+          "solution": "**1. Derivation of Markov's Inequality:**\nLet $X$ be a **non-negative** random variable ($f_X(x) = 0$ for $x < 0$) with finite mean $E[X]$, and let $a > 0$. Split the expectation integral at $a$:\n\n$$E[X] = \\int_{0}^{\\infty} x f_X(x)\\,dx = \\int_{0}^{a} x f_X(x)\\,dx + \\int_{a}^{\\infty} x f_X(x)\\,dx.$$\n\nSince $x f_X(x) \\ge 0$ on $[0, a)$, dropping the first integral gives:\n\n$$E[X] \\ge \\int_{a}^{\\infty} x f_X(x)\\,dx \\ge \\int_{a}^{\\infty} a f_X(x)\\,dx = a\\,P(X \\ge a).$$\n\nDividing by $a > 0$ yields **Markov's inequality**:\n\n$$\\boxed{P(X \\ge a) \\le \\frac{E[X]}{a}, \\qquad (X \\ge 0,\\; a > 0).}$$\n\n**2. Derivation of Chebyshev's Inequality:**\nLet $X$ be **any** random variable (not necessarily non-negative) with finite mean $\\mu_X = E[X]$ and variance $\\sigma_X^2 = E[(X - \\mu_X)^2]$. Define the non-negative RV $Y = (X - \\mu_X)^2$, for which $E[Y] = \\sigma_X^2$.\nFor any $\\varepsilon > 0$, apply Markov's inequality to $Y$ with threshold $a = \\varepsilon^2$:\n\n$$P\\big(|X - \\mu_X| \\ge \\varepsilon\\big) = P\\big((X - \\mu_X)^2 \\ge \\varepsilon^2\\big) \\le \\frac{E[(X - \\mu_X)^2]}{\\varepsilon^2} = \\frac{\\sigma_X^2}{\\varepsilon^2}.$$\n\nEquivalently, setting $\\varepsilon = k\\sigma_X$ ($k > 0$):\n\n$$\\boxed{P(|X - \\mu_X| \\ge k\\sigma_X) \\le \\frac{1}{k^2}, \\qquad P(|X - \\mu_X| < \\varepsilon) \\ge 1 - \\frac{\\sigma_X^2}{\\varepsilon^2}.}$$\n\n**3. Significance & Which Bound Is Tighter:**\n- **Significance:** Both inequalities provide **distribution-free upper bounds** on tail probabilities when the exact PDF/CDF is unknown and only moments ($E[X]$ or $\\mu_X, \\sigma_X^2$) are available. Chebyshev's inequality also underpins the Weak Law of Large Numbers ($\\sigma_X^2 \\to 0 \\implies X \\to \\mu_X$ in probability).\n- **Which is tighter and why:**\n  For large deviations $a$ sufficiently far above $\\mu_X$, **Chebyshev's inequality is much tighter** than Markov's inequality, because:\n  1. Markov decays slowly as $O(1/a)$ using only the first moment ($E[X]$).\n  2. Chebyshev incorporates second-moment dispersion ($\\sigma_X^2$) and decays much faster as $O(1/(a - \\mu_X)^2)$ for $a > \\mu_X$."
         },
         {
           "kind": "question",
@@ -94,7 +138,15 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2023s-p1-3b",
-          "images": []
+          "images": [],
+          "repeat_tag": "1x Appearance (2023S)",
+          "note_ref": {
+            "pdf_file": "Prob/MM_04.pdf",
+            "pages": "pp. 7–11",
+            "section": "4.2–4.4 Joint PDF, Joint CDF & Marginal PDF",
+            "verified_diagram": "Unit square integration region X <= 1/2, Y > 1/2"
+          },
+          "solution": "Given $f(x, y) = Kxy$ for $0 \\le x \\le 1,\\; 0 \\le y \\le 1$, and $0$ elsewhere.\n\n**(i) Value of $K$:**\nNormalization requires $\\int_0^1 \\int_0^1 Kxy\\,dx\\,dy = 1$:\n\n$$K\\left(\\int_{0}^{1} x\\,dx\\right)\\left(\\int_{0}^{1} y\\,dy\\right) = K\\left(\\frac{1}{2}\\right)\\left(\\frac{1}{2}\\right) = \\frac{K}{4} = 1 \\implies \\boxed{K = 4.}$$\n\nThus $f(x, y) = 4xy$ on $[0, 1] \\times [0, 1]$.\n\n**(ii) Joint CDF $F(x, y) = P(X \\le x, Y \\le y)$:**\nBecause $f(x,y) = 4xy$ is zero outside $[0,1]^2$:\n- If $x < 0$ or $y < 0$: $F(x, y) = 0$.\n- If $0 \\le x \\le 1$ and $0 \\le y \\le 1$:\n\n$$F(x, y) = \\int_{0}^{x}\\int_{0}^{y} 4uv\\,dv\\,du = 4\\left(\\frac{x^2}{2}\\right)\\left(\\frac{y^2}{2}\\right) = x^2 y^2.$$\n\n- If $0 \\le x \\le 1$ and $y > 1$: $F(x, y) = x^2$.\n- If $x > 1$ and $0 \\le y \\le 1$: $F(x, y) = y^2$.\n- If $x > 1$ and $y > 1$: $F(x, y) = 1$.\n\nIn compact piecewise form:\n\n$$\\boxed{F(x, y) = \\begin{cases} 0, & x < 0 \\text{ or } y < 0, \\\\ x^2 y^2, & 0 \\le x \\le 1,\\; 0 \\le y \\le 1, \\\\ x^2, & 0 \\le x \\le 1,\\; y > 1, \\\\ y^2, & x > 1,\\; 0 \\le y \\le 1, \\\\ 1, & x > 1,\\; y > 1. \\end{cases}}$$\n\n![Unit square integration region X <= 1/2, Y > 1/2.](data/assets/ispm/solutions/p1_joint_square_2023s.png)\n*Integration region $\\{X \\le 1/2,\\, Y > 1/2\\}$ inside the unit square $[0,1]^2$.*\n\n**(iii) Probability $P\\left(X \\le \\frac{1}{2},\\; Y > \\frac{1}{2}\\right)$:**\n\n$$P\\left(X \\le \\frac{1}{2},\\; Y > \\frac{1}{2}\\right) = \\int_{0}^{1/2}\\int_{1/2}^{1} 4xy\\,dy\\,dx = 4\\left[\\frac{x^2}{2}\\right]_{0}^{1/2}\\left[\\frac{y^2}{2}\\right]_{1/2}^{1} = 4\\left(\\frac{1}{8}\\right)\\left(\\frac{3}{8}\\right) = \\boxed{\\frac{3}{16} = 0.1875.}$$\n\n**(iv) Marginal Density Function $f_X(x)$:**\n\n$$f_X(x) = \\int_{-\\infty}^{\\infty} f(x, y)\\,dy = \\int_{0}^{1} 4xy\\,dy = 4x\\left[\\frac{y^2}{2}\\right]_{0}^{1} = \\boxed{2x, \\quad 0 \\le x \\le 1} \\quad (0 \\text{ elsewhere}).$$"
         },
         {
           "kind": "question",
@@ -106,7 +158,21 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2023s-p1-4a",
-          "images": []
+          "images": [],
+          "repeat_tag": "1x Appearance (2023S)",
+          "note_ref": {
+            "pdf_file": "Prob/MM_05.pdf",
+            "pages": "pp. 48–50",
+            "section": "5.6 Properties of Power Spectral Density"
+          },
+          "note_refs": [
+            {
+              "pdf_file": "Sheet/Sheet 2.pdf",
+              "pages": "p. 3",
+              "section": "Problem 8: Validity of Power Density Spectra"
+            }
+          ],
+          "solution": "For a **real** wide-sense stationary (WSS) random process $X(t)$, a function $S_X(\\omega)$ is a valid power spectral density if and only if it satisfies:\n1. **Real & Non-negative:** $S_X(\\omega) \\ge 0$ for all $\\omega \\in \\mathbb{R}$.\n2. **Even symmetry:** $S_X(-\\omega) = S_X(\\omega)$ for all $\\omega \\in \\mathbb{R}$.\n3. **Integrable (finite average power):** $\\frac{1}{2\\pi}\\int_{-\\infty}^{\\infty} S_X(\\omega)\\,d\\omega = R_X(0) < \\infty$.\n\n---\n\n**(i) $S_X(\\omega) = \\dfrac{6}{6 + 7\\omega^3}$:**\n- **Evenness test:** $S_X(-\\omega) = \\dfrac{6}{6 - 7\\omega^3} \\neq S_X(\\omega)$, so it is **not an even function**.\n- **Non-negativity test:** When $\\omega < -\\left(\\frac{6}{7}\\right)^{1/3} \\approx -0.9499$ (for instance $\\omega = -1$), $6 + 7(-1)^3 = -1 < 0 \\implies S_X(-1) = -6 < 0$, which violates $S_X(\\omega) \\ge 0$ (and has a pole at $\\omega = -(6/7)^{1/3}$).\n\n**Conclusion:** $\\boxed{\\text{NOT a valid PSD.}}$\n\n---\n\n**(ii) $S_X(\\omega) = \\dfrac{40}{4 + \\omega^2}$:**\n- **Real & Non-negative:** Since $4 + \\omega^2 \\ge 4 > 0$ for all $\\omega \\in \\mathbb{R}$, $S_X(\\omega) > 0$ everywhere.\n- **Even symmetry:** $S_X(-\\omega) = \\dfrac{40}{4 + (-\\omega)^2} = \\dfrac{40}{4 + \\omega^2} = S_X(\\omega)$.\n- **Finite power & valid ACF:**\n\n$$R_X(0) = \\frac{1}{2\\pi}\\int_{-\\infty}^{\\infty} \\frac{40}{4 + \\omega^2}\\,d\\omega = \\frac{40}{2\\pi}\\left[\\frac{1}{2}\\tan^{-1}\\left(\\frac{\\omega}{2}\\right)\\right]_{-\\infty}^{\\infty} = \\frac{10}{\\pi}\\cdot\\pi = 10 < \\infty,$$\n\n  with inverse Fourier transform $R_X(\\tau) = 10e^{-2|\\tau|}$ (a valid exponential autocorrelation function).\n\n**Conclusion:** $\\boxed{\\text{VALID PSD.}}$"
         },
         {
           "kind": "question",
@@ -118,7 +184,14 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2023s-p1-4b",
-          "images": []
+          "images": [],
+          "repeat_tag": "1x Appearance (2023S)",
+          "note_ref": {
+            "pdf_file": "Prob/MM_05.pdf",
+            "pages": "pp. 37–40",
+            "section": "5.5.2 Cross-Correlation Function Properties"
+          },
+          "solution": "**Statement:** *\"Magnitude of cross-correlation of two jointly WSS random processes can never exceed the product of the rms values of the processes.\"*\n\n**Verdict:** The statement is **TRUE** (justified below via Cauchy–Schwarz / non-negative quadratic form).\n\n**Derivation:**\nLet $X(t)$ and $Y(t)$ be two real, jointly WSS random processes. Their rms values are:\n\n$$X_{\\text{rms}} = \\sqrt{E[X^2(t)]} = \\sqrt{R_{XX}(0)}, \\qquad Y_{\\text{rms}} = \\sqrt{E[Y^2(t)]} = \\sqrt{R_{YY}(0)}.$$\n\nFor any real constant $k \\in \\mathbb{R}$ and any time lag $\\tau$, consider the non-negative random variable $\\big[X(t) + kY(t+\\tau)\\big]^2 \\ge 0$. Taking its expectation:\n\n$$E\\Big[\\big(X(t) + kY(t+\\tau)\\big)^2\\Big] \\ge 0.$$\n\nExpanding the expectation and using joint WSS stationarity:\n\n$$E[X^2(t)] + 2k\\,E[X(t)Y(t+\\tau)] + k^2\\,E[Y^2(t+\\tau)] \\ge 0$$\n\n$$\\implies R_{XX}(0) + 2k\\,R_{XY}(\\tau) + k^2\\,R_{YY}(0) \\ge 0 \\quad \\text{for all } k \\in \\mathbb{R}.$$\n\nSince this quadratic polynomial in $k$ is always $\\ge 0$, its discriminant must be $\\le 0$:\n\n$$\\Delta = \\big[2R_{XY}(\\tau)\\big]^2 - 4\\,R_{YY}(0)\\,R_{XX}(0) \\le 0$$\n\n$$\\implies \\big[R_{XY}(\\tau)\\big]^2 \\le R_{XX}(0)\\,R_{YY}(0).$$\n\nTaking the positive square root of both sides:\n\n$$\\boxed{\\left|R_{XY}(\\tau)\\right| \\le \\sqrt{R_{XX}(0)\\,R_{YY}(0)} = X_{\\text{rms}} \\cdot Y_{\\text{rms}}.}$$\n\n*(And by symmetry $R_{YX}(\\tau) = R_{XY}(-\\tau)$, the same bound holds for $|R_{YX}(\\tau)|$.)*"
         },
         {
           "kind": "question",
@@ -130,7 +203,14 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2023s-p1-4c",
-          "images": []
+          "images": [],
+          "repeat_tag": "2x Ergodicity Cluster (2023, 2023S)",
+          "note_ref": {
+            "pdf_file": "Prob/MM_05.pdf",
+            "pages": "pp. 28–32",
+            "section": "5.4 Time Averages & Ergodicity"
+          },
+          "solution": "An **ergodic process** is a stationary random process in which **time averages** computed over a single infinitely long sample function (realization) $x(t)$ equal the corresponding **ensemble (statistical) averages** across all realizations with probability $1$.\n\nMathematically, for a stationary process $X(t)$:\n1. **Mean-ergodic:** The time-averaged mean equals the ensemble mean:\n\n$$\\langle x(t) \\rangle = \\lim_{T \\to \\infty} \\frac{1}{2T}\\int_{-T}^{T} x(t)\\,dt = E[X(t)] = \\bar{X}.$$\n\n2. **Autocorrelation-ergodic:** The time-averaged autocorrelation equals the ensemble autocorrelation:\n\n$$\\mathcal{R}_{XX}(\\tau) = \\lim_{T \\to \\infty} \\frac{1}{2T}\\int_{-T}^{T} x(t)\\,x(t+\\tau)\\,dt = E[X(t)X(t+\\tau)] = R_{XX}(\\tau).$$\n\n**Practical significance:** In engineering measurements, we usually observe only one long realization $x(t)$ rather than an infinite ensemble. Ergodicity justifies estimating ensemble statistics (DC mean, RMS power, PSD) from a single time trace. Every ergodic process must be stationary, though stationary processes need not be ergodic."
         },
         {
           "kind": "question",
@@ -142,7 +222,27 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2023s-p1-5",
-          "images": []
+          "images": [],
+          "repeat_tag": "4x Gamma/PGF/ACF Short Notes (2022, 2023S, 2024, 2025)",
+          "note_ref": {
+            "pdf_file": "Prob/MM_03.pdf",
+            "pages": "pp. 18–22",
+            "section": "Gamma Distribution & Special Cases",
+            "verified_diagram": "Gamma PDF family curves"
+          },
+          "note_refs": [
+            {
+              "pdf_file": "Prob/MM_02.pdf",
+              "pages": "p. 41",
+              "section": "Probability Generating Function (PGF)"
+            },
+            {
+              "pdf_file": "Prob/MM_05.pdf",
+              "pages": "pp. 33–37",
+              "section": "5.5.1 Properties of Autocorrelation Function"
+            }
+          ],
+          "solution": "*(Exam requires any two; complete notes for all three parts are provided below.)*\n\n---\n\n### (i) Gamma Distribution\nA continuous random variable $X$ follows a **Gamma distribution** with shape parameter $\\alpha > 0$ and scale parameter $\\beta > 0$ (`MM_03.pdf`, pp. 18–22) if its PDF is:\n\n$$f_X(x) = \\frac{x^{\\alpha-1}}{\\Gamma(\\alpha)\\beta^\\alpha} e^{-x/\\beta} u(x), \\qquad \\text{where } \\Gamma(\\alpha) = \\int_{0}^{\\infty} t^{\\alpha-1}e^{-t}\\,dt.$$\n\n![Gamma PDF family for varying shape alpha and scale beta.](data/assets/ispm/solutions/p1_gamma_pdf_family.png)\n*Gamma density curves $f_X(x)$ for varying shape $\\alpha$ and scale $\\beta$ (`MM_03.pdf`, pp. 20–21).*\n\n- **Characteristic function & MGF:** $\\Phi_X(\\omega) = (1 - j\\omega\\beta)^{-\\alpha}$, $M_X(\\nu) = (1 - \\nu\\beta)^{-\\alpha}$ ($\\nu < 1/\\beta$).\n- **Mean & Variance:** $E[X] = \\alpha\\beta$, $\\quad \\operatorname{Var}(X) = \\alpha\\beta^2$.\n- **Special Cases:**\n  - $\\alpha = 1 \\implies$ **Exponential distribution** with mean $\\beta$ ($\\lambda = 1/\\beta$).\n  - $\\alpha = n/2, \\beta = 2 \\implies$ **Chi-square ($\\chi^2_n$) distribution** with $n$ degrees of freedom.\n  - $\\alpha = n \\in \\mathbb{Z}^+ \\implies$ **Erlang-$n$ distribution** (sum of $n$ i.i.d. exponential RVs).\n\n---\n\n### (ii) Probability Generating Function (PGF) and its Applications\nFor a non-negative integer-valued discrete RV $X$ with $P_k = P(X = k)$, the **PGF** is:\n\n$$\\Gamma_X(z) = E[z^X] = \\sum_{k=0}^{\\infty} P_k z^k \\qquad (|z| \\le 1).$$\n\n- **Properties & Moment Extraction:**\n\n$$\\Gamma_X(1) = 1, \\qquad \\Gamma'_X(1) = E[X], \\qquad \\Gamma''_X(1) = E[X(X-1)] \\implies \\operatorname{Var}(X) = \\Gamma''_X(1) + \\Gamma'_X(1) - [\\Gamma'_X(1)]^2.$$\n\n- **Applications:**\n  1. Recovering probabilities via $P_k = \\frac{1}{k!}\\Gamma_X^{(k)}(0)$.\n  2. Finding distributions of sums of independent integer RVs via $\\Gamma_{X+Y}(z) = \\Gamma_X(z)\\Gamma_Y(z)$ (e.g., Poisson + Poisson, Binomial + Binomial, branching processes).\n\n---\n\n### (iii) Properties of Autocorrelation Functions of WSS Random Processes\nFor a real WSS random process $X(t)$, the autocorrelation function is $R_{XX}(\\tau) = E[X(t)X(t+\\tau)]$:\n1. **Mean-Square Power at Origin:** $R_{XX}(0) = E[X^2(t)] \\ge 0$ (total average power).\n2. **Upper Bound (Maximum at $\\tau = 0$):** $|R_{XX}(\\tau)| \\le R_{XX}(0)$ for all $\\tau$.\n3. **Even Symmetry:** $R_{XX}(-\\tau) = R_{XX}(\\tau)$.\n4. **Periodic Component:** If $X(t)$ is periodic with period $T_0$, then $R_{XX}(\\tau)$ is also periodic with period $T_0$.\n5. **DC / Mean Value Asymptote:** If $X(t)$ has no periodic component and is ergodic in the mean, $\\lim_{|\\tau|\\to\\infty} R_{XX}(\\tau) = (E[X(t)])^2 = \\mu_X^2$.\n6. **Fourier Transform Pair:** By Wiener–Khintchine, $\\mathcal{F}\\{R_{XX}(\\tau)\\} = S_{XX}(\\omega) \\ge 0$ (positive semi-definiteness)."
         }
       ]
     },
@@ -172,7 +272,15 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2023s-p2-1a",
-          "images": []
+          "images": [],
+          "repeat_tag": "4x CLT Cluster (2022, 2023S, 2024S, 2026)",
+          "note_ref": {
+            "pdf_file": "Stats/Notes 1 (1).pdf",
+            "pages": "pp. 2–4",
+            "section": "Sample Mean Expectation/Variance & Central Limit Theorem",
+            "verified_diagram": "Sample mean shrinkage with n"
+          },
+          "solution": "Let $X_1, X_2, \\dots, X_n$ be an independent random sample from a population with mean $\\mu = E[X_i]$ and variance $\\sigma^2 = \\operatorname{Var}(X_i)$. The sample mean is $\\bar{X} = \\frac{1}{n}\\sum_{i=1}^n X_i$.\n\n**1. Relations for Expectation and Variance of $\\bar{X}$:**\n- **Expectation:**\n\n$$E[\\bar{X}] = E\\left[\\frac{1}{n}\\sum_{i=1}^{n} X_i\\right] = \\frac{1}{n}\\sum_{i=1}^{n} E[X_i] = \\frac{n\\mu}{n} = \\boxed{\\mu.}$$\n\n- **Variance:** Using $\\operatorname{Var}(aW) = a^2\\operatorname{Var}(W)$ and independence of $X_i$:\n\n$$\\operatorname{Var}(\\bar{X}) = \\operatorname{Var}\\left(\\frac{1}{n}\\sum_{i=1}^{n} X_i\\right) = \\frac{1}{n^2}\\sum_{i=1}^{n} \\operatorname{Var}(X_i) = \\frac{n\\sigma^2}{n^2} = \\boxed{\\frac{\\sigma^2}{n}.}$$\n\nThus, $\\bar{X}$ is centered at $\\mu$ and its spread decreases by $1/\\sqrt{n}$ as $n$ increases.\n\n![Sample mean density narrowing around population mean.](data/assets/ispm/solutions/p2_sample_mean_shrinkage.png)\n*Distribution of $\\bar{X}$ concentrates around $\\mu$ with variance $\\sigma^2/n$ (`Notes 1 (1).pdf`, Fig. 1.1).*\n\n**2. Significance of the Central Limit Theorem (CLT):**\nThe CLT states that if $X_1, \\dots, X_n$ are i.i.d. with finite mean $\\mu$ and finite variance $\\sigma^2 > 0$, then for large $n$, $\\sum_{i=1}^n X_i \\approx \\mathcal{N}(n\\mu, n\\sigma^2)$ and $\\bar{X} \\approx \\mathcal{N}(\\mu, \\sigma^2/n)$, i.e.:\n\n$$\\frac{\\bar{X} - \\mu}{\\sigma / \\sqrt{n}} \\xrightarrow{d} \\mathcal{N}(0, 1).$$\n\n**Significance:** Even when the population distribution is **unknown or non-normal** (e.g. Binomial, Exponential, Uniform), large-sample confidence intervals, hypothesis tests, and probability approximations (like normal approximation to Binomial) remain valid using the standard normal distribution."
         },
         {
           "kind": "question",
@@ -184,7 +292,14 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2023s-p2-1b",
-          "images": []
+          "images": [],
+          "repeat_tag": "2x Repeat (2023S, 2026)",
+          "note_ref": {
+            "pdf_file": "Stats/Notes 1 (1).pdf",
+            "pages": "p. 6",
+            "section": "Prob 2: Bridge Structural Damage via CLT"
+          },
+          "solution": "Let $W \\sim \\mathcal{N}(\\mu_W = 400,\\; \\sigma_W^2 = 40^2 = 1600)$ be the bridge's withstand capacity (in $1000\\text{ lb}$), and let $C_i$ ($i = 1, \\dots, n$) be the weights of $n$ cars on the span, assumed i.i.d. (and independent of $W$) with $\\mu_C = 3$ and $\\sigma_C = 0.3$ ($\\sigma_C^2 = 0.09$).\n\nTotal car load is $S_n = \\sum_{i=1}^n C_i$. By the CLT (for large $n$), $S_n \\approx \\mathcal{N}(3n,\\; 0.09n)$.\nStructural damage occurs when $S_n > W$, i.e., $D = S_n - W > 0$. Since $S_n$ and $W$ are independent normal (or approx. normal) RVs:\n\n$$E[D] = E[S_n] - E[W] = 3n - 400,$$\n\n$$\\operatorname{Var}(D) = \\operatorname{Var}(S_n) + \\operatorname{Var}(W) = 0.09n + 1600.$$\n\nWe require $P(D > 0) > 0.1$:\n\n$$P(D > 0) = P\\!\\left(Z > \\frac{0 - (3n - 400)}{\\sqrt{0.09n + 1600}}\\right) = P\\!\\left(Z > \\frac{400 - 3n}{\\sqrt{0.09n + 1600}}\\right) > 0.1.$$\n\nSince $P(Z > 1.2816) = 0.10$ ($z_{0.10} \\approx 1.28$ from standard normal table):\n\n$$\\frac{400 - 3n}{\\sqrt{0.09n + 1600}} < 1.2816 \\implies 400 - 3n < 1.2816\\sqrt{0.09n + 1600}.$$\n\nSquaring (for $3n < 400$, i.e., $n \\le 133$):\n\n$$(400 - 3n)^2 < (1.2816)^2(0.09n + 1600) \\approx 1.6425(0.09n + 1600)$$\n\n$$9n^2 - 2400n + 160{,}000 < 0.1478n + 2628 \\implies 9n^2 - 2400.15n + 157{,}372 < 0.$$\n\nSolving the quadratic ($n = \\frac{2400.15 - \\sqrt{2400.15^2 - 4(9)(157{,}372)}}{18}$):\n\n$$n > 116.19 \\quad (\\text{check: } n=116 \\implies P = 0.0975 < 0.1;\\quad n=117 \\implies P = 0.1110 > 0.1).$$\n\nHence, at least $\\boxed{n = 117 \\text{ cars}}$ must be on the bridge span."
         },
         {
           "kind": "question",
@@ -196,7 +311,15 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2023s-p2-2a",
-          "images": []
+          "images": [],
+          "repeat_tag": "1x Appearance (2023S)",
+          "note_ref": {
+            "pdf_file": "Stats/Prob and Stat_Lesson2_Parameter Estimation.pdf",
+            "pages": "pp. 7–8",
+            "section": "2.2 One-Sided Upper Confidence Interval",
+            "verified_diagram": "Two-sided vs one-sided upper CI"
+          },
+          "solution": "**1. Derivation of the $95\\%$ Upper Confidence Interval:**\nFor a random sample $X_1, \\dots, X_n \\sim \\mathcal{N}(\\mu, \\sigma^2)$ with known variance $\\sigma^2$, the standardized sample mean satisfies $Z = \\frac{\\sqrt{n}(\\bar{X} - \\mu)}{\\sigma} \\sim \\mathcal{N}(0, 1)$.\nFor $\\alpha = 0.05$ ($95\\%$ confidence), define $z_\\alpha = z_{0.05} = 1.645$ such that $P(Z > z_{0.05}) = 0.05$, or equivalently $P(Z < z_{0.05}) = 0.95$:\n\n$$P\\!\\left(\\frac{\\sqrt{n}(\\bar{X} - \\mu)}{\\sigma} < 1.645\\right) = 0.95 \\implies P\\!\\left(\\bar{X} - 1.645\\frac{\\sigma}{\\sqrt{n}} < \\mu < \\infty\\right) = 0.95.$$\n\nThus, once the sample mean $\\bar{x}$ is observed, the **$95\\%$ one-sided upper confidence interval for $\\mu$** is:\n\n$$\\boxed{\\left(\\bar{x} - 1.645\\frac{\\sigma}{\\sqrt{n}},\\;\\; \\infty\\right).}$$\n\n![Two-sided vs one-sided upper CI.](data/assets/ispm/solutions/p2_ci_two_sided_vs_upper.png)\n*Comparison of two-sided vs. one-sided upper confidence interval (`Lesson 2`, p. 7).*\n\n**2. Significance & Interpretation:**\n- **Practical purpose:** Instead of bounding $\\mu$ on both sides, a $95\\%$ upper CI answers: *\"What is the **minimum** value we can assert with $95\\%$ confidence that $\\mu$ is at least as large as?\"* (for example, minimum breaking strength, minimum mean signal level, or minimum battery life).\n- **Frequentist meaning:** Before sampling, the random lower bound $\\bar{X} - 1.645\\sigma/\\sqrt{n}$ will fall below the true fixed parameter $\\mu$ in $95\\%$ of repeated experiments (and exceed $\\mu$ only $5\\%$ of the time). After data are observed, we assert with $95\\%$ confidence that $\\mu > \\bar{x} - 1.645\\sigma/\\sqrt{n}$ (`Lesson 2`, pp. 6–8)."
         },
         {
           "kind": "question",
@@ -208,7 +331,14 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2023s-p2-2b",
-          "images": []
+          "images": [],
+          "repeat_tag": "5x Signal CI Cluster (2023–2025)",
+          "note_ref": {
+            "pdf_file": "Stats/Prob and Stat_Lesson2_Parameter Estimation.pdf",
+            "pages": "pp. 8–9",
+            "section": "2.2 Two-Sided & One-Sided Upper CIs (Known Variance)"
+          },
+          "solution": "Given $n = 9$ values: $6.5,\\; 8.0,\\; 14.5,\\; 9.5,\\; 10.5,\\; 5.0,\\; 7.5,\\; 12.5,\\; 8.5$, with known variance $\\sigma^2 = 6.25 \\implies \\sigma = \\sqrt{6.25} = 2.5$.\n\n**Sample Mean:**\n\n$$\\bar{x} = \\frac{6.5 + 8.0 + 14.5 + 9.5 + 10.5 + 5.0 + 7.5 + 12.5 + 8.5}{9} = \\frac{82.5}{9} \\approx 9.1667, \\qquad \\frac{\\sigma}{\\sqrt{n}} = \\frac{2.5}{3} \\approx 0.8333.$$\n\n**1. $95\\%$ Two-Sided Confidence Interval for $\\mu$:**\nWith $z_{0.025} = 1.96$:\n\n$$\\bar{x} \\pm 1.96\\frac{\\sigma}{\\sqrt{n}} = 9.1667 \\pm 1.96(0.8333) = 9.1667 \\pm 1.6333 = \\boxed{(7.5333,\\; 10.8000) \\approx (7.53,\\; 10.80).}$$\n\n**2. $99\\%$ One-Sided Upper Confidence Interval for $\\mu$:**\nWith $z_{0.01} \\approx 2.3263$ (or $2.33$):\n\n$$\\left(\\bar{x} - z_{0.01}\\frac{\\sigma}{\\sqrt{n}},\\;\\; \\infty\\right) = \\left(9.1667 - 2.3263(0.8333),\\;\\; \\infty\\right) = \\boxed{(7.2281,\\; \\infty) \\quad \\big[\\text{or } (7.225,\\; \\infty) \\text{ with } z_{0.01}=2.33\\big].}$$"
         },
         {
           "kind": "question",
@@ -220,7 +350,15 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2023s-p2-3a",
-          "images": []
+          "images": [],
+          "repeat_tag": "3x Hypothesis Definitions Cluster (2023S, 2025, 2026)",
+          "note_ref": {
+            "pdf_file": "Stats/hypothesis-testing.pdf",
+            "pages": "pp. 1–2",
+            "section": "Lesson 3: Hypothesis Testing Definitions & Error Types",
+            "verified_diagram": "Critical region, Type I and Type II errors"
+          },
+          "solution": "1. **(i) Simple Hypothesis:** A statistical hypothesis that **completely specifies** the probability distribution of the population (no unknown free parameters remain under that hypothesis). Example: $H_0: \\mu = \\mu_0$ when $\\sigma^2$ is known.\n2. **(ii) Composite Hypothesis:** A statistical hypothesis that **does not completely specify** the population distribution (leaves one or more parameters undetermined). Example: $H_0: \\mu \\le \\mu_0$ or $H_1: \\mu \\neq \\mu_0$.\n3. **(iii) Type I Error ($\\alpha$):** The error of **incorrectly rejecting the null hypothesis $H_0$ when $H_0$ is actually true** (false positive). Its maximum allowed probability is the significance level $\\alpha$.\n4. **(iv) Type II Error ($\\beta$):** The error of **failing to reject the null hypothesis $H_0$ when $H_0$ is actually false** (false negative). Its probability depends on the true alternative parameter value ($\\beta(\\mu)$).\n5. **(v) Critical Region ($C$):** The subset of the $n$-dimensional sample space such that **if the observed sample $(x_1, \\dots, x_n) \\in C$, we reject $H_0$**, and if $(x_1, \\dots, x_n) \\notin C$, we do not reject $H_0$. $C$ is chosen so that $P_{H_0}\\{(X_1, \\dots, X_n) \\in C\\} \\le \\alpha$.\n\n![Critical region, Type I error, and Type II error diagram.](data/assets/ispm/solutions/p2_hypothesis_type1_type2.png)\n*Critical region boundaries, Type I error ($\\alpha$), and Type II error ($\\beta$) (`hypothesis-testing.pdf`, pp. 1–4).*"
         },
         {
           "kind": "question",
@@ -232,7 +370,14 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2023s-p2-3b",
-          "images": []
+          "images": [],
+          "repeat_tag": "3x Repeat (2023, 2023S, 2024S)",
+          "note_ref": {
+            "pdf_file": "Stats/hypothesis-testing.pdf",
+            "pages": "p. 3",
+            "section": "Prob-3.1: Two-Sided Z-Test for Signal Mean"
+          },
+          "solution": "**Given:** $\\mu_0 = 8$, $\\sigma^2 = 4 \\implies \\sigma = 2$, $n = 5$, $\\bar{x} = 9.5$, $\\alpha = 0.05$.\n\n- **Hypotheses:** $H_0: \\mu = 8$ vs. $H_1: \\mu \\neq 8$.\n- **Test Statistic:**\n\n$$Z_{\\text{obs}} = \\frac{\\sqrt{n}|\\bar{x} - \\mu_0|}{\\sigma} = \\frac{\\sqrt{5}|9.5 - 8|}{2} \\approx \\boxed{1.6771.}$$\n\n- **Critical Value:** $z_{\\alpha/2} = z_{0.025} = 1.96$.\n- **Decision:** Since $1.6771 < 1.96$ ($p\\text{-value} = 2[1 - \\Phi(1.6771)] \\approx 0.0935 > 0.05$), **do NOT reject $H_0$** at the $5\\%$ significance level."
         },
         {
           "kind": "question",
@@ -244,7 +389,15 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2023s-p2-4a",
-          "images": []
+          "images": [],
+          "repeat_tag": "7x Repeat (2022–2026)",
+          "note_ref": {
+            "pdf_file": "Stats/Regression.pdf",
+            "pages": "pp. 1–2",
+            "section": "4.2 Least Squares Estimators of Regression Parameters",
+            "verified_diagram": "Simple linear regression OLS fit"
+          },
+          "solution": "For the simple linear regression model $Y_i = \\alpha + \\beta x_i + e_i$ ($i = 1, \\dots, n$), we minimize the residual sum of squares:\n\n$$SS = \\sum_{i=1}^{n} (Y_i - A - B x_i)^2.$$\n\n![Simple linear regression OLS fit and vertical residuals.](data/assets/ispm/solutions/p2_linear_regression_ols.png)\n*OLS line $\\hat{Y} = A + Bx$ minimizing vertical squared residuals.*\n\nSetting $\\frac{\\partial SS}{\\partial A} = 0$ and $\\frac{\\partial SS}{\\partial B} = 0$ yields the normal equations:\n\n$$\\sum_{i=1}^{n} Y_i = nA + B\\sum_{i=1}^{n} x_i, \\qquad \\sum_{i=1}^{n} x_i Y_i = A\\sum_{i=1}^{n} x_i + B\\sum_{i=1}^{n} x_i^2.$$\n\nSolving simultaneously with $\\bar{Y} = \\frac{1}{n}\\sum Y_i$ and $\\bar{x} = \\frac{1}{n}\\sum x_i$:\n\n$$\\boxed{A = \\bar{Y} - B\\bar{x}, \\qquad B = \\frac{\\sum_{i=1}^{n} x_i Y_i - n\\bar{x}\\bar{Y}}{\\sum_{i=1}^{n} x_i^2 - n\\bar{x}^2} = \\frac{\\sum_{i=1}^{n}(x_i - \\bar{x})Y_i}{\\sum_{i=1}^{n}(x_i - \\bar{x})^2}.}$$"
         },
         {
           "kind": "question",
@@ -256,7 +409,14 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2023s-p2-4b",
-          "images": []
+          "images": [],
+          "repeat_tag": "7x Repeat (2022–2026)",
+          "note_ref": {
+            "pdf_file": "Stats/Regression.pdf",
+            "pages": "pp. 2–3",
+            "section": "4.3 Expected Values of Simple Linear Regression Parameters"
+          },
+          "solution": "Given $E[Y_i] = \\alpha + \\beta x_i$, $B = \\frac{\\sum (x_i - \\bar{x})Y_i}{S_{xx}}$ (with $S_{xx} = \\sum (x_i - \\bar{x})^2$), and $A = \\bar{Y} - B\\bar{x}$:\n\n1. **Expected Value of $B$:**\n\n$$E[B] = \\frac{\\sum_{i=1}^{n}(x_i - \\bar{x})(\\alpha + \\beta x_i)}{S_{xx}} = \\frac{\\alpha\\sum_{i=1}^{n}(x_i - \\bar{x}) + \\beta\\sum_{i=1}^{n}x_i(x_i - \\bar{x})}{S_{xx}} = \\frac{0 + \\beta S_{xx}}{S_{xx}} = \\boxed{\\beta.}$$\n\n2. **Expected Value of $A$:**\n   Since $E[\\bar{Y}] = \\frac{1}{n}\\sum_{i=1}^n (\\alpha + \\beta x_i) = \\alpha + \\beta\\bar{x}$:\n\n$$E[A] = E[\\bar{Y}] - \\bar{x}E[B] = (\\alpha + \\beta\\bar{x}) - \\bar{x}\\beta = \\boxed{\\alpha.}$$\n\nBoth $A$ and $B$ are unbiased estimators."
         },
         {
           "kind": "question",
@@ -268,7 +428,15 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2023s-p2-5a",
-          "images": []
+          "images": [],
+          "repeat_tag": "5x Repeat (2023, 2023S, 2024, 2024S, 2025)",
+          "note_ref": {
+            "pdf_file": "Stats/Notes 1 (1).pdf",
+            "pages": "pp. 8–9",
+            "section": "Continuity Correction",
+            "verified_diagram": "Continuity correction bar [4.5, 5.5]"
+          },
+          "solution": "**Continuity Correction:** When approximating a discrete integer-valued distribution (e.g. Binomial) by a continuous Normal curve, each integer value $k$ is represented by a histogram rectangle over $(k - 0.5,\\; k + 0.5)$. Adjusting the discrete boundary by $\\pm 0.5$ so the continuous integral captures the full intended bars is called **continuity correction** (`Notes 1 (1).pdf`, p. 8).\n\n![Continuity correction bar Y=5 spanning [4.5, 5.5].](data/assets/ispm/solutions/p2_continuity_correction.png)\n*Discrete probability at $Y = 5$ mapped onto the continuous interval $(4.5, 5.5)$.*\n\n- $P(Y = k) \\approx P(k - 0.5 < Y_{\\text{norm}} < k + 0.5)$\n- $P(Y \\le k) \\approx P(Y_{\\text{norm}} \\le k + 0.5)$, $\\quad P(Y \\ge k) \\approx P(Y_{\\text{norm}} \\ge k - 0.5)$\n- **Example:** For $Y \\sim \\operatorname{Binomial}(15, 0.4)$ ($\\mu = 6, \\sigma = \\sqrt{3.6} \\approx 1.8974$), $P(Y = 5) \\approx P(4.5 < Y_{\\text{norm}} < 5.5) = \\Phi(-0.2635) - \\Phi(-0.7906) \\approx 0.1815$ (exact Binomial: $0.1859$)."
         },
         {
           "kind": "question",
@@ -280,7 +448,14 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2023s-p2-5b",
-          "images": []
+          "images": [],
+          "repeat_tag": "2x Repeat (2023S, 2026)",
+          "note_ref": {
+            "pdf_file": "Stats/Notes 1 (1).pdf",
+            "pages": "pp. 10–11, 15–16",
+            "section": "Distribution of Sample Variance (Chi-Square) & Sample Mean (t-Dist)"
+          },
+          "solution": "Let $X_1, \\dots, X_n \\stackrel{\\text{i.i.d.}}{\\sim} \\mathcal{N}(\\mu, \\sigma^2)$, $\\bar{X} = \\frac{1}{n}\\sum_{i=1}^n X_i$, and $S^2 = \\frac{1}{n-1}\\sum_{i=1}^n (X_i - \\bar{X})^2$.\n\n**Part 1: Proof that $\\dfrac{(n - 1)S^2}{\\sigma^2} \\sim \\chi^2_{n-1}$ (`Notes 1 (1).pdf`, pp. 10–11):**\nUsing the identity $\\sum_{i=1}^n (X_i - \\mu)^2 = \\sum_{i=1}^n (X_i - \\bar{X})^2 + n(\\bar{X} - \\mu)^2$ and dividing by $\\sigma^2$:\n\n$$\\underbrace{\\sum_{i=1}^{n}\\left(\\frac{X_i - \\mu}{\\sigma}\\right)^2}_{\\sim\\,\\chi^2_n} = \\frac{(n - 1)S^2}{\\sigma^2} + \\underbrace{\\left[\\frac{\\sqrt{n}(\\bar{X} - \\mu)}{\\sigma}\\right]^2}_{\\sim\\,\\chi^2_1}.$$\n\nBecause $\\bar{X}$ and $S^2$ are **independent** for a normal sample, the two RHS terms are independent. By the additive / MGF property of $\\chi^2$ distributions:\n\n$$M_{\\chi^2_n}(t) = (1 - 2t)^{-n/2} = M_{(n-1)S^2/\\sigma^2}(t) \\cdot (1 - 2t)^{-1/2} \\implies M_{(n-1)S^2/\\sigma^2}(t) = (1 - 2t)^{-(n-1)/2},$$\n\nwhich proves:\n\n$$\\boxed{\\frac{(n - 1)S^2}{\\sigma^2} \\sim \\chi^2_{n-1}.}$$\n\n**Part 2: Proof that $\\dfrac{\\sqrt{n}(\\bar{X} - \\mu)}{S} \\sim t_{n-1}$ (`Notes 1 (1).pdf`, p. 15):**\nBy definition, if $Z \\sim \\mathcal{N}(0, 1)$ and $V \\sim \\chi^2_\\nu$ are independent, then $T = \\dfrac{Z}{\\sqrt{V / \\nu}} \\sim t_\\nu$.\nHere:\n1. $Z = \\dfrac{\\sqrt{n}(\\bar{X} - \\mu)}{\\sigma} \\sim \\mathcal{N}(0, 1)$,\n2. $V = \\dfrac{(n - 1)S^2}{\\sigma^2} \\sim \\chi^2_{n-1}$ (with $\\nu = n - 1$),\n3. $Z$ and $V$ are independent (since $\\bar{X} \\perp S^2$).\n\nForming the ratio:\n\n$$\\frac{Z}{\\sqrt{V / (n - 1)}} = \\frac{\\dfrac{\\sqrt{n}(\\bar{X} - \\mu)}{\\sigma}}{\\sqrt{\\dfrac{(n - 1)S^2}{(n - 1)\\sigma^2}}} = \\frac{\\sqrt{n}(\\bar{X} - \\mu) / \\sigma}{S / \\sigma} = \\frac{\\sqrt{n}(\\bar{X} - \\mu)}{S}.$$\n\nHence:\n\n$$\\boxed{\\frac{\\sqrt{n}(\\bar{X} - \\mu)}{S} \\sim t_{n-1}.}$$"
         }
       ]
     }

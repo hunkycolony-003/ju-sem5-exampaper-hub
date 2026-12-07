@@ -34,7 +34,21 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2026-p1-1a",
-          "images": []
+          "images": [],
+          "repeat_tag": "1x Appearance (2026)",
+          "note_ref": {
+            "pdf_file": "Prob/MM_01.pdf",
+            "pages": "pp. 6–14",
+            "section": "Classical vs Relative-Frequency Definitions of Probability"
+          },
+          "note_refs": [
+            {
+              "pdf_file": "Chapter_1_PYQ_Solutions.md",
+              "pages": "Problem 11",
+              "section": "Classical vs Frequency Definition of Probability"
+            }
+          ],
+          "solution": "| Feature | Classical (A Priori) Definition | Relative-Frequency (Empirical) Definition |\n| :--- | :--- | :--- |\n| **Core Formula** | $P(A) = \\dfrac{N_A}{N}$ (favorable outcomes / total outcomes) | $P(A) = \\lim_{n \\to \\infty} \\dfrac{n_A}{n}$ ($n_A$ occurrences in $n$ trials) |\n| **Key Requirement** | All $N$ elementary outcomes must be finite and **equally likely** | Experiment must be **repeatable** under identical independent conditions |\n| **Determination** | Computed *before* running the experiment (by symmetry) | Estimated *after* conducting a large number $n$ of trials |\n| **Main Limitations** | Circular (\"equally likely\" already assumes equal probability); fails for biased/non-uniform cases or infinite $S$ | Exact limit $n \\to \\infty$ is practically unattainable; ratio $n_A/n$ fluctuates for finite $n$ |\n| **Example** | Fair die: $P(\\text{even}) = \\frac{3}{6} = 0.5$ | Biased coin or component failure rate observed over $n = 10{,}000$ tests |"
         },
         {
           "kind": "question",
@@ -46,7 +60,21 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2026-p1-1b",
-          "images": []
+          "images": [],
+          "repeat_tag": "1x Appearance (2026)",
+          "note_ref": {
+            "pdf_file": "Prob/MM_01.pdf",
+            "pages": "pp. 17–19",
+            "section": "Statistical Independence of Random Events"
+          },
+          "note_refs": [
+            {
+              "pdf_file": "Chapter_1_PYQ_Solutions.md",
+              "pages": "Problem 12",
+              "section": "Statistical Independence of Random Events"
+            }
+          ],
+          "solution": "**1. Concept of Statistical Independence of Random Events:**\nTwo events $A$ and $B$ in a sample space $S$ are **statistically independent** if the occurrence (or non-occurrence) of $B$ does not alter the probability of occurrence of $A$ (and vice versa):\n\n$$P(A \\mid B) = P(A) \\quad \\text{(for } P(B) > 0\\text{)}, \\qquad P(B \\mid A) = P(B) \\quad \\text{(for } P(A) > 0\\text{)}.$$\n\n**2. Effect on Joint Probability:**\n- **For two events:** Normally, joint probability requires the conditional product $P(A \\cap B) = P(A \\mid B)P(B)$. Under statistical independence, $P(A \\mid B) = P(A)$, so the joint probability reduces directly to the **product of marginal probabilities**:\n\n$$\\boxed{P(A \\cap B) = P(A)\\,P(B).}$$\n\n- **For $n$ mutually independent events $A_1, A_2, \\dots, A_n$:**\n  Every subset $A_{i_1}, \\dots, A_{i_k}$ ($2 \\le k \\le n$) satisfies:\n\n$$P(A_{i_1} \\cap \\cdots \\cap A_{i_k}) = P(A_{i_1})\\cdots P(A_{i_k}),$$\n\n  so the joint occurrence probability of all $n$ events is simply $\\prod_{i=1}^n P(A_i)$.\n- *(Note: Pairwise independence alone is not enough for $>2$ events; mutual independence across all subsets is required.)*"
         },
         {
           "kind": "question",
@@ -58,7 +86,14 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2026-p1-2a",
-          "images": []
+          "images": [],
+          "repeat_tag": "1x Appearance (2026)",
+          "note_ref": {
+            "pdf_file": "Prob/MM_02.pdf",
+            "pages": "pp. 28–32",
+            "section": "2.5 Mean & Variance of Discrete RV and Functions of RV"
+          },
+          "solution": "Given $X$ takes values in $\\{-3, -2, -1, 1, 2\\}$ with equal probability $P(X = x_i) = \\frac{1}{5} = 0.2$ for each of the $5$ values.\n\n**(i) Mean and Variance of $X$:**\n- **Mean $E[X]$:**\n\n$$E[X] = \\frac{1}{5}(-3 - 2 - 1 + 1 + 2) = \\frac{-3}{5} = \\boxed{-0.6\\text{ V}}.$$\n\n- **Second moment $E[X^2]$:**\n\n$$E[X^2] = \\frac{1}{5}\\big((-3)^2 + (-2)^2 + (-1)^2 + 1^2 + 2^2\\big) = \\frac{9 + 4 + 1 + 1 + 4}{5} = \\frac{19}{5} = 3.8\\text{ V}^2.$$\n\n- **Variance $\\operatorname{Var}(X)$:**\n\n$$\\operatorname{Var}(X) = E[X^2] - (E[X])^2 = 3.8 - (-0.6)^2 = 3.8 - 0.36 = \\boxed{3.44\\text{ V}^2}.$$\n\n**(ii) Mean and Variance of $Y = -2X^2 + 3$:**\nCompute the $5$ equiprobable values of $Y$:\n- $x = -3 \\implies y = -2(9) + 3 = -15$\n- $x = -2 \\implies y = -2(4) + 3 = -5$\n- $x = -1 \\implies y = -2(1) + 3 = 1$\n- $x = 1 \\implies y = -2(1) + 3 = 1$\n- $x = 2 \\implies y = -2(4) + 3 = -5$\n\n- **Mean $E[Y]$:**\n\n$$E[Y] = -2E[X^2] + 3 = -2(3.8) + 3 = -7.6 + 3 = \\boxed{-4.6}.$$\n\n- **Second moment $E[Y^2]$:**\n\n$$E[Y^2] = \\frac{1}{5}\\big((-15)^2 + (-5)^2 + 1^2 + 1^2 + (-5)^2\\big) = \\frac{225 + 25 + 1 + 1 + 25}{5} = \\frac{277}{5} = 55.4.$$\n\n- **Variance $\\operatorname{Var}(Y)$:**\n\n$$\\operatorname{Var}(Y) = E[Y^2] - (E[Y])^2 = 55.4 - (-4.6)^2 = 55.4 - 21.16 = \\boxed{34.24}.$$"
         },
         {
           "kind": "question",
@@ -70,7 +105,15 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2026-p1-2b",
-          "images": []
+          "images": [],
+          "repeat_tag": "1x Appearance (2026)",
+          "note_ref": {
+            "pdf_file": "Prob/MM_02.pdf",
+            "pages": "pp. 12–21, 28–30",
+            "section": "2.3–2.5 CDF, Impulse PDF & Discrete Expectation",
+            "verified_diagram": "Impulse train PDF and staircase CDF"
+          },
+          "solution": "**1. What $F(x)$ Is Known As:**\n$F(x) = P(X \\le x)$ is known as the **Cumulative Distribution Function (CDF)** (or probability distribution function) of the discrete random variable $X$.\n\n**2. Probability Density Function (PDF) Sketch & Expression:**\nSince $F(x)$ is a staircase function with jump discontinuities at $x \\in \\{1, 3, 5, 7\\}$, the point probabilities (jumps) are:\n- $P(X = 1) = F(1) - F(1^-) = 0.5 - 0 = 0.5$\n- $P(X = 3) = F(3) - F(3^-) = 0.8 - 0.5 = 0.3$\n- $P(X = 5) = F(5) - F(5^-) = 0.9 - 0.8 = 0.1$\n- $P(X = 7) = F(7) - F(7^-) = 1.0 - 0.9 = 0.1$\n\nDifferentiating $F(x)$ gives the PDF as a Dirac impulse train:\n\n$$f_X(x) = \\frac{dF(x)}{dx} = 0.5\\,\\delta(x - 1) + 0.3\\,\\delta(x - 3) + 0.1\\,\\delta(x - 5) + 0.1\\,\\delta(x - 7).$$\n\n![Impulse train PDF f_X(x) and staircase CDF F_X(x).](data/assets/ispm/solutions/p1_discrete_pdf_2026.png)\n*Sketched probability density function $f_X(x)$ (weighted Dirac impulses) derived from the staircase CDF $F_X(x)$.*\n\n**3. Probabilities & Expectation:**\n- **$P(X = 5)$:** Jump at $x = 5$: $0.9 - 0.8 = \\boxed{0.1}$.\n- **$P(X \\le 4)$:** Directly $F(4) = \\boxed{0.8}$.\n- **$P(X > 6)$:** $1 - F(6) = 1 - 0.9 = \\boxed{0.1}$.\n- **$P(2 \\le X < 5)$:** Includes only the mass at $x = 3$ (since $x = 5$ is strictly excluded):\n\n$$P(2 \\le X < 5) = F(5^-) - F(2^-) = 0.8 - 0.5 = \\boxed{0.3}.$$\n\n- **Expectation $E[X]$:**\n\n$$E[X] = \\sum_{i} x_i P(X = x_i) = 1(0.5) + 3(0.3) + 5(0.1) + 7(0.1) = 0.5 + 0.9 + 0.5 + 0.7 = \\boxed{2.6}.$$"
         },
         {
           "kind": "or"
@@ -85,7 +128,21 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2026-p1-2a-2",
-          "images": []
+          "images": [],
+          "repeat_tag": "1x Appearance (2026)",
+          "note_ref": {
+            "pdf_file": "Prob/MM_03.pdf",
+            "pages": "pp. 14–16",
+            "section": "Shifted Exponential Distribution & MGF"
+          },
+          "note_refs": [
+            {
+              "pdf_file": "Sheet/Prob sheet_1_Prob_Stat.pdf",
+              "pages": "p. 2",
+              "section": "Problem 6: Drilled Hole Diameter (Shifted Exponential)"
+            }
+          ],
+          "solution": "Given the shifted exponential PDF for hole diameter $D$ (in mm):\n\n$$f_D(d) = 10\\,e^{-10(d - 5)} u(d - 5).$$\n\n**1. Moment Generating Function (MGF) $M_D(t) = E[e^{tD}]$:**\n\n$$\\begin{aligned}\nM_D(t) &= \\int_{5}^{\\infty} e^{td} \\cdot 10e^{-10(d - 5)}\\,dd \\\\\n&= 10e^{50} \\int_{5}^{\\infty} e^{-(10 - t)d}\\,dd \\qquad (\\text{converges for } t < 10) \\\\\n&= 10e^{50} \\left[\\frac{e^{-(10 - t)d}}{-(10 - t)}\\right]_{5}^{\\infty} = \\frac{10e^{50} \\cdot e^{-50 + 5t}}{10 - t} = \\boxed{\\frac{10\\,e^{5t}}{10 - t}, \\quad t < 10.}\n\\end{aligned}$$\n\n*(Notice $D = 5 + X$ where $X \\sim \\operatorname{Exp}(\\lambda = 10)$, so $M_D(t) = e^{5t} M_X(t) = \\frac{10e^{5t}}{10 - t}$.)*\n\n**2. Expectation, Standard Deviation, and Skewness:**\nWrite $\\ln M_D(t) = 5t - \\ln(1 - t/10)$ (cumulant generating function $K_D(t)$), whose derivatives at $t = 0$ yield the cumulants $\\kappa_1 = \\mu_D$, $\\kappa_2 = \\sigma_D^2$, $\\kappa_3 = E[(D - \\mu_D)^3]$:\n- $K'_D(t) = 5 + \\dfrac{1}{10 - t} \\implies E[D] = K'_D(0) = 5 + \\dfrac{1}{10} = \\boxed{5.1\\text{ mm}.}$\n- $K''_D(t) = \\dfrac{1}{(10 - t)^2} \\implies \\sigma_D^2 = K''_D(0) = \\dfrac{1}{100} \\implies \\sigma_D = \\boxed{0.1\\text{ mm}.}$\n- $K^{(3)}_D(t) = \\dfrac{2}{(10 - t)^3} \\implies \\mu_3 = E[(D - \\mu_D)^3] = K^{(3)}_D(0) = \\dfrac{2}{1000} = 0.002\\text{ mm}^3$.\n- **Coefficient of Skewness ($\\gamma_1$):**\n\n$$\\gamma_1 = \\frac{\\mu_3}{\\sigma_D^3} = \\frac{0.002}{(0.1)^3} = \\frac{0.002}{0.001} = \\boxed{2.}$$\n\n  *(Alternatively, differentiate $M_D(t) = e^{5t}(1 - 0.1t)^{-1}$ directly to find $E[D]=5.1$, $E[D^2]=26.02$, $E[D^3]=132.808$, giving the same $\\sigma_D = 0.1$ and $\\gamma_1 = 2$.)*\n\n**3. Probability $P(D \\ge 5.1\\text{ mm})$:**\n\n$$P(D \\ge 5.1) = \\int_{5.1}^{\\infty} 10e^{-10(d - 5)}\\,dd = \\left[-e^{-10(d - 5)}\\right]_{5.1}^{\\infty} = e^{-10(0.1)} = e^{-1} \\approx \\boxed{0.3679 \\; (36.79\\%)}.$$"
         },
         {
           "kind": "question",
@@ -97,7 +154,15 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2026-p1-2b-2",
-          "images": []
+          "images": [],
+          "repeat_tag": "4x Gamma Cluster (2023S–2026)",
+          "note_ref": {
+            "pdf_file": "Prob/MM_03.pdf",
+            "pages": "pp. 18–22",
+            "section": "Gamma Distribution: Mean & Variance",
+            "verified_diagram": "Gamma PDF family curves"
+          },
+          "solution": "In Prof. M. Maitra's lecture notes (`MM_03.pdf`, pp. 19–22), a Gamma random variable $Y$ with **shape parameter $\\alpha > 0$** and **scale parameter $\\beta > 0$** has PDF:\n\n$$f_Y(y) = \\frac{y^{\\alpha - 1}}{\\Gamma(\\alpha)\\beta^\\alpha} e^{-y/\\beta} u(y), \\qquad \\Gamma(\\alpha) = \\int_{0}^{\\infty} t^{\\alpha - 1} e^{-t}\\,dt,$$\n\nsatisfying the reduction identity $\\Gamma(\\alpha + 1) = \\alpha\\Gamma(\\alpha)$.\n\n![Gamma PDF family for varying shape and scale parameters.](data/assets/ispm/solutions/p1_gamma_pdf_family.png)\n*Gamma density functions illustrating shape $\\alpha$ and scale $\\beta$ (`MM_03.pdf`, pp. 20–21).*\n\n**1. Derivation of Expectation $E[Y]$:**\n\n$$\\begin{aligned}\nE[Y] &= \\int_{0}^{\\infty} y \\cdot \\frac{y^{\\alpha - 1}}{\\Gamma(\\alpha)\\beta^\\alpha} e^{-y/\\beta}\\,dy = \\frac{1}{\\Gamma(\\alpha)\\beta^\\alpha} \\int_{0}^{\\infty} y^\\alpha e^{-y/\\beta}\\,dy.\n\\end{aligned}$$\n\nSubstitute $t = y/\\beta$ ($y = \\beta t$, $dy = \\beta\\,dt$):\n\n$$E[Y] = \\frac{\\beta^{\\alpha + 1}}{\\Gamma(\\alpha)\\beta^\\alpha} \\int_{0}^{\\infty} t^{\\alpha} e^{-t}\\,dt = \\frac{\\beta\\,\\Gamma(\\alpha + 1)}{\\Gamma(\\alpha)} = \\frac{\\beta\\,\\alpha\\Gamma(\\alpha)}{\\Gamma(\\alpha)} = \\boxed{\\alpha\\beta.}$$\n\n**2. Derivation of Second Moment $E[Y^2]$ & Variance $\\operatorname{Var}(Y)$:**\n\n$$\\begin{aligned}\nE[Y^2] &= \\frac{1}{\\Gamma(\\alpha)\\beta^\\alpha} \\int_{0}^{\\infty} y^{\\alpha + 1} e^{-y/\\beta}\\,dy \\\\\n&= \\frac{\\beta^{\\alpha + 2}}{\\Gamma(\\alpha)\\beta^\\alpha} \\int_{0}^{\\infty} t^{\\alpha + 1} e^{-t}\\,dt = \\frac{\\beta^2\\,\\Gamma(\\alpha + 2)}{\\Gamma(\\alpha)} = \\frac{\\beta^2\\,(\\alpha + 1)\\alpha\\Gamma(\\alpha)}{\\Gamma(\\alpha)} = \\alpha(\\alpha + 1)\\beta^2.\n\\end{aligned}$$\n\nTherefore, the variance is:\n\n$$\\operatorname{Var}(Y) = E[Y^2] - (E[Y])^2 = \\alpha(\\alpha + 1)\\beta^2 - (\\alpha\\beta)^2 = \\boxed{\\alpha\\beta^2.}$$\n\n*(Note: If the rate parameter $\\lambda = 1/\\beta$ is used instead of scale $\\beta$, then $E[Y] = \\alpha/\\lambda$ and $\\operatorname{Var}(Y) = \\alpha/\\lambda^2$.)*"
         },
         {
           "kind": "question",
@@ -109,7 +174,15 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2026-p1-3a",
-          "images": []
+          "images": [],
+          "repeat_tag": "2x Variant (2022, 2026)",
+          "note_ref": {
+            "pdf_file": "Prob/MM_04.pdf",
+            "pages": "pp. 7–11",
+            "section": "4.3–4.4 Joint PDF Validity, Marginals & Region Probability",
+            "verified_diagram": "Unit square integration region [0, 1/4] x [0, 1/4]"
+          },
+          "solution": "Given $\\phi(u, v) = \\frac{6}{5}(u + v^2)$ for $0 \\le u \\le 1,\\; 0 \\le v \\le 1$, and $0$ otherwise.\n\n**1. Validity Check:**\n1. **Non-negativity:** For $u, v \\in [0, 1]$, $u + v^2 \\ge 0 \\implies \\phi(u, v) \\ge 0$ everywhere.\n2. **Unit total volume:**\n\n$$\\int_{0}^{1}\\int_{0}^{1} \\frac{6}{5}(u + v^2)\\,du\\,dv = \\frac{6}{5}\\int_{0}^{1}\\left(\\frac{1}{2} + v^2\\right)dv = \\frac{6}{5}\\left(\\frac{1}{2} + \\frac{1}{3}\\right) = \\frac{6}{5}\\cdot\\frac{5}{6} = 1.$$\n\nThus, the claim is **valid** ($\\phi(u, v)$ is a proper joint PDF).\n\n**2. Marginal Probability Density Functions:**\n- **Marginal of $U$:** For $0 \\le u \\le 1$:\n\n$$\\phi_U(u) = \\int_{0}^{1} \\frac{6}{5}(u + v^2)\\,dv = \\frac{6}{5}\\left[uv + \\frac{v^3}{3}\\right]_{0}^{1} = \\boxed{\\frac{6}{5}\\left(u + \\frac{1}{3}\\right), \\quad 0 \\le u \\le 1} \\quad (0 \\text{ elsewhere}).$$\n\n- **Marginal of $V$:** For $0 \\le v \\le 1$:\n\n$$\\phi_V(v) = \\int_{0}^{1} \\frac{6}{5}(u + v^2)\\,du = \\frac{6}{5}\\left[\\frac{u^2}{2} + uv^2\\right]_{0}^{1} = \\boxed{\\frac{6}{5}\\left(\\frac{1}{2} + v^2\\right), \\quad 0 \\le v \\le 1} \\quad (0 \\text{ elsewhere}).$$\n\n![Integration region [0, 1/4] x [0, 1/4] inside unit square.](data/assets/ispm/solutions/p1_joint_square_2026.png)\n*Integration region $0 \\le U \\le \\frac{1}{4},\\; 0 \\le V \\le \\frac{1}{4}$ inside $[0, 1]^2$.*\n\n**3. Probability $P\\left(0 \\le U \\le \\frac{1}{4},\\; 0 \\le V \\le \\frac{1}{4}\\right)$:**\n\n$$\\begin{aligned}\nP\\left(0 \\le U \\le \\frac{1}{4},\\; 0 \\le V \\le \\frac{1}{4}\\right) &= \\int_{0}^{1/4}\\int_{0}^{1/4} \\frac{6}{5}(u + v^2)\\,du\\,dv \\\\\n&= \\frac{6}{5}\\int_{0}^{1/4}\\left[\\frac{u^2}{2} + uv^2\\right]_{u=0}^{1/4} dv \\\\\n&= \\frac{6}{5}\\int_{0}^{1/4}\\left(\\frac{1}{32} + \\frac{v^2}{4}\\right)dv \\\\\n&= \\frac{6}{5}\\left[\\frac{v}{32} + \\frac{v^3}{12}\\right]_{0}^{1/4} = \\frac{6}{5}\\left(\\frac{1}{128} + \\frac{1}{768}\\right) = \\frac{6}{5}\\cdot\\frac{7}{768} = \\boxed{\\frac{7}{640} \\approx 0.01094.}\n\\end{aligned}$$"
         },
         {
           "kind": "question",
@@ -121,7 +194,14 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2026-p1-3b",
-          "images": []
+          "images": [],
+          "repeat_tag": "1x Appearance (2026)",
+          "note_ref": {
+            "pdf_file": "Prob/MM_04.pdf",
+            "pages": "pp. 16–19",
+            "section": "4.5.1 Conditional Distribution & Bayes' Theorem for PDFs"
+          },
+          "solution": "**1. Conditional Distribution of Continuous Random Variables:**\nLet $X$ and $Y$ be jointly continuous RVs with joint PDF $f_{X,Y}(x, y)$ and marginal PDFs $f_X(x), f_Y(y)$. Because $P(Y = y) = 0$ for any single point $y$, conditional distribution is defined as the limit over a narrow strip $\\{y - \\Delta y < Y \\le y + \\Delta y\\}$ as $\\Delta y \\to 0^+$:\n\n$$F_{X\\mid Y}(x \\mid y) = P(X \\le x \\mid Y = y) = \\lim_{\\Delta y \\to 0^+} \\frac{\\int_{-\\infty}^{x}\\int_{y-\\Delta y}^{y+\\Delta y} f_{X,Y}(u, v)\\,dv\\,du}{\\int_{y-\\Delta y}^{y+\\Delta y} f_Y(v)\\,dv} = \\int_{-\\infty}^{x} \\frac{f_{X,Y}(u, y)}{f_Y(y)}\\,du, \\qquad f_Y(y) > 0.$$\n\nDifferentiating with respect to $x$ yields the **conditional PDF**:\n\n$$f_{X\\mid Y}(x \\mid y) = \\frac{f_{X,Y}(x, y)}{f_Y(y)}, \\qquad \\text{and symmetrically } f_{Y\\mid X}(y \\mid x) = \\frac{f_{X,Y}(x, y)}{f_X(x)}.$$\n\n**2. Bayes' Theorem for Probability Density Functions:**\nFrom the two expressions for the joint PDF $f_{X,Y}(x, y)$:\n\n$$f_{X,Y}(x, y) = f_{X\\mid Y}(x \\mid y)\\,f_Y(y) = f_{Y\\mid X}(y \\mid x)\\,f_X(x).$$\n\nSolving for $f_{X\\mid Y}(x \\mid y)$ (for $f_Y(y) > 0$) and expressing the marginal denominator via $f_Y(y) = \\int_{-\\infty}^{\\infty} f_{Y\\mid X}(y \\mid x)\\,f_X(x)\\,dx$:\n\n$$\\boxed{f_{X\\mid Y}(x \\mid y) = \\frac{f_{Y\\mid X}(y \\mid x)\\,f_X(x)}{f_Y(y)} = \\frac{f_{Y\\mid X}(y \\mid x)\\,f_X(x)}{\\displaystyle\\int_{-\\infty}^{\\infty} f_{Y\\mid X}(y \\mid u)\\,f_X(u)\\,du}.}$$\n\nHere $f_X(x)$ is the prior PDF, $f_{Y\\mid X}(y \\mid x)$ is the likelihood, and $f_{X\\mid Y}(x \\mid y)$ is the posterior PDF."
         },
         {
           "kind": "or"
@@ -136,7 +216,14 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2026-p1-3a-2",
-          "images": []
+          "images": [],
+          "repeat_tag": "2x Repeat (2024S, 2026)",
+          "note_ref": {
+            "pdf_file": "Prob/MM_04.pdf",
+            "pages": "pp. 30–34",
+            "section": "4.8.3 Statistical Independence, Uncorrelatedness & Correlation Coefficient"
+          },
+          "solution": "**1. Proof that Statistical Independence Implies Uncorrelatedness:**\nLet $X$ and $Y$ be statistically independent random variables with finite means $\\mu_X = E[X]$, $\\mu_Y = E[Y]$ and positive standard deviations $\\sigma_X, \\sigma_Y > 0$. By independence, their joint PDF factors everywhere as:\n\n$$f_{X,Y}(x, y) = f_X(x)\\,f_Y(y).$$\n\nCompute the cross-correlation $R_{XY} = E[XY]$:\n\n$$\\begin{aligned}\nE[XY] &= \\int_{-\\infty}^{\\infty}\\int_{-\\infty}^{\\infty} xy\\,f_{X,Y}(x, y)\\,dx\\,dy \\\\\n&= \\left(\\int_{-\\infty}^{\\infty} x\\,f_X(x)\\,dx\\right)\\left(\\int_{-\\infty}^{\\infty} y\\,f_Y(y)\\,dy\\right) = E[X]\\,E[Y].\n\\end{aligned}$$\n\n*(For discrete RVs, the double sum factors identically: $\\sum_i\\sum_j x_i y_j P_X(x_i)P_Y(y_j) = E[X]E[Y]$.)*\n\nTherefore, the covariance is:\n\n$$C_{XY} = \\operatorname{Cov}(X, Y) = E[XY] - E[X]E[Y] = E[X]E[Y] - E[X]E[Y] = 0.$$\n\nSince $C_{XY} = 0$, $X$ and $Y$ are **statistically uncorrelated**.\n\n**2. Value of the Correlation Coefficient $\\rho_{XY}$:**\n\n$$\\rho_{XY} = \\frac{C_{XY}}{\\sigma_X \\sigma_Y} = \\frac{0}{\\sigma_X \\sigma_Y} = \\boxed{0.}$$"
         },
         {
           "kind": "question",
@@ -148,7 +235,14 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2026-p1-3b-2",
-          "images": []
+          "images": [],
+          "repeat_tag": "1x Appearance (2026)",
+          "note_ref": {
+            "pdf_file": "Prob/MM_03.pdf",
+            "pages": "pp. 23–30",
+            "section": "Independent Normal RVs & Standard Normal Table Interpolation"
+          },
+          "solution": "Given two **statistically independent** normal random variables:\n- $X \\sim \\mathcal{N}(\\mu_X = 10.5\\text{ mm},\\; \\sigma_X^2 = 0.0025 \\implies \\sigma_X = 0.05\\text{ mm})$\n- $Y \\sim \\mathcal{N}(\\mu_Y = 3.2\\text{ mm},\\; \\sigma_Y^2 = 0.0036 \\implies \\sigma_Y = 0.06\\text{ mm})$\n\nBecause $X$ and $Y$ are statistically independent, the joint event probability factors into the product of the two marginal probabilities:\n\n$$P(10.4 \\le X \\le 10.5,\\; 3.15 \\le Y \\le 3.25) = P(10.4 \\le X \\le 10.5) \\cdot P(3.15 \\le Y \\le 3.25).$$\n\n**1. Probability for $X$:**\n\n$$z_{X1} = \\frac{10.4 - 10.5}{0.05} = -2.00, \\qquad z_{X2} = \\frac{10.5 - 10.5}{0.05} = 0.00.$$\n\nFrom the attached standard normal table, $\\Phi(0.00) = 0.5000$ and $\\Phi(2.00) = 0.9772 \\implies \\Phi(-2.00) = 1 - 0.9772 = 0.0228$:\n\n$$P(10.4 \\le X \\le 10.5) = \\Phi(0.00) - \\Phi(-2.00) = 0.5000 - 0.0228 = 0.4772.$$\n\n**2. Probability for $Y$ (with Linear Interpolation):**\n\n$$z_{Y1} = \\frac{3.15 - 3.20}{0.06} = -\\frac{5}{6} \\approx -0.8333, \\qquad z_{Y2} = \\frac{3.25 - 3.20}{0.06} = +\\frac{5}{6} \\approx +0.8333.$$\n\nFrom the attached table: $\\Phi(0.83) = 0.7967$ and $\\Phi(0.84) = 0.7995$. Interpolating at $z = 0.8333$:\n\n$$\\Phi(0.8333) = 0.7967 + \\frac{0.8333 - 0.83}{0.84 - 0.83}(0.7995 - 0.7967) = 0.7967 + \\frac{1}{3}(0.0028) = 0.79763.$$\n\nBy symmetry:\n\n$$P(3.15 \\le Y \\le 3.25) = 2\\Phi(0.8333) - 1 = 2(0.79763) - 1 = 0.59527.$$\n\n**3. Joint Probability:**\n\n$$P(10.4 \\le X \\le 10.5,\\; 3.15 \\le Y \\le 3.25) = (0.4772)(0.59527) = \\boxed{0.2841 \\; (28.41\\%)}.$$"
         },
         {
           "kind": "question",
@@ -160,7 +254,14 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2026-p1-3c",
-          "images": []
+          "images": [],
+          "repeat_tag": "2x Linear Correlation Variant (2023, 2026)",
+          "note_ref": {
+            "pdf_file": "Prob/MM_04.pdf",
+            "pages": "pp. 31–34",
+            "section": "4.8.3 Correlation Coefficient for Linearly Related RVs"
+          },
+          "solution": "Suppose two random variables $X$ and $Y$ are **linearly related** by:\n\n$$Y = aX + b, \\qquad a \\neq 0,\\; b \\in \\mathbb{R},$$\n\nwhere $X$ has mean $\\mu_X = E[X]$ and standard deviation $\\sigma_X > 0$.\n\n**Derivation:**\n1. Mean and variance of $Y$:\n\n$$\\mu_Y = E[aX + b] = a\\mu_X + b,$$\n\n$$\\sigma_Y^2 = E\\big[(Y - \\mu_Y)^2\\big] = E\\big[(aX - a\\mu_X)^2\\big] = a^2\\sigma_X^2 \\implies \\sigma_Y = |a|\\sigma_X.$$\n\n2. Covariance $C_{XY}$:\n\n$$C_{XY} = E\\big[(X - \\mu_X)(Y - \\mu_Y)\\big] = E\\big[(X - \\mu_X)(aX - a\\mu_X)\\big] = a\\,E\\big[(X - \\mu_X)^2\\big] = a\\sigma_X^2.$$\n\n3. Correlation coefficient $\\rho_{XY}$:\n\n$$\\rho_{XY} = \\frac{C_{XY}}{\\sigma_X \\sigma_Y} = \\frac{a\\sigma_X^2}{\\sigma_X (|a|\\sigma_X)} = \\frac{a}{|a|} = \\boxed{\\begin{cases} +1, & \\text{if } a > 0, \\\\ -1, & \\text{if } a < 0. \\end{cases}}$$\n\n**Conclusion:** Whenever two random variables are linearly related ($Y = aX + b$, $a \\neq 0$), the correlation coefficient attains its **extreme magnitude $|\\rho_{XY}| = 1$** ($+1$ for positive slope, $-1$ for negative slope), independent of the intercept $b$ or the scale factor $|a|$."
         },
         {
           "kind": "question",
@@ -172,7 +273,14 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2026-p1-4a",
-          "images": []
+          "images": [],
+          "repeat_tag": "1x Appearance (2026)",
+          "note_ref": {
+            "pdf_file": "Prob/MM_05.pdf",
+            "pages": "pp. 25–37",
+            "section": "5.3–5.5 WSS Process, Autocorrelation & Ergodicity"
+          },
+          "solution": "Given a discrete-time WSS random process $X[n]$ with ensemble mean at $n = 0$ equal to $3$, and autocorrelation sequence:\n\n$$R_X(n_1, n_2) = 9 + 4e^{-0.2|n_1 - n_2|}.$$\n\n**1. Information Revealed About Stationarity and Ergodicity:**\n- **Stationarity (WSS confirmed):** $R_X(n_1, n_2)$ depends **only on the lag $k = n_1 - n_2$**, i.e. $R_X[k] = 9 + 4e^{-0.2|k|}$, and $E[X[n]] = 3$ is constant. Hence $X[n]$ is indeed **Wide-Sense Stationary (WSS)**.\n- **Mean-Ergodicity (confirmed via autocovariance decay):** The autocovariance sequence is $C_X[k] = R_X[k] - \\mu_X^2 = 4e^{-0.2|k|}$. Since $\\lim_{|k|\\to\\infty} R_X[k] = 9 = \\mu_X^2$ and $\\sum_{k=-\\infty}^{\\infty} |C_X[k]| < \\infty$ (specifically $C_X[k] \\to 0$ exponentially as $|k|\\to\\infty$), the variance of the time-average mean $\\frac{1}{N}\\sum_{n=0}^{N-1} X[n]$ vanishes as $N \\to \\infty$, meaning **$X[n]$ is ergodic in the mean** (time averages converge to the ensemble mean $\\mu_X = 3$).\n\n**2. Mean, Variance, and Correlation Coefficient at $n_1 = 5,\\; n_2 = 8$:**\n- **Mean value:** Because $X[n]$ is WSS, its mean is constant at all $n$:\n\n$$\\mu_X = E[X[5]] = E[X[8]] = E[X[0]] = \\boxed{3.}$$\n\n  *(Consistent with $\\mu_X^2 = \\lim_{|k|\\to\\infty} R_X[k] = 9 \\implies \\mu_X = 3$.)*\n- **Variance ($\\sigma_X^2$ at any $n$, including $n_1=5$ and $n_2=8$):**\n\n$$E[X^2[n]] = R_X(n, n) = R_X[0] = 9 + 4e^0 = 13,$$\n\n$$\\sigma_X^2 = R_X[0] - \\mu_X^2 = 13 - 3^2 = \\boxed{4} \\quad (\\sigma_X = 2).$$\n\n- **Correlation Coefficient between $X[5]$ and $X[8]$:**\n  At $n_1 = 5, n_2 = 8$, the lag is $|n_1 - n_2| = |5 - 8| = 3$:\n\n$$C_X(5, 8) = R_X(5, 8) - \\mu_X^2 = \\left(9 + 4e^{-0.2(3)}\\right) - 9 = 4e^{-0.6}.$$\n\n$$\\rho_X(5, 8) = \\frac{C_X(5, 8)}{\\sigma_{X[5]}\\,\\sigma_{X[8]}} = \\frac{4e^{-0.6}}{\\sqrt{4}\\cdot\\sqrt{4}} = e^{-0.6} \\approx \\boxed{0.5488.}$$"
         },
         {
           "kind": "question",
@@ -184,7 +292,22 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2026-p1-4b",
-          "images": []
+          "images": [],
+          "repeat_tag": "1x Appearance (2026)",
+          "note_ref": {
+            "pdf_file": "Prob/MM_05.pdf",
+            "pages": "pp. 42–53",
+            "section": "5.6 PSD (Wiener-Khintchine) & White Noise",
+            "verified_diagram": "Ideal vs Bandlimited White Noise PSD & ACF"
+          },
+          "note_refs": [
+            {
+              "pdf_file": "Prob/Random_Process (1).pdf",
+              "pages": "pp. 12–19",
+              "section": "Wiener-Khintchine Theorem, PSD & White Noise"
+            }
+          ],
+          "solution": "*(Exam requires any one; complete notes for both parts are provided below.)*\n\n---\n\n### (i) Ideal and Bandlimited White Noise\n1. **Ideal White Noise:** A zero-mean WSS noise process $N(t)$ whose power spectral density (PSD) is constant across **all** frequencies:\n\n$$S_{NN}(f) = \\frac{N_0}{2}, \\qquad -\\infty < f < \\infty \\qquad (N_0 > 0 \\text{ in W/Hz}).$$\n\n   Taking the inverse Fourier transform gives its autocorrelation function:\n\n$$R_{NN}(\\tau) = \\frac{N_0}{2}\\delta(\\tau).$$\n\n   - Because $R_{NN}(\\tau) = 0$ for $\\tau \\neq 0$, noise samples at any two distinct instants are **uncorrelated**.\n   - **Limitation:** Ideal white noise has infinite average power ($R_{NN}(0) = \\infty$), so it is a mathematical idealization.\n\n2. **Bandlimited White Noise:** Passing white noise through an ideal low-pass filter of bandwidth $B\\text{ Hz}$ restricts the flat spectrum to $|f| \\le B$:\n\n$$S_{NN}(f) = \\begin{cases} \\dfrac{N_0}{2}, & |f| \\le B, \\\\ 0, & |f| > B. \\end{cases}$$\n\n   Its autocorrelation function is a sinc pulse:\n\n$$R_{NN}(\\tau) = \\int_{-B}^{B} \\frac{N_0}{2} e^{j2\\pi f\\tau}\\,df = N_0 B\\,\\frac{\\sin(2\\pi B\\tau)}{2\\pi B\\tau} = N_0 B\\,\\operatorname{sinc}(2B\\tau),$$\n\n   with **finite** total average power $R_{NN}(0) = N_0 B$ and zero crossings at $\\tau = \\pm\\frac{k}{2B}$ ($k = 1, 2, \\dots$).\n\n![Ideal and Bandlimited White Noise PSD and Autocorrelation Function.](data/assets/ispm/solutions/p1_white_noise_ideal_bandlimited.png)\n*Ideal white noise vs. bandlimited white noise PSD and autocorrelation functions (`MM_05.pdf`, Fig. 5.7 & `Random_Process (1).pdf`, pp. 16–19).*\n\n---\n\n### (ii) Spectral Description of Random Processes\nBecause sample functions of a stationary random process persist indefinitely and are not square-integrable ($E=\\infty$, finite average power), classical Fourier transforms do not exist directly for $x(t)$. Instead:\n1. **Time-Truncated Spectrum:** Truncate a realization to $[-T, T]$: $x_T(t) = x(t)\\operatorname{rect}(t/2T)$ with Fourier transform $X_T(f)$. The **Power Spectral Density (PSD)** is the ensemble average of power per unit bandwidth:\n\n$$S_{XX}(f) = \\lim_{T\\to\\infty} \\frac{E\\big[|X_T(f)|^2\\big]}{2T}.$$\n\n2. **Wiener–Khintchine Theorem:** For any WSS process $X(t)$, the PSD and autocorrelation function form a Fourier transform pair:\n\n$$S_{XX}(f) = \\int_{-\\infty}^{\\infty} R_{XX}(\\tau)e^{-j2\\pi f\\tau}\\,d\\tau, \\qquad R_{XX}(\\tau) = \\int_{-\\infty}^{\\infty} S_{XX}(f)e^{j2\\pi f\\tau}\\,df.$$\n\n3. **Key Properties & LTI Transmission:**\n   - $S_{XX}(f) \\ge 0$ (real, non-negative) and $S_{XX}(-f) = S_{XX}(f)$ (even for real processes).\n   - Total average power: $P_{\\text{avg}} = E[X^2(t)] = R_{XX}(0) = \\int_{-\\infty}^{\\infty} S_{XX}(f)\\,df$.\n   - Through an LTI system $H(f)$: $S_{YY}(f) = |H(f)|^2 S_{XX}(f)$ and $S_{XY}(f) = H(f)S_{XX}(f)$."
         }
       ]
     },
@@ -213,7 +336,15 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2026-p2-1a",
-          "images": []
+          "images": [],
+          "repeat_tag": "4x CLT Cluster (2022, 2023S, 2024S, 2026)",
+          "note_ref": {
+            "pdf_file": "Stats/Notes 1 (1).pdf",
+            "pages": "pp. 2–4",
+            "section": "Central Limit Theorem, Population Mean/Variance & Assumptions",
+            "verified_diagram": "Sample mean shrinkage with n"
+          },
+          "solution": "**1. What Is the Central Limit Theorem (CLT)?**\nLet $X_1, X_2, \\dots, X_n$ be a sequence of i.i.d. random variables from **any** distribution with finite mean $\\mu$ and finite variance $\\sigma^2 > 0$. The **Central Limit Theorem** states that for sufficiently large $n$:\n- The sum $S_n = \\sum_{i=1}^n X_i$ is approximately normal with mean $n\\mu$ and variance $n\\sigma^2$.\n- The sample mean $\\bar{X} = \\frac{1}{n}\\sum_{i=1}^n X_i$ is approximately normal with mean $\\mu$ and variance $\\sigma^2/n$:\n\n$$Z_n = \\frac{\\sum_{i=1}^n X_i - n\\mu}{\\sigma\\sqrt{n}} = \\frac{\\bar{X} - \\mu}{\\sigma / \\sqrt{n}} \\xrightarrow{d} \\mathcal{N}(0, 1) \\quad \\text{as } n \\to \\infty.$$\n\n**2. Relation to Population Mean ($\\mu$) and Population Variance ($\\sigma^2$):**\n\n$$E[\\bar{X}] = \\mu, \\qquad \\operatorname{Var}(\\bar{X}) = \\frac{\\sigma^2}{n} \\implies \\operatorname{SD}(\\bar{X}) = \\frac{\\sigma}{\\sqrt{n}},$$\n\n$$E\\left[\\sum_{i=1}^n X_i\\right] = n\\mu, \\qquad \\operatorname{Var}\\left(\\sum_{i=1}^n X_i\\right) = n\\sigma^2.$$\n\nThus, $\\bar{X}$ stays centered at the population mean $\\mu$, while its variance equals $1/n$ times the population variance $\\sigma^2$—tightening around $\\mu$ as $n$ increases.\n\n![Sample mean shrinkage with increasing n.](data/assets/ispm/solutions/p2_sample_mean_shrinkage.png)\n*Sample mean distribution concentrating around $\\mu$ as $n$ grows (`Notes 1 (1).pdf`, Fig. 1.1).*\n\n**3. Assumptions Made in the CLT:**\n1. **Independence:** $X_1, X_2, \\dots, X_n$ are mutually independent random observations.\n2. **Identical Distribution:** Each $X_i$ is drawn from the same population distribution $F$ (common $\\mu$ and $\\sigma^2$).\n3. **Finite Mean & Finite Non-Zero Variance:** $|\\mu| < \\infty$ and $0 < \\sigma^2 < \\infty$.\n4. **Sufficiently Large Sample Size ($n$):** Typically $n \\ge 30$ (larger if the population is strongly skewed)."
         },
         {
           "kind": "question",
@@ -225,7 +356,14 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2026-p2-1b",
-          "images": []
+          "images": [],
+          "repeat_tag": "2x Repeat (2023S, 2026)",
+          "note_ref": {
+            "pdf_file": "Stats/Notes 1 (1).pdf",
+            "pages": "p. 6",
+            "section": "Prob 2: Bridge Structural Damage via CLT"
+          },
+          "solution": "Given $W \\sim \\mathcal{N}(400,\\; 40^2 = 1600)$ and $n$ independent car weights $C_i$ with $\\mu_C = 3$, $\\sigma_C = 0.3$.\nTotal car load $S_n = \\sum_{i=1}^n C_i \\approx \\mathcal{N}(3n,\\; 0.09n)$ by the CLT.\nStructural damage occurs if $D = S_n - W > 0$, where $E[D] = 3n - 400$ and $\\operatorname{Var}(D) = 0.09n + 1600$.\n\nRequire $P(D > 0) > 0.10$:\n\n$$P\\!\\left(Z > \\frac{400 - 3n}{\\sqrt{0.09n + 1600}}\\right) > 0.10 \\implies \\frac{400 - 3n}{\\sqrt{0.09n + 1600}} < z_{0.10} = 1.2816.$$\n\nSquaring for $n < 133$:\n\n$$(400 - 3n)^2 < 1.6425(0.09n + 1600) \\implies 9n^2 - 2400.15n + 157{,}372 < 0 \\implies n > 116.19.$$\n\n*(Verification: at $n = 116$, $P(D>0) = 0.0975 < 0.1$; at $n = 117$, $P(D>0) = 0.1110 > 0.1$.)*\nHence at least $\\boxed{n = 117 \\text{ cars}}$ are needed."
         },
         {
           "kind": "question",
@@ -237,7 +375,14 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2026-p2-2a",
-          "images": []
+          "images": [],
+          "repeat_tag": "2x Repeat (2023S, 2026)",
+          "note_ref": {
+            "pdf_file": "Stats/Notes 1 (1).pdf",
+            "pages": "pp. 10–11, 15–16",
+            "section": "Chi-Square and t-Distribution of Sample Variance & Mean"
+          },
+          "solution": "Let $X_1, \\dots, X_n \\stackrel{\\text{i.i.d.}}{\\sim} \\mathcal{N}(\\mu, \\sigma^2)$, $\\bar{X} = \\frac{1}{n}\\sum_{i=1}^n X_i$, $S^2 = \\frac{1}{n-1}\\sum_{i=1}^n (X_i - \\bar{X})^2$.\n\n1. **Proof that $\\dfrac{(n - 1)S^2}{\\sigma^2} \\sim \\chi^2_{n-1}$:**\n   From $\\sum_{i=1}^n (X_i - \\mu)^2 = \\sum_{i=1}^n (X_i - \\bar{X})^2 + n(\\bar{X} - \\mu)^2$, dividing by $\\sigma^2$ yields:\n\n$$\\underbrace{\\sum_{i=1}^{n}\\left(\\frac{X_i - \\mu}{\\sigma}\\right)^2}_{\\sim\\,\\chi^2_n} = \\frac{(n - 1)S^2}{\\sigma^2} + \\underbrace{\\left[\\frac{\\sqrt{n}(\\bar{X} - \\mu)}{\\sigma}\\right]^2}_{\\sim\\,\\chi^2_1}.$$\n\n   Since $\\bar{X}$ and $S^2$ are independent for a normal sample, comparing MGFs $(1 - 2t)^{-n/2} = M_{(n-1)S^2/\\sigma^2}(t)(1 - 2t)^{-1/2}$ proves:\n\n$$\\boxed{\\frac{(n - 1)S^2}{\\sigma^2} \\sim \\chi^2_{n-1}.}$$\n\n2. **Proof that $\\dfrac{\\sqrt{n}(\\bar{X} - \\mu)}{S} \\sim t_{n-1}$:**\n   Since $Z = \\frac{\\sqrt{n}(\\bar{X} - \\mu)}{\\sigma} \\sim \\mathcal{N}(0, 1)$ and $V = \\frac{(n - 1)S^2}{\\sigma^2} \\sim \\chi^2_{n-1}$ are independent, by definition of the $t$-distribution ($T_\\nu = \\frac{Z}{\\sqrt{V/\\nu}}$ with $\\nu = n - 1$):\n\n$$\\frac{Z}{\\sqrt{V / (n - 1)}} = \\frac{\\sqrt{n}(\\bar{X} - \\mu)/\\sigma}{\\sqrt{S^2 / \\sigma^2}} = \\boxed{\\frac{\\sqrt{n}(\\bar{X} - \\mu)}{S} \\sim t_{n-1}.}$$"
         },
         {
           "kind": "question",
@@ -249,7 +394,14 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2026-p2-2b",
-          "images": []
+          "images": [],
+          "repeat_tag": "2x MLE Variant (2022, 2026)",
+          "note_ref": {
+            "pdf_file": "Stats/Prob and Stat_Lesson2_Parameter Estimation.pdf",
+            "pages": "pp. 1–3",
+            "section": "2.1 & 2.1.1 Maximum Likelihood Estimator in Normal Population"
+          },
+          "solution": "**1. What Is a Maximum Likelihood Estimator (MLE)?**\nGiven an independent sample $X_1, \\dots, X_n$ from a distribution $f(x \\mid \\theta)$ with unknown parameter(s) $\\theta$, the joint PDF (or PMF) viewed as a function of $\\theta$, $L(\\theta) = \\prod_{i=1}^n f(x_i \\mid \\theta)$, is the **likelihood function**. The **MLE** $\\hat{\\theta}$ is the parameter value (or statistic $\\hat{\\Theta}(X_1, \\dots, X_n)$) that **maximizes $L(\\theta)$**—or equivalently maximizes the log-likelihood $\\ln L(\\theta)$—so the observed sample has the greatest probability/likelihood (`Lesson 2`, pp. 1–2).\n\n**2. Derivation of MLEs for Normal Population $\\mathcal{N}(\\mu, \\sigma^2)$ (`Lesson 2`, pp. 2–3):**\nLet $X_1, \\dots, X_n \\stackrel{\\text{i.i.d.}}{\\sim} \\mathcal{N}(\\mu, \\sigma^2)$ with both $\\mu$ and $\\sigma$ unknown. The likelihood function is:\n\n$$L(\\mu, \\sigma) = \\prod_{i=1}^{n} \\frac{1}{\\sqrt{2\\pi}\\,\\sigma}\\exp\\left[-\\frac{(x_i - \\mu)^2}{2\\sigma^2}\\right] = \\left(\\frac{1}{2\\pi}\\right)^{n/2}\\frac{1}{\\sigma^n}\\exp\\left[-\\frac{\\sum_{i=1}^{n}(x_i - \\mu)^2}{2\\sigma^2}\\right].$$\n\nTaking the natural logarithm:\n\n$$\\ln L(\\mu, \\sigma) = -\\frac{n}{2}\\ln(2\\pi) - n\\ln\\sigma - \\frac{\\sum_{i=1}^{n}(x_i - \\mu)^2}{2\\sigma^2}.$$\n\nSetting partial derivatives with respect to $\\mu$ and $\\sigma$ to zero:\n\n$$\\frac{\\partial \\ln L}{\\partial \\mu} = \\frac{\\sum_{i=1}^{n}(x_i - \\mu)}{\\sigma^2} = 0 \\implies \\hat{\\mu} = \\frac{1}{n}\\sum_{i=1}^{n} x_i = \\bar{x},$$\n\n$$\\frac{\\partial \\ln L}{\\partial \\sigma} = -\\frac{n}{\\sigma} + \\frac{\\sum_{i=1}^{n}(x_i - \\mu)^2}{\\sigma^3} = 0 \\implies \\hat{\\sigma} = \\left[\\frac{1}{n}\\sum_{i=1}^{n}(x_i - \\hat{\\mu})^2\\right]^{1/2}.$$\n\nReplacing sample values $x_i$ with random variables $X_i$, the **MLEs** of $\\mu$, $\\sigma$, and $\\sigma^2$ are:\n\n$$\\boxed{\\hat{\\mu}_{\\text{MLE}} = \\bar{X} = \\frac{1}{n}\\sum_{i=1}^{n} X_i, \\qquad \\hat{\\sigma}_{\\text{MLE}} = \\sqrt{\\frac{1}{n}\\sum_{i=1}^{n}(X_i - \\bar{X})^2}, \\qquad \\hat{\\sigma}^2_{\\text{MLE}} = \\frac{1}{n}\\sum_{i=1}^{n}(X_i - \\bar{X})^2.}$$"
         },
         {
           "kind": "question",
@@ -261,7 +413,14 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2026-p2-3a",
-          "images": []
+          "images": [],
+          "repeat_tag": "3x Repeat (2024, 2025, 2026)",
+          "note_ref": {
+            "pdf_file": "Stats/hypothesis-testing.pdf",
+            "pages": "pp. 2–3, 10",
+            "section": "3.1 Two-Sided Z-Test Derivation & Water-Use Data"
+          },
+          "solution": "**1. Derivation of the Test Statistic (Known $\\sigma$):**\nTo test $H_0: \\mu = \\mu_0$ vs. $H_1: \\mu \\neq \\mu_0$ at significance level $\\alpha$ for $\\mathcal{N}(\\mu, \\sigma^2)$ with known $\\sigma$, under $H_0$ we have $Z = \\frac{\\sqrt{n}(\\bar{X} - \\mu_0)}{\\sigma} \\sim \\mathcal{N}(0, 1)$. Choosing $r$ so $P_{\\mu_0}(|\\bar{X} - \\mu_0| \\ge r) = \\alpha$ gives $r = z_{\\alpha/2}\\sigma/\\sqrt{n}$, so we reject $H_0$ iff $\\frac{\\sqrt{n}|\\bar{x} - \\mu_0|}{\\sigma} \\ge z_{\\alpha/2}$.\n\n**2. Numerical Verification:**\nFor the $n = 20$ home water-use values, $\\sum x_i = 7076 \\implies \\bar{x} = 353.8\\text{ gallons}$. With $\\mu_0 = 350$, $\\sigma = 20$, and $\\alpha = 0.05$ ($z_{0.025} = 1.96$):\n\n$$Z_{\\text{obs}} = \\frac{\\sqrt{20}(353.8 - 350)}{20} \\approx \\boxed{0.8497} < 1.96 \\quad (p\\text{-value} \\approx 0.3955 > 0.05).$$\n\n**Conclusion:** $\\boxed{\\text{Do NOT reject } H_0}$ at the $5\\%$ significance level. The data do not contradict the official's claim."
         },
         {
           "kind": "question",
@@ -273,7 +432,15 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2026-p2-3b",
-          "images": []
+          "images": [],
+          "repeat_tag": "1x Appearance (2026)",
+          "note_ref": {
+            "pdf_file": "Stats/hypothesis-testing.pdf",
+            "pages": "pp. 1–2",
+            "section": "3.1 Critical Region for Normal Mean Test (Known Variance)",
+            "verified_diagram": "Critical region and Type I/II error curves"
+          },
+          "solution": "**1. What Is the Critical Region?**\nIn hypothesis testing of $H_0$ based on a random sample $(X_1, \\dots, X_n)$, the **critical region** $C$ is a designated subset of the $n$-dimensional sample space $\\mathbb{R}^n$ that specifies the rejection rule:\n\n$$\\text{Reject } H_0 \\text{ if } (X_1, \\dots, X_n) \\in C; \\qquad \\text{Do not reject } H_0 \\text{ if } (X_1, \\dots, X_n) \\notin C.$$\n\n$C$ is chosen such that the Type-I error probability never exceeds the significance level $\\alpha$: $P_{H_0}\\{(X_1, \\dots, X_n) \\in C\\} \\le \\alpha$.\n\n![Critical region, Type I and Type II errors.](data/assets/ispm/solutions/p2_hypothesis_type1_type2.png)\n*Two-sided critical region boundaries $\\mu_0 \\pm z_{\\alpha/2}\\frac{\\sigma}{\\sqrt{n}}$ (`hypothesis-testing.pdf`, pp. 1–2).*\n\n**2. Derivation of Critical Region for Normal Mean (Known Variance $\\sigma^2$):**\nSuppose $X_1, \\dots, X_n \\stackrel{\\text{i.i.d.}}{\\sim} \\mathcal{N}(\\mu, \\sigma^2)$ with known $\\sigma^2$, testing $H_0: \\mu = \\mu_0$ against $H_1: \\mu \\neq \\mu_0$ at significance level $\\alpha$.\nIt is reasonable to reject $H_0$ when $|\\bar{X} - \\mu_0| \\ge r$ for some threshold $r > 0$. Setting the Type-I error probability under $H_0$ ($\\mu = \\mu_0$) equal to $\\alpha$:\n\n$$P_{\\mu_0}\\big(|\\bar{X} - \\mu_0| \\ge r\\big) = \\alpha.$$\n\nSince $\\bar{X} \\sim \\mathcal{N}(\\mu_0, \\sigma^2/n)$ under $H_0$, $Z = \\frac{\\sqrt{n}(\\bar{X} - \\mu_0)}{\\sigma} \\sim \\mathcal{N}(0, 1)$, so:\n\n$$P\\!\\left(|Z| \\ge \\frac{r\\sqrt{n}}{\\sigma}\\right) = \\alpha \\implies 2\\,P\\!\\left(Z \\ge \\frac{r\\sqrt{n}}{\\sigma}\\right) = \\alpha \\implies P\\!\\left(Z \\ge \\frac{r\\sqrt{n}}{\\sigma}\\right) = \\frac{\\alpha}{2}.$$\n\nBy definition of $z_{\\alpha/2}$ ($P(Z \\ge z_{\\alpha/2}) = \\alpha/2$):\n\n$$\\frac{r\\sqrt{n}}{\\sigma} = z_{\\alpha/2} \\implies r = z_{\\alpha/2}\\frac{\\sigma}{\\sqrt{n}}.$$\n\nHence, the **two-sided critical region** is:\n\n$$\\boxed{C = \\left\\{(x_1, \\dots, x_n) : |\\bar{x} - \\mu_0| \\ge z_{\\alpha/2}\\frac{\\sigma}{\\sqrt{n}}\\right\\} = \\left\\{(x_1, \\dots, x_n) : \\frac{\\sqrt{n}|\\bar{x} - \\mu_0|}{\\sigma} \\ge z_{\\alpha/2}\\right\\}.}$$\n\n*(For one-sided alternatives $H_1: \\mu > \\mu_0$ or $H_1: \\mu < \\mu_0$, the critical regions are $\\frac{\\sqrt{n}(\\bar{x} - \\mu_0)}{\\sigma} \\ge z_\\alpha$ and $\\frac{\\sqrt{n}(\\bar{x} - \\mu_0)}{\\sigma} \\le -z_\\alpha$, respectively.)*"
         },
         {
           "kind": "question",
@@ -285,7 +452,15 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2026-p2-4",
-          "images": []
+          "images": [],
+          "repeat_tag": "7x Repeat (2022–2026)",
+          "note_ref": {
+            "pdf_file": "Stats/Regression.pdf",
+            "pages": "pp. 1–3",
+            "section": "4.2–4.3 OLS Estimators, Expected Values & Variances",
+            "verified_diagram": "Simple linear regression OLS fit"
+          },
+          "solution": "For the simple linear regression model $Y_i = \\alpha + \\beta x_i + e_i$ ($i = 1, \\dots, n$) with $e_i \\stackrel{\\text{i.i.d.}}{\\sim} \\mathcal{N}(0, \\sigma^2)$ and $S_{xx} = \\sum_{i=1}^n (x_i - \\bar{x})^2 > 0$:\n\n![Simple linear regression OLS fit.](data/assets/ispm/solutions/p2_linear_regression_ols.png)\n*Least-squares line $\\hat{Y} = A + Bx$ minimizing vertical squared residuals.*\n\n1. **Least Squares Estimators:** Setting $\\frac{\\partial SS}{\\partial A} = 0$ and $\\frac{\\partial SS}{\\partial B} = 0$ for $SS = \\sum_{i=1}^n (Y_i - A - B x_i)^2$:\n\n$$\\boxed{A = \\bar{Y} - B\\bar{x}, \\qquad B = \\frac{\\sum_{i=1}^{n} x_i Y_i - n\\bar{x}\\bar{Y}}{\\sum_{i=1}^{n} x_i^2 - n\\bar{x}^2} = \\frac{\\sum_{i=1}^{n}(x_i - \\bar{x})Y_i}{S_{xx}}.}$$\n\n2. **Expected Values (Unbiasedness):** Using $E[Y_i] = \\alpha + \\beta x_i$, $\\sum(x_i - \\bar{x}) = 0$, $\\sum x_i(x_i - \\bar{x}) = S_{xx}$:\n\n$$E[B] = \\frac{\\sum_{i=1}^{n}(x_i - \\bar{x})(\\alpha + \\beta x_i)}{S_{xx}} = \\boxed{\\beta}, \\qquad E[A] = E[\\bar{Y}] - \\bar{x}E[B] = (\\alpha + \\beta\\bar{x}) - \\bar{x}\\beta = \\boxed{\\alpha}.$$\n\n3. **Variances:** Using independence and $\\operatorname{Var}(Y_i) = \\sigma^2$:\n\n$$\\operatorname{Var}(B) = \\frac{\\sum_{i=1}^{n}(x_i - \\bar{x})^2 \\sigma^2}{S_{xx}^2} = \\boxed{\\frac{\\sigma^2}{S_{xx}}},$$\n\n$$\\operatorname{Var}(A) = \\sigma^2\\sum_{i=1}^{n}\\left(\\frac{1}{n} - \\frac{\\bar{x}(x_i - \\bar{x})}{S_{xx}}\\right)^2 = \\boxed{\\sigma^2\\left(\\frac{1}{n} + \\frac{\\bar{x}^2}{S_{xx}}\\right) = \\frac{\\sigma^2\\sum_{i=1}^{n} x_i^2}{n S_{xx}}.}$$"
         },
         {
           "kind": "question",
@@ -297,7 +472,15 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2026-p2-5a",
-          "images": []
+          "images": [],
+          "repeat_tag": "4x Repeat (2023, 2024S, 2025, 2026)",
+          "note_ref": {
+            "pdf_file": "Stats/hypothesis-testing.pdf",
+            "pages": "pp. 4–6",
+            "section": "3.1.2–3.1.3 Sample Size Requirement & Type-II Error",
+            "verified_diagram": "Type I and Type II errors"
+          },
+          "solution": "For a level-$\\alpha$ test of $H_0: \\mu = \\mu_0$ vs. $H_1: \\mu \\neq \\mu_0$ (known $\\sigma^2$), the Type-II error probability at alternative $\\mu = \\mu_1 \\neq \\mu_0$ is:\n\n$$\\beta(\\mu_1) = \\Phi\\!\\left(\\frac{\\sqrt{n}(\\mu_0 - \\mu_1)}{\\sigma} + z_{\\alpha/2}\\right) - \\Phi\\!\\left(\\frac{\\sqrt{n}(\\mu_0 - \\mu_1)}{\\sigma} - z_{\\alpha/2}\\right).$$\n\n![Type I and Type II errors diagram.](data/assets/ispm/solutions/p2_hypothesis_type1_type2.png)\n*Type I ($\\alpha$) and Type II ($\\beta(\\mu_1)$) errors (`hypothesis-testing.pdf`, pp. 4–6).*\n\nSetting $\\beta(\\mu_1) \\approx \\beta = \\Phi(-z_\\beta)$ ($0 < \\beta < 0.5$) and neglecting the negligible tail term ($\\le \\alpha/2$):\n\n$$\\frac{\\sqrt{n}(\\mu_0 - \\mu_1)}{\\sigma} + z_{\\alpha/2} \\approx -z_\\beta \\quad (\\mu_1 > \\mu_0) \\implies \\boxed{n \\approx \\frac{(z_{\\alpha/2} + z_\\beta)^2\\,\\sigma^2}{(\\mu_1 - \\mu_0)^2}}$$\n\n(and identically for $\\mu_1 < \\mu_0$ by symmetry; for one-sided tests replace $z_{\\alpha/2}$ with $z_\\alpha$)."
         },
         {
           "kind": "question",
@@ -309,7 +492,15 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "ispm-2026-p2-5b",
-          "images": []
+          "images": [],
+          "repeat_tag": "3x Hypothesis Definitions Cluster (2023S, 2025, 2026)",
+          "note_ref": {
+            "pdf_file": "Stats/hypothesis-testing.pdf",
+            "pages": "pp. 1–2",
+            "section": "Hypothesis Testing Definitions & Error Types",
+            "verified_diagram": "Critical region, Type I and Type II errors"
+          },
+          "solution": "1. **(i) Simple Hypothesis:** A statistical hypothesis that **completely specifies** the population distribution with no undetermined parameters (e.g. $H_0: \\mu = \\mu_0$ when $\\sigma^2$ is known).\n2. **(ii) Composite Hypothesis:** A statistical hypothesis that **does not completely specify** the population distribution, leaving one or more parameters free (e.g. $H_0: \\mu \\le \\mu_0$ or $H_1: \\mu \\neq \\mu_0$).\n3. **(iii) Type I Error ($\\alpha$):** Incorrectly **rejecting $H_0$ when $H_0$ is true** (false positive). The significance level $\\alpha$ caps $P(\\text{Type I error})$.\n4. **(iv) Type II Error ($\\beta$):** **Failing to reject $H_0$ when $H_0$ is false** (false negative). Its probability $\\beta(\\mu)$ depends on the true alternative value $\\mu$.\n\n![Critical region, Type I and Type II errors.](data/assets/ispm/solutions/p2_hypothesis_type1_type2.png)\n*Null vs. alternative sampling distributions showing Type I error ($\\alpha$) and Type II error ($\\beta$) (`hypothesis-testing.pdf`, pp. 1–4).*"
         }
       ]
     }
