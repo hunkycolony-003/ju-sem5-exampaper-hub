@@ -34,7 +34,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "lcs-2023-p1-1a"
+          "questionId": "lcs-2023-p1-1a",
+          "solution": "**Explanation (How Negative Feedback Reduces Sensitivity):**\n*(Ref: `notes/SS/LinearControlSystem_LectureNotes_2024_PartA.pdf`, pp. 23–26)*\n\n1. For an **open-loop control system** $M_{\\text{ol}}(s) = G(s)$, any fractional change in $G(s)$ transfers directly ($1:1$) to the overall output:\n   $$S_G^{M_{\\text{ol}}} = \\frac{\\partial M_{\\text{ol}} / M_{\\text{ol}}}{\\partial G / G} = \\mathbf{1}$$\n2. For a **negative-feedback closed-loop system**, $M(s) = \\dfrac{C(s)}{R(s)} = \\dfrac{G(s)}{1 + G(s)H(s)}$:\n   $$\\frac{\\partial M}{\\partial G} = \\frac{(1 + GH) - GH}{(1 + GH)^2} = \\frac{1}{(1 + GH)^2}$$\n   $$S_G^M = \\frac{\\partial M}{\\partial G}\\cdot\\frac{G}{M} = \\frac{1}{(1 + GH)^2}\\cdot\\frac{G}{G / (1 + GH)} = \\mathbf{\\frac{1}{1 + G(s)H(s)}}$$\n3. Across the operating frequency range where loop gain $|1 + G(j\\omega)H(j\\omega)| \\gg 1$, sensitivity to internal forward-path parameter variations (e.g., component aging, temperature drift, load torque fluctuations) is reduced by factor $|1 + G(s)H(s)|$."
         },
         {
           "kind": "question",
@@ -46,7 +47,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "lcs-2023-p1-1b"
+          "questionId": "lcs-2023-p1-1b",
+          "solution": "**Time-Invariant vs. Time-Varying Control Systems:**\n*(Ref: `notes/SS/LinearControlSystem_LectureNotes_2024_PartA.pdf`, p. 32)*\n\n| Basis | Time-Invariant Control System | Time-Varying Control System |\n| :--- | :--- | :--- |\n| **Definition** | System parameters **remain constant over time**; if $u(t) \\to y(t)$, then shifted input $u(t-\\tau) \\to y(t-\\tau)$. | At least one parameter **varies explicitly with time $t$**; output depends on the instant the input is applied. |\n| **Differential Equation** | Constant-coefficient ODE. | Variable-coefficient ODE. |\n| **Example** | Series $R$–$L$ circuit with fixed $R, L$: $$v(t) = i(t)R + L\\frac{di(t)}{dt}$$ | Series circuit with time-varying $R(t), L(t)$: $$v(t) = i(t)R(t) + L(t)\\frac{di(t)}{dt}$$ or rocket with burning fuel mass $M(t)$. |"
         },
         {
           "kind": "question",
@@ -58,7 +60,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "lcs-2023-p1-1c"
+          "questionId": "lcs-2023-p1-1c",
+          "solution": "**Gain Multiplication Factor for Overshoot Reduction ($75\\% \\to 25\\%$):**\n*(Ref: `notes/SS/LinearControlSystem_LectureNotes_2024_PartA.pdf`, pp. 90–96)*\n\nFor unity negative feedback with $G(s) = \\dfrac{K}{s(\\tau s + 1)}$, the closed-loop transfer function is:\n$$T(s) = \\frac{K/\\tau}{s^2 + \\frac{1}{\\tau}s + \\frac{K}{\\tau}} = \\frac{\\omega_n^2}{s^2 + 2\\zeta\\omega_n s + \\omega_n^2}$$\nNotice that $\\omega_n = \\sqrt{\\frac{K}{\\tau}}$ and $2\\zeta\\omega_n = \\frac{1}{\\tau}$ (constant!), so solving for gain $K$:\n$$2\\zeta\\sqrt{\\frac{K}{\\tau}} = \\frac{1}{\\tau} \\implies \\mathbf{K = \\frac{1}{4\\tau\\zeta^2} \\propto \\frac{1}{\\zeta^2}}$$\n\n**Step 1: Initial Damping Ratio $\\zeta_1$ ($M_{p1} = 0.75$):**\n$$\\zeta_1 = \\frac{-\\ln(0.75)}{\\sqrt{\\pi^2 + [\\ln(0.75)]^2}} = \\frac{0.28768}{\\sqrt{9.8696 + 0.08276}} = \\mathbf{0.09119}$$\n\n**Step 2: Target Damping Ratio $\\zeta_2$ ($M_{p2} = 0.25$):**\n$$\\zeta_2 = \\frac{-\\ln(0.25)}{\\sqrt{\\pi^2 + [\\ln(0.25)]^2}} = \\frac{1.38629}{\\sqrt{9.8696 + 1.9218}} = \\mathbf{0.40371}$$\n\n**Step 3: Required Gain Multiplication Factor ($K_2 / K_1$):**\nSince $\\tau$ stays unchanged:\n$$\\frac{K_2}{K_1} = \\left(\\frac{\\zeta_1}{\\zeta_2}\\right)^2 = \\left(\\frac{0.09119}{0.40371}\\right)^2 = \\mathbf{0.05102} \\quad \\left(\\approx \\frac{1}{19.60}\\right)$$\nHence the gain $K$ should be multiplied by factor **$0.0510$** (reduced by a factor of $19.6$)."
         },
         {
           "kind": "question",
@@ -70,7 +73,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "lcs-2023-p1-2a"
+          "questionId": "lcs-2023-p1-2a",
+          "solution": "**Justification — Ramp Steady-State Error vs. System Type:**\n*(Ref: `notes/SS/LinearControlSystem_LectureNotes_2024_PartA.pdf`, pp. 34–44, Slides 68–88)*\n\nFor a unity feedback system ($H(s) = 1$) with Type-$N$ forward transfer function $G(s) = \\dfrac{K\\prod(1+\\tau_i s)}{s^N\\prod(1+T_j s)}$, unit-ramp steady-state error ($R(s)=\\frac{1}{s^2}$) is:\n$$e_{ss} = \\lim_{s\\to 0} \\frac{s(1/s^2)}{1 + G(s)} = \\frac{1}{K_v}, \\qquad K_v = \\lim_{s\\to 0} sG(s)$$\n\n- **Type 0 ($N = 0$):** $K_v = 0 \\implies \\mathbf{e_{ss} = \\infty}$ (unbounded tracking error).\n- **Type 1 ($N = 1$):** $K_v = K \\implies \\mathbf{e_{ss} = \\frac{1}{K}}$ (constant finite lag error).\n- **Type 2 or higher ($N \\ge 2$):** $K_v = \\infty \\implies \\mathbf{e_{ss} = 0}$ (zero steady-state ramp error).\n\nThus, increasing the number of pure integrators $N$ at the origin monotonically decreases $e_{ss}$ ($\\infty \\to \\frac{1}{K} \\to 0$) provided the closed loop remains stable."
         },
         {
           "kind": "question",
@@ -82,7 +86,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "lcs-2023-p1-2b"
+          "questionId": "lcs-2023-p1-2b",
+          "solution": "**Steady-State Errors for $G(s) = \\dfrac{20}{s^2(s+4)(s+5)}$:**\n*(Ref: `notes/SS/LinearControlSystem_LectureNotes_2024_PartA.pdf`, pp. 35–42, Slides 70–84)*\n\n$G(s)$ has $N = 2$ poles at the origin (**Type 2** unity-feedback system):\n- $K_p = \\lim_{s\\to 0} G(s) = \\infty$\n- $K_v = \\lim_{s\\to 0} sG(s) = \\infty$\n- $K_a = \\lim_{s\\to 0} s^2 G(s) = \\dfrac{20}{4 \\times 5} = \\mathbf{1\\;\\text{sec}^{-2}}$\n\nComputing $e_{ss} = \\lim_{s\\to 0} \\dfrac{sR(s)}{1 + G(s)}$:\n- **(i) $r_1(t) = 20\\,u(t) \\implies R_1(s) = \\frac{20}{s}$:**\n  $$e_{ss,1} = \\frac{20}{1 + K_p} = \\mathbf{0}$$\n- **(ii) $r_2(t) = 20t\\,u(t) \\implies R_2(s) = \\frac{20}{s^2}$:**\n  $$e_{ss,2} = \\frac{20}{K_v} = \\mathbf{0}$$\n- **(iii) $r_3(t) = 20t^2\\,u(t) = 40\\left(\\frac{t^2}{2}u(t)\\right) \\implies R_3(s) = \\frac{40}{s^3}$:**\n  $$e_{ss,3} = \\frac{40}{K_a} = \\frac{40}{1} = \\mathbf{40}$$"
         },
         {
           "kind": "question",
@@ -94,7 +99,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "lcs-2023-p1-2c"
+          "questionId": "lcs-2023-p1-2c",
+          "solution": "**Determination of $K$, $\\alpha$, and $\\beta$:**\n*(Ref: `notes/SS/LinearControlSystem_LectureNotes_2024_PartA.pdf`, pp. 34–40, 92–94)*\n\nGiven $G(s) = \\dfrac{K(s+\\alpha)}{(s+\\beta)^2}$ with unity feedback:\n1. $e_{ss}\\big|_{\\text{pos}} = \\dfrac{1}{1 + K_p} = 0.1 \\implies K_p = \\dfrac{K\\alpha}{\\beta^2} = 9 \\implies K\\alpha = 9\\beta^2$ --- (i)\n2. Closed-loop characteristic polynomial: $s^2 + (2\\beta + K)s + (\\beta^2 + K\\alpha) = 0$. Comparing with $\\omega_n^2 = 10$ and $2\\zeta\\omega_n = 2(0.5)\\sqrt{10} = \\sqrt{10}$:\n   $$\\beta^2 + K\\alpha = 10 \\quad\\text{--- (ii)}, \\qquad 2\\beta + K = \\sqrt{10} \\quad\\text{--- (iii)}$$\n3. Substituting (i) into (ii): $10\\beta^2 = 10 \\implies \\beta = \\pm 1$.\n   - **Open-loop stable choice ($\\beta = +1$):**\n     $$K = \\sqrt{10} - 2 \\approx \\mathbf{1.1623}, \\qquad \\alpha = \\frac{9}{\\sqrt{10} - 2} = \\frac{3(\\sqrt{10}+2)}{2} \\approx \\mathbf{7.7434}$$\n   - *(Note: $\\beta = -1$ gives $K = \\sqrt{10} + 2 \\approx 5.1623$, $\\alpha \\approx 1.7434$.)*"
         },
         {
           "kind": "question",
@@ -106,7 +112,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "lcs-2023-p1-3"
+          "questionId": "lcs-2023-p1-3",
+          "solution": "**Angular Position Control Servomechanism (`SampleProblems2022`, Problem 6):**\n*(Ref: `notes/SS/SampleProblems2022_StudentVersion.pdf`, Problem 6, pp. 21–24; `LinearControlSystem_LectureNotes_2024_PartA.pdf`, pp. 60–71)*\n\n**(a) Block Diagram Referred to Load Shaft ($\\frac{N_2}{N_1} = 100$):**\n- Equivalent load inertia: $J = J_m\\!\\left(\\frac{N_2}{N_1}\\right)^2 + J_L = 1.40\\times 10^{-6}(100^2) + 2.70\\times 10^{-3} = \\mathbf{1.67\\times 10^{-2}\\;\\text{kg-m}^2}$\n- Equivalent load friction: $f' = \\left(\\frac{N_2}{N_1}\\right)^2 f_m = 100^2(7\\times 10^{-5}) = \\mathbf{0.7\\;\\text{N-m/(rad/sec)}}$\n- Error detector: $K_e = \\frac{180}{\\pi} \\approx 57.2958\\;\\text{V/rad}$; motor constant: $K_m = \\frac{4\\times 10^{-2}}{115}\\;\\text{N-m/V}$.\n- Let amplifier voltage gain be $k$:\n  $$K = \\left(\\frac{N_2}{N_1}\\right) k\\,K_m K_e = 100\\times k \\times \\frac{4\\times 10^{-2}}{115}\\times\\frac{180}{\\pi} = \\mathbf{1.9929\\,k \\approx 2k\\;\\text{N-m/rad}}$$\n\n![Angular position control servomechanism block diagram](data/assets/lcs/solutions/p1_servomech_2025.png)\n\n**(b) Steady-State Gain and $\\omega_n$:**\n- Closed-loop transfer function $\\dfrac{\\Theta_c(s)}{\\Theta_r(s)} = \\dfrac{K}{Js^2 + f's + K}$ gives **steady-state gain $= 1$ (unity)**.\n- From $\\zeta = 0.25 = \\dfrac{f'}{2\\sqrt{JK}}$:\n  $$K = \\frac{(f')^2}{4\\zeta^2 J} = \\frac{0.7^2}{4(0.25)^2(1.67\\times 10^{-2})} \\approx \\mathbf{117.37\\;\\text{N-m/rad}} \\;\\;(117.3\\text{ in notes})$$\n  $$\\omega_n = \\sqrt{\\frac{K}{J}} = \\sqrt{\\frac{117.37}{1.67\\times 10^{-2}}} \\approx \\mathbf{83.83\\;\\text{rad/s}} \\;\\;(83.7\\text{–}84\\text{ rad/s in notes})$$\n\n**(c) Steady-State Error for $20\\;\\text{rpm}$ Input:**\n$$\\Omega_i = \\frac{2\\pi\\times 20}{60} = 2.0944\\;\\text{rad/s} \\implies e_{ss} = \\Omega_i\\frac{f'}{K} = 2.0944\\times\\frac{0.7}{117.37} \\approx \\mathbf{0.01249\\;\\text{rad}} \\approx 0.716^\\circ$$\n\n**(d) Amplifier Gain ($k$):**\n$$K = 1.9929\\,k = 117.37 \\implies k = \\frac{117.37}{1.9929} \\approx \\mathbf{58.89} \\quad(\\text{or } \\approx 58.65\\text{ using } K \\approx 2k = 117.3)$$"
         },
         {
           "kind": "question",
@@ -118,7 +125,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "lcs-2023-p1-4a"
+          "questionId": "lcs-2023-p1-4a",
+          "solution": "**Physical Significance of Damping Ratio ($\\zeta$):**\n*(Ref: `notes/SS/LinearControlSystem_LectureNotes_2024_PartA.pdf`, pp. 91–94, 104)*\n\nIn a standard second-order system $s^2 + 2\\zeta\\omega_n s + \\omega_n^2 = 0$, $\\zeta = \\dfrac{\\text{Actual damping}}{\\text{Critical damping}} = \\dfrac{\\sigma}{\\omega_n} = \\cos\\theta$ governs **relative stability and oscillatory decay rate** independently of time scaling ($\\omega_n$):\n- **$\\zeta = 0$:** Undamped ($s = \\pm j\\omega_n$); sustained constant-amplitude oscillation.\n- **$0 \\lt \\zeta \\lt 1$:** Underdamped; complex poles in LHP yield exponentially decaying oscillations with percentage overshoot $M_p = 100\\,e^{-\\pi\\zeta/\\sqrt{1-\\zeta^2}}\\%$ (smaller $\\zeta \\implies$ larger overshoot and longer ringing).\n- **$\\zeta = 1$:** Critically damped; double real pole gives fastest possible non-oscillatory response.\n- **$\\zeta \\gt 1$:** Overdamped; two distinct real poles yield sluggish, monotonic rise."
         },
         {
           "kind": "question",
@@ -130,7 +138,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "lcs-2023-p1-4b"
+          "questionId": "lcs-2023-p1-4b",
+          "solution": "**Sensitivity of a Potentiometric Error Sensor & Units:**\n*(Ref: `notes/SS/LinearControlSystem_LectureNotes_2024_PartA.pdf`, pp. 59–61)*\n\n1. For two identical potentiometers in a bridge error sensor excited by DC voltage $+E$ over angular range $\\theta_{\\max}$, the difference voltage produced for input/output angular difference $(\\theta_r - \\theta_c)$ is:\n   $$e = v_r - v_c = \\frac{E}{\\theta_{\\max}}(\\theta_r - \\theta_c) = k\\,(\\theta_r - \\theta_c)$$\n   The **sensitivity** $k = \\dfrac{E}{\\theta_{\\max}}$ is the output voltage generated per unit angular displacement error.\n2. **Units:** **$\\text{V/rad}$** or **$\\text{V/deg}$**.\n\n![Potentiometric bridge error sensor schematic](data/assets/lcs/solutions/p1_pot_error_sensor.png)"
         },
         {
           "kind": "question",
@@ -142,7 +151,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "lcs-2023-p1-4c"
+          "questionId": "lcs-2023-p1-4c",
+          "solution": "**Output Rate Feedback for $G(s) = \\dfrac{10}{s(s+1)}$, $H(s) = 1 + T_a s$:**\n*(Ref: `notes/SS/LinearControlSystem_LectureNotes_2024_PartA.pdf`, pp. 96, 113–114)*\n\n![Closed-loop system with output rate feedback H(s) = 1 + Ta*s](data/assets/lcs/solutions/p1_rate_fb_2023_4c.png)\n\n**Step 1: Uncompensated System ($T_a = 0$, Unity Feedback):**\n$$T_{\\text{uncomp}}(s) = \\frac{10}{s^2 + s + 10}$$\n$$\\omega_n = \\sqrt{10} \\approx 3.1623\\;\\text{rad/s}, \\qquad 2\\zeta_1\\omega_n = 1 \\implies \\zeta_1 = \\frac{1}{2\\sqrt{10}} = \\mathbf{0.1581}$$\nUncompensated peak overshoot:\n$$M_{p1} = e^{-\\pi\\zeta_1/\\sqrt{1-\\zeta_1^2}} \\times 100\\% = e^{-\\pi(0.1581)/0.9874} \\times 100\\% = \\mathbf{60.47\\%}$$\n\n**Step 2: Find $T_a$ with Output Rate Feedback ($H(s) = 1 + T_a s$) for $\\zeta_2 = 0.5$:**\n$$T(s) = \\frac{G(s)}{1 + G(s)H(s)} = \\frac{10}{s^2 + (1 + 10 T_a)s + 10}$$\nNotice $\\omega_n = \\sqrt{10}$ remains unchanged while $2\\zeta_2\\omega_n = 1 + 10 T_a$:\n$$1 + 10 T_a = 2(0.5)\\sqrt{10} = \\sqrt{10} \\implies T_a = \\frac{\\sqrt{10} - 1}{10} \\approx \\mathbf{0.2162\\;\\text{sec}}$$\n\n**Step 3: Change in Peak Overshoot:**\nNew peak overshoot at $\\zeta_2 = 0.5$:\n$$M_{p2} = e^{-\\pi(0.5)/\\sqrt{1 - 0.5^2}}\\times 100\\% = e^{-\\pi/\\sqrt{3}}\\times 100\\% = \\mathbf{16.30\\%}$$\n$$\\Delta M_p = M_{p2} - M_{p1} = 16.30\\% - 60.47\\% = \\mathbf{-44.17\\text{ percentage points}}$$\nPeak overshoot drops sharply from **$60.47\\%$ to $16.30\\%$** (a reduction of $44.17\\%$ absolute, or $\\sim 73\\%$ relative)."
         },
         {
           "kind": "question",
@@ -154,7 +164,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "lcs-2023-p1-5"
+          "questionId": "lcs-2023-p1-5",
+          "solution": "**Lag Compensator Design Using Bode Plot ($G(s) = \\dfrac{K}{s(s+2)(s+5)}$):**\n*(Ref: `notes/SS/LinearControlSystem_LectureNotes_2024_PartA.pdf`, pp. 124–135)*\n\n**Step 1: Gain $K$ from $K_v = 10\\;\\text{sec}^{-1}$:**\n$$K_v = \\lim_{s\\to 0} sG(s) = \\frac{K}{10} = 10 \\implies \\mathbf{K = 100}$$\nUncompensated $G(s) = \\dfrac{100}{s(s+2)(s+5)}$ crosses $0\\;\\text{dB}$ at $\\omega_{gc} = 3.757\\;\\text{rad/s}$ with $\\angle G = -188.89^\\circ \\implies \\text{PM}_{\\text{uncomp}} = \\mathbf{-8.89^\\circ}$ (unstable).\n\n**Step 2: Lag Compensator Design (`PartA` pp. 129–130):**\nChoose desired crossover frequency $\\omega_c = 1.20\\;\\text{rad/s}$ and target $\\phi_m = 40^\\circ \\ge 35^\\circ$:\n- $|G(j1.20)| = 6.9485$ ($\\implies c = \\frac{1}{6.9485^2} = 0.0207$), $\\angle G(j1.20) = -134.46^\\circ$.\n- Required compensator phase $\\phi_c = (-180^\\circ + 40^\\circ) - (-134.46^\\circ) = -5.54^\\circ$ ($\\implies q = \\tan(-5.54^\\circ) = -0.0970$).\n- Solving $(q^2 - c + 1)\\beta^2 + 2q^2 c\\,\\beta + c(q^2 c + c - 1) = 0$ yields $\\mathbf{\\beta = 0.1430}$.\n- Corner zero $b = \\omega_c\\sqrt{\\frac{c-\\beta^2}{\\beta^2(1-c)}} = \\mathbf{0.1361\\;\\text{rad/s}}$, pole $b\\beta = \\mathbf{0.0195\\;\\text{rad/s}}$.\n\n$$G_c(s) = \\frac{0.1430\\,(s + 0.1361)}{s + 0.0195}$$\nVerified: $K_v = 10\\;\\text{sec}^{-1}$, $|G_c(j1.2)G(j1.2)| = 1.000$, and $\\text{PM} = \\mathbf{40.0^\\circ \\ge 35^\\circ}$.\n\n![Bode plots comparing uncompensated vs lag compensated plant](data/assets/lcs/solutions/p1_bode_2024_q5.png)"
         }
       ]
     },
@@ -184,7 +195,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "lcs-2023-p2-q1a"
+          "questionId": "lcs-2023-p2-q1a",
+          "solution": "**Absolute Stability vs. Relative Stability:**\n*(Ref: `notes/MM/Chapter 1_Concept of Stability_MM.pdf`, pp. 24–25, 36–39)*\n\n| Feature | Absolute Stability | Relative Stability |\n| :--- | :--- | :--- |\n| **Question Answered** | Binary qualitative property: *Is the LTI system stable or unstable?* | Quantitative measure: *How stable is a stable system (degree of stability / margin before instability)?* |\n| **s-Plane Criterion** | Whether all closed-loop poles lie strictly in the LHP (RHP/repeated-$j\\omega$ absent). | Distance ($\\sigma_d$) of dominant closed-loop poles from the $j\\omega$-axis and damping ratio $\\zeta = \\cos\\theta$. |\n| **Frequency-Domain Metrics** | Presence/absence of clockwise encirclements of $(-1,j0)$ ($Z = 0$). | **Gain Margin ($\\text{GM}$)** and **Phase Margin ($\\text{PM}$)** — proximity to $(-1+j0)$. |\n| **Tools Used** | Routh–Hurwitz criterion, Hurwitz determinants, Nyquist encirclement count. | Root locus contours ($\\zeta$-lines), Bode plots ($\\text{GM}, \\text{PM}$), Polar/Nyquist margins, settling time. |"
         },
         {
           "kind": "question",
@@ -196,7 +208,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "lcs-2023-p2-q1b"
+          "questionId": "lcs-2023-p2-q1b",
+          "solution": "**Routh–Hurwitz Analysis of $q(s) = s^6 + 3s^5 + 5s^4 + 9s^3 + 8s^2 + 6s + 4 = 0$:**\n*(Ref: `notes/MM/Chapter 1_Concept of Stability_MM.pdf`, pp. 32–33, 38–40)*\n\nForm initial rows $s^6$, $s^5$, $s^4$:\n- $s^6$: $1,\\; 5,\\; 8,\\; 4$; $\\quad s^5$: $3,\\; 9,\\; 6,\\; 0$\n- $s^4$: $2,\\; 6,\\; 4,\\; 0$\n- $s^3$ row evaluates to $0,\\; 0,\\; 0$ (all-zero row!).\nForm auxiliary polynomial from $s^4$ row: $A(s) = 2s^4 + 6s^2 + 4 = 2(s^2+1)(s^2+2) \\implies \\frac{dA}{ds} = 8s^3 + 12s$, replacing the $s^3$ row with $[8,\\; 12,\\; 0]$:\n\n| Row | Col 1 | Col 2 | Col 3 | Col 4 |\n| :--- | :---: | :---: | :---: | :---: |\n| $s^6$ | $1$ | $5$ | $8$ | $4$ |\n| $s^5$ | $3$ | $9$ | $6$ | $0$ |\n| $s^4$ | $2$ | $6$ | $4$ | $0$ |\n| $s^3$ | $8$ | $12$ | $0$ | $0$ |\n| $s^2$ | $3$ | $4$ | $0$ | $0$ |\n| $s^1$ | $\\frac{4}{3}$ | $0$ | $0$ | $0$ |\n| $s^0$ | $4$ | $0$ | $0$ | $0$ |\n\n- First column $[1,\\; 3,\\; 2,\\; 8,\\; 3,\\; \\frac{4}{3},\\; 4]$ has **zero sign changes** ($0$ RHP roots).\n- Solving $A(s) = 0$ reveals **4 simple non-repeated roots on the $j\\omega$-axis** ($s = \\pm j, \\pm j\\sqrt{2}$), with remaining LHP roots at $s = -1, -2$.\n- **Conclusion:** **Marginally Stable (Limitedly Stable)** with sustained oscillation frequencies $\\omega_1 = 1\\;\\text{rad/s}$ and $\\omega_2 = \\sqrt{2}\\;\\text{rad/s}$."
         },
         {
           "kind": "or"
@@ -211,7 +224,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "lcs-2023-p2-q1b-2"
+          "questionId": "lcs-2023-p2-q1b-2",
+          "solution": "**Range of Gain $K$ for Stability of $q(s) = s^3 + 2Ks^2 + (K + 2)s + 4 = 0$:**\n*(Ref: `notes/MM/Chapter 1_Concept of Stability_MM.pdf`, pp. 32–36)*\n\n**Routh Array:**\n\n| Row | Col 1 | Col 2 |\n| :--- | :---: | :---: |\n| $s^3$ | $1$ | $K + 2$ |\n| $s^2$ | $2K$ | $4$ |\n| $s^1$ | $\\dfrac{2K(K + 2) - 4}{2K} = \\dfrac{K^2 + 2K - 2}{K}$ | $0$ |\n| $s^0$ | $4$ | $0$ |\n\nRequiring all first-column terms strictly positive:\n1. $2K \\gt 0 \\implies K \\gt 0$.\n2. $K^2 + 2K - 2 \\gt 0 \\implies (K + 1)^2 \\gt 3 \\implies K \\gt -1 + \\sqrt{3}$ (since $K \\gt 0$ rejects $-1 - \\sqrt{3}$).\n\n$$\\boxed{K \\gt \\sqrt{3} - 1 \\approx 0.7321}$$\n*(At $K = \\sqrt{3} - 1 \\approx 0.7321$, sustained oscillation occurs at $\\omega = \\sqrt{4/(2K)} \\approx 1.653\\;\\text{rad/s}$.)*"
         },
         {
           "kind": "question",
@@ -223,7 +237,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "lcs-2023-p2-q2"
+          "questionId": "lcs-2023-p2-q2",
+          "solution": "**Nyquist Plot & Stability Range for $G(s)H(s) = \\dfrac{K(s + 1)}{1 - s}$:**\n*(Ref: `notes/MM/Nyquist Stability_Part_II.pdf`, pp. 2–4)*\n\nAssuming $K \\gt 0$, notice $G(s)H(s) = \\dfrac{K(s + 1)}{-(s - 1)}$ has one pole at $s = +1$ in the RHP ($\\mathbf{P = 1}$) and zero poles on the $j\\omega$-axis (no indentation needed).\n\n**Step 1: Map the Nyquist Contour ($\\Gamma_s$):**\n1. **Along $C_1$ ($s = j\\omega$, $\\omega: 0 \\to +\\infty$):**\n   $$G(j\\omega)H(j\\omega) = K\\frac{1 + j\\omega}{1 - j\\omega} = K\\frac{(1 + j\\omega)^2}{1 + \\omega^2} = K\\frac{1 - \\omega^2}{1 + \\omega^2} + jK\\frac{2\\omega}{1 + \\omega^2}$$\n   Notice $|G(j\\omega)H(j\\omega)| = K\\frac{\\sqrt{1+\\omega^2}}{\\sqrt{1+\\omega^2}} = \\mathbf{K}$ (constant!) for all $\\omega$:\n   - At $\\omega = 0$: $GH(0) = \\mathbf{+K + j0}$,\n   - At $\\omega = 1$: $GH(j1) = \\mathbf{0 + jK}$,\n   - As $\\omega \\to +\\infty$: $GH(j\\infty) = \\mathbf{-K + j0}$.\n   So $C_1$ traces the **upper semicircle** of radius $K$ centered at the origin, moving **counter-clockwise** from $(+K,0) \\to (0,+K) \\to (-K,0)$.\n\n2. **Along $C_2$ ($s = Re^{j\\theta}$, $R \\to \\infty$):**\n   $\\lim_{R\\to\\infty} \\dfrac{K(Re^{j\\theta}+1)}{1 - Re^{j\\theta}} = -K$ (maps to single point $(-K, 0)$).\n\n3. **Along $C_3$ ($\\omega: -\\infty \\to 0$):** Conjugate image tracing the **lower semicircle** **counter-clockwise** from $(-K, 0) \\to (0, -K) \\to (+K, 0)$.\n\n![s-plane contour and GH-plane CCW Nyquist circles for K(s+1)/(1-s)](data/assets/lcs/solutions/p2_nyquist_2023_q2.png)\n\n**Step 2: Apply Nyquist Stability Criterion ($N = P - Z$ with $P = 1$):**\n- **Case 1 ($0 \\lt K \\lt 1$):** Point $(-1, j0)$ lies **outside** the circle of radius $K$ ($\\implies N = 0$):\n  $$Z = P - N = 1 - 0 = 1 \\gt 0 \\implies \\textbf{Unstable}$$\n- **Case 2 ($K \\gt 1$):** Point $(-1, j0)$ lies **strictly inside** the CCW circle of radius $K$, giving **one CCW encirclement ($\\mathbf{N = +1}$)**:\n  $$Z = P - N = 1 - 1 = \\mathbf{0} \\implies \\textbf{Asymptotically Stable}$$\n\n**Stability Range:**\n$$\\boxed{K \\gt 1} \\qquad (\\text{verified by CL polynomial } (K-1)s + (K+1)=0 \\implies s = -\\tfrac{K+1}{K-1} \\lt 0)$$"
         },
         {
           "kind": "or"
@@ -238,7 +253,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "lcs-2023-p2-q2-2"
+          "questionId": "lcs-2023-p2-q2-2",
+          "solution": "**Root Locus Sketch & Analysis for $s^4 + 3s^3 + 12s^2 + (K - 16)s + K = 0$ ($K \\ge 0$):**\n*(Ref: `notes/MM/Chapter 2_Root Locus Technique_Part I.pdf`; `Root Locus_Part II.pdf`)*\n\nRewriting as $1 + \\dfrac{K(s + 1)}{s(s^3 + 3s^2 + 12s - 16)} = 0$, where $s^3+3s^2+12s-16 = (s-1)(s^2+4s+16)$:\n- **Open-loop poles ($n = 4$):** $p_1 = 0$, $p_2 = +1$, $p_{3,4} = -2 \\pm j2\\sqrt{3}$ ($\\approx -2 \\pm j3.4641$).\n- **Open-loop zero ($m = 1$):** $z_1 = -1$.\n- **Real-axis locus segments:** $[0, +1]$ and $(-\\infty, -1]$.\n\n**Parameters:**\n- **(i) Asymptotes:** $n - m = \\mathbf{3}$ asymptotes at $\\mathbf{60^\\circ,\\; 180^\\circ,\\; 300^\\circ}$.\n- **(ii) Centroid:** $\\sigma_a = \\dfrac{(0 + 1 - 2 - 2) - (-1)}{3} = \\mathbf{-\\frac{2}{3} \\approx -0.6667}$.\n- **(iii) Breakaway / Break-in Points:** Setting $\\frac{dK}{ds} = 0$ gives $3s^4 + 10s^3 + 21s^2 + 24s - 16 = 0 \\implies$ **breakaway at $s = +0.4483$** ($K \\approx 3.073$) and **break-in at $s = -2.2627$** ($K \\approx 70.563$).\n- **(iv) Imaginary-Axis Intersections:**\n  - **Root locus crossings:** Routh array gives $K^2 - 59K + 832 = 0 \\implies K_1 \\approx 23.315$ ($\\mathbf{s = \\pm j1.562}$) and $K_2 \\approx 35.685$ ($\\mathbf{s = \\pm j2.562}$).\n  - **Asymptote crossings:** $\\omega_a = \\pm\\frac{2}{\\sqrt{3}} \\approx \\mathbf{\\pm j1.155}$.\n- **(v) Stable Range of $K$:** $\\boxed{23.315 \\lt K \\lt 35.685}$.\n- **(vi) Angle of Departure at $-2 + j2\\sqrt{3}$:** $\\phi_d = 180^\\circ - (120^\\circ + 130.89^\\circ + 90^\\circ) + 106.10^\\circ = \\mathbf{305.21^\\circ}$ ($-54.79^\\circ$).\n\n![Root locus plot showing asymptotes, breakaway/break-in points, jw crossings, and departure angle](data/assets/lcs/solutions/p2_root_locus_2026.png)"
         },
         {
           "kind": "question",
@@ -250,7 +266,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "lcs-2023-p2-q3a"
+          "questionId": "lcs-2023-p2-q3a",
+          "solution": "**Mason's Gain Formula:**\n*(Ref: `notes/MM/Chapter 4_Block Diagram Algebra_MM.pdf`, pp. 12–15)*\n\nFor any linear signal flow graph connecting an input (source) node $X_{\\text{in}}$ to an output (sink) node $X_{\\text{out}}$, the overall transmittance (closed-loop transfer function) is directly obtained by **Mason's Gain Formula**:\n$$T = \\frac{X_{\\text{out}}}{X_{\\text{in}}} = \\frac{1}{\\Delta}\\sum_{k=1}^{K} P_k \\Delta_k$$\n\nwhere:\n- **$K$:** Total number of distinct **forward paths** from $X_{\\text{in}}$ to $X_{\\text{out}}$ (visiting no node more than once).\n- **$P_k$:** Path gain (product of branch transmittances) of the $k$-th forward path.\n- **$\\Delta$ (Graph Determinant):**\n  $$\\Delta = 1 - \\sum L_i + \\sum L_i L_j - \\sum L_i L_j L_k + \\cdots$$\n  where $\\sum L_i$ is the sum of all individual feedback loop gains, $\\sum L_i L_j$ is the sum of gain products of all pairs of **non-touching** (node-disjoint) loops, $\\sum L_i L_j L_k$ for triples of mutually non-touching loops, and so on.\n- **$\\Delta_k$ ($k$-th Path Cofactor):** Obtained from $\\Delta$ by deleting all loops (and their products) that touch the $k$-th forward path $P_k$."
         },
         {
           "kind": "question",
@@ -269,7 +286,8 @@
               "alt": "Fig. P-3"
             }
           ],
-          "questionId": "lcs-2023-p2-q3b"
+          "questionId": "lcs-2023-p2-q3b",
+          "solution": "**Signal Flow Graph & Mason's Gain Formula for `Fig. P-3`:**\n*(Ref: `notes/MM/Chapter 4_Block Diagram Algebra_MM.pdf`, pp. 10–15)*\n\nLabel summing/take-off nodes: $R$, $X_2$ (left summer $+R,+H_1$), $X_3$ (after $G_1$), $X_4$ (middle summer $+X_3,-H_1,-H_2$), $X_5$ (after $G_2$), $X_6$ (after $G_3$), and $C$ (right summer $+X_6,+G_4$).\n\n![Signal flow graph corresponding to Fig. P-3](data/assets/lcs/solutions/p2_sfg_2023_q3b.png)\n\n1. **Forward Paths ($R \\to C$):**\n   - $P_1 = G_1 G_2 G_3$ (touches $\\{R, X_2, X_3, X_4, X_5, X_6, C\\}$)\n   - $P_2 = G_4$ (touches $\\{R, C\\}$ only)\n2. **Feedback Loops:**\n   - $L_1 = +G_1 G_2 H_1$ (nodes $\\{X_2, X_3, X_4, X_5\\}$)\n   - $L_2 = -G_2 H_1$ (nodes $\\{X_4, X_5\\}$)\n   - $L_3 = -G_2 G_3 H_2$ (nodes $\\{X_4, X_5, X_6\\}$)\n   *(Every loop shares nodes $\\{X_4, X_5\\}$, so there are **no** non-touching loop pairs.)*\n3. **Determinant & Cofactors:**\n   $$\\Delta = 1 - (L_1 + L_2 + L_3) = 1 - G_1 G_2 H_1 + G_2 H_1 + G_2 G_3 H_2$$\n   - $P_1$ touches all loops $\\implies \\Delta_1 = 1$.\n   - $P_2 = G_4$ touches **none** of $L_1, L_2, L_3$ $\\implies \\Delta_2 = \\Delta = 1 - G_1 G_2 H_1 + G_2 H_1 + G_2 G_3 H_2$.\n\n**Closed-Loop Transfer Function:**\n$$\\frac{C(s)}{R(s)} = \\frac{P_1\\Delta_1 + P_2\\Delta_2}{\\Delta} = \\frac{G_1 G_2 G_3}{\\Delta} + G_4 = \\frac{G_1 G_2 G_3}{1 - G_1 G_2 H_1 + G_2 H_1 + G_2 G_3 H_2} + G_4$$"
         },
         {
           "kind": "or"
@@ -291,7 +309,8 @@
               "alt": "Fig. P-3"
             }
           ],
-          "questionId": "lcs-2023-p2-q3b-2"
+          "questionId": "lcs-2023-p2-q3b-2",
+          "solution": "**Block Diagram Reduction for `Fig. P-3`:**\n*(Ref: `notes/MM/Chapter 4_Block Diagram Algebra_MM.pdf`, pp. 2–9)*\n\n![Step-by-step block diagram reduction sequence for Fig. P-3](data/assets/lcs/solutions/p2_bdr_steps_2026.png)\n\n1. **Shift $+H_1$ summing feed-in across $G_1$ to the middle summing point:**\n   Signal $X_5 H_1$ enters the first summer ($+$) and travels through $G_1$ as $+G_1 H_1 X_5$ into the middle summer, where $-H_1 X_5$ also enters. Combining them into a single negative feedback branch at the middle summer gives $H_{1,\\text{eq}} = H_1(1 - G_1)$, eliminating the first summer.\n2. **Collapse inner loop around $G_2$:**\n   $$G_{\\text{inner}} = \\frac{G_2}{1 + G_2 H_1(1 - G_1)}$$\n3. **Cascade $G_3$ and collapse outer negative feedback loop $H_2$:**\n   $$G_{\\text{outer}} = \\frac{G_{\\text{inner}} G_3}{1 + G_{\\text{inner}} G_3 H_2} = \\frac{G_2 G_3}{1 + G_2 H_1 - G_1 G_2 H_1 + G_2 G_3 H_2}$$\n4. **Cascade $G_1$ and add parallel feedforward block $G_4$:**\n   $$\\frac{C(s)}{R(s)} = \\frac{G_1 G_2 G_3}{1 - G_1 G_2 H_1 + G_2 H_1 + G_2 G_3 H_2} + G_4$$"
         },
         {
           "kind": "question",
@@ -303,7 +322,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "lcs-2023-p2-q4a"
+          "questionId": "lcs-2023-p2-q4a",
+          "solution": "**Modal Matrix Definition & Diagonalization Proof:**\n*(Ref: `notes/MM/State_modeling_MM_Part I_2020.pdf`, pp. 14–22)*\n\n1. **Definition:** If an $n \\times n$ matrix $A$ possesses $n$ linearly independent eigenvectors $m_1, m_2, \\dots, m_n$ associated with eigenvalues $\\lambda_1, \\lambda_2, \\dots, \\lambda_n$, the non-singular matrix formed by arranging these eigenvectors as columns is called the **Modal Matrix $M$**:\n   $$M = \\begin{bmatrix}m_1 & m_2 & \\cdots & m_n\\end{bmatrix} \\quad (\\det M \\ne 0)$$\n\n2. **Proof That $M^{-1}AM = \\Lambda$ (Diagonal):**\n   Each eigenvector satisfies the defining equation $(\\lambda_i I - A)m_i = 0 \\implies A m_i = \\lambda_i m_i$ ($i = 1, \\dots, n$). Computing the matrix product $AM$ column-by-column:\n   $$AM = A\\begin{bmatrix}m_1 & m_2 & \\cdots & m_n\\end{bmatrix} = \\begin{bmatrix}Am_1 & Am_2 & \\cdots & Am_n\\end{bmatrix} = \\begin{bmatrix}\\lambda_1 m_1 & \\lambda_2 m_2 & \\cdots & \\lambda_n m_n\\end{bmatrix}$$\n   Recognizing the RHS as matrix multiplication $M\\Lambda$:\n   $$AM = M\\begin{bmatrix}\\lambda_1 & 0 & \\cdots & 0 \\\\ 0 & \\lambda_2 & \\cdots & 0 \\\\ \\vdots & \\vdots & \\ddots & \\vdots \\\\ 0 & 0 & \\cdots & \\lambda_n\\end{bmatrix} = M\\Lambda$$\n   Since the eigenvectors are linearly independent, $M^{-1}$ exists. Premultiplying both sides by $M^{-1}$:\n   $$\\mathbf{M^{-1}AM = \\Lambda = \\operatorname{diag}(\\lambda_1, \\lambda_2, \\dots, \\lambda_n)} \\quad \\blacksquare$$"
         },
         {
           "kind": "question",
@@ -315,7 +335,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "lcs-2023-p2-q4b"
+          "questionId": "lcs-2023-p2-q4b",
+          "solution": "**Eigenvalues, Eigenvectors, and Canonical State Equation:**\n*(Ref: `notes/MM/State_modeling_MM_Part I_2020.pdf`, pp. 14–26)*\n\nGiven companion-form matrix:\n$$A = \\begin{bmatrix}0 & 1 & 0 \\\\ 0 & 0 & 1 \\\\ -6 & -11 & -6\\end{bmatrix}, \\qquad B = \\begin{bmatrix}0 \\\\ 0 \\\\ 2\\end{bmatrix}$$\n\n1. **Eigenvalues ($\\det(\\lambda I - A) = 0$):**\n   $$\\lambda^3 + 6\\lambda^2 + 11\\lambda + 6 = (\\lambda + 1)(\\lambda + 2)(\\lambda + 3) = 0 \\implies \\mathbf{\\lambda_1 = -1,\\;\\; \\lambda_2 = -2,\\;\\; \\lambda_3 = -3}$$\n\n2. **Eigenvectors & Vandermonde Modal Matrix $M$:**\n   Using $m_i = [1,\\; \\lambda_i,\\; \\lambda_i^2]^T$ for companion matrix $A$:\n   $$m_1 = \\begin{bmatrix}1 \\\\ -1 \\\\ 1\\end{bmatrix},\\;\\; m_2 = \\begin{bmatrix}1 \\\\ -2 \\\\ 4\\end{bmatrix},\\;\\; m_3 = \\begin{bmatrix}1 \\\\ -3 \\\\ 9\\end{bmatrix} \\implies M = \\begin{bmatrix}1 & 1 & 1 \\\\ -1 & -2 & -3 \\\\ 1 & 4 & 9\\end{bmatrix}$$\n\n3. **Inverse $M^{-1}$ and Canonical Form ($x = Mz$):**\n   $$M^{-1} = \\frac{1}{2}\\begin{bmatrix}6 & 5 & 1 \\\\ -6 & -8 & -2 \\\\ 2 & 3 & 1\\end{bmatrix} = \\begin{bmatrix}3 & 2.5 & 0.5 \\\\ -3 & -4 & -1 \\\\ 1 & 1.5 & 0.5\\end{bmatrix}$$\n   $$\\Lambda = M^{-1}AM = \\begin{bmatrix}-1 & 0 & 0 \\\\ 0 & -2 & 0 \\\\ 0 & 0 & -3\\end{bmatrix}, \\qquad \\tilde{B} = M^{-1}B = \\begin{bmatrix}3 & 2.5 & 0.5 \\\\ -3 & -4 & -1 \\\\ 1 & 1.5 & 0.5\\end{bmatrix}\\begin{bmatrix}0 \\\\ 0 \\\\ 2\\end{bmatrix} = \\begin{bmatrix}1 \\\\ -2 \\\\ 1\\end{bmatrix}$$\n\n$$\\begin{bmatrix}\\dot{z}_1 \\\\ \\dot{z}_2 \\\\ \\dot{z}_3\\end{bmatrix} = \\begin{bmatrix}-1 & 0 & 0 \\\\ 0 & -2 & 0 \\\\ 0 & 0 & -3\\end{bmatrix}\\begin{bmatrix}z_1 \\\\ z_2 \\\\ z_3\\end{bmatrix} + \\begin{bmatrix}1 \\\\ -2 \\\\ 1\\end{bmatrix}u(t)$$"
         },
         {
           "kind": "or"
@@ -330,7 +351,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "lcs-2023-p2-q4a-2"
+          "questionId": "lcs-2023-p2-q4a-2",
+          "solution": "**Derivation of Transfer Function from SISO LTI State Model:**\n*(Ref: `notes/MM/Microsoft Word - State-Space-Representation_Part II_MM_2010_.pdf`)*\n\nConsider the SISO LTI state-space model with zero initial conditions ($x(0) = 0$):\n$$\\dot{x}(t) = A\\,x(t) + B\\,u(t)$$\n$$y(t) = C\\,x(t) + D\\,u(t)$$\n\n**Step 1: Take Laplace Transform ($x(0) = 0$):**\n$$sX(s) = A\\,X(s) + B\\,U(s)$$\n$$Y(s) = C\\,X(s) + D\\,U(s)$$\n\n**Step 2: Solve for $X(s)$:**\n$$(sI - A)\\,X(s) = B\\,U(s) \\implies X(s) = (sI - A)^{-1} B\\,U(s)$$\n\n**Step 3: Substitute into Output Equation $Y(s)$:**\n$$Y(s) = C\\,(sI - A)^{-1} B\\,U(s) + D\\,U(s) = \\Big[C(sI - A)^{-1} B + D\\Big]\\,U(s)$$\nDividing $Y(s)$ by $U(s)$ yields the scalar SISO transfer function:\n$$\\boxed{T(s) = \\frac{Y(s)}{U(s)} = C(sI - A)^{-1} B + D = \\frac{C\\,\\operatorname{adj}(sI - A)\\,B}{\\det(sI - A)} + D}$$"
         },
         {
           "kind": "question",
@@ -342,7 +364,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "lcs-2023-p2-q4b-2"
+          "questionId": "lcs-2023-p2-q4b-2",
+          "solution": "**Finding Transfer Function $T(s) = C(sI - A)^{-1}B$:**\n*(Ref: `notes/MM/Microsoft Word - State-Space-Representation_Part II_MM_2010_.pdf`)*\n\nGiven ($D = 0$):\n$$A = \\begin{bmatrix}-1 & -4 & -1 \\\\ -1 & -6 & -2 \\\\ -1 & -2 & -3\\end{bmatrix}, \\qquad B = \\begin{bmatrix}0 \\\\ 1 \\\\ 1\\end{bmatrix}, \\qquad C = \\begin{bmatrix}1 & 1 & 1\\end{bmatrix}$$\n\n**Step 1: Compute $(sI - A)$ and Characteristic Determinant $\\det(sI - A)$:**\n$$sI - A = \\begin{bmatrix}s + 1 & 4 & 1 \\\\ 1 & s + 6 & 2 \\\\ 1 & 2 & s + 3\\end{bmatrix}$$\nExpanding along Row 1:\n$$\\begin{aligned}\\det(sI - A) &= (s+1)\\big[(s+6)(s+3) - 4\\big] - 4\\big[(s+3) - 2\\big] + 1\\big[2 - (s+6)\\big] \\\\ &= (s+1)(s^2 + 9s + 14) - 4(s+1) + (-s - 4) \\\\ &= (s^3 + 10s^2 + 23s + 14) - 4s - 4 - s - 4 = \\mathbf{s^3 + 10s^2 + 18s + 6}\\end{aligned}$$\n\n**Step 2: Compute $\\operatorname{adj}(sI - A)\\,B$:**\nCompute columns $2$ and $3$ of $\\operatorname{adj}(sI - A)$ (cofactors $C_{2j}$ and $C_{3j}$, transposed):\n- Col 2 ($\\times 1$):\n  $$C_{21} = -\\det\\begin{bmatrix}4 & 1 \\\\ 2 & s+3\\end{bmatrix} = -(4s + 10), \\quad C_{22} = +\\det\\begin{bmatrix}s+1 & 1 \\\\ 1 & s+3\\end{bmatrix} = s^2+4s+2, \\quad C_{23} = -\\det\\begin{bmatrix}s+1 & 4 \\\\ 1 & 2\\end{bmatrix} = -2s + 2$$\n- Col 3 ($\\times 1$):\n  $$C_{31} = +\\det\\begin{bmatrix}4 & 1 \\\\ s+6 & 2\\end{bmatrix} = -s + 2, \\quad C_{32} = -\\det\\begin{bmatrix}s+1 & 1 \\\\ 1 & 2\\end{bmatrix} = -2s - 1, \\quad C_{33} = +\\det\\begin{bmatrix}s+1 & 4 \\\\ 1 & s+6\\end{bmatrix} = s^2 + 7s + 2$$\n\nSumming Col 2 $+$ Col 3 for $\\operatorname{adj}(sI - A)B$:\n$$\\operatorname{adj}(sI - A)B = \\begin{bmatrix}(-4s - 10) + (-s + 2) \\\\ (s^2 + 4s + 2) + (-2s - 1) \\\\ (-2s + 2) + (s^2 + 7s + 2)\\end{bmatrix} = \\begin{bmatrix}-5s - 8 \\\\ s^2 + 2s + 1 \\\\ s^2 + 5s + 4\\end{bmatrix}$$\n\n**Step 3: Multiply by $C = [1\\;\\; 1\\;\\; 1]$ and Divide by $\\det(sI - A)$:**\n$$C\\,\\operatorname{adj}(sI - A)B = (-5s - 8) + (s^2 + 2s + 1) + (s^2 + 5s + 4) = \\mathbf{2s^2 + 2s - 3}$$\n\n**Final Transfer Function:**\n$$\\boxed{T(s) = \\frac{Y(s)}{U(s)} = \\frac{2s^2 + 2s - 3}{s^3 + 10s^2 + 18s + 6}}$$"
         }
       ]
     }
