@@ -3,7 +3,7 @@
   "university": "Jadavpur University",
   "program": "B.E. Electrical Engineering · 3rd Year 1st Semester",
   "assetsDir": "data/assets",
-  "updatedAt": "2026-12-09T13:28:20+00:00",
+  "updatedAt": "2026-12-09T14:05:25+00:00",
   "subjects": [
     {
       "order": 1,
@@ -355,9 +355,9 @@
           "examType": "Regular",
           "sourcePdf": "2025 - Power Electronics.pdf",
           "hasDiagram": false,
-          "hasSolutions": false,
+          "hasSolutions": true,
           "partCount": 2,
-          "questionCount": 19,
+          "questionCount": 22,
           "path": "data/papers/pe/2025.json"
         },
         {
