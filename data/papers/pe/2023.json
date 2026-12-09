@@ -20,7 +20,7 @@
       "subMarksText": "(50 marks for this part)",
       "scriptNote": "Use a separate Answer-Script for each part",
       "instructions": "Answer any Three Questions<br>All symbols used have their usual significance<br>(Two marks are reserved for neatness)",
-      "sharedNote": "The scan contains one page, headed PART - I. The other part is absent.<br>Some printed items or subparts are outside the supplied syllabus and are omitted.",
+      "sharedNote": "The scan contains one page, headed PART - I. The other part is absent.",
       "footerNote": null,
       "rows": [
         {
@@ -33,7 +33,13 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "pe-2023-p1-1a"
+          "questionId": "pe-2023-p1-1a",
+          "note_ref": {
+            "pdf_file": "akt_new/LEC-1-AKT-1-PH-HW-D-RECTIFIER.pdf; akt_new/LEC-2-AKT-POWER-ELECTRONICS.pdf",
+            "pages": "LEC-1 pp. 3–12; LEC-2 pp. 11–14",
+            "section": "Single-Phase Half-Wave Diode Rectifier with Freewheeling Diode (R Load)"
+          },
+          "solution": "From Prof. AKT's lecture notes (`akt_new/LEC-1-AKT-1-PH-HW-D-RECTIFIER.pdf` pp. 3–12 & `akt_new/LEC-2-AKT-POWER-ELECTRONICS.pdf` pp. 11–14):\n\n**1. Circuit Configuration:**\nA single-phase AC supply $v_s = V_m\\sin\\omega t$ feeds main diode $D_1$ in series with a purely resistive load $R$, with a **freewheeling diode $D_m$** connected in anti-parallel across the load $R$.\n\n**2. Principle of Operation (Purely Resistive $R$ Load):**\n- **Positive Half-Cycle ($0 \\le \\omega t \\le \\pi$):** Supply terminal is positive, forward-biasing **$D_1$ (ON)** and keeping **$D_m$ reverse-biased (OFF)** because $v_{Dm} = -v_o = -V_m\\sin\\omega t \\lt 0$. Hence $v_o = V_m\\sin\\omega t$, $i_o = \\frac{V_m}{R}\\sin\\omega t$, and $i_{Dm} = 0$.\n- **At $\\omega t = \\pi$:** Because load $R$ has zero inductance ($L = 0$), **no magnetic energy is stored**. Consequently, load current $i_o = v_o/R$ reaches **zero naturally at $\\omega t = \\pi$**.\n- **Negative Half-Cycle ($\\pi \\le \\omega t \\le 2\\pi$):** $v_s \\lt 0$ reverse-biases $D_1$ ($v_{D1} = V_m\\sin\\omega t$, $\\text{PIV} = V_m$). With $i_o = 0$, nothing attempts to force current through $D_m$, so **$D_m$ remains OFF ($i_{Dm} = 0$ throughout the entire cycle)** and $v_o = 0$.\n\n**3. Performance Parameters (Identical to Standard HW $R$ Load):**\n$$V_{dc} = \\frac{1}{2\\pi}\\int_0^{\\pi} V_m\\sin\\omega t\\,d(\\omega t) = \\frac{V_m}{\\pi}, \\qquad V_{\\text{rms}} = \\frac{V_m}{2}, \\qquad \\eta = \\frac{V_{dc}^2}{V_{\\text{rms}}^2} = \\frac{4}{\\pi^2} \\approx 40.53\\%$$\n*(Contrast: $D_m$ only conducts if the load contains inductance $L > 0$, where $L\\frac{di}{dt}$ reverses polarity after $\\pi$ to forward-bias $D_m$.)*\n\n![Fig: Single-phase HW diode rectifier with freewheeling diode Dm feeding R load (i_Dm = 0).](data/assets/pe/solutions/p2_hw_r_fwd.png)\n*Fig: Single-phase HW diode rectifier with freewheeling diode Dm feeding R load (i_Dm = 0).*"
         },
         {
           "kind": "question",
@@ -45,7 +51,67 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "pe-2023-p1-1b"
+          "questionId": "pe-2023-p1-1b",
+          "note_ref": {
+            "pdf_file": "akt_new/Lec-4-FWDIODE-RECTIFIERS.pdf; AKT/Akt ch-3_4.pdf",
+            "pages": "Akt ch-3_4 pp. 8–12",
+            "section": "Single-Phase Full-Wave Uncontrolled Rectifier with Freewheeling Diode (R-L Load)"
+          },
+          "solution": "From Prof. AKT's lecture notes (`AKT/Akt ch-3_4.pdf` pp. 8–12 & `akt_new/Lec-4-FWDIODE-RECTIFIERS.pdf`):\n\n**1. Circuit Configuration:**\nA 4-diode full-wave bridge ($D_1, D_2$ and $D_3, D_4$) is fed by $v_s = V_m\\sin\\omega t$ and supplies a series $R$–$L$ load, with an optional anti-parallel **freewheeling diode $D_m$** connected across the $R$–$L$ load terminals.\n\n**2. Principle of Operation ($R$–$L$ Load):**\n- **Positive Half-Cycle ($0 \\le \\omega t \\le \\pi$):** **$D_1, D_2$ conduct**, applying $v_o = +V_m\\sin\\omega t$ across $R$–$L$ and driving $i_s = +i_o$. Because $v_o \\ge 0$, $D_m$ sees reverse voltage $-v_o \\le 0$.\n- **Negative Half-Cycle ($\\pi \\le \\omega t \\le 2\\pi$):** As $v_s$ reverses polarity past $\\pi$, **$D_3, D_4$ become forward-biased**, taking over continuous inductive current $i_o$ immediately ($i_s = -i_o$) and applying $v_o = -v_s = V_m|\\sin\\omega t| \\ge 0$.\n- **Behavior of Freewheeling Diode $D_m$:** Unlike a half-wave or phase-controlled SCR bridge, an uncontrolled full-wave diode bridge with ideal supply commutation never produces $v_o \\lt 0$; thus $D_m$ carries zero steady current under ideal source impedance. However, in practical bridges with **source inductance $L_s$** (commutation overlap) or uneven diode recovery, $D_m$ provides a low-impedance shunt freewheeling path whenever all bridge diodes momentarily open or reverse-clamp.\n- **Output Current Smoothing:** Inductor $L$ resists abrupt changes in $i_o$, sustaining continuous load current whose ripple diminishes as $\\omega L/R$ grows:\n$$V_{dc} = \\frac{2V_m}{\\pi} \\approx 0.6366\\,V_m, \\qquad I_o = \\frac{V_{dc}}{R} = \\frac{2V_m}{\\pi R}$$\n\n![Fig: Single-phase FW uncontrolled bridge with freewheeling diode Dm feeding an R-L load and v_o, i_o, i_s waveforms.](data/assets/pe/solutions/p2_fw_diode_rl_fwd.png)\n*Fig: Single-phase FW uncontrolled bridge with freewheeling diode Dm feeding an R-L load and v_o, i_o, i_s waveforms.*"
+        },
+        {
+          "kind": "question",
+          "qNum": "2)",
+          "marks": "16",
+          "co": null,
+          "topic": "Phase controlled rectifiers · three-phase half-wave SCR",
+          "textLatex": "Describe with drawing the relevant circuits, wave forms of input(phase) voltages and output voltage and current, the working principle of a Three-phase half-wave controlled rectifier having 3 no. of SCR supplied from a star-3-phase source voltages having a resistive load at the output; determine the expression for i) average dc output voltage and ii) R.M.S. output voltage with a triggering angle $\\alpha$ of SCR. Also draw wave forms of voltage across any one of SCR.<br>What will be the waveforms of output voltage and current for a triggering angle $\\alpha = 60^\\circ$ or $\\omega t = 90^\\circ$.",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "questionId": "pe-2023-p1-2",
+          "note_ref": {
+            "pdf_file": "AKT/Akt ch-6.pdf",
+            "pages": "Akt ch-6 pp. 53–59",
+            "section": "Three-Phase Half-Wave Controlled Rectifier (3 SCR, R Load, alpha = 60 deg)"
+          },
+          "solution": "From Prof. AKT's lecture notes (`AKT/Akt ch-6.pdf` pp. 53–59):\n\n**1. Circuit & Working Principle ($R$ Load, Delay Angle $\\alpha$):**\nThree SCRs ($T_1, T_2, T_3$) are fed from a balanced 3-phase star source ($v_{an} = V_m\\sin\\omega t$, $v_{bn} = V_m\\sin(\\omega t - 120^\\circ)$, $v_{cn} = V_m\\sin(\\omega t + 120^\\circ)$) with common cathodes feeding resistive load $R$ returning to neutral $n$. Delay angle $\\alpha$ is measured from natural phase crossings ($30^\\circ, 150^\\circ, 270^\\circ$).\n- **Three-Pulse & Sequence:** Produces 3 pulses per $360^\\circ$ cycle ($f_r = 3f_s$) in sequence **$T_1 \\to T_2 \\to T_3$**.\n\n**2. Average & RMS Output Voltage Expressions (AKT pp. 57–58):**\n- **Case A: $0 \\le \\alpha \\le 30^\\circ$ ($\\pi/6$, Continuous $v_o$ over $[\\pi/6+\\alpha, 5\\pi/6+\\alpha]$):**\n$$V_{dc} = \\frac{3}{2\\pi}\\int_{\\pi/6+\\alpha}^{5\\pi/6+\\alpha} V_m\\sin\\omega t\\,d(\\omega t) = \\frac{3\\sqrt{3}}{2\\pi}V_m\\cos\\alpha$$\n$$V_{\\text{rms}} = \\sqrt{3}\\,V_m\\left(\\frac{1}{6} + \\frac{\\sqrt{3}}{8\\pi}\\cos 2\\alpha\\right)^{1/2}$$\n- **Case B: $30^\\circ \\lt \\alpha \\lt 150^\\circ$ (Discontinuous $v_o$ over $[\\pi/6+\\alpha, \\pi]$):**\n$$V_{dc} = \\frac{3}{2\\pi}\\int_{\\pi/6+\\alpha}^{\\pi} V_m\\sin\\omega t\\,d(\\omega t) = \\frac{3V_m}{2\\pi}\\left[1 + \\cos\\!\\left(\\frac{\\pi}{6} + \\alpha\\right)\\right]$$\n$$V_{\\text{rms}} = \\sqrt{3}\\,V_m\\left[\\frac{5}{24} - \\frac{\\alpha}{4\\pi} + \\frac{1}{8\\pi}\\sin\\!\\left(\\frac{\\pi}{3} + 2\\alpha\\right)\\right]^{1/2}$$\n\n**3. Operation & Waveforms for $\\alpha = 60^\\circ$ ($\\omega t = 90^\\circ$):**\nBecause $\\alpha = 60^\\circ \\gt 30^\\circ$, each SCR triggers at $\\omega t = 30^\\circ + 60^\\circ = 90^\\circ$ (peak of its phase voltage) and naturally turns OFF when its phase voltage reaches **zero at $\\omega t = 180^\\circ$** (since load is purely $R$).\n- **Active Conduction Windows:** $T_1: [90^\\circ, 180^\\circ]$, gap $[180^\\circ, 210^\\circ]$ ($v_o=0, i_o=0$); $T_2: [210^\\circ, 300^\\circ]$, gap $[300^\\circ, 330^\\circ]$; $T_3: [330^\\circ, 420^\\circ]$.\n- **Exact Values at $\\alpha = 60^\\circ$:** $V_{dc} = \\frac{3V_m}{2\\pi}(1 + \\cos 90^\\circ) = \\frac{3V_m}{2\\pi} \\approx 0.4775\\,V_m$, and $V_{\\text{rms}} = \\sqrt{3}\\,V_m\\sqrt{\\frac{5}{24} - \\frac{1}{12} + \\frac{1}{8\\pi}\\sin 180^\\circ} = \\frac{V_m}{2} = 0.500\\,V_m$.\n- **SCR Voltage $v_{T1}$:** $v_{an}$ during $[0, 90^\\circ]$, $0$ during $[90^\\circ, 180^\\circ]$, $v_{an}$ during gap $[180^\\circ, 210^\\circ]$, then $v_{ab}$ ($T_2$ ON) and $v_{ac}$ ($T_3$ ON).\n\n![Fig: Three-phase half-wave 3-SCR rectifier circuit and discontinuous v_o, i_o, v_T1 waveforms at alpha = 60 deg (wt = 90 deg).](data/assets/pe/solutions/p2_three_phase_hw_scr_alpha60.png)\n*Fig: Three-phase half-wave 3-SCR rectifier circuit and discontinuous v_o, i_o, v_T1 waveforms at alpha = 60 deg (wt = 90 deg).*"
+        },
+        {
+          "kind": "question",
+          "qNum": "3)",
+          "marks": "16",
+          "co": null,
+          "topic": "Uncontrolled rectifiers · three-phase full-wave diode",
+          "textLatex": "Describe with drawing the relevant circuits, wave forms of input voltages and output voltage and current, the working principle of a Three phase full Wave uncontrolled rectifier having 6 no. of Diodes supplied from a 3-phase source voltages, feeding a \"R\" load; also determine the expression for i) average dc output voltage and ii) R.M.S. output voltage.<br>Also show with relevant waveforms the sequence of conduction of 6 no. of Diodes.",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "questionId": "pe-2023-p1-3",
+          "note_ref": {
+            "pdf_file": "AKT/Akt ch-5.pdf; AKT/Akt ch-6.pdf",
+            "pages": "Akt ch-5 pp. 7–13; Akt ch-6 pp. 65–72",
+            "section": "Three-Phase Full-Wave Uncontrolled Diode Bridge Rectifier (6-Pulse, R Load)"
+          },
+          "solution": "From Prof. AKT's lecture notes (`AKT/Akt ch-5.pdf` pp. 7–13 & `AKT/Akt ch-6.pdf` $\\alpha = 0^\\circ$):\n\n**1. Circuit & Working Principle ($R$ Load):**\nSix diodes form a 3-phase bridge: top common-cathode group ($D_1, D_3, D_5$) conducts from whichever phase is most positive, while bottom common-anode group ($D_4, D_6, D_2$) returns through whichever phase is most negative. Resistive load $R$ therefore receives the largest instantaneous positive **line-to-line voltage** ($V_{mL} = \\sqrt{3}\\,V_m$) across every $60^\\circ$ interval.\n\n**2. Sequence of Conduction of the 6 Diodes ($60^\\circ$ Intervals):**\nEach diode conducts for $120^\\circ$ in a $360^\\circ$ cycle, giving 6 output voltage crests (6-pulse rectifier, $f_r = 6f_s$):\n- $30^\\circ\\text{–}90^\\circ$: **$D_1, D_6$** ($v_o = v_{ab}$)\n- $90^\\circ\\text{–}150^\\circ$: **$D_1, D_2$** ($v_o = v_{ac}$)\n- $150^\\circ\\text{–}210^\\circ$: **$D_3, D_2$** ($v_o = v_{bc}$)\n- $210^\\circ\\text{–}270^\\circ$: **$D_3, D_4$** ($v_o = v_{ba}$)\n- $270^\\circ\\text{–}330^\\circ$: **$D_5, D_4$** ($v_o = v_{ca}$)\n- $330^\\circ\\text{–}390^\\circ$: **$D_5, D_6$** ($v_o = v_{cb}$)\n\n**3. Average & RMS Output Voltage ($R$ Load):**\n- **(i) Average Output Voltage:**\n$$V_{dc} = \\frac{3}{\\pi}\\int_{\\pi/6}^{\\pi/2} \\sqrt{3}\\,V_m\\sin\\!\\left(\\omega t + \\frac{\\pi}{6}\\right)d(\\omega t) = \\frac{3\\sqrt{3}}{\\pi}V_m = \\frac{3V_{mL}}{\\pi} \\approx 1.654\\,V_m$$\n- **(ii) RMS Output Voltage:**\n$$V_{\\text{rms}} = \\left[\\frac{3}{\\pi}\\int_{\\pi/6}^{\\pi/2} 3V_m^2\\sin^2\\!\\left(\\omega t + \\frac{\\pi}{6}\\right)d(\\omega t)\\right]^{1/2} = \\sqrt{3}\\,V_m\\left(\\frac{1}{2} + \\frac{3\\sqrt{3}}{4\\pi}\\right)^{1/2} \\approx 1.6554\\,V_m$$\n\n![Fig: Three-phase 6-diode full-wave uncontrolled bridge circuit, 6-pulse v_o/i_o waveforms, and diode sequence.](data/assets/pe/solutions/p2_three_phase_fw_uncontrolled.png)\n*Fig: Three-phase 6-diode full-wave uncontrolled bridge circuit, 6-pulse v_o/i_o waveforms, and diode sequence.*"
+        },
+        {
+          "kind": "question",
+          "qNum": "4)",
+          "marks": "16",
+          "co": null,
+          "topic": "Phase controlled rectifiers · three-phase full-wave SCR",
+          "textLatex": "Describe with drawing the relevant circuits, wave forms of input voltages and output voltage and current, the working principle of a Three phase full Wave controlled Converter having 6 no. of SCR supplied from a three-phase source voltage which is feeding a \"R\" load with a triggering angle $\\alpha$ of SCR; determine the expression for i) average dc output voltage and ii) R.M.S. output voltage. Also show with relevant waveforms the sequence of conduction of 6 no. of SCR.<br>What will be the waveforms of output voltage and current for a triggering angle $\\alpha = 45^\\circ$.",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "questionId": "pe-2023-p1-4",
+          "note_ref": {
+            "pdf_file": "AKT/Akt ch-6.pdf",
+            "pages": "Akt ch-6 pp. 61–74",
+            "section": "Three-Phase Full-Wave Controlled Converter (6 SCR, R Load, alpha = 45 deg)"
+          },
+          "solution": "From Prof. AKT's lecture notes (`AKT/Akt ch-6.pdf` pp. 61–74):\n\n**1. Circuit & Working Principle (6-SCR Bridge, $R$ Load):**\nTop SCRs ($T_1, T_3, T_5$) and bottom SCRs ($T_4, T_6, T_2$) are gated sequentially at $60^\\circ$ intervals delayed by triggering angle $\\alpha$ from the natural line crossings ($30^\\circ, 90^\\circ, 150^\\circ, \\dots$). Each SCR conducts for $120^\\circ$ in the sequence **$T_1 T_6 \\to T_1 T_2 \\to T_3 T_2 \\to T_3 T_4 \\to T_5 T_4 \\to T_5 T_6$**.\n\n**2. General Output Voltage Expressions ($R$ Load):**\nFor continuous conduction ($0 \\le \\alpha \\le 60^\\circ$, where active line-to-line voltage remains positive across each $60^\\circ$ window):\n- **(i) Average Output Voltage:**\n$$V_{dc} = \\frac{3}{\\pi}\\int_{\\pi/6+\\alpha}^{\\pi/2+\\alpha} \\sqrt{3}\\,V_m\\sin\\!\\left(\\omega t + \\frac{\\pi}{6}\\right)d(\\omega t) = \\frac{3\\sqrt{3}}{\\pi}V_m\\cos\\alpha$$\n- **(ii) RMS Output Voltage:**\n$$V_{\\text{rms}} = \\left[\\frac{3}{\\pi}\\int_{\\pi/6+\\alpha}^{\\pi/2+\\alpha} 3V_m^2\\sin^2\\!\\left(\\omega t + \\frac{\\pi}{6}\\right)d(\\omega t)\\right]^{1/2} = \\sqrt{3}\\,V_m\\left(\\frac{1}{2} + \\frac{3\\sqrt{3}}{4\\pi}\\cos 2\\alpha\\right)^{1/2}$$\n*(Note: For $\\alpha \\gt 60^\\circ$ with $R$ load, line voltage zeroes out before the next SCR triggers, creating discontinuous conduction intervals over $[\\pi/6+\\alpha,\\; 5\\pi/6]$.)*\n\n**3. Waveforms & Numerical Evaluation at $\\alpha = 45^\\circ$:**\n- Since $\\alpha = 45^\\circ \\le 60^\\circ$, **$v_o$ and $i_o = v_o/R$ stay continuous** (sawtooth-like ripple never hits zero!). Triggering instants occur at $\\omega t = 75^\\circ, 135^\\circ, 195^\\circ, 255^\\circ, 315^\\circ, 375^\\circ$:\n$$V_{dc}(\\alpha = 45^\\circ) = \\frac{3\\sqrt{3}}{\\pi}V_m\\cos 45^\\circ = \\frac{3\\sqrt{6}}{2\\pi}V_m \\approx 1.1696\\,V_m$$\n$$V_{\\text{rms}}(\\alpha = 45^\\circ) = \\sqrt{3}\\,V_m\\left(\\frac{1}{2} + 0\\right)^{1/2} = \\sqrt{\\frac{3}{2}}\\,V_m \\approx 1.2247\\,V_m$$\n\n![Fig: Three-phase 6-SCR full-wave controlled bridge and continuous v_o, i_o waveforms & SCR sequence at alpha = 45 deg.](data/assets/pe/solutions/p2_three_phase_fw_controlled_alpha45.png)\n*Fig: Three-phase 6-SCR full-wave controlled bridge and continuous v_o, i_o waveforms & SCR sequence at alpha = 45 deg.*"
         },
         {
           "kind": "group",
@@ -61,7 +127,13 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "pe-2023-p1-5i"
+          "questionId": "pe-2023-p1-5i",
+          "note_ref": {
+            "pdf_file": "AKT/Akt ch-3_4.pdf",
+            "pages": "Akt ch-3_4 pp. 13–17",
+            "section": "Single-Phase Full-Wave Uncontrolled Rectifier with R-L-E Load"
+          },
+          "solution": "From Prof. AKT's lecture notes (`AKT/Akt ch-3_4.pdf` pp. 13–17):\n\n**1. Circuit & Governing Equation:**\nA 4-diode bridge ($D_1, D_2$ and $D_3, D_4$) supplies a series $R$–$L$–$E$ load ($v_i = V_m\\sin\\omega t$, back-EMF $E \\lt V_m$):\n$$R\\,i_o + L\\frac{di_o}{dt} + E = V_m|\\sin\\omega t|$$\n\n**2. Continuous vs. Discontinuous Modes:**\n- **Continuous Conduction (large $L$):** $i_o \\gt 0$ continuously; $(D_1, D_2)$ and $(D_3, D_4)$ transfer directly at $\\omega t = \\pi, 2\\pi, \\dots$ so $v_o = V_m|\\sin\\omega t|$, $V_{dc} = \\frac{2V_m}{\\pi}$, and $I_o = \\frac{V_{dc} - E}{R}$.\n- **Discontinuous Conduction (small $L$):** Current begins only once $v_i > E$ at $\\theta_1 = \\sin^{-1}(E/V_m)$ and ends at $\\beta \\gt \\pi - \\theta_1$ (sustained temporarily by $L\\frac{di}{dt}$). Between $\\beta$ and $\\pi + \\theta_1$, all diodes are OFF and **$v_o = E$**.\n\n![Fig: Single-phase FW diode bridge feeding R-L-E load and continuous vs. discontinuous waveforms.](data/assets/pe/solutions/p2_fw_rle_rectifier.png)\n*Fig: Single-phase FW diode bridge feeding R-L-E load and continuous vs. discontinuous waveforms.*"
         },
         {
           "kind": "question",
@@ -73,7 +145,13 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "pe-2023-p1-5ii"
+          "questionId": "pe-2023-p1-5ii",
+          "note_ref": {
+            "pdf_file": "AKT/Akt ch-6.pdf",
+            "pages": "Akt ch-6 pp. 17–24",
+            "section": "Single-Phase Fully Controlled Bridge Rectifier with R-L Load (No FWD)"
+          },
+          "solution": "From Prof. AKT's lecture notes (`AKT/Akt ch-6.pdf` pp. 17–24):\n\n**1. Circuit & Working Principle (Continuous $i_o$, Without Freewheeling Diode):**\nFour SCRs ($T_1, T_2$ and $T_3, T_4$) form a fully controlled bridge driving a highly inductive $R$–$L$ load:\n- **Interval $\\alpha \\le \\omega t \\le \\pi + \\alpha$:** $T_1, T_2$ trigger at $\\alpha$ ($v_o = +V_m\\sin\\omega t$, $i_s = +i_o$). Even after $v_s$ turns negative at $\\pi$, inductive energy keeps **$T_1, T_2$ conducting during $[\\pi, \\pi + \\alpha]$**, so output voltage goes **negative** ($v_o \\lt 0$, returning energy from load to AC source) until $T_3, T_4$ are fired.\n- **Interval $\\pi + \\alpha \\le \\omega t \\le 2\\pi + \\alpha$:** Firing $T_3, T_4$ at $\\pi + \\alpha$ applies $v_s \\lt 0$ across $T_1, T_2$ to **line-commutate** them OFF; $T_3, T_4$ carry $i_o$, giving $v_o = -V_m\\sin\\omega t$ and $i_s = -i_o$.\n\n**2. Two-Quadrant Performance Expressions:**\n$$V_{dc} = \\frac{1}{\\pi}\\int_{\\alpha}^{\\pi+\\alpha} V_m\\sin\\omega t\\,d(\\omega t) = \\frac{2V_m}{\\pi}\\cos\\alpha, \\qquad V_{\\text{rms}} = \\frac{V_m}{\\sqrt{2}}$$\n- **Rectification ($0 \\le \\alpha \\lt 90^\\circ$):** $V_{dc} \\gt 0, I_o \\gt 0$ (Quadrant I — power flows AC $\\to$ DC).\n- **Line-Commutated Inversion ($90^\\circ \\lt \\alpha \\le 180^\\circ$):** $V_{dc} \\lt 0, I_o \\gt 0$ (Quadrant IV — with back-EMF/regeneration).\n\n![Fig: Single-phase 4-SCR fully controlled bridge with R-L load showing two-polarity v_o and square i_s waveforms.](data/assets/pe/solutions/p2_fw_controlled_rl.png)\n*Fig: Single-phase 4-SCR fully controlled bridge with R-L load showing two-polarity v_o and square i_s waveforms.*"
         },
         {
           "kind": "question",
@@ -85,7 +163,13 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "pe-2023-p1-5iii"
+          "questionId": "pe-2023-p1-5iii",
+          "note_ref": {
+            "pdf_file": "AKT/Akt ch-3_4.pdf; akt_new/Lec-4-FWDIODE-RECTIFIERS.pdf",
+            "pages": "Akt ch-3_4 pp. 24–28; Lec-4 pp. 12–14",
+            "section": "Single-Phase Full-Wave Uncontrolled Rectifier with R Load & Capacitor Filter C"
+          },
+          "solution": "From Prof. AKT's lecture notes (`AKT/Akt ch-3_4.pdf` pp. 24–28 & `akt_new/Lec-4-FWDIODE-RECTIFIERS.pdf`):\n\n**1. Circuit & Working Principle:**\nA shunt electrolytic filter capacitor $C$ is placed directly in parallel across resistive load $R$ at the output of a 4-diode full-wave bridge fed by $v_s = V_m\\sin\\omega t$:\n- **Charging ($\\pi + \\alpha$ to $\\pi + \\theta$ in each half-cycle):** Diodes $(D_1, D_2)$ or $(D_3, D_4)$ conduct briefly only while $|v_s(t)| \\gt v_o(t)$, replenishing $C$ back up to peak $V_m$.\n- **Discharging ($\\theta$ to $\\pi + \\alpha$):** Past cut-off angle $\\theta = \\frac{\\pi}{2} + \\tan^{-1}(\\omega RC)$, bridge diodes reverse-bias and $C$ supplies load $R$ exponentially over roughly **half a supply period ($T/2 = \\frac{1}{2f}$)** instead of $T$.\n\n**2. Ripple & DC Output Voltage ($\\omega RC \\gg 1$):**\nBecause discharge duration is halved compared to a half-wave rectifier:\n$$\\Delta V_o \\approx \\frac{V_m}{2 f R C}, \\qquad V_{dc} \\approx V_m - \\frac{\\Delta V_o}{2} = V_m\\left(1 - \\frac{1}{4 f R C}\\right), \\qquad \\text{PIV} = V_m$$\n\n![Fig: Single-phase FW diode bridge with shunt capacitor filter C, output ripple Delta V_o, and charging current pulses.](data/assets/pe/solutions/p2_fw_rc_filter.png)\n*Fig: Single-phase FW diode bridge with shunt capacitor filter C, output ripple Delta V_o, and charging current pulses.*"
         }
       ]
     }
@@ -93,7 +177,5 @@
   "sourceNotes": [
     "The scan contains one page, headed PART - I. The other part is absent."
   ],
-  "syllabusExclusions": [
-    "Part I 2–4. Three-phase rectifiers with a resistive load. The printed m-pulse average-output request is integrated into each load-specific prompt."
-  ]
+  "syllabusExclusions": []
 }
