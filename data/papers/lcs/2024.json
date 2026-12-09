@@ -34,7 +34,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "lcs-2024-p1-1a"
+          "questionId": "lcs-2024-p1-1a",
+          "solution": "**Time-Invariant vs. Time-Varying Systems:**\n*(Ref: `notes/SS/LinearControlSystem_LectureNotes_2024_PartA.pdf`, p. 32)*\n\n| Basis | Time-Invariant (Stationary) System | Time-Varying System |\n| :--- | :--- | :--- |\n| **Definition** | System parameters **remain constant over time**; a time shift $\\tau$ in the input produces an identical shift $\\tau$ in the output: $u(t-\\tau) \\to y(t-\\tau)$. | One or more system parameters **vary explicitly with time $t$**; response shape depends on when the input is applied. |\n| **Differential Equation** | Constant-coefficient differential equation. | Time-dependent coefficient differential equation. |\n| **Example** | Series $R$–$L$ electrical circuit with constant $R, L$: $$v(t) = i(t)R + L\\frac{di(t)}{dt}$$ | Series $R$–$L$ network with time-varying elements: $$v(t) = i(t)R(t) + L(t)\\frac{di(t)}{dt}$$ or a rocket whose mass $M(t)$ decreases as fuel burns. |"
         },
         {
           "kind": "question",
@@ -46,7 +47,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "lcs-2024-p1-1b"
+          "questionId": "lcs-2024-p1-1b",
+          "solution": "**Answer:** The statement is **False (Incorrect).**\n*(Ref: `notes/SS/LinearControlSystem_LectureNotes_2024_PartA.pdf`, pp. 23–26)*\n\n**Correction & Derivation:**\nNegative feedback makes the closed-loop control system response **relatively insensitive** (NOT sensitive) to internal variations in forward-path system parameters $G(s)$.\n\n1. **Open-Loop Sensitivity:** For $M_{\\text{ol}}(s) = G(s)$, sensitivity to variations in $G$ is:\n   $$S_G^{M_{\\text{ol}}} = \\frac{\\partial M_{\\text{ol}}/M_{\\text{ol}}}{\\partial G/G} = \\mathbf{1}$$\n2. **Closed-Loop Sensitivity ($M(s) = \\dfrac{G(s)}{1 + G(s)H(s)}$):**\n   Differentiating partially with respect to $G$:\n   $$\\frac{\\partial M}{\\partial G} = \\frac{(1+GH) - GH}{(1+GH)^2} = \\frac{1}{(1+GH)^2}$$\n   $$S_G^M = \\frac{\\partial M}{\\partial G}\\cdot\\frac{G}{M} = \\frac{1}{(1+GH)^2}\\cdot\\frac{G}{G/(1+GH)} = \\mathbf{\\frac{1}{1 + G(s)H(s)}}$$\n3. Because loop gain $|1 + G(j\\omega)H(j\\omega)| \\gg 1$ over the control bandwidth, parameter variations in $G(s)$ are **attenuated by factor $|1 + G(s)H(s)|$**. *(Only sensitivity to feedback sensor $H(s)$ is $S_H^M = \\frac{-GH}{1+GH} \\approx -1$.)*"
         },
         {
           "kind": "question",
@@ -58,7 +60,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "lcs-2024-p1-1c"
+          "questionId": "lcs-2024-p1-1c",
+          "solution": "**Four Limitations of Rotary Potentiometers:**\n*(Ref: `notes/SS/LinearControlSystem_LectureNotes_2024_PartA.pdf`, p. 66, Slide 131)*\n\n1. **Limited Angular Range:** Rotary wire-wound potentiometers operate only over a restricted travel range (typically $\\lt 360^\\circ$, except special multi-turn pots); mechanical limit protection / stops are essential.\n2. **Finite Resolution & Discontinuous Output:** Because resistance wire is wound in discrete turns, output voltage varies in small discrete steps (*quantization/resolution error*), making them unsuitable for sensing extremely tiny displacements.\n3. **Delicate Mechanical Construction & Friction Wear:** Precision resistance wires are extremely delicate; sliding wiper contact introduces mechanical friction, requires appreciable driving torque, and suffers wear and contact noise over time.\n4. **Thermal Dissipation Limits Sensitivity:** Maximum excitation voltage $+E$ is capped by allowable $I^2 R$ heating, which limits maximum achievable sensitivity $k = \\frac{E}{\\theta_{\\max}}$ and often requires a high-gain amplifier stage."
         },
         {
           "kind": "question",
@@ -70,7 +73,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "lcs-2024-p1-1d"
+          "questionId": "lcs-2024-p1-1d",
+          "solution": "**Comparison: Armature-Controlled vs. Field-Controlled D.C. Servomotor:**\n*(Ref: `notes/SS/LinearControlSystem_LectureNotes_2024_PartA.pdf`, pp. 67–71)*\n\n| Feature | Armature-Controlled DC Servomotor | Field-Controlled DC Servomotor |\n| :--- | :--- | :--- |\n| **Control & Constant Winding** | Field current $I_f$ kept constant; control voltage $v_a(t)$ drives the **armature**. | Armature current $I_a$ kept constant; control voltage $v_f(t)$ drives the **field**. |\n| **Internal Back-EMF Feedback** | **Present:** $e_b = K_b\\dot{\\theta}_m$ provides built-in internal negative damping feedback. | **Absent:** Constant $I_a$ decouples back-EMF from the control winding (no internal damping loop). |\n| **Transfer Function** | $\\dfrac{\\Theta_m(s)}{V_a(s)} = \\dfrac{K_t}{s[(R_a+sL_a)(J_m s + f_m) + K_t K_b]}$ | $\\dfrac{\\Theta_m(s)}{V_f(s)} = \\dfrac{K_{tf}}{s(R_f + sL_f)(J_m s + f_m)}$ |\n| **Power & Application** | Higher power capability, faster dynamic response; suited for large/heavy servo loads. | Very small field control power needed, slower response; limited to low-power instrument servos. |"
         },
         {
           "kind": "question",
@@ -82,7 +86,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "lcs-2024-p1-2a"
+          "questionId": "lcs-2024-p1-2a",
+          "solution": "**Error Constants and Steady-State Errors for $G(s) = \\dfrac{10}{(s+1)(s+2)}$:**\n*(Ref: `notes/SS/LinearControlSystem_LectureNotes_2024_PartA.pdf`, pp. 34–42)*\n\nThe open-loop transfer function has $N = 0$ poles at the origin, so it is a **Type 0** unity feedback system.\n\n1. **Position Error Constant ($K_p$) & Unit-Step Error ($e_{ss}\\big|_{\\text{step}}$):**\n   $$K_p = \\lim_{s\\to 0} G(s) = \\frac{10}{1 \\times 2} = \\mathbf{5}$$\n   $$e_{ss}\\big|_{\\text{step}} = \\frac{1}{1 + K_p} = \\frac{1}{1 + 5} = \\mathbf{\\frac{1}{6} \\approx 0.1667}$$\n\n2. **Velocity Error Constant ($K_v$) & Unit-Ramp Error ($e_{ss}\\big|_{\\text{ramp}}$):**\n   $$K_v = \\lim_{s\\to 0} sG(s) = \\lim_{s\\to 0} \\frac{10s}{(s+1)(s+2)} = \\mathbf{0\\;\\text{sec}^{-1}}$$\n   $$e_{ss}\\big|_{\\text{ramp}} = \\frac{1}{K_v} = \\mathbf{\\infty}$$\n\n3. **Acceleration Error Constant ($K_a$) & Unit-Parabolic Error ($e_{ss}\\big|_{\\text{parabolic}}$):**\n   $$K_a = \\lim_{s\\to 0} s^2 G(s) = \\lim_{s\\to 0} \\frac{10s^2}{(s+1)(s+2)} = \\mathbf{0\\;\\text{sec}^{-2}}$$\n   $$e_{ss}\\big|_{\\text{parabolic}} = \\frac{1}{K_a} = \\mathbf{\\infty}$$"
         },
         {
           "kind": "question",
@@ -101,7 +106,8 @@
               "alt": "Fig. 1"
             }
           ],
-          "questionId": "lcs-2024-p1-2b"
+          "questionId": "lcs-2024-p1-2b",
+          "solution": "**Second-Order Design (`Fig. 1`) with Tachometric / Rate Feedback:**\n*(Ref: `notes/SS/LinearControlSystem_LectureNotes_2024_PartA.pdf`, pp. 90–96)*\n\nFrom `Fig. 1`, forward path $G(s) = \\dfrac{K}{s(s+1)}$ and feedback path $H(s) = 1 + K_h s$:\n$$T(s) = \\frac{C(s)}{R(s)} = \\frac{\\dfrac{K}{s(s+1)}}{1 + \\dfrac{K(1 + K_h s)}{s(s+1)}} = \\frac{K}{s^2 + (1 + K K_h)s + K}$$\nComparing with the standard characteristic polynomial $s^2 + 2\\zeta\\omega_n s + \\omega_n^2$:\n$$\\omega_n^2 = K, \\qquad 2\\zeta\\omega_n = 1 + K K_h$$\n\n**Step 1: Find Damping Ratio $\\zeta$ from Maximum Overshoot $M_p = 0.2$ ($20\\%$):**\n$$M_p = e^{-\\pi\\zeta/\\sqrt{1-\\zeta^2}} = 0.2 \\implies \\frac{\\pi\\zeta}{\\sqrt{1-\\zeta^2}} = \\ln(5) = 1.60944$$\n$$\\zeta = \\frac{\\ln 5}{\\sqrt{\\pi^2 + (\\ln 5)^2}} = \\frac{1.60944}{\\sqrt{9.8696 + 2.5903}} = \\mathbf{0.4559}$$\n\n**Step 2: Find $\\omega_n$, Gain $K$, and Velocity Feedback Constant $K_h$:**\nGiven peak time $t_p = \\dfrac{\\pi}{\\omega_d} = \\dfrac{\\pi}{\\omega_n\\sqrt{1-\\zeta^2}} = 1\\;\\text{sec}$:\n$$\\omega_d = \\pi\\;\\text{rad/s} \\implies \\omega_n = \\frac{\\pi}{\\sqrt{1 - 0.4559^2}} = \\frac{\\pi}{0.8900} \\approx \\mathbf{3.5299\\;\\text{rad/s}}$$\n$$K = \\omega_n^2 = (3.5299)^2 \\approx \\mathbf{12.46}$$\n$$1 + K K_h = 2\\zeta\\omega_n = 2(0.4559)(3.5299) = 3.2189 \\implies K_h = \\frac{3.2189 - 1}{12.46} \\approx \\mathbf{0.1781\\;\\text{s}}$$\n\n**Step 3: Compute Rise Time ($t_r$) and Settling Time ($t_s$):**\n- **Rise time ($t_r$):**\n  - **Analytical $0\\% \\to 100\\%$ underdamped rise time:** With $\\theta = \\cos^{-1}(\\zeta) = 1.0974\\;\\text{rad}$:\n    $$t_{r\\,(0\\text{–}100\\%)} = \\frac{\\pi - \\theta}{\\omega_d} = \\frac{\\pi - 1.0974}{\\pi} \\approx \\mathbf{0.6507\\;\\text{sec}}$$\n  - **$10\\% \\to 90\\%$ rise time (per `PartA` p. 96 definition):** Solving $c(t) = 1 - \\frac{e^{-\\zeta\\omega_n t}}{\\sqrt{1-\\zeta^2}}\\sin(\\omega_d t + \\theta)$ for $c(t_{0.1}) = 0.1$ ($t_{0.1}=0.137\\;\\text{s}$) and $c(t_{0.9}) = 0.9$ ($t_{0.9}=0.578\\;\\text{s}$) gives $t_{r\\,(10\\text{–}90\\%)} \\approx \\mathbf{0.441\\;\\text{sec}}$.\n- Settling time:\n  - **$2\\%$ tolerance band:** $t_s(2\\%) = \\dfrac{4}{\\zeta\\omega_n} = \\dfrac{4}{1.6094} \\approx \\mathbf{2.485\\;\\text{sec}}$\n  - **$5\\%$ tolerance band:** $t_s(5\\%) = \\dfrac{3}{\\zeta\\omega_n} = \\dfrac{3}{1.6094} \\approx \\mathbf{1.864\\;\\text{sec}}$"
         },
         {
           "kind": "or"
@@ -116,7 +122,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "lcs-2024-p1-3a"
+          "questionId": "lcs-2024-p1-3a",
+          "solution": "**Static Error Constants for $G(s) = \\dfrac{10}{s(s+1)^2}$:**\n*(Ref: `notes/SS/LinearControlSystem_LectureNotes_2024_PartA.pdf`, pp. 34–42)*\n\nBecause $G(s)$ has $N = 1$ pole at the origin, it is a **Type 1** unity feedback system:\n\n1. **Position Error Constant ($K_p$):**\n   $$K_p = \\lim_{s\\to 0} G(s) = \\lim_{s\\to 0} \\frac{10}{s(s+1)^2} = \\mathbf{\\infty}$$\n\n2. **Velocity Error Constant ($K_v$):**\n   $$K_v = \\lim_{s\\to 0} sG(s) = \\lim_{s\\to 0} \\frac{10}{(s+1)^2} = \\frac{10}{1^2} = \\mathbf{10\\;\\text{sec}^{-1}}$$\n\n3. **Acceleration Error Constant ($K_a$):**\n   $$K_a = \\lim_{s\\to 0} s^2 G(s) = \\lim_{s\\to 0} \\frac{10s}{(s+1)^2} = \\mathbf{0\\;\\text{sec}^{-2}}$$\n\n$$\\boxed{K_p = \\infty, \\qquad K_v = 10\\;\\text{sec}^{-1}, \\qquad K_a = 0}$$"
         },
         {
           "kind": "question",
@@ -128,7 +135,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "lcs-2024-p1-3b"
+          "questionId": "lcs-2024-p1-3b",
+          "solution": "**Determination of $K$, $\\alpha$, and $\\beta$:**\n*(Ref: `notes/SS/LinearControlSystem_LectureNotes_2024_PartA.pdf`, pp. 34–40, 92–94)*\n\nGiven unity feedback ($H(s)=1$) and $G(s) = \\dfrac{K(s+\\alpha)}{(s+\\beta)^2}$:\n\n**Step 1: Position Error Constraint ($e_{ss}\\big|_{\\text{pos}} = 0.1\\;\\text{rad}$):**\n$$K_p = \\lim_{s\\to 0} G(s) = \\frac{K\\alpha}{\\beta^2}$$\n$$e_{ss} = \\frac{1}{1 + K_p} = 0.1 \\implies K_p = 9 \\implies K\\alpha = 9\\beta^2 \\quad\\text{--- (i)}$$\n\n**Step 2: Match Closed-Loop Characteristic Polynomial:**\n$$1 + G(s) = 0 \\implies (s + \\beta)^2 + K(s + \\alpha) = s^2 + (2\\beta + K)s + (\\beta^2 + K\\alpha) = 0$$\nEquating to $s^2 + 2\\zeta\\omega_n s + \\omega_n^2 = 0$ with $\\zeta = 0.5$ and $\\omega_n = \\sqrt{10}$:\n$$\\omega_n^2 = \\beta^2 + K\\alpha = 10 \\quad\\text{--- (ii)}$$\n$$2\\zeta\\omega_n = 2\\beta + K = 2(0.5)\\sqrt{10} = \\sqrt{10} \\quad\\text{--- (iii)}$$\n\n**Step 3: Solve Simultaneously:**\nSubstituting (i) into (ii):\n$$\\beta^2 + 9\\beta^2 = 10 \\implies 10\\beta^2 = 10 \\implies \\beta = \\pm 1$$\n\n- **Open-loop stable choice ($\\beta = +1$):**\n  $$K = \\sqrt{10} - 2 \\approx \\mathbf{1.1623}, \\qquad \\alpha = \\frac{9(1)^2}{\\sqrt{10} - 2} = \\frac{3(\\sqrt{10} + 2)}{2} \\approx \\mathbf{7.7434}$$\n- *(Algebraically $\\beta = -1$ also yields $K = \\sqrt{10}+2 \\approx 5.1623$, $\\alpha \\approx 1.7434$.)*"
         },
         {
           "kind": "question",
@@ -140,7 +148,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "lcs-2024-p1-4"
+          "questionId": "lcs-2024-p1-4",
+          "solution": "**(a) Unit-Step Response Sketch for $M(s) = \\dfrac{1}{s^2 + 2s + 1} = \\dfrac{1}{(s+1)^2}$:**\n*(Ref: `notes/SS/LinearControlSystem_LectureNotes_2024_PartA.pdf`, pp. 89–95, 100–103)*\n\nHere $\\omega_n = 1\\;\\text{rad/s}$ and $\\zeta = \\dfrac{2}{2(1)} = \\mathbf{1}$ (**critically damped** system, double pole at $s = -1$).\n\nFor unit-step input $R(s) = \\frac{1}{s}$:\n$$C(s) = \\frac{1}{s(s+1)^2} = \\frac{1}{s} - \\frac{1}{s+1} - \\frac{1}{(s+1)^2}$$\nInverse Laplace transform:\n$$c(t) = \\mathbf{1 - e^{-t}(1 + t), \\quad t \\ge 0}$$\nKey values for plain-paper sketch: $c(0)=0$, $\\dot{c}(0)=0$, $c(1)=0.264$, $c(2)=0.594$, $c(4)=0.908$, monotonic approach to $1.0$ without overshoot ($t_s(2\\%) \\approx 5.83\\;\\text{s}$).\n\n![Critically damped unit-step response and effects of LHP and NMP RHP zeros](data/assets/lcs/solutions/p1_crit_damped_2024.png)\n\n**(b) Effects of Adding Zeros to Closed-Loop Transfer Function $M(s)$:**\n- **(i) Addition of a Non-Minimum Phase (RHP) Zero $(1 - T_z s)$ ($T_z \\gt 0$):**\n  $$M_{\\text{new}}(s) = (1 - T_z s)M(s) \\implies c_{\\text{new}}(t) = c(t) - T_z\\frac{dc(t)}{dt}$$\n  Because $c(t) \\approx 0$ while $\\frac{dc}{dt} \\gt 0$ initially, the subtracted derivative drives $c_{\\text{new}}(t)$ **negative first (initial inverse-response undershoot)** before rising toward steady state $1.0$, adding extra phase lag.\n- **(ii) Addition of an LHP Zero $(1 + T_z s)$ ($T_z \\gt 0$):**\n  $$M_{\\text{new}}(s) = (1 + T_z s)M(s) \\implies c_{\\text{new}}(t) = c(t) + T_z\\frac{dc(t)}{dt}$$\n  The positive derivative term boosts the initial slope, **decreasing rise time (faster response)**, widening bandwidth, and producing **overshoot ($c_{\\text{new}}(t) \\gt 1$)** even when $\\zeta = 1$ (noticeable when zero $-1/T_z$ lies near $-1$)."
         },
         {
           "kind": "question",
@@ -152,7 +161,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "lcs-2024-p1-5"
+          "questionId": "lcs-2024-p1-5",
+          "solution": "**Lag Compensator Design Using Bode Plot ($G(s) = \\dfrac{K}{s(s+2)(s+5)}$):**\n*(Ref: `notes/SS/LinearControlSystem_LectureNotes_2024_PartA.pdf`, pp. 124–135)*\n\n**Step 1: Determine Gain $K$ from $K_v \\ge 10\\;\\text{sec}^{-1}$:**\n$$K_v = \\lim_{s\\to 0} sG(s) = \\frac{K}{2 \\times 5} = \\frac{K}{10} = 10 \\implies \\mathbf{K = 100}$$\nSo the uncompensated system is $G(s) = \\dfrac{100}{s(s+2)(s+5)} = \\dfrac{10}{s(1+0.5s)(1+0.2s)}$.\n\n**Step 2: Uncompensated Stability Check:**\nAt $\\omega_{gc} \\approx 3.757\\;\\text{rad/s}$, $|G(j3.757)| = 1$ ($0\\;\\text{dB}$):\n$$\\angle G(j3.757) = -90^\\circ - \\tan^{-1}\\!\\left(\\frac{3.757}{2}\\right) - \\tan^{-1}\\!\\left(\\frac{3.757}{5}\\right) = -188.89^\\circ$$\n$$\\text{PM}_{\\text{uncomp}} = 180^\\circ - 188.89^\\circ = \\mathbf{-8.89^\\circ \\lt 0^\\circ} \\quad(\\text{Closed-loop unstable!})$$\n\n**Step 3: Design DC-Gain-Unity Lag Compensator $G_c(s) = \\dfrac{\\beta(s + \\omega_z)}{s + \\beta\\omega_z}$ ($0 \\lt \\beta \\lt 1$):**\nFollowing Lecture Notes `PartA` (pp. 129–135), select target gain crossover frequency $\\omega_c = 1.20\\;\\text{rad/s}$ and target phase margin $\\phi_m = 40^\\circ \\ge 35^\\circ$ (providing $5^\\circ$ safety allowance):\n- Evaluate uncompensated $G(j1.20)$:\n  $$|G(j1.20)| = \\frac{100}{1.2\\sqrt{1.2^2+4}\\sqrt{1.2^2+25}} = \\mathbf{6.9485} \\;\\;(+16.84\\;\\text{dB})$$\n  $$\\angle G(j1.20) = -90^\\circ - \\tan^{-1}(0.6) - \\tan^{-1}(0.24) = \\mathbf{-134.46^\\circ}$$\n- Required compensator parameters at $\\omega_c = 1.20\\;\\text{rad/s}$:\n  $$c = \\frac{1}{|G(j1.20)|^2} = \\mathbf{0.0207}, \\qquad \\phi_{\\text{lag}} = (-180^\\circ + 40^\\circ) - (-134.46^\\circ) = \\mathbf{-5.54^\\circ}$$\n  $$q = \\tan(-5.54^\\circ) = -0.0970$$\n- Solving the notes' exact quadratic $(q^2 - c + 1)\\beta^2 + 2q^2 c\\,\\beta + c(q^2 c + c - 1) = 0$:\n  $$0.9887\\,\\beta^2 + 0.00039\\,\\beta - 0.02028 = 0 \\implies \\mathbf{\\beta = 0.1430}$$\n- Solving corner frequencies $\\omega_z = \\omega_c\\sqrt{\\dfrac{c - \\beta^2}{\\beta^2(1 - c)}}$ and $\\omega_p = \\beta\\omega_z$:\n  $$\\omega_z = 1.2\\sqrt{\\frac{0.0207 - 0.1430^2}{0.1430^2(1 - 0.0207)}} \\approx \\mathbf{0.1361\\;\\text{rad/s}}, \\qquad \\omega_p = 0.1430(0.1361) \\approx \\mathbf{0.0195\\;\\text{rad/s}}$$\n\n**Designed Compensator Transfer Function:**\n$$G_c(s) = \\frac{0.1430\\,(s + 0.1361)}{s + 0.0195} = \\frac{1 + 7.348s}{1 + 51.28s}$$\nVerification: $G_c(0) = 1 \\implies K_v = 10\\;\\text{sec}^{-1}$, $|G_c(j1.20)G(j1.20)| = 1.0000$, and $\\text{PM} = \\mathbf{40.0^\\circ \\ge 35^\\circ}$.\n\n![Bode plots comparing uncompensated plant and lag-compensated loop](data/assets/lcs/solutions/p1_bode_2024_q5.png)"
         }
       ]
     },
@@ -182,7 +192,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "lcs-2024-p2-q1a"
+          "questionId": "lcs-2024-p2-q1a",
+          "solution": "**Instability Due to Resonance:**\n*(Ref: `notes/MM/Chapter 1_Concept of Stability_MM.pdf`, pp. 22–23, Section 1.3.1)*\n\n1. Ordinarily, the stability of an LTI system is a property of its characteristic poles alone and is independent of the nature of bounded inputs (which justifies testing stability with a unit impulse).\n2. **Exception — Instability Due to Resonance:** Suppose an LTI system has **simple (non-repeated) closed-loop poles on the imaginary $j\\omega$-axis** (so it is marginally / limitedly stable under an impulse, with bounded sustained oscillations).\n3. If this system is subjected to an **external bounded input $r(t)$ whose Laplace transform $R(s)$ possesses a pole that coincides with one of those simple imaginary-axis poles** of $T(s)$, then the output Laplace transform $C(s) = T(s)R(s)$ develops a **repeated (multiplicity $\\ge 2$) pole on the $j\\omega$-axis**.\n4. Inverse Laplace transformation then yields time-domain terms growing linearly with time ($t\\cos\\omega_0 t$ or $t\\,u(t)$), causing the **output response to become unbounded** ($\\lim_{t\\to\\infty}|c(t)| = \\infty$). This input-induced destabilization is called **instability due to resonance**.\n   - *Official Note Examples (`MM Ch. 1`, p. 23):*\n     1. $T(s) = \\dfrac{4}{s(s+4)}$ excited by unit step $R(s) = \\dfrac{1}{s}$ $\\implies C(s) = \\dfrac{4}{s^2(s+4)} \\implies c(t)$ contains ramp $t$ (unbounded).\n     2. $T(s) = \\dfrac{1}{(s+2)(s^2+1)}$ excited by $r(t) = \\sin t$ ($R(s) = \\dfrac{1}{s^2+1}$) $\\implies$ output grows as $t\\cos t$. "
         },
         {
           "kind": "question",
@@ -194,7 +205,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "lcs-2024-p2-q1b"
+          "questionId": "lcs-2024-p2-q1b",
+          "solution": "**Hurwitz Stability Criterion for $q(s) = s^4 + 8s^3 + 18s^2 + 16s + 5 = 0$:**\n*(Ref: `notes/MM/Chapter 1_Concept of Stability_MM.pdf`, pp. 30–31, Section 1.6)*\n\nStandard fourth-order polynomial: $a_0 s^4 + a_1 s^3 + a_2 s^2 + a_3 s + a_4 = 0$, where:\n$$a_0 = 1 \\gt 0,\\quad a_1 = 8,\\quad a_2 = 18,\\quad a_3 = 16,\\quad a_4 = 5$$\nAll coefficients are real, present, and strictly positive (necessary conditions satisfied).\n\n**Form the $4\\times 4$ Hurwitz Matrix ($H_4$):**\n$$H_4 = \\begin{bmatrix}a_1 & a_3 & 0 & 0 \\\\ a_0 & a_2 & a_4 & 0 \\\\ 0 & a_1 & a_3 & 0 \\\\ 0 & a_0 & a_2 & a_4\\end{bmatrix} = \\begin{bmatrix}8 & 16 & 0 & 0 \\\\ 1 & 18 & 5 & 0 \\\\ 0 & 8 & 16 & 0 \\\\ 0 & 1 & 18 & 5\\end{bmatrix}$$\n\n**Evaluate Leading Principal Minors (Hurwitz Determinants $\\Delta_1, \\Delta_2, \\Delta_3, \\Delta_4$):**\n1. $\\Delta_1 = a_1 = \\mathbf{8 \\gt 0}$\n2. $\\Delta_2 = \\det\\begin{bmatrix}8 & 16 \\\\ 1 & 18\\end{bmatrix} = 8(18) - 16(1) = 144 - 16 = \\mathbf{128 \\gt 0}$\n3. $\\Delta_3 = \\det\\begin{bmatrix}8 & 16 & 0 \\\\ 1 & 18 & 5 \\\\ 0 & 8 & 16\\end{bmatrix} = 8\\big(18(16) - 5(8)\\big) - 16\\big(1(16) - 0\\big) = 8(248) - 256 = 1984 - 256 = \\mathbf{1728 \\gt 0}$\n4. $\\Delta_4 = a_4\\,\\Delta_3 = 5 \\times 1728 = \\mathbf{8640 \\gt 0}$\n\n**Conclusion:** Since all four Hurwitz determinants $\\Delta_1, \\Delta_2, \\Delta_3, \\Delta_4$ are strictly positive ($a_0 \\gt 0$), **all roots of $q(s)=0$ lie strictly in the LHP** ($s = -5, -1, -1 \\pm j1$), so the system is **Asymptotically Stable**."
         },
         {
           "kind": "or"
@@ -209,7 +221,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "lcs-2024-p2-q1b-2"
+          "questionId": "lcs-2024-p2-q1b-2",
+          "solution": "**Range of Gain $K$ for Stability of $q(s) = s^3 + (K + 0.5)s^2 + 4Ks + 50 = 0$:**\n*(Ref: `notes/MM/Chapter 1_Concept of Stability_MM.pdf`, pp. 32–36)*\n\nNecessary positivity conditions require $K + 0.5 \\gt 0$ and $4K \\gt 0 \\implies K \\gt 0$.\n\n**Routh Array:**\n\n| Row | Col 1 | Col 2 |\n| :--- | :---: | :---: |\n| $s^3$ | $1$ | $4K$ |\n| $s^2$ | $K + 0.5$ | $50$ |\n| $s^1$ | $\\dfrac{4K(K + 0.5) - 50}{K + 0.5} = \\dfrac{4K^2 + 2K - 50}{K + 0.5}$ | $0$ |\n| $s^0$ | $50$ | $0$ |\n\nFor strict stability, every first-column entry must be positive:\n1. $K + 0.5 \\gt 0 \\implies K \\gt -0.5$\n2. $4K^2 + 2K - 50 \\gt 0 \\implies 2K^2 + K - 25 \\gt 0$\n\nFinding the roots of $2K^2 + K - 25 = 0$:\n$$K = \\frac{-1 \\pm \\sqrt{1 - 4(2)(-25)}}{4} = \\frac{-1 \\pm \\sqrt{201}}{4}$$\n- $K_1 = \\dfrac{-1 + 14.1774}{4} \\approx \\mathbf{3.2944}$\n- $K_2 = \\dfrac{-1 - 14.1774}{4} \\approx -3.7944$\n\nBecause $K + 0.5 \\gt 0$ rules out $K \\lt -3.7944$, the product $(K - K_1)(K - K_2) \\gt 0$ together with $K \\gt -0.5$ requires:\n$$\\boxed{K \\gt \\frac{-1 + \\sqrt{201}}{4} \\approx 3.2944}$$\n*(At $K \\approx 3.2944$, the system is marginally oscillatory at $\\omega = \\sqrt{4K} \\approx 3.63\\;\\text{rad/s}$.)*"
         },
         {
           "kind": "question",
@@ -221,7 +234,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "lcs-2024-p2-q2a"
+          "questionId": "lcs-2024-p2-q2a",
+          "solution": "**Signal Flow Graph Definitions (Source, Path, and Loop):**\n*(Ref: `notes/MM/Chapter 4_Block Diagram Algebra_MM.pdf`, pp. 10–11)*\n\n1. **Source (Input Node):**\n   An **input node or source** is a node having **only outgoing branches** (no incoming branches). In a control system SFG, the reference input node $R(s)$ is a source node.\n2. **Path (and Forward Path):**\n   A **path** is a continuous traversal along connected directed branches in the direction of their arrows such that **no node is traversed more than once**. A **forward path** is a path starting at an input (source) node and terminating at an output (sink) node without visiting any node twice.\n3. **Loop (Feedback Loop):**\n   A **loop** is a closed directed path that **originates and terminates at the same node**, along which no other node is visited more than once. (If a branch starts and ends on a single node directly, it is called a *self-loop*.)"
         },
         {
           "kind": "question",
@@ -240,7 +254,8 @@
               "alt": "Fig. P-2"
             }
           ],
-          "questionId": "lcs-2024-p2-q2b"
+          "questionId": "lcs-2024-p2-q2b",
+          "solution": "**Signal Flow Graph & Mason's Gain Formula for `Fig. P-2`:**\n*(Ref: `notes/MM/Chapter 4_Block Diagram Algebra_MM.pdf`, pp. 10–15)*\n\nAssign nodes at the outputs of every summing/block junction: $R$ (input), $X_2$ (outer sum), $X_3$ (inner $H_2$ sum), $X_4$ (after $G_1$), $X_5$ (after $G_2$), $X_6$ (summer before $G_3$), and $C$ (output after $G_3$).\n\n![Signal flow graph converted from Fig. P-2](data/assets/lcs/solutions/p2_sfg_2024_q2b.png)\n\n**Step 1: Forward Paths ($R \\to C$):**\n1. $P_1 = G_1 G_2 G_3$ (path $R \\to X_2 \\to X_3 \\to X_4 \\to X_5 \\to X_6 \\to C$)\n2. $P_2 = G_1 G_4 G_3$ (path $R \\to X_2 \\to X_3 \\to X_4 \\to X_6 \\to C$)\n\n**Step 2: Feedback Loops:**\n1. $L_1 = -G_1 G_2 H_2$ (nodes $\\{X_3, X_4, X_5\\}$)\n2. $L_2 = -G_3 H_3$ (nodes $\\{X_6, C\\}$)\n3. $L_3 = -G_1 G_2 G_3$ (nodes $\\{X_2, X_3, X_4, X_5, X_6, C\\}$)\n4. $L_4 = -G_1 G_4 G_3$ (nodes $\\{X_2, X_3, X_4, X_6, C\\}$)\n\n**Step 3: Non-Touching Loop Combinations:**\n- Disjoint pair: **$L_1 L_2 = (-G_1 G_2 H_2)(-G_3 H_3) = +G_1 G_2 G_3 H_2 H_3$** ($\\{X_3,X_4,X_5\\} \\cap \\{X_6,C\\} = \\emptyset$).\n- All other pairs share nodes ($X_3, X_4, X_6,$ or $C$). No non-touching triples.\n\n**Step 4: Graph Determinant ($\\Delta$) & Path Cofactors ($\\Delta_k$):**\n$$\\Delta = 1 - (L_1 + L_2 + L_3 + L_4) + L_1 L_2 = 1 + G_1 G_2 H_2 + G_3 H_3 + G_1 G_2 G_3 + G_1 G_4 G_3 + G_1 G_2 G_3 H_2 H_3$$\nSince both $P_1$ and $P_2$ touch $X_3, X_4,$ and $X_6$, both forward paths touch every feedback loop:\n$$\\Delta_1 = 1, \\qquad \\Delta_2 = 1$$\n\n**Closed-Loop Transfer Function (Mason's Gain Formula):**\n$$\\frac{C(s)}{R(s)} = \\frac{P_1\\Delta_1 + P_2\\Delta_2}{\\Delta} = \\frac{G_1 G_3 (G_2 + G_4)}{1 + G_1 G_2 H_2 + G_3 H_3 + G_1 G_2 G_3 + G_1 G_4 G_3 + G_1 G_2 G_3 H_2 H_3}$$"
         },
         {
           "kind": "question",
@@ -252,7 +267,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "lcs-2024-p2-q3"
+          "questionId": "lcs-2024-p2-q3",
+          "solution": "**Nyquist Stability Analysis for $G(s)H(s) = \\dfrac{1 + 4s}{s^2(1 + s)(1 + 2s)}$:**\n*(Ref: `notes/MM/Nyquist Stability_Part_I.pdf`; `Nyquist Stability_Part_II.pdf`)*\n\nNotice $G(s)H(s)$ is a **Type 2** open-loop system with poles at $s = 0, 0, -1, -0.5$.\n- **Open-loop poles inside the RHP-indented $s$-plane Nyquist contour $\\Gamma_s$:** **$\\mathbf{P = 0}$** (all non-origin poles lie in LHP, and double pole $s=0$ is excluded by right-hand semicircle indentation $C_4$ of radius $\\epsilon \\to 0$).\n\n**Step 1: Map the Four Nyquist Segments:**\n1. **Segment $C_1$ ($s = j\\omega$, $\\omega: 0^+ \\to \\infty$):**\n   $$G(j\\omega)H(j\\omega) = \\frac{1 + j4\\omega}{-\\omega^2(1+j\\omega)(1+j2\\omega)} = \\frac{-(1 + j4\\omega)\\big[(1 - 2\\omega^2) - j3\\omega\\big]}{\\omega^2(1+\\omega^2)(1+4\\omega^2)}$$\n   Rationalizing gives:\n   $$\\text{Re} = -\\frac{1 + 10\\omega^2}{\\omega^2(1+\\omega^2)(1+4\\omega^2)}, \\qquad \\text{Im} = \\frac{\\omega(8\\omega^2 - 1)}{\\omega^2(1+\\omega^2)(1+4\\omega^2)}$$\n   - As $\\omega \\to 0^+$: starts at $-\\infty - j\\infty$ (Q3, magnitude $\\to \\infty$, angle $\\to -180^\\circ$).\n   - **Negative real-axis crossing ($\\text{Im} = 0$):**\n     $$8\\omega^2 - 1 = 0 \\implies \\omega = \\frac{1}{\\sqrt{8}} \\approx 0.3536\\;\\text{rad/s}$$\n     $$G\\!\\left(j\\frac{1}{\\sqrt{8}}\\right)H\\!\\left(j\\frac{1}{\\sqrt{8}}\\right) = -\\frac{1 + 10/8}{(1/8)(9/8)(12/8)} = \\mathbf{-\\frac{32}{3} \\approx -10.67 + j0}$$\n   - For $\\omega \\gt 0.3536$, $\\text{Im} \\gt 0$: curve arches into Q2 over $(-1, j0)$ (e.g., at $\\omega=1$, $GH = -1.1 + j0.7$) and approaches $(0, 0)$ tangent to $+90^\\circ$ ($\\approx +j\\frac{2}{\\omega^3}$) as $\\omega \\to \\infty$.\n\n2. **Segment $C_2$ ($R \\to \\infty$):** Maps to the origin $(0, 0)$.\n\n3. **Segment $C_3$ ($\\omega: -\\infty \\to 0^-$):** Conjugate reflection of $C_1$: exits $(0,0)$ into Q3, crosses $(-10.67, 0)$ upwards into Q2, and goes out to $(-\\infty, +j\\infty)$.\n\n4. **Segment $C_4$ ($\\epsilon$-indentation $s = \\epsilon e^{j\\theta}$, $\\theta: -90^\\circ \\to 0^\\circ \\to +90^\\circ$, $\\epsilon \\to 0$):**\n   $$G(s)H(s) \\approx \\frac{1}{\\epsilon^2 e^{j2\\theta}} = \\frac{1}{\\epsilon^2} e^{-j2\\theta}$$\n   As $\\theta$ goes $-90^\\circ \\to +90^\\circ$, $-2\\theta$ sweeps **$+180^\\circ \\to 0^\\circ \\to -180^\\circ$**, tracing one full **$360^\\circ$ clockwise (CW)** semicircle at infinite radius from Q2 through $+\\infty$ to Q3.\n\n![s-plane Nyquist contour and GH-plane Nyquist plot for Type 2 plant](data/assets/lcs/solutions/p2_nyquist_2024_q3.png)\n\n**Step 2: Encirclement Count & Closed-Loop Stability:**\n- Tracing $C_4 \\to C_1 \\to C_2 \\to C_3$, the Nyquist locus encircles $(-1, j0)$ **twice in the clockwise direction** ($N_{\\text{CW}} = 2$, i.e., net CCW encirclements $N = -2$).\n- By Nyquist's Criterion ($Z = P - N$):\n  $$Z = 0 - (-2) = \\mathbf{2}$$\n- **Conclusion:** The closed-loop system is **Unstable**, with **$Z = 2$ closed-loop poles in the RHP** *(verifiable from $2s^4 + 3s^3 + s^2 + 4s + 1 = 0$, which has two RHP roots at $0.2615 \\pm j1.0184$)*. "
         },
         {
           "kind": "or"
@@ -267,7 +283,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "lcs-2024-p2-q3-2"
+          "questionId": "lcs-2024-p2-q3-2",
+          "solution": "**Root Locus Sketch & Analysis for $G(s)H(s) = \\dfrac{K(s+1)}{s^2(s+3)(s+5)}$ ($K \\ge 0$):**\n*(Ref: `notes/MM/Chapter 2_Root Locus Technique_Part I.pdf`; `Root Locus_Part II.pdf`)*\n\n- **Open-loop poles ($n = 4$):** $p_1 = 0, p_2 = 0$ (double pole), $p_3 = -3$, $p_4 = -5$.\n- **Open-loop zero ($m = 1$):** $z_1 = -1$.\n- **Real-axis root locus segments:** Counting open-loop poles + zeros strictly to the right on the real axis gives an odd total only along **$(-\\infty, -5]$** and **$[-3, -1]$** (plus breakaway point at double pole $s=0$).\n\n**Detailed Parameters:**\n- **(i) Number and Angles of Asymptotes:**\n  Number of asymptotes $= n - m = 4 - 1 = \\mathbf{3}$.\n  $$\\theta_k = \\frac{(2k + 1)180^\\circ}{3} = \\mathbf{60^\\circ,\\; 180^\\circ,\\; 300^\\circ} \\quad (k = 0, 1, 2)$$\n\n- **(ii) Centroid ($\\sigma_a$):**\n  $$\\sigma_a = \\frac{\\sum p_i - \\sum z_j}{n - m} = \\frac{(0 + 0 - 3 - 5) - (-1)}{3} = \\mathbf{-\\frac{7}{3} \\approx -2.3333}$$\n\n- **(iii) Breakaway / Break-in Points:**\n  $K = -\\dfrac{s^4 + 8s^3 + 15s^2}{s + 1}$. Setting $\\dfrac{dK}{ds} = 0$:\n  $$(4s^3 + 24s^2 + 30s)(s+1) - (s^4 + 8s^3 + 15s^2) = 0 \\implies s(3s^3 + 20s^2 + 39s + 30) = 0$$\n  - Root **$s = 0$** lies on the open-loop double pole ($K = 0$): **valid breakaway point at $s = 0$** (the two origin branches leave at $\\pm 90^\\circ$ into the LHP since $-90^\\circ$ net real angles split $\\pm 90^\\circ$).\n  - Solving $3s^3 + 20s^2 + 39s + 30 = 0$ yields $s = -4.0822$ (where $K = -5.37 \\lt 0$, **not** on the $K \\ge 0$ root locus) and complex conjugate roots $-1.2922 \\pm j0.8831$ (where $K$ is complex). Hence **$s = 0$ is the sole breakaway point**.\n\n- **(iv) Imaginary-Axis Intersections:**\n  - **Root locus $j\\omega$-crossings (Routh on $s^4 + 8s^3 + 15s^2 + Ks + K = 0$):**\n    The $s^2$ first entry is $\\dfrac{120 - K}{8}$; setting $s^1$ entry to zero:\n    $$K\\!\\left(\\frac{120 - K}{8}\\right) - 8K = 0 \\implies K(56 - K) = 0 \\implies K = 0\\;\\text{ or }\\;\\mathbf{K = 56}$$\n    At $K = 56$, auxiliary equation $A(s) = \\frac{120 - 56}{8}s^2 + 56 = 8s^2 + 56 = 0 \\implies \\mathbf{s = \\pm j\\sqrt{7} \\approx \\pm j2.6458}$.\n  - **Asymptote $j\\omega$-intersections:**\n    $$\\omega_a = \\pm(0 - \\sigma_a)\\tan 60^\\circ = \\pm\\frac{7}{3}\\sqrt{3} \\approx \\mathbf{\\pm j4.0415}$$\n\n- **(v) Range of Gain $K$ for Closed-Loop Stability:**\n  All four closed-loop poles lie strictly in the LHP for:\n  $$\\boxed{0 \\lt K \\lt 56}$$\n\n![Root locus plot for G(s)H(s)=K(s+1)/(s^2(s+3)(s+5))](data/assets/lcs/solutions/p2_root_locus_2024_q3_2.png)"
         },
         {
           "kind": "question",
@@ -279,7 +296,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "lcs-2024-p2-q4a"
+          "questionId": "lcs-2024-p2-q4a",
+          "solution": "**Converting Non-Diagonal Physical-Variable State Model to Diagonal Canonical Form:**\n*(Ref: `notes/MM/State_modeling_MM_Part I_2020.pdf`, pp. 14–22)*\n\nSuppose an LTI system formulated in physical state variables $x(t) \\in \\mathbb{R}^n$ has non-diagonal system matrix $A$:\n$$\\dot{x} = Ax + Bu, \\qquad y = Cx + Du$$\nwhere $A$ has **real and distinct eigenvalues** (closed-loop poles) $\\lambda_1, \\lambda_2, \\dots, \\lambda_n$.\n\n**Step-by-Step Derivation:**\n1. **Find Eigenvalues:** Solve the characteristic equation $\\det(\\lambda I - A) = 0$ for distinct roots $\\lambda_1, \\dots, \\lambda_n$.\n2. **Find Eigenvectors & Modal Matrix $M$:** For each distinct eigenvalue $\\lambda_i$, solve $(\\lambda_i I - A)m_i = 0$ (or take cofactors along one row of $\\lambda_i I - A$) to obtain non-zero eigenvector $m_i$ satisfying $A m_i = \\lambda_i m_i$. Since eigenvalues are distinct, $\\{m_1, \\dots, m_n\\}$ are linearly independent, so:\n   $$M = \\begin{bmatrix}m_1 & m_2 & \\cdots & m_n\\end{bmatrix} \\quad (\\det M \\ne 0)$$\n3. **Define Linear State Transformation $x = Mz \\iff z = M^{-1}x$:**\n   Substituting into $\\dot{x} = Ax + Bu$:\n   $$M\\dot{z} = A(Mz) + Bu \\implies \\dot{z} = (M^{-1}AM)\\,z + (M^{-1}B)\\,u$$\n   Using $A m_i = \\lambda_i m_i$:\n   $$AM = \\begin{bmatrix}Am_1 & \\cdots & Am_n\\end{bmatrix} = \\begin{bmatrix}\\lambda_1 m_1 & \\cdots & \\lambda_n m_n\\end{bmatrix} = M\\Lambda$$\n   $$\\implies M^{-1}AM = \\Lambda = \\operatorname{diag}(\\lambda_1, \\lambda_2, \\dots, \\lambda_n)$$\n4. **Canonical (Decoupled) State Model:**\n   $$\\dot{z} = \\Lambda z + \\tilde{B}u, \\qquad y = \\tilde{C}z + Du \\qquad \\left(\\tilde{B} = M^{-1}B,\\;\\;\\tilde{C} = CM\\right)$$\n   Each state satisfies an uncoupled scalar differential equation $\\dot{z}_i = \\lambda_i z_i + \\tilde{b}_i u$."
         },
         {
           "kind": "question",
@@ -291,7 +309,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "lcs-2024-p2-q4b"
+          "questionId": "lcs-2024-p2-q4b",
+          "solution": "**Eigenvalues, Eigenvectors, and Canonical State Model:**\n*(Ref: `notes/MM/State_modeling_MM_Part I_2020.pdf`, pp. 23–25, Example 4.3)*\n\nGiven:\n$$A = \\begin{bmatrix}0 & 1 & 0 \\\\ 3 & 0 & 2 \\\\ -12 & -7 & -6\\end{bmatrix}, \\qquad B = \\begin{bmatrix}1 \\\\ 0 \\\\ 2\\end{bmatrix}\\;(\\text{noting print typo }1y\\text{ for }1), \\qquad C = \\begin{bmatrix}1 & 0 & 0\\end{bmatrix}$$\n\n**Step 1: Eigenvalues of $A$:**\n$$\\det(\\lambda I - A) = \\det\\begin{bmatrix}\\lambda & -1 & 0 \\\\ -3 & \\lambda & -2 \\\\ 12 & 7 & \\lambda + 6\\end{bmatrix} = \\lambda(\\lambda^2 + 6\\lambda + 14) + 1(-3\\lambda - 18 + 24) = \\lambda^3 + 6\\lambda^2 + 11\\lambda + 6 = 0$$\nFactoring gives $(\\lambda + 1)(\\lambda + 2)(\\lambda + 3) = 0$:\n$$\\mathbf{\\lambda_1 = -1, \\qquad \\lambda_2 = -2, \\qquad \\lambda_3 = -3}$$\n\n**Step 2: Eigenvectors ($(\\lambda_i I - A)m_i = 0$):**\n- **For $\\lambda_1 = -1$:** $-x_1 - x_2 = 0,\\; -3x_1 - x_2 - 2x_3 = 0 \\implies \\mathbf{m_1 = \\begin{bmatrix}1 \\\\ -1 \\\\ -1\\end{bmatrix}}$\n- **For $\\lambda_2 = -2$:** $-2x_1 - x_2 = 0,\\; -3x_1 - 2x_2 - 2x_3 = 0 \\implies \\mathbf{m_2 = \\begin{bmatrix}2 \\\\ -4 \\\\ 1\\end{bmatrix}}$\n- **For $\\lambda_3 = -3$:** $-3x_1 - x_2 = 0,\\; -3x_1 - 3x_2 - 2x_3 = 0 \\implies \\mathbf{m_3 = \\begin{bmatrix}1 \\\\ -3 \\\\ 3\\end{bmatrix}}$\n\n**Step 3: Modal Matrix $M$ & Its Inverse $M^{-1}$ (Exact Notes Example 4.3, p. 25):**\n$$M = \\begin{bmatrix}1 & 2 & 1 \\\\ -1 & -4 & -3 \\\\ -1 & 1 & 3\\end{bmatrix}, \\qquad M^{-1} = \\frac{1}{2}\\begin{bmatrix}9 & 5 & 2 \\\\ -6 & -4 & -2 \\\\ 5 & 3 & 2\\end{bmatrix}$$\n\n**Step 4: Canonical (Diagonalized) State Model ($\\Lambda = M^{-1}AM$, $\\tilde{B} = M^{-1}B$, $\\tilde{C} = CM$):**\n$$\\Lambda = M^{-1}AM = \\begin{bmatrix}-1 & 0 & 0 \\\\ 0 & -2 & 0 \\\\ 0 & 0 & -3\\end{bmatrix}$$\n$$\\tilde{B} = M^{-1}B = \\frac{1}{2}\\begin{bmatrix}9 & 5 & 2 \\\\ -6 & -4 & -2 \\\\ 5 & 3 & 2\\end{bmatrix}\\begin{bmatrix}1 \\\\ 0 \\\\ 2\\end{bmatrix} = \\begin{bmatrix}6.5 \\\\ -5 \\\\ 4.5\\end{bmatrix}, \\qquad \\tilde{C} = CM = \\begin{bmatrix}1 & 2 & 1\\end{bmatrix}$$\n*(Note: If the printed first entry `1y` in $B$ is kept symbolically as $b_1$, $\\tilde{B} = \\frac{1}{2}[\\,9b_1+4,\\; -6b_1-4,\\; 5b_1+4\\,]^T$.)*\n\n**Final Canonical State Model:**\n$$\\begin{bmatrix}\\dot{z}_1 \\\\ \\dot{z}_2 \\\\ \\dot{z}_3\\end{bmatrix} = \\begin{bmatrix}-1 & 0 & 0 \\\\ 0 & -2 & 0 \\\\ 0 & 0 & -3\\end{bmatrix}\\begin{bmatrix}z_1 \\\\ z_2 \\\\ z_3\\end{bmatrix} + \\begin{bmatrix}6.5 \\\\ -5 \\\\ 4.5\\end{bmatrix}u(t), \\qquad y(t) = \\begin{bmatrix}1 & 2 & 1\\end{bmatrix}\\begin{bmatrix}z_1 \\\\ z_2 \\\\ z_3\\end{bmatrix}$$"
         },
         {
           "kind": "or"
@@ -306,7 +325,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "lcs-2024-p2-q4a-2"
+          "questionId": "lcs-2024-p2-q4a-2",
+          "solution": "**Proof That an LTI System Has Infinitely Many State Models:**\n*(Ref: `notes/MM/State_modeling_MM_Part I_2020.pdf`, pp. 10–12)*\n\nSuppose a given $n$-th order LTI system already has one valid state-space realization:\n$$\\dot{x}(t) = Ax(t) + Bu(t), \\qquad y(t) = Cx(t) + Du(t)$$\nwhose transfer function is $T(s) = C(sI - A)^{-1}B + D$.\n\n**Proof via Similarity Transformation:**\n1. Choose **any** constant $n \\times n$ **non-singular matrix $P$** ($\\det P \\ne 0$). Because there are infinitely many invertible $n \\times n$ real matrices $P$, there are infinitely many choices of transformed state vector $z(t) \\in \\mathbb{R}^n$ defined by:\n   $$x(t) = P\\,z(t) \\iff z(t) = P^{-1}x(t)$$\n2. Differentiating $x = Pz$ and substituting into the state and output equations:\n   $$P\\dot{z} = A(Pz) + Bu \\implies \\dot{z} = (P^{-1}AP)\\,z + (P^{-1}B)\\,u$$\n   $$y = (CP)\\,z + Du$$\n3. Setting $\\hat{A} = P^{-1}AP$, $\\hat{B} = P^{-1}B$, $\\hat{C} = CP$, $\\hat{D} = D$, verify that this new model represents the **exact same external system**:\n   - **Same eigenvalues:** $\\det(sI - \\hat{A}) = \\det(P^{-1}(sI - A)P) = \\det(sI - A)$.\n   - **Identical transfer function:**\n     $$\\hat{C}(sI - \\hat{A})^{-1}\\hat{B} + \\hat{D} = (CP)\\left[P^{-1}(sI - A)P\\right]^{-1}(P^{-1}B) + D = C(sI - A)^{-1}B + D = T(s)$$\nSince infinitely many invertible matrices $P$ exist (and $P$ yields distinct $(\\hat{A}, \\hat{B}, \\hat{C})$ tuples), an LTI system has **infinitely many equivalent state-space representations**. $\\blacksquare$"
         },
         {
           "kind": "question",
@@ -318,7 +338,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "lcs-2024-p2-q4b-2"
+          "questionId": "lcs-2024-p2-q4b-2",
+          "solution": "**Phase Variables Definition & Bush (Companion) Form State Model:**\n*(Ref: `notes/MM/State_modeling_MM_Part I_2020.pdf`, pp. 2–4, Eqns. (4)–(8))*\n\n1. **Definition of Phase Variables:**\n   **Phase variables** are those particular state variables obtained from **one single system variable** (typically the output $y(t)$) and its successive **$n-1$ time derivatives**:\n   $$x_1 = y, \\qquad x_2 = \\dot{y}, \\qquad x_3 = \\ddot{y}, \\qquad \\dots, \\qquad x_n = y^{(n-1)}$$\n\n2. **Derivation of Bush (Companion) Form for $T(s) = \\dfrac{Y(s)}{U(s)} = \\dfrac{2}{s^4 + 3s^3 + 3s^2 + 3s + 2}$:**\n   Cross-multiplying ($n = 4$, all-pole transfer function with zero initial conditions):\n   $$(s^4 + 3s^3 + 3s^2 + 3s + 2)Y(s) = 2U(s)$$\n   Taking the inverse Laplace transform gives the $4$-th order differential equation:\n   $$y^{(4)} + 3\\dddot{y} + 3\\ddot{y} + 3\\dot{y} + 2y = 2u(t)$$\n   Define phase variables $x_1 = y$, $x_2 = \\dot{y}$, $x_3 = \\ddot{y}$, $x_4 = \\dddot{y}$:\n   $$\\begin{aligned}\\dot{x}_1 &= x_2 \\\\ \\dot{x}_2 &= x_3 \\\\ \\dot{x}_3 &= x_4 \\\\ \\dot{x}_4 &= -2x_1 - 3x_2 - 3x_3 - 3x_4 + 2u(t)\\end{aligned}$$\n   And output equation: $y(t) = x_1$.\n\n**Final State Model in Bush (Companion) Form:**\n$$\\begin{bmatrix}\\dot{x}_1 \\\\ \\dot{x}_2 \\\\ \\dot{x}_3 \\\\ \\dot{x}_4\\end{bmatrix} = \\begin{bmatrix}0 & 1 & 0 & 0 \\\\ 0 & 0 & 1 & 0 \\\\ 0 & 0 & 0 & 1 \\\\ -2 & -3 & -3 & -3\\end{bmatrix}\\begin{bmatrix}x_1 \\\\ x_2 \\\\ x_3 \\\\ x_4\\end{bmatrix} + \\begin{bmatrix}0 \\\\ 0 \\\\ 0 \\\\ 2\\end{bmatrix}u(t)$$\n$$y(t) = \\begin{bmatrix}1 & 0 & 0 & 0\\end{bmatrix}\\begin{bmatrix}x_1 \\\\ x_2 \\\\ x_3 \\\\ x_4\\end{bmatrix}$$"
         }
       ]
     }
