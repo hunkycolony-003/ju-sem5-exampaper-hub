@@ -37,7 +37,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "pspd-2023-p1-1a",
-          "images": []
+          "images": [],
+          "solution": "**Derivation of Parabolic Sag Expression (Level Supports):**\n*(Ref: `notes/MDM/MdM_new/POWER SYSTEM PLANNING AND DESIGN_students.pdf`, pp. 38–48; `notes/MDM/Lecture_2.pdf`, slide 45)*\n\n![Parabolic overhead conductor span between level supports A and B](data/assets/pspd/solutions/sol_2023_p1_1a_parabolic_sag.png)\n\nConsider a conductor hanging between two level supports $A$ and $B$ separated by span $l$, with lowest point $O$ as the origin $(0,0)$. Assume the sag $D$ is small ($D \\le 0.05\\,l$) so the catenary curve may be approximated as a **parabola** where conductor weight per unit horizontal run equals $w$ and tension remains nearly uniform throughout ($T \\approx H$).\n\n1. **Moment Equilibrium of Portion $O P$:**\n   Consider a point $P(x, y)$ on the conductor. Two forces maintain rotational equilibrium of segment $O P$ about $P$:\n   - Weight $w x$ acting vertically downward at horizontal midpoint $\\frac{x}{2}$ from $P$,\n   - Horizontal tension $T$ acting leftward through $O$ at vertical lever arm $y$ below $P$.\n\n   Taking moments about point $P$:\n   $$T y = (w x)\\left(\\frac{x}{2}\\right) = \\frac{w x^2}{2} \\implies y = \\frac{w x^2}{2 T}$$\n   *(Equivalently, from the notes catenary expansion $y = \\frac{H}{w}\\left[\\cosh\\frac{w x}{H} - 1\\right] \\approx \\frac{H}{w}\\cdot\\frac{1}{2!}\\left(\\frac{w x}{H}\\right)^2 = \\frac{w x^2}{2 H}$.)*\n\n2. **Maximum Sag ($D$) at Support $B$:**\n   At either support ($x = \\frac{l}{2}$), $y = D$:\n   $$D = \\frac{w}{2 T}\\left(\\frac{l}{2}\\right)^2 = \\mathbf{\\frac{w l^2}{8 T}}$$"
         },
         {
           "kind": "question",
@@ -49,7 +50,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "pspd-2023-p1-1b",
-          "images": []
+          "images": [],
+          "solution": "**River Crossing Overhead Line — Minimum Water Clearance & Lowest Point Location:**\n*(Ref: `notes/MDM/MdM_new/POWER SYSTEM PLANNING AND DESIGN_students.pdf`, pp. 50–52)*\n\n![River crossing sag profile with 29 m and 33.6 m towers over water level](data/assets/pspd/solutions/sol_2023_p1_1b_river_crossing.png)\n\n**Given Data:**\n- Span between towers: $l = 336\\text{ m}$\n- Height of lower tower $A$: $h_A = 29\\text{ m}$; Height of higher tower $B$: $h_B = 33.6\\text{ m}$\n- Difference in support heights: $h = h_B - h_A = 33.6 - 29 = 4.6\\text{ m}$\n- Weight of conductor: $w = 8.33\\text{ N/m}$, Maximum allowable tension: $T = 3.34 \\times 10^4\\text{ N}$\n\n**Step 1: Horizontal Distance of Lowest Point ($O$) from Lower Support ($A$)**\nUsing the unequal-support parabolic relation ($x_2$ from lower support $A$, $x_1 = l - x_2$ from $B$):\n$$x_2 = \\frac{l}{2} - \\frac{T h}{w l} = \\frac{336}{2} - \\frac{3.34 \\times 10^4 \\times 4.6}{8.33 \\times 336}$$\n$$x_2 = 168 - \\frac{153640}{2798.88} = 168 - 54.893 = \\mathbf{113.11\\text{ m}}\\;\\text{from lower support }A$$\n*(Distance from higher support $B$: $x_1 = 336 - 113.107 = 222.89\\text{ m}$.)*\n\n**Step 2: Minimum Clearance Between Lowest Point ($O$) and Water**\nSag $D_2$ below lower support $A$:\n$$D_2 = \\frac{w x_2^2}{2 T} = \\frac{8.33 \\times (113.107)^2}{2 \\times 3.34 \\times 10^4} = \\frac{106567.7}{66800} = 1.595\\text{ m}$$\nMinimum clearance between lowest point $O$ and water level:\n$$h_{\\min} = h_A - D_2 = 29.0 - 1.595 = \\mathbf{27.40\\text{ m}}\\;(27.405\\text{ m})$$"
         },
         {
           "kind": "question",
@@ -61,7 +63,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "pspd-2023-p1-2a",
-          "images": []
+          "images": [],
+          "solution": "**Cable Grading: Capacitance Grading vs. Intersheath Grading:**\n*(Ref: `notes/MDM/MdM_new/CABLES.pdf`, pp. 43–47)*\n\n![Capacitance grading with layered permittivities vs intersheath grading](data/assets/pspd/solutions/sol_2023_p1_2a_cable_grading.png)\n\n- **Grading of a Cable:** In a homogeneous single-core cable, dielectric stress $g_x = \\frac{V}{x\\ln(R/r)}$ is highest at the conductor surface ($r$) and drops hyperbolically toward the sheath ($R$), leaving outer insulation under-stressed. **Grading of a cable** is the process of **achieving uniform electrostatic stress distribution throughout the dielectric**, thereby reducing total insulation thickness and cable cost.\n\n| Aspect | Capacitance Grading | Intersheath Grading |\n| :--- | :--- | :--- |\n| **Dielectric Structure** | Uses **non-homogeneous multiple concentric layers** of insulating materials having **different relative permittivities** ($\\varepsilon_1 \\gt \\varepsilon_2 \\gt \\varepsilon_3$ decreasing radially outward). | Uses a **single homogeneous dielectric** divided into concentric layers separated by **thin metallic intersheaths**. |\n| **Mechanism of Equalizing Stress** | Setting $\\varepsilon_1 r = \\varepsilon_2 r_1 = \\varepsilon_3 r_2$ keeps peak surface stress $g_{\\max} = \\frac{q}{2\\pi\\varepsilon_0(\\varepsilon_k r_{k-1})}$ identical at the inner boundary of every layer. | Metallic intersheaths are **held at graded fixed AC potentials** ($V_1, V_2$ between core voltage $V$ and earth $0$) from transformer taps/grading rings to linearize radial voltage gradient. |\n| **Practical Limitations** | Very few materials offer suitably graded, stable $\\varepsilon_r$ values; permittivity drifts with temperature/ageing and may trigger breakdown. | Thin metallic intersheaths are easily damaged during transport/bending and cannot safely carry large AC charging currents on long lines, reducing ampacity. |"
         },
         {
           "kind": "question",
@@ -73,7 +76,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "pspd-2023-p1-2b",
-          "images": []
+          "images": [],
+          "solution": "**Electric Stress Formula & Most Economical Size of Single-Core Cable:**\n*(Ref: `notes/MDM/MdM_new/CABLES.pdf`, pp. 34–42)*\n\n![Single-core cable cross section and hyperbolic radial electric stress curve](data/assets/pspd/solutions/sol_2025_p1_5_cable_stress.png)\n\n1. **Formula for Electric Stress ($g_x$):**\n   Let core radius be $r$, internal sheath radius $R$, dielectric relative permittivity $\\varepsilon_r$, charge $q$ ($\\text{C/m}$), and phase-to-sheath voltage $V$ ($\\text{V}$).\n   - Flux density at radius $x$ ($r \\le x \\le R$): $D_x = \\frac{q}{2\\pi x}$\n   - Dielectric stress at radius $x$:\n     $$g_x = \\frac{D_x}{\\varepsilon_0\\varepsilon_r} = \\frac{q}{2\\pi\\varepsilon_0\\varepsilon_r x}\\;\\text{V/m}$$\n   - Core-to-sheath voltage:\n     $$V = \\int_{r}^{R} g_x\\,dx = \\frac{q}{2\\pi\\varepsilon_0\\varepsilon_r}\\ln\\!\\left(\\frac{R}{r}\\right) \\implies \\frac{q}{2\\pi\\varepsilon_0\\varepsilon_r} = \\frac{V}{\\ln(R/r)}$$\n   - Hence dielectric stress at radius $x$ is:\n     $$\\mathbf{g_x = \\frac{V}{x\\ln(R/r)}\\;\\text{V/m}}, \\qquad g_{\\max} = \\frac{V}{r\\ln(R/r)}\\;\\text{at }x = r$$\n\n2. **Most Economical Size of Cable:**\n   For fixed operating voltage $V$ and outer insulation radius $R$, minimum peak stress $g_{\\max}$ occurs when $r\\ln(R/r)$ is **maximum**:\n   $$\\frac{d}{dr}\\left[ r\\ln\\!\\left(\\frac{R}{r}\\right) \\right] = \\ln\\!\\left(\\frac{R}{r}\\right) + r\\left(-\\frac{1}{r}\\right) = \\ln\\!\\left(\\frac{R}{r}\\right) - 1 = 0$$\n   $$\\implies \\ln\\!\\left(\\frac{R}{r}\\right) = 1 \\implies \\mathbf{\\frac{R}{r} = e \\approx 2.718} \\qquad \\left(\\text{i.e., } r = \\frac{R}{2.718}\\right)$$"
         },
         {
           "kind": "question",
@@ -85,7 +89,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "pspd-2023-p1-3a",
-          "images": []
+          "images": [],
+          "solution": "**Why V-Strings Are Used in Overhead Transmission Lines:**\n*(Ref: `notes/MDM/MdM_new/CONDUCTORS and INSULATORS.pdf`, p. 25)*\n\nA single vertical suspension string sways laterally like a pendulum in strong wind, forcing wider tower clearances. **V-strings** employ two insulator strings arranged in a $\\text{V}$-shape to hold the conductor firmly against lateral movement at the tower:\n\n1. **Eliminates Conductor Wind Swing:** Restrains lateral displacement under crosswinds, enabling **smaller phase-to-phase and conductor-to-tower spacing**.\n2. **Narrower Right-of-Way (ROW):** Closer phase spacing shrinks the transmission corridor width, saving expensive land/ROW cost on EHV routes.\n3. **Lower Line Reactance & Higher Power Limit:** Reduced phase spacing decreases $D_{\\text{eq}}$ and inductive reactance $X_L$, increasing power transfer capacity ($P_{\\max} = \\frac{V_S V_R}{X_L}$).\n4. **Compact Tower & Cross-Arm Cost Savings:** Shorter cross-arms and narrower tower windows lower steel weight and structural cost (especially suited to single-circuit HV/EHV towers)."
         },
         {
           "kind": "question",
@@ -97,7 +102,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "pspd-2023-p1-3b",
-          "images": []
+          "images": [],
+          "solution": "**Methods Used to Minimize Vibration in Transmission Lines:**\n*(Ref: `notes/MDM/MdM_new/POWER SYSTEM PLANNING AND DESIGN_students.pdf`, pp. 21–29; `notes/MDM/Lecture_2.pdf`, slides 25–27)*\n\nOverhead lines experience **Aeolian resonant vibration** ($5\\text{–}100\\text{ Hz}$, amplitude $\\le 25\\text{ mm}$ in smooth winds $3\\text{–}25\\text{ km/hr}$), **galloping** ($0.25\\text{–}1.5\\text{ Hz}$ under uneven ice + wind), and **sleet-jump**. Unchecked resonant vibrations cause abrasion and fatigue strand failure near clamps. They are minimized by:\n\n1. **Armour Rods (Preformed Helical Rods):**\n   - Helically formed metallic/non-metallic reinforcing rods wrapped snugly around the conductor for a short length on both sides of the suspension clamp.\n   - Increase local bending stiffness, redistribute concentrated dynamic stresses away from the clamp mouth, reduce vibration amplitude by **$10\\%\\text{–}20\\%$**, and shield the conductor against power-arc flashover burns.\n\n2. **Stockbridge Vibration Dampers:**\n   - Consist of two metallic inertia weights mounted at the ends of a flexible steel messenger strand attached to the line conductor via a central clamp near support towers.\n   - Conductor vibration bends the messenger strand; inter-wire friction dissipates mechanical vibrational energy as heat across targeted wind-induced frequencies (sized according to conductor diameter, span length, terrain, and suspension type).\n\n3. **Tension Control & Bundle Spacer-Dampers:**\n   - Limiting everyday stringing tension (keeping stress within safe UTS fractions) avoids high-Q vortex resonance, while **elastomeric spacer-dampers** on bundled conductors damp sub-span oscillation and galloping."
         },
         {
           "kind": "question",
@@ -109,7 +115,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "pspd-2023-p1-4a",
-          "images": []
+          "images": [],
+          "solution": "**Criteria for Suggesting an Electricity Tariff:**\n*(Ref: `notes/MDM/planning and design 3.pdf`, p. 12)*\n\nAn effective electricity tariff must recover the supply utility's total fixed capital and recurring operating costs fairly across consumer classes based on:\n\n1. **Importance of Service:** Concessional rates for essential social services (hospitals, schools, municipal water supply).\n2. **Load Factor:** Consumers with poor load factors impose idle peak capacity costs and pay higher effective tariffs.\n3. **Diversity Factor:** Higher consumer diversity reduces required station peak capacity, permitting lower overall rates.\n4. **Time of Service & Duration (TOD):** Off-peak energy consumption receives discounted tariffs to flatten daily demand curves.\n5. **Quantity of Electricity:** Bulk buyers incur lower metering/billing cost per $\\text{kWh}$ and receive volume-based tariff reductions.\n6. **Maximum Demand:** Higher peak $\\text{kVA}/\\text{kW}$ demand requires larger utility plant investment, incurring higher demand charges.\n7. **Average Load Power Factor:** Low power factor causes excessive line current and $I^2 R$ losses, triggering kVA billing or PF penalties.\n8. **Sparsity of Load:** Dispersed rural consumers carry higher distribution capital/maintenance cost per consumer.\n9. **Variation in Fuel Cost:** Requires fuel-surcharge provisions to accommodate coal/fuel price changes."
         },
         {
           "kind": "question",
@@ -121,7 +128,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "pspd-2023-p1-4b",
-          "images": []
+          "images": [],
+          "solution": "**Generation Guided Tariff and Load Guided Tariff:**\n*(Ref: `notes/MDM/planning and design 3.pdf`, pp. 15–17)*\n\n### **1. Generation Guided Tariffs (`3` marks)**\nAdjust consumer bills according to actual supply-side fuel mix and statutory generation levies:\n- **Fuel Surcharge Clause:** Accounts for variations in fuel prices and dispatch across plants of different efficiencies (coal, oil, gas, hydro, nuclear, wind) via a prorated $\\text{kWh}$ surcharge:\n  $$\\text{Fuel Surcharge} = \\left( \\frac{\\sum A_n U_n + \\sum B_n V_n}{\\sum U_n + \\sum V_n} \\right) \\cdot K$$\n  where $A_n, B_n$ are constant fuel coefficients, $U_n, V_n$ are energy outputs ($\\text{TWh}$) of station types $U, V$, and $K$ is average power factor.\n- **Government Duty Clause:** Passes government electricity/environmental duties imposed on specific generation types onto consumers on a prorated $\\text{kWh}$ basis.\n\n### **2. Load Guided Tariffs (`3` marks)**\nIncentivize consumers to improve load characteristics through three tariff clauses:\n- **Effect of Power Factor (kVA / PF Penalty–Rebate):** Penalizes average PF falling below a benchmark (e.g., $0.85$) and offers rebates above an upper limit (e.g., $0.90\\text{–}0.95$) to curb high current and $I^2 R$ network losses.\n- **Effect of Load Factor:** Offers demand-charge rebates when consumer load factor exceeds a minimum threshold, discouraging uneven generator loading.\n- **Effect of Diversity of Load — Time-of-Day (TOD) Tariff:** Divides the 24-hour day into **Peak, Normal, and Off-Peak (Lean)** periods metered separately, charging higher rates during peak hours and lower rates during lean hours to flatten the daily load curve."
         },
         {
           "kind": "question",
@@ -133,7 +141,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "pspd-2023-p1-5a",
-          "images": []
+          "images": [],
+          "solution": "**Electrical Failures in Overhead Insulators & Preventive Measures:**\n*(Ref: `notes/MDM/MdM_new/CONDUCTORS and INSULATORS.pdf`, pp. 13–15)*\n\nOverhead line insulators experience **two main types of electrical failure**:\n\n1. **Puncture:**\n   - **Mechanism:** An arc pierces **directly through the solid dielectric body** from conductor to steel pin/tower when overvoltage stress exceeds the body's dielectric breakdown strength (or at internal pores/cracks), **permanently ruining the insulator**.\n   - **Mitigation:** Provide adequate porcelain/glass thickness, use dense non-porous crack-free material, shape the dielectric along **electrostatic field lines** around the pin, and maintain a high **safety factor** ($\\text{Puncture Voltage} / \\text{Flashover Voltage}$) so external air flashover occurs well before internal puncture.\n\n2. **Flashover:**\n   - **Mechanism:** An external arc bridges **through air around the insulator surface** from conductor to grounded support due to switching/lightning surges or **moist surface contamination** (dust, industrial smoke, salt film creating a conductive leakage path). The insulator body usually remains undamaged unless heated/shattered by follow-on power current.\n   - **Mitigation:** Shape concentric **rainsheds (petticoats)** along equipotential surfaces so undersides stay dry during rain and **creepage/leakage path length** is maximized; apply **semi-conducting glaze** over exposed porcelain; or adopt hydrophobic **polymer insulators** and arcing horns."
         },
         {
           "kind": "question",
@@ -145,7 +154,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "pspd-2023-p1-5b",
-          "images": []
+          "images": [],
+          "solution": "**Justification: Steel Core in ACSR Does Not Affect Its Ampacity:**\n*(Ref: `notes/MDM/MdM_new/CONDUCTORS and INSULATORS.pdf`, p. 8; `notes/SN/Notes 4.pdf`, Example 2.15, p. 4)*\n\n- An ACSR conductor consists of an inner galvanized **steel core** surrounded by concentric outer layers of **aluminium strands**.\n- Steel has **electrical resistivity roughly $7\\text{ to }8$ times higher** than electrical-grade aluminium ($\\rho_{\\text{steel}} \\gg \\rho_{\\text{Al}}$) AND is **ferromagnetic ($\\mu_r \\gg 1$)**, which gives the central steel strands very high internal inductive reactance ($X_{\\text{int}}$) at AC power frequencies ($50\\text{ Hz}$).\n- Because parallel strands share current inversely to impedance ($I \\propto 1/(R + jX)$) and AC skin effect already crowds current toward the outer radius, **practically all ($>98\\text{–}99\\%$) of the alternating line current flows exclusively through the outer aluminium strands**, with negligible current carried by the steel core.\n- Therefore, the steel core serves purely for **mechanical tensile strength**, while **ampacity (current-carrying capacity) is determined solely by the aluminium cross-section** and surface cooling; hence steel does not affect ACSR ampacity. *(Statement is **Correct**.)*"
         },
         {
           "kind": "question",
@@ -157,7 +167,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "pspd-2023-p1-6a",
-          "images": []
+          "images": [],
+          "solution": "**Demand Factor and Load Factor:**\n*(Ref: `notes/MDM/planning and design 3.pdf`, p. 10)*\n\n1. **Demand Factor (`2` marks):**\n   Ratio of a consumer's or system's **maximum demand** to its **total connected load**:\n   $$\\text{Demand Factor} = \\frac{\\text{Maximum Demand (kW)}}{\\text{Total Connected Load (kW)}} \\lt 1$$\n   Always less than unity because all connected appliances/loads never operate simultaneously at full rating; used to size distribution transformers and feeders economically.\n\n2. **Load Factor (`2` marks):**\n   Ratio of **average power load** over a given period to the **maximum demand** during that period:\n   $$\\text{Load Factor} = \\frac{\\text{Average Power Load}}{\\text{Maximum Demand}} = \\frac{\\text{Energy Consumed in Period}}{\\text{Maximum Demand} \\times \\text{Hours in Period}} \\lt 1$$\n   Reflects uniformity of demand over time; higher load factor yields lower fixed generation cost per $\\text{kWh}$ generated."
         },
         {
           "kind": "question",
@@ -169,7 +180,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "pspd-2023-p1-6b",
-          "images": []
+          "images": [],
+          "solution": "**Generating Station Energy, Diversity Factor & Demand Factor:**\n*(Ref: `notes/MDM/planning and design 3.pdf`, p. 10)*\n\n**Given Data:**\n- Individual supplied loads (consumer maximum demands): $150\\text{ MW},\\; 120\\text{ MW},\\; 85\\text{ MW},\\; 60\\text{ MW},\\; 5\\text{ MW}$\n- Station maximum demand: $\\text{MD}_{\\text{station}} = 220\\text{ MW}$\n- Annual load factor: $\\text{LF} = 0.48$ ($1\\text{ year} = 8760\\text{ hours}$)\n\n**(i) Energy Supplied Annually (`2` marks):**\n$$\\text{Average Load} = \\text{MD}_{\\text{station}} \\times \\text{LF} = 220 \\times 0.48 = 105.6\\text{ MW}$$\n$$\\text{Annual Energy} = 105.6\\text{ MW} \\times 8760\\text{ h} = \\mathbf{925056\\text{ MWh}} = \\mathbf{9.251 \\times 10^8\\text{ kWh}}$$\n\n**(ii) Diversity Factor (`2` marks):**\n$$\\text{Sum of Individual Maximum Demands} = 150 + 120 + 85 + 60 + 5 = 420\\text{ MW}$$\n$$\\text{Diversity Factor} = \\frac{\\text{Sum of Individual Maximum Demands}}{\\text{Station Maximum Demand}} = \\frac{420}{220} = \\mathbf{1.909}$$\n\n**(iii) Demand Factor (`2` marks):**\nTaking total connected load equal to the sum of the supplied consumer loads ($420\\text{ MW}$):\n$$\\text{Demand Factor} = \\frac{\\text{Station Maximum Demand}}{\\text{Total Connected Load}} = \\frac{220}{420} = \\mathbf{0.5238}$$"
         },
         {
           "kind": "question",
@@ -181,7 +193,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "pspd-2023-p1-7a",
-          "images": []
+          "images": [],
+          "solution": "**Disadvantages of 3-Core Belted Cable & How They Are Overcome:**\n*(Ref: `notes/MDM/MdM_new/CABLES.pdf`, pp. 24–33)*\n\n1. **Disadvantages of 3-Core Belted Cables (Limited to $\\le 22\\text{ kV}$):**\n   - **Tangential Electric Stress:** The three-phase rotating electric field sets up **tangential stress** along the surface of the paper core insulation. Impregnated paper has poor dielectric strength tangential to its layers, leading to **partial discharges**, local charring, and progressive insulation breakdown.\n   - **Filler Void Formation & Ionization:** Loose jute/paper fillers in the spaces between cores lie within high electric fields and expand/contract under cyclic load heating, opening gas-filled **voids** that ionize and cause dielectric deterioration.\n\n2. **How These Disadvantages Are Overcome:**\n   - **Screened / H-Type Cables (for $22\\text{–}66\\text{ kV}$):** Wrap each paper-insulated core individually in a **perforated metallized foil/copper tape screen** maintained at **earth potential**. This makes the electric field purely **radial** (eliminating tangential stress completely), eliminates electric stress in inter-core fillers, improves heat dissipation, and lowers core-to-core fault risk.\n   - **S.L. / Oil-Filled / Gas-Pressure Cables (for $\\gt 66\\text{ kV}$):** Separately lead-sheathed cores (S.L.) or pressurized low-viscosity mineral oil ($3.5\\text{ kg/cm}^2$) / nitrogen gas ($15\\text{ kg/cm}^2$) fill/suppress voids entirely during thermal cycling."
         },
         {
           "kind": "question",
@@ -193,7 +206,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "pspd-2023-p1-7b",
-          "images": []
+          "images": [],
+          "solution": "**Single-Core 3-Phase Underground Cable Calculations:**\n*(Ref: `notes/MDM/MdM_new/CABLES.pdf`, pp. 34–38, 51, 70–72)*\n\n![Imperfect cable RC parallel model and dielectric loss phasor diagram](data/assets/pspd/solutions/sol_2023_p1_7b_dielectric_loss.png)\n\n**Given Data:**\n- Length $l = 2.5\\text{ km} = 2500\\text{ m}$, 3-phase supply $V_L = 33\\text{ kV}$, $f = 50\\text{ Hz}$ ($\\omega = 2\\pi\\times 50 = 314.159\\text{ rad/s}$)\n- Conductor radius $r = 1.3\\text{ cm} = 0.013\\text{ m}$, insulation thickness $t = 0.8\\text{ cm}$\n  $$\\implies \\text{Internal sheath radius } R = r + t = 1.3 + 0.8 = 2.1\\text{ cm} = 0.021\\text{ m}$$\n- Relative permittivity $\\varepsilon_r = 3.1$, $\\varepsilon_0 = 8.854 \\times 10^{-12}\\text{ F/m}$, unloaded power factor $\\cos\\phi = 0.03$\n\n**Step 1: Capacitance per Phase ($C$)**\n$$C = \\frac{2\\pi\\varepsilon_0\\varepsilon_r\\, l}{\\ln(R/r)} = \\frac{2\\pi \\times 8.854 \\times 10^{-12} \\times 3.1 \\times 2500}{\\ln(2.1 / 1.3)} = \\frac{4.3114 \\times 10^{-7}}{0.47957} = 8.990 \\times 10^{-7}\\text{ F} = \\mathbf{0.899\\;\\mu\\text{F/phase}}$$\n\n**Step 2: Charging Current per Phase ($I_c$)**\nPhase voltage: $V_p = \\frac{33 \\times 10^3}{\\sqrt{3}} = 19052.6\\text{ V}$\n$$I_c = \\omega C V_p = 314.159 \\times (0.8990 \\times 10^{-6}) \\times 19052.6 = \\mathbf{5.381\\text{ A/phase}}$$\n\n**Step 3: Total Three-Phase Charging kVAR ($Q_c$)**\n$$Q_c = \\frac{3 V_p I_c}{1000} = \\frac{3 \\times 19052.6 \\times 5.381}{1000} = \\mathbf{307.57\\text{ kVAR}}$$\n\n**Step 4: Dielectric Loss per Phase ($P_d$)**\nFrom unloaded $\\cos\\phi = 0.03$, dielectric loss angle $\\delta = 90^\\circ - \\phi = \\sin^{-1}(0.03) = 1.719^\\circ$ ($\\tan\\delta = 0.03001$):\n$$P_d = V_p^2\\,\\omega C\\tan\\delta = (19052.6)^2 \\times 314.159 \\times (0.8990 \\times 10^{-6}) \\times 0.03001 = \\mathbf{3077.1\\text{ W}}\\;(\\mathbf{3.077\\text{ kW/phase}})$$\n*(Equivalently, using small-angle $\\delta \\approx \\cos\\phi = 0.03$, $P_d = V_p I_c\\cos\\phi = 19052.6 \\times 5.381 \\times 0.03 = 3075.7\\text{ W}$ per phase.)*\n\n**Step 5: Maximum Electric Stress ($g_{\\max}$ at Conductor Surface $x = r$)**\n$$g_{\\max} = \\frac{V_p}{r\\ln(R/r)} = \\frac{19052.6}{1.3 \\times \\ln(2.1 / 1.3)} = \\frac{19052.6}{1.3 \\times 0.47957} = \\mathbf{30.56\\text{ kV/cm}}\\;\\left(\\mathbf{3.056\\text{ kV/mm}}\\right)$$"
         },
         {
           "kind": "question",
@@ -205,7 +219,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "pspd-2023-p1-8a",
-          "images": []
+          "images": [],
+          "solution": "**Stringing Chart and Its Importance:**\n*(Ref: `notes/MDM/MdM_new/POWER SYSTEM PLANNING AND DESIGN_students.pdf`, pp. 69–71)*\n\n- **Definition:** A **stringing chart** (erection-sag curve) plots **sag** and **tension** vs. **temperature** between minimum and maximum expected route temperatures for a specific conductor and ruling span ($l_1$), computed via the behaviour cubic equation.\n- **Importance:**\n  1. Enables erection staff to read exact sag/tension directly for any ambient stringing temperature.\n  2. Converts ruling-span sag to any other span length $l_2$ at constant tension via $\\delta_2 = \\delta_1 (l_2/l_1)^2$.\n  3. Prevents over-tensioning at winter minimum temperature and ensures statutory ground clearance at summer maximum temperature."
         },
         {
           "kind": "question",
@@ -217,7 +232,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "pspd-2023-p1-8b",
-          "images": []
+          "images": [],
+          "solution": "**Necessity of Load Forecasting:**\n*(Ref: `notes/MDM/planning and design 3.pdf`, pp. 20–22)*\n\nExpansion of electrical generation and transmission systems requires long gestation periods (e.g., $\\sim 5$ years for thermal stations) and massive capital outlay, which cannot be built rapidly once shortages arise. Therefore, **load forecasting** is essential to:\n1. Estimate prospective **base load, peak load, and lean load** demands years in advance for optimal generation capacity addition and fuel/coal scheduling.\n2. Plan timely strengthening and expansion of **transmission/distribution networks, substations, and reactive compensation** to maintain voltage stability, security, and supply reliability."
         },
         {
           "kind": "question",
@@ -229,7 +245,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "pspd-2023-p1-8c",
-          "images": []
+          "images": [],
+          "solution": "**Murray Loop Test for Short-Circuit Fault Location:**\n*(Ref: `notes/MDM/MdM_new/CABLES.pdf`, pp. 76–80)*\n\n![Murray Loop Test circuit for short-circuit fault in underground cable](data/assets/pspd/solutions/sol_2024s_p1_6a_murray_sc.png)\n\n1. **Setup:** Connect far end $D$ of faulty cable $CD$ to far end $B$ of a sound parallel cable $AB$ through a low-resistance link. Join variable Wheatstone bridge ratio arms $P$ and $Q$ to test ends $A$ and $C$, with null galvanometer $G$ across $A\\text{–}C$. Connect battery $E$ between the $P\\text{–}Q$ junction and the test end of the second shorted conductor (so fault resistance sits in the battery circuit and **does not disturb bridge balance**).\n2. **Formula:** Let $X$ be resistance from test end $C$ to fault $F$ and $R$ the rest of the loop. At null deflection:\n   $$\\frac{P}{Q} = \\frac{R}{X} \\implies X = \\frac{Q}{P + Q}(R + X)$$\n   For identical sound and faulty cables of length $l$ each ($R + X = 2 r_0 l$):\n   $$\\mathbf{d = \\frac{Q}{P + Q}\\times (2 l)}$$"
         }
       ]
     },
@@ -262,7 +279,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "pspd-2023-p2-1a",
-          "images": []
+          "images": [],
+          "solution": "**Double-Circuit Conductor Spacing: Why Wide Self-Spacing & Close Inter-Phase Spacing:**\n*(Ref: `notes/SN/PSPD SN.pdf`, p. 6; `notes/SN/Notes 2.pdf`, p. 4)*\n\n![Double-circuit line spacing showing wide same-phase separation for high GMR](data/assets/pspd/solutions/sol_2023_p2_1a_double_ckt_gmr.png)\n\nFor a double-circuit three-phase transmission line, per-phase inductance is governed by:\n$$L = 2 \\times 10^{-7}\\ln\\!\\left(\\frac{D_{\\text{eq}}}{D_s}\\right)\\;\\text{H/phase/m}$$\nwhere $D_{\\text{eq}}$ is **mutual GMD between different phases** and $D_s$ is **self-GMD (GMR)** between the parallel conductors of the same phase (e.g., $a$ and $a'$ diagonally opposite):\n\n- To achieve **minimum inductance ($L$)** and hence **minimum series reactance ($X_L$)** and **maximum power transfer capacity ($P = \\frac{V_S V_R}{X_L}\\sin\\delta$)**:\n  1. **Individual conductors of the same phase ($a$ and $a'$)** must be **widely separated** (placed at diagonally opposite positions on the tower) to **maximize self-GMR $D_s = \\sqrt{r' d_{aa'}}$** (increasing the denominator).\n  2. **Conductors of different phases ($a, b, c$)** must be placed **as close as practical** (within insulation clearance limits) to **minimize mutual GMD $D_{\\text{eq}}$** (decreasing the numerator).\n  Together, minimizing $D_{\\text{eq}}/D_s$ yields the lowest possible line inductance."
         },
         {
           "kind": "question",
@@ -281,7 +299,8 @@
               "imageId": "pspd-2023-p2-1b-img1",
               "alt": "Fig.-1: Single-phase composite line conductor spacing (Side A and Side B)"
             }
-          ]
+          ],
+          "solution": "**Inductance of Single-Phase Composite Line (`Fig.-1`):**\n*(Ref: `notes/SN/PSPD SN.pdf`, pp. 3–4; `notes/SN/Notes 1.pdf`, pp. 8–9)*\n\n![Side A (a,b,c) and Side B (d,e) composite conductor geometry and mutual distances](data/assets/pspd/solutions/sol_2023_p2_1b_composite_dists.png)\n\n**Given Data (from `Fig.-1`):**\n- **Side A:** $3$ conductors $a(0, 8),\\; b(0, 4),\\; c(0, 0)$, diameter $4\\text{ cm} \\implies r_A = 2\\text{ cm} = 0.02\\text{ m}$\n  Self-GMR of each conductor: $r_A' = 0.7788 \\times 0.02 = 0.015576\\text{ m}$\n- **Side B (return):** $2$ conductors $d(6, 8),\\; e(6, 4)$, diameter $8\\text{ cm} \\implies r_B = 4\\text{ cm} = 0.04\\text{ m}$\n  Self-GMR of each conductor: $r_B' = 0.7788 \\times 0.04 = 0.031152\\text{ m}$\n\n**Step 1: Mutual GMD ($D_m$) Between Side A and Side B**\nAll $3 \\times 2 = 6$ cross distances:\n- $d_{ad} = d_{be} = 6\\text{ m}$\n- $d_{ae} = d_{bd} = d_{ce} = \\sqrt{6^2 + 4^2} = \\sqrt{52} = 7.2111\\text{ m}$\n- $d_{cd} = \\sqrt{6^2 + 8^2} = \\sqrt{100} = 10\\text{ m}$\n$$D_m = \\left( 6 \\times \\sqrt{52} \\times \\sqrt{52} \\times 6 \\times 10 \\times \\sqrt{52} \\right)^{1/6} = \\left( 360 \\times 52^{3/2} \\right)^{1/6} = 7.1623\\text{ m}$$\n\n**Step 2: Self-GMD ($D_{sA}$ and $D_{sB}$) of Each Side**\n- **Side A** ($3^2 = 9$ terms: $d_{ab}=d_{bc}=4\\text{ m}$, $d_{ac}=8\\text{ m}$):\n  $$D_{sA} = \\left[ (r_A')^3 \\cdot (4 \\times 8) \\cdot (4 \\times 4) \\cdot (8 \\times 4) \\right]^{1/9} = \\left[ (0.015576)^3 \\times 16384 \\right]^{1/9} = 0.7341\\text{ m}$$\n- **Side B** ($2^2 = 4$ terms: $d_{de}=4\\text{ m}$):\n  $$D_{sB} = \\sqrt{r_B' \\cdot d_{de}} = \\sqrt{0.031152 \\times 4} = 0.3530\\text{ m}$$\n\n**Step 3: Inductance of Each Side & Total Inductance per Unit Length**\n- **Inductance of Side A:**\n  $$L_A = 2 \\times 10^{-7}\\ln\\!\\left(\\frac{D_m}{D_{sA}}\\right) = 2 \\times 10^{-7}\\ln\\!\\left(\\frac{7.1623}{0.7341}\\right) = \\mathbf{4.556 \\times 10^{-7}\\;\\text{H/m}} = \\mathbf{0.4556\\text{ mH/km}}$$\n- **Inductance of Side B:**\n  $$L_B = 2 \\times 10^{-7}\\ln\\!\\left(\\frac{D_m}{D_{sB}}\\right) = 2 \\times 10^{-7}\\ln\\!\\left(\\frac{7.1623}{0.3530}\\right) = \\mathbf{6.020 \\times 10^{-7}\\;\\text{H/m}} = \\mathbf{0.6020\\text{ mH/km}}$$\n- **Total Loop Inductance of the Single-Phase Line:**\n  $$L_{\\text{total}} = L_A + L_B = \\mathbf{1.058 \\times 10^{-6}\\;\\text{H/m}} = \\mathbf{1.058\\text{ mH/km}}$$"
         },
         {
           "kind": "question",
@@ -293,7 +312,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "pspd-2023-p2-2a",
-          "images": []
+          "images": [],
+          "solution": "**Derivation of Series and Shunt Parameters of Equivalent-T Model:**\n*(Ref: `notes/SN/PSPD SN.pdf`, pp. 31–32)*\n\n![Nominal-T and Equivalent-T representations of a long transmission line](data/assets/pspd/solutions/sol_2023_p2_2a_equiv_t.png)\n\nLet the lumped Equivalent-T network have series arms $Z'/2$ and central shunt admittance $Y'$, matching an exact distributed long line of nominal total impedance $Z = z l$ and admittance $Y = y l$ ($\\gamma l = \\sqrt{YZ}$, $Z_c = \\sqrt{Z/Y}$).\n\n1. **Equating Sending–Receiving $ABCD$ Equations:**\n   - **Equivalent-T:** $V_s = \\left(1 + \\frac{Z' Y'}{2}\\right) V_r + Z'\\left(1 + \\frac{Z' Y'}{4}\\right) I_r$, $\\quad I_s = Y' V_r + \\left(1 + \\frac{Z' Y'}{2}\\right) I_r$\n   - **Exact Long Line:** $V_s = \\cosh(\\gamma l)\\, V_r + Z_c\\sinh(\\gamma l)\\, I_r$, $\\quad I_s = \\frac{\\sinh(\\gamma l)}{Z_c}\\, V_r + \\cosh(\\gamma l)\\, I_r$\n\n2. **Central Shunt Admittance ($Y'$):**\n   Comparing coefficients $C$:\n   $$Y' = \\frac{1}{Z_c}\\sinh(\\gamma l) = \\sqrt{\\frac{y}{z}}\\,\\frac{\\sinh(\\gamma l)}{\\sqrt{yz}\\,l}\\,\\sqrt{yz}\\,l = (y l)\\,\\frac{\\sinh(\\gamma l)}{\\gamma l} = \\mathbf{Y\\,\\frac{\\sinh(\\gamma l)}{\\gamma l}}$$\n\n3. **Each Series Half-Arm Impedance ($Z'/2$):**\n   Comparing coefficients $A$:\n   $$1 + \\frac{Z' Y'}{2} = \\cosh(\\gamma l) \\implies \\frac{Z'}{2}\\,\\frac{\\sinh(\\gamma l)}{Z_c} = \\cosh(\\gamma l) - 1 = 2\\sinh^2\\!\\left(\\frac{\\gamma l}{2}\\right)$$\n   Replacing $\\sinh(\\gamma l) = 2\\sinh(\\gamma l/2)\\cosh(\\gamma l/2)$:\n   $$\\frac{Z'}{2} \\cdot \\frac{2\\sinh(\\gamma l/2)\\cosh(\\gamma l/2)}{Z_c} = 2\\sinh^2\\!\\left(\\frac{\\gamma l}{2}\\right) \\implies \\frac{Z'}{2} = Z_c\\tanh\\!\\left(\\frac{\\gamma l}{2}\\right)$$\n   Multiplying and dividing by $\\frac{\\gamma l}{2} = \\frac{1}{2}\\sqrt{yz}\\,l$:\n   $$\\mathbf{\\frac{Z'}{2} = \\frac{Z}{2}\\,\\frac{\\tanh(\\gamma l / 2)}{\\gamma l / 2}} \\qquad \\left(\\text{so } Z' = Z\\,\\frac{\\tanh(\\gamma l / 2)}{\\gamma l / 2}\\right)$$"
         },
         {
           "kind": "question",
@@ -305,7 +325,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "pspd-2023-p2-2b",
-          "images": []
+          "images": [],
+          "solution": "**Sending-End Voltage and Voltage Regulation from $ABCD$ Constants:**\n*(Ref: `notes/SN/PSPD SN.pdf`, pp. 18, 22; `notes/SN/Notes 5.pdf`, pp. 16–18)*\n\n**Given Data:**\n- $l = 200\\text{ km}$, $3$-phase, $50\\text{ Hz}$\n- Constants: $A = D = 0.96\\angle 1^\\circ = 0.95985 + j0.01675$, $\\;B = 100\\angle 80^\\circ = 17.365 + j98.481\\;\\Omega$\n- Load: $P_R = 30\\text{ MW}$ at $V_{RL} = 132\\text{ kV}$, $\\cos\\phi_R = 0.8\\text{ lagging}$ ($\\phi_R = 36.87^\\circ$)\n\n**Step 1: Receiving-End Phase Voltage & Current ($V_r$ Reference)**\n$$V_r = \\frac{132 \\times 10^3}{\\sqrt{3}}\\angle 0^\\circ = 76210.2\\angle 0^\\circ\\text{ V}$$\n$$|I_r| = \\frac{P_R}{\\sqrt{3}\\, V_{RL} \\cos\\phi_R} = \\frac{30 \\times 10^6}{\\sqrt{3} \\times 132 \\times 10^3 \\times 0.8} = 164.02\\text{ A}$$\n$$I_r = 164.02\\angle -36.87^\\circ\\text{ A}$$\n\n**Step 2: Sending-End Voltage ($V_s = A V_r + B I_r$)**\n$$A V_r = (0.96\\angle 1^\\circ)(76210.2\\angle 0^\\circ) = 73161.8\\angle 1^\\circ = 73150.7 + j1276.9\\text{ V}$$\n$$B I_r = (100\\angle 80^\\circ)(164.02\\angle -36.87^\\circ) = 16402.0\\angle 43.13^\\circ = 11970.4 + j11214.0\\text{ V}$$\n$$V_s = (73150.7 + 11970.4) + j(1276.9 + 11214.0) = 85121.1 + j12490.9\\text{ V} = \\mathbf{86032.4\\angle 8.35^\\circ\\text{ V}}$$\n- **Sending-End Line-to-Line Voltage:**\n  $$V_{SL} = \\sqrt{3} \\times 86.032\\text{ kV} = \\mathbf{149.01\\text{ kV}}$$\n\n**Step 3: Percentage Voltage Regulation**\nAt no load ($I_r = 0$), $|V_{r,\\text{NL}}| = \\frac{|V_s|}{|A|}$:\n$$|V_{r,\\text{NL}}| = \\frac{86032.4}{0.96} = 89617.1\\text{ V}$$\n$$\\%\\,\\text{Voltage Regulation} = \\frac{|V_{r,\\text{NL}}| - |V_r|}{|V_r|} \\times 100 = \\frac{89617.1 - 76210.2}{76210.2} \\times 100 = \\mathbf{17.59\\%}$$"
         },
         {
           "kind": "question",
@@ -317,7 +338,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "pspd-2023-p2-3a",
-          "images": []
+          "images": [],
+          "solution": "**Formula for Electrostatically Induced Voltage on a Communication Line:**\n*(Ref: `notes/SN/PSPD SN.pdf`, p. 15; `notes/SN/Notes 9.pdf`, Section 7.3, pp. 2–3)*\n\n![Electrostatic induction using image charges beneath ground plane](data/assets/pspd/solutions/sol_2025_p2_3a_electrostatic_emi.png)\n\nLet 3-phase power conductors $a, b, c$ of radius $r$ at heights $h_a, h_b, h_c$ carry charges $+q_a, +q_b, +q_c$ ($\\text{C/m}$), with mirror images $a', b', c'$ carrying $-q_a, -q_b, -q_c$ below earth. Communication wire $1$ (or $P$) lies at distance $D_{a1}$ from conductor $a$.\n\n1. **Electric Field & Potential of Power Conductor $a$:**\n   At distance $x$ vertically below $a$ ($2h_a - x$ from image $a'$):\n   $$E_x = \\frac{q_a}{2\\pi\\varepsilon_0}\\left(\\frac{1}{x} + \\frac{1}{2h_a - x}\\right)$$\n   Integrating from ground ($x = h_a$) to surface of $a$ ($x = r$):\n   $$V_a = -\\int_{h_a}^{r} E_x\\,dx = \\frac{q_a}{2\\pi\\varepsilon_0}\\ln\\!\\left(\\frac{2h_a - r}{r}\\right)$$\n\n2. **Potential of Communication Wire $1$ ($V_{1a}$) Due to Phase $a$:**\n   $$V_{1a} = -\\int_{h_a}^{D_{a1}} E_x\\,dx = \\frac{q_a}{2\\pi\\varepsilon_0}\\ln\\!\\left(\\frac{2h_a - D_{a1}}{D_{a1}}\\right)$$\n   Eliminating $q_a$:\n   $$V_{1a} = V_a\\,\\frac{\\ln\\!\\left(\\dfrac{2h_a - D_{a1}}{D_{a1}}\\right)}{\\ln\\!\\left(\\dfrac{2h_a - r}{r}\\right)}$$\n\n3. **Resultant Electrostatic Potential on Wire $1$ ($V_1$):**\n   Summing phasor contributions from all three power conductors $a, b, c$:\n   $$\\mathbf{V_1 = V_a\\frac{\\ln\\!\\left(\\frac{2h_a - D_{a1}}{D_{a1}}\\right)}{\\ln\\!\\left(\\frac{2h_a - r}{r}\\right)} + V_b\\frac{\\ln\\!\\left(\\frac{2h_b - D_{b1}}{D_{b1}}\\right)}{\\ln\\!\\left(\\frac{2h_b - r}{r}\\right)} + V_c\\frac{\\ln\\!\\left(\\frac{2h_c - D_{c1}}{D_{c1}}\\right)}{\\ln\\!\\left(\\frac{2h_c - r}{r}\\right)}}$$\n   *(Notice electrostatic voltage depends on line voltage and persists even when transposition eliminates magnetic induction, requiring grounding/shielding.)*"
         },
         {
           "kind": "question",
@@ -329,7 +351,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "pspd-2023-p2-3b",
-          "images": []
+          "images": [],
+          "solution": "**Tuned Power Lines:**\n*(Ref: `notes/SN/PSPD SN.pdf`, pp. 28–29; `notes/SN/Notes 8.pdf`, Section 5.8, p. 11)*\n\n- A **tuned power line** is a lossless overhead transmission line whose physical length $l$ satisfies the **half-wave / integer-$\\pi$ electrical tuning condition**:\n  $$\\beta l = \\omega l\\sqrt{LC} = n\\pi \\qquad (n = 1, 2, 3, \\dots)$$\n- Because $\\sin(\\omega l\\sqrt{LC}) = \\sin(n\\pi) = 0$ and $\\cos(n\\pi) = \\pm 1$, the lossless $ABCD$ matrix reduces to:\n  $$\\begin{bmatrix} V_s \\\\ I_s \\end{bmatrix} = \\begin{bmatrix} \\cos(\\omega l\\sqrt{LC}) & j Z_c\\sin(\\omega l\\sqrt{LC}) \\\\ \\frac{j}{Z_c}\\sin(\\omega l\\sqrt{LC}) & \\cos(\\omega l\\sqrt{LC}) \\end{bmatrix}\\begin{bmatrix} V_r \\\\ I_r \\end{bmatrix} = \\begin{bmatrix} \\pm V_r \\\\ \\pm I_r \\end{bmatrix}$$\n- Hence, **$|V_s| = |V_r|$ and $|I_s| = |I_r|$ regardless of load current** (zero voltage drop along the line).\n- For an overhead line ($v = 1/\\sqrt{LC} = 3\\times 10^8\\text{ m/s}$) at $50\\text{ Hz}$:\n  $$l = \\frac{n\\pi}{\\omega\\sqrt{LC}} = \\frac{n v}{2 f} = 3000\\,n\\text{ km}\\quad (3000\\text{ km},\\; 6000\\text{ km}, \\dots)$$\n  Since $3000\\text{ km}$ is too long and uneconomical at $50\\text{ Hz}$, tuning via lumped $L/C$ loading is impractical for power systems and used mainly at high telephony frequencies."
         },
         {
           "kind": "question",
@@ -341,7 +364,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "pspd-2023-p2-4a",
-          "images": []
+          "images": [],
+          "solution": "**Derivation of Internal Flux Linkages of a Conductor Carrying Current:**\n*(Ref: `notes/SN/PSPD SN.pdf`, p. 1; `notes/SN/Notes 1.pdf`, Section 2.4, pp. 3–4)*\n\n![Solid circular conductor cross section with internal tubular element at radius x](data/assets/pspd/solutions/sol_2023_p2_4a_internal_flux.png)\n\nConsider a long straight solid cylindrical conductor of radius $r$ and relative permeability $\\mu_r$ ($\\mu = \\mu_0\\mu_r$) carrying current $I$ uniformly distributed over its cross-section ($\\pi r^2$), per $1\\text{ m}$ axial length.\n\n1. **Magnetic Field Intensity ($H_x$) and Flux Density ($B_x$) at Internal Radius $x$ ($0 \\le x \\le r$):**\n   Assuming uniform current density, current enclosed within circle of radius $x$ is:\n   $$I_x = \\left(\\frac{\\pi x^2}{\\pi r^2}\\right) I = \\frac{x^2}{r^2}\\,I$$\n   By Ampere's circuital law ($\\oint H_x\\,dl = I_x$):\n   $$2\\pi x\\, H_x = \\frac{x^2}{r^2}\\,I \\implies H_x = \\frac{I x}{2\\pi r^2}\\;\\text{AT/m}$$\n   $$B_x = \\mu H_x = \\frac{\\mu_0 \\mu_r I x}{2\\pi r^2}\\;\\text{Wb/m}^2$$\n\n2. **Flux in Elemental Tubular Shell of Thickness $dx$ (Length $1\\text{ m}$):**\n   $$d\\phi = B_x\\,(1 \\cdot dx) = \\frac{\\mu I x}{2\\pi r^2}\\,dx\\;\\text{Wb/m}$$\n\n3. **Elemental Internal Flux Linkage ($d\\psi_{\\text{int}}$):**\n   Because the flux $d\\phi$ at radius $x$ encloses **only the fraction $\\frac{x^2}{r^2}$** of total current $I$:\n   $$d\\psi_{\\text{int}} = \\left(\\frac{x^2}{r^2}\\right) d\\phi = \\frac{\\mu I x^3}{2\\pi r^4}\\,dx\\;\\text{Wb-T/m}$$\n\n4. **Total Internal Flux Linkage ($\\psi_{\\text{int}}$):**\n   Integrating from $x = 0$ to $x = r$:\n   $$\\psi_{\\text{int}} = \\int_{0}^{r} \\frac{\\mu I x^3}{2\\pi r^4}\\,dx = \\frac{\\mu I}{2\\pi r^4}\\left[\\frac{x^4}{4}\\right]_{0}^{r} = \\frac{\\mu I}{8\\pi}\\;\\text{Wb-T/m}$$\n   For a non-magnetic conductor ($\\mu_r = 1,\\; \\mu_0 = 4\\pi \\times 10^{-7}\\text{ H/m}$):\n   $$\\mathbf{\\psi_{\\text{int}} = \\frac{4\\pi \\times 10^{-7}\\,I}{8\\pi} = 0.5 \\times 10^{-7}\\,I\\;\\text{Wb-T/m}} \\qquad \\left(\\text{so } L_{\\text{int}} = 0.5 \\times 10^{-7}\\;\\text{H/m}\\right)$$\n   *(Note that $\\psi_{\\text{int}}$ is completely independent of conductor radius $r$.)*"
         },
         {
           "kind": "question",
@@ -353,7 +377,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "pspd-2023-p2-4b",
-          "images": []
+          "images": [],
+          "solution": "**Velocity of Travelling Waves & Why Slower in Underground Cables:**\n*(Ref: `notes/SN/PSPD SN.pdf`, p. 30; `notes/SN/Notes 8.pdf`, pp. 2–3)*\n\n![Distributed line travelling wave propagation diagram](data/assets/pspd/solutions/sol_2026_p2_7a_travelling_waves.png)\n\n1. **Derivation of Velocity ($v_p$):**\n   On a lossless distributed line ($L$ H/m, $C$ F/m), let a wavefront of voltage $V$ and current $I$ advance by distance $dx$ in time $dt$ at velocity $v_p = \\frac{dx}{dt}$:\n   - Capacitance charging current: $I = \\frac{dq}{dt} = \\frac{d}{dt}(C x V) = C V v_p$\n   - Induced EMF along advancing flux: $V = \\frac{d\\psi}{dt} = \\frac{d}{dt}(I L x) = I L v_p$\n   Multiplying both relations eliminates $V I$:\n   $$V I = L C v_p^2 V I \\implies \\mathbf{v_p = \\frac{1}{\\sqrt{L C}}}$$\n   For an overhead line in air ($\\varepsilon_r = 1$), $L = 2\\times 10^{-7}\\ln(d/r')$, $C = \\frac{2\\pi\\varepsilon_0}{\\ln(d/r)} \\implies v_p \\approx \\frac{1}{\\sqrt{\\mu_0\\varepsilon_0}} \\approx \\mathbf{3 \\times 10^8\\text{ m/s}}$.\n\n2. **Why Velocity Is Less in Underground Cables:**\n   With solid/oil/XLPE dielectric permittivity $\\varepsilon_r$, $v_p = \\frac{1}{\\sqrt{LC}} \\propto \\frac{1}{\\sqrt{\\varepsilon_r}}$. Because overhead lines use air ($\\varepsilon_r = 1$) while underground cables are insulated with dielectrics having **$\\varepsilon_r \\gt 1$** (typically $2.5\\text{–}5$), $(LC)_{\\text{cable}} \\gt (LC)_{\\text{overhead}}$, hence **$v_{p,\\text{cable}} \\lt v_{p,\\text{overhead}}$**."
         },
         {
           "kind": "question",
@@ -365,7 +390,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "pspd-2023-p2-5a",
-          "images": []
+          "images": [],
+          "solution": "**Characteristic Impedance, Wave Velocity & Wavelength ($400\\text{ km}, 50\\text{ Hz}$ Line):**\n*(Ref: `notes/SN/PSPD SN.pdf`, pp. 26–28; `notes/SN/Notes 8.pdf`, pp. 7–9)*\n\n**Given Data:**\n- Length $l = 400\\text{ km}$, $f = 50\\text{ Hz}$ ($\\omega = 2\\pi \\times 50 = 314.159\\text{ rad/s}$)\n- Series impedance: $z = 0.01 + j0.25\\;\\Omega/\\text{km/phase} = 0.2502\\angle 87.71^\\circ\\;\\Omega/\\text{km}$\n- Shunt admittance: $y = j4 \\times 10^{-6}\\;\\text{S/km/phase} = 4 \\times 10^{-6}\\angle 90^\\circ\\;\\text{S/km}$\n\n**(i) Characteristic Impedance ($Z_c$):**\n$$Z_c = \\sqrt{\\frac{z}{y}} = \\sqrt{\\frac{0.2502\\angle 87.71^\\circ}{4 \\times 10^{-6}\\angle 90^\\circ}} = \\sqrt{62550\\angle -2.29^\\circ} = \\mathbf{250.10\\angle -1.15^\\circ\\;\\Omega}$$\n*(Lossless approximation $\\sqrt{L/C} = \\sqrt{0.25 / (4\\times 10^{-6})} = 250.0\\;\\Omega$.)*\n\n**(ii) & (iii) Propagation Constant ($\\gamma$), Wavelength ($\\lambda$), and Wave Velocity ($v_p$):**\n$$\\gamma = \\sqrt{z y} = \\sqrt{(0.2502\\angle 87.71^\\circ)(4 \\times 10^{-6}\\angle 90^\\circ)} = \\sqrt{1.0008 \\times 10^{-6}\\angle 177.71^\\circ} = 1.0004 \\times 10^{-3}\\angle 88.85^\\circ\\;\\text{km}^{-1}$$\n$$\\gamma = \\alpha + j\\beta = (2.000 \\times 10^{-5} + j1.0002 \\times 10^{-3})\\;\\text{km}^{-1}$$\nSo phase shift constant $\\beta = 1.0002 \\times 10^{-3}\\text{ rad/km}$:\n- **(iii) Wavelength ($\\lambda$):**\n  $$\\lambda = \\frac{2\\pi}{\\beta} = \\frac{2\\pi}{1.0002 \\times 10^{-3}} = \\mathbf{6281.9\\text{ km}}$$\n- **(ii) Velocity of Wave Propagation ($v_p$):**\n  $$v_p = \\lambda f = 6281.9 \\times 50 = \\mathbf{3.141 \\times 10^5\\text{ km/s}}\\;\\left(\\mathbf{3.141 \\times 10^8\\text{ m/s}}\\right)$$"
         },
         {
           "kind": "question",
@@ -377,7 +403,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "pspd-2023-p2-5b",
-          "images": []
+          "images": [],
+          "solution": "**Surge Impedance Loading (SIL), Why Higher SIL Is Preferred, and Method to Increase It:**\n*(Ref: `notes/SN/PSPD SN.pdf`, pp. 27–28; `notes/SN/Notes 7.pdf`, p. 1)*\n\n1. **Surge Impedance Loading (SIL) (`2` marks):**\n   SIL (natural load) is the active power delivered by a lossless line operating at rated voltage $V_L$ to a purely resistive load equal to its surge impedance $Z_c = \\sqrt{L/C}$:\n   $$\\text{SIL} = \\frac{V_L^2}{Z_c}\\;\\text{MW}\\quad (V_L\\text{ in kV})$$\n   At SIL, shunt capacitive reactive generation equals series inductive absorption ($V^2\\omega C = I^2\\omega L$), yielding a flat voltage profile ($|V_s| = |V_r|$) with $V$ and $I$ in phase along the line.\n\n2. **Why Higher SIL Is Preferred & One Method to Increase SIL (`2` marks):**\n   - **Why Higher SIL Is Preferred:** SIL measures the natural, self-compensated power transfer capability of a long transmission line; loading well above SIL absorbs heavy VARs and drops receiving-end voltage sharply, whereas higher SIL allows **larger bulk active power transmission with flat voltage profile** and minimal reactive compensation.\n   - **Method to Increase SIL:**\n     1. **Series Capacitive Compensation:** Inserting series capacitors reduces effective net inductive reactance $X_{\\text{net}} = X_L - X_C$ (lowering effective $Z_c$), raising SIL and power transfer limit. *(Alternatively: **Bundle conductors** reduce $L$ and increase $C$, lowering $Z_c = \\sqrt{L/C}$, or raising operating voltage **$V_L$** since $\\text{SIL} \\propto V_L^2$.)*"
         },
         {
           "kind": "question",
@@ -389,7 +416,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "pspd-2023-p2-6a",
-          "images": []
+          "images": [],
+          "solution": "**Resolution of Voltage on a Long Line into Two Opposite Travelling Waves:**\n*(Ref: `notes/SN/PSPD SN.pdf`, pp. 24–26; `notes/SN/Notes 6.pdf`, pp. 1–3)*\n\n![Long distributed line element resolving voltage into incident and reflected waves](data/assets/pspd/solutions/sol_2026_p2_7a_travelling_waves.png)\n\nLet $z, y$ be per-km series impedance and shunt admittance, and measure $x$ from the receiving end ($x = 0$ at receiving end, $x = l$ at sending end).\n1. Differential equations:\n   $$\\frac{dV}{dx} = z I, \\qquad \\frac{dI}{dx} = y V \\implies \\frac{d^2 V}{dx^2} - y z V = 0$$\n2. With $\\gamma = \\sqrt{yz} = \\alpha + j\\beta$ and $Z_c = \\sqrt{z/y}$:\n   $$V(x) = A e^{\\gamma x} + B e^{-\\gamma x}, \\qquad I(x) = \\frac{1}{Z_c}\\left(A e^{\\gamma x} - B e^{-\\gamma x}\\right)$$\n3. Applying $x = 0$: $V = V_r,\\; I = I_r \\implies A = \\frac{V_r + I_r Z_c}{2},\\; B = \\frac{V_r - I_r Z_c}{2}$:\n   $$V(x) = \\underbrace{\\left(\\frac{V_r + I_r Z_c}{2}\\right) e^{\\alpha x} e^{j\\beta x}}_{V^+(x)\\;\\text{(Incident Wave)}} + \\underbrace{\\left(\\frac{V_r - I_r Z_c}{2}\\right) e^{-\\alpha x} e^{-j\\beta x}}_{V^-(x)\\;\\text{(Reflected Wave)}}$$\n   - **$V^+(x)$ (Incident wave):** Amplitude increases with $x$ toward the sending end (hence attenuates as it travels **sending $\\to$ receiving end**).\n   - **$V^-(x)$ (Reflected wave):** Amplitude decreases and phase lags as $x$ increases toward the sending end (travels **receiving $\\to$ sending end**)."
         },
         {
           "kind": "question",
@@ -401,7 +429,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "pspd-2023-p2-6b",
-          "images": []
+          "images": [],
+          "solution": "**Attenuation Constant ($\\alpha$) and Phase Shift Constant ($\\beta$):**\n*(Ref: `notes/SN/PSPD SN.pdf`, p. 26)*\n\nFor a distributed line, the complex propagation constant is $\\gamma = \\sqrt{yz} = \\alpha + j\\beta$, governing the spatial factor $e^{\\gamma x} = e^{\\alpha x}\\, e^{j\\beta x}$:\n\n1. **Attenuation Constant ($\\alpha$, unit: $\\text{neper/km}$ or $\\text{rad/length}$ in notes) (`2` marks):**\n   The **real part** of $\\gamma$; measures the exponential **change in amplitude** ($e^{\\alpha}$ per unit length) of the voltage and current travelling waves due to conductor ohmic and shunt leakage losses ($\\alpha = 0$ for an ideal lossless line).\n\n2. **Phase Shift Constant ($\\beta$, unit: $\\text{rad/km}$) (`2` marks):**\n   The **imaginary part** of $\\gamma$; acts as a pure **rotational operator ($e^{j\\beta x}$)** shifting the phase angle of travelling waves by $\\beta$ radians per unit length without changing magnitude (defining wavelength $\\lambda = 2\\pi/\\beta$ and velocity $v_p = \\omega/\\beta$)."
         },
         {
           "kind": "question",
@@ -413,7 +442,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "pspd-2023-p2-7a",
-          "images": []
+          "images": [],
+          "solution": "**Statement Check: \"The AC resistance of a conductor is more than DC resistance.\"**\n*(Ref: `notes/MDM/MdM_new/CABLES.pdf`, pp. 62–63; `notes/SN/Notes 1.pdf`, pp. 1–2)*\n\n**Verdict: Correct.**\n\n**Justification:**\n1. **Skin Effect:** Under alternating current, internal magnetic flux links the central filaments of a conductor more strongly than the outer surface filaments. Inner filaments thus possess higher internal inductive reactance ($X_L$), forcing AC current density toward the **outer skin** of the conductor. Because the full cross-sectional area is not uniformly utilized, effective resistance increases ($R_{\\text{AC}} \\gt R_{\\text{DC}}$).\n2. **Proximity Effect:** In multi-conductor lines or cables, alternating magnetic flux from neighboring current-carrying conductors distorts current distribution further toward one side of the conductor, additionally raising effective AC resistance.\n3. **Spiralling in Stranded Conductors:** Even at $50\\text{ Hz}$, stranding twists outer wires helically (increasing effective conductor length by $\\sim 1\\text{–}2\\%$) and AC hysteresis/eddy losses in steel cores (ACSR) further make $R_{\\text{AC}} \\gt R_{\\text{DC}}$ (though at $50\\text{ Hz}$ skin effect is small for small OHL conductors and larger for thick cables)."
         },
         {
           "kind": "question",
@@ -425,7 +455,8 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "questionId": "pspd-2023-p2-7b",
-          "images": []
+          "images": [],
+          "solution": "**Statement Check: \"Electromagnetic interference between power line and communication line can be fully nullified by transposition of communication line.\"**\n*(Ref: `notes/SN/PSPD SN.pdf`, p. 14; `notes/SN/Notes 9.pdf`, pp. 6–8)*\n\n**Verdict: Strictly Speaking, Not Fully Nullified in Practice (Theoretically Zero, Practically Small Residual Voltage Remains).**\n\n**Justification (from Official Lecture Notes):**\n1. **Theoretical Cancellation ($\\psi_{\\text{avg}} = 0$):**\n   If communication wires $1, 2$ are transposed symmetrically halfway along a uniform parallel exposure with power conductors $a, b, c$ ($1, 2$ occupy positions $x, y$ in Part 1 and $y, x$ in Part 2):\n   $$\\psi_1 = 2\\times 10^{-7}\\left( I_a\\ln\\frac{D_{ay}}{D_{ax}} + I_b\\ln\\frac{D_{by}}{D_{bx}} + I_c\\ln\\frac{D_{cy}}{D_{cx}} \\right), \\qquad \\psi_2 = -\\psi_1$$\n   $$\\implies \\psi_{\\text{avg}} = \\frac{\\psi_1 + \\psi_2}{2} = 0$$\n   Ideally, this cancels electromagnetic induction **even when power currents are unbalanced or contain harmonics**.\n2. **Why It Is NOT Fully Nullified in Practice:**\n   As explicitly noted in the lecture notes (*`PSPD SN.pdf`, p. 14*), **\"some small voltage will still be there because transposition cannot be completely symmetrical\"** in field conditions (varying sag, terrain/tower spacing differences, ground-return currents, and finite section mismatches). Furthermore, transposing the communication line **does not eliminate electrostatic (capacitive) induction** between power and communication wires, so induced voltage is greatly minimized rather than $100\\%$ eliminated."
         }
       ]
     }
