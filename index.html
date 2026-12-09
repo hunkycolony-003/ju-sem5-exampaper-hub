@@ -264,6 +264,23 @@
     }
     .diagram-frame img { border-radius: 4px; }
 
+    /* Search Highlight & Deep-Link Target Pulse */
+    .search-mark {
+      background-color: #fef08a;
+      color: #0f172a;
+      padding: 0 2px;
+      border-radius: 2px;
+      font-weight: 600;
+    }
+    @keyframes targetRowPulse {
+      0% { box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.55); background-color: #eef2ff; }
+      70% { box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.25); background-color: #eef2ff; }
+      100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); }
+    }
+    .search-hit-pulse {
+      animation: targetRowPulse 2s ease-out forwards;
+    }
+
     /* Solution Drawer Typography */
     .solution-masthead { background: #f5ecdf; border-color: #dfd0bc; }
     .solution-reading { background: #fdfbf7; }
@@ -349,15 +366,45 @@
       </button>
 
       <div class="flex items-center gap-2 shrink-0">
-        <div id="home-search-wrap" class="relative hidden">
+        <div id="home-search-wrap" class="relative">
           <i data-lucide="search" class="w-3.5 h-3.5 text-slate-500 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
           <input
             id="subject-search"
-            type="search"
-            aria-label="Filter subjects or codes"
-            placeholder="Filter subjects"
-            class="pl-8 pr-2 py-1.5 text-xs bg-slate-50 text-slate-900 placeholder:text-slate-500 border border-slate-200 rounded-md w-28 sm:w-48 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            type="text"
+            autocomplete="off"
+            aria-label="Search questions, topics, or subjects"
+            placeholder="Search questions or subjects… (/)"
+            class="pl-8 pr-7 py-1.5 text-xs bg-slate-50 text-slate-900 placeholder:text-slate-500 border border-slate-200 rounded-md w-36 sm:w-64 lg:w-80 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all"
           />
+          <button
+            id="search-clear-x"
+            type="button"
+            aria-label="Clear search"
+            class="hidden absolute right-1.5 top-1/2 -translate-y-1/2 w-5 h-5 items-center justify-center rounded text-slate-400 hover:text-slate-700 hover:bg-slate-200/70"
+          >
+            <i data-lucide="x" class="w-3 h-3"></i>
+          </button>
+
+          <!-- Global Question Index Search Results Dropdown -->
+          <div
+            id="question-search-dropdown"
+            role="region"
+            aria-label="Question search results"
+            class="hidden fixed left-2 right-2 top-14 sm:left-1/2 sm:-translate-x-1/2 sm:right-auto sm:top-[3.75rem] sm:w-[min(36rem,calc(100vw-2rem))] bg-white border border-slate-200 rounded-xl shadow-2xl z-50 overflow-hidden"
+          >
+            <div class="px-3.5 py-2 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2 text-[11px]">
+              <span id="search-results-meta" class="font-medium text-slate-600 truncate">Type to search indexed questions</span>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button
+                  id="search-scope-toggle"
+                  type="button"
+                  class="hidden px-2 py-0.5 rounded border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 font-medium transition"
+                ></button>
+                <span class="hidden sm:inline text-slate-400 font-mono text-[10px]">↑↓ Enter · Esc</span>
+              </div>
+            </div>
+            <div id="question-search-results" class="max-h-[68vh] overflow-y-auto divide-y divide-slate-100"></div>
+          </div>
         </div>
 
         <!-- Confidence Counter Pills (Paper View) -->
@@ -612,11 +659,17 @@
       view: 'home', // 'home' | 'subject' | 'paper'
       subjectId: null,
       paperId: null,
+      questionId: null,
       searchQuery: '',
       examFilter: 'all'
     };
 
     let dbIndex = null;
+    let questionIndex = [];
+    let searchMatches = [];
+    let searchActiveIdx = -1;
+    let searchScopeSubjectOnly = false;
+    let searchDebounceTimer = null;
     let currentSubject = null;
     let currentPaperRef = null;
     let paperData = null;
@@ -1034,6 +1087,9 @@
     function computeHash() {
       if (state.view === 'home' || !state.subjectId) return '#/';
       if (state.view === 'subject' || !state.paperId) return `#/${encodeURIComponent(state.subjectId)}`;
+      if (state.questionId) {
+        return `#/${encodeURIComponent(state.subjectId)}/${encodeURIComponent(state.paperId)}/${encodeURIComponent(state.questionId)}`;
+      }
       return `#/${encodeURIComponent(state.subjectId)}/${encodeURIComponent(state.paperId)}`;
     }
 
@@ -1066,14 +1122,17 @@
         await openSubject(subj.id, false);
         return;
       }
-      await openPaper(subj.id, paperRef.id, false);
+      const targetQuestionId = parts.length >= 3 ? parts[2] : null;
+      await openPaper(subj.id, paperRef.id, false, targetQuestionId);
     }
 
     async function goHome(updateHash = true) {
-      closeDrawer();
+      closeDrawer(false);
+      closeSearchDropdown();
       state.view = 'home';
       state.subjectId = null;
       state.paperId = null;
+      state.questionId = null;
       state.examFilter = 'all';
       currentSubject = null;
       currentPaperRef = null;
@@ -1087,10 +1146,12 @@
     async function openSubject(subjectId, updateHash = true) {
       const subj = getSubject(subjectId);
       if (!subj) return goHome(updateHash);
-      closeDrawer();
+      closeDrawer(false);
+      closeSearchDropdown();
       state.view = 'subject';
       state.subjectId = subj.id;
       state.paperId = null;
+      state.questionId = null;
       state.examFilter = 'all';
       currentSubject = subj;
       currentPaperRef = null;
@@ -1109,16 +1170,29 @@
       }
     }
 
-    async function openPaper(subjectId, paperId, updateHash = true) {
+    async function openPaper(subjectId, paperId, updateHash = true, targetQuestionId = null) {
       const subj = getSubject(subjectId);
       if (!subj) return goHome(updateHash);
       const ref = (subj.papers || []).find(p => p.id === paperId) || (subj.papers || [])[0];
       if (!ref) return openSubject(subj.id, updateHash);
 
-      closeDrawer();
+      closeSearchDropdown();
+
+      // Fast path when already viewing this exact paper
+      if (state.view === 'paper' && state.subjectId === subj.id && state.paperId === ref.id && paperData && flatQuestions.length) {
+        if (targetQuestionId) {
+          focusAndOpenQuestion(targetQuestionId, updateHash);
+        } else {
+          closeDrawer(updateHash);
+        }
+        return;
+      }
+
+      closeDrawer(false);
       state.view = 'paper';
       state.subjectId = subj.id;
       state.paperId = ref.id;
+      state.questionId = targetQuestionId || null;
       currentSubject = subj;
       currentPaperRef = ref;
       if (updateHash) syncHash(false);
@@ -1139,14 +1213,34 @@
         renderPaperToolbar();
         renderPaperShellAndContent();
         updateSummaryCounters();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (targetQuestionId) {
+          focusAndOpenQuestion(targetQuestionId, false);
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
       } catch (err) {
         main.innerHTML = `<div class="max-w-xl mx-auto p-8 bg-white rounded-xl border border-rose-200 text-center text-sm text-rose-600">Failed to load paper (${escapeHtml(err.message)}).</div>`;
       }
     }
 
+    function focusAndOpenQuestion(targetId, updateHash = true) {
+      if (!targetId || !flatQuestions.length) return;
+      const needle = String(targetId).toLowerCase();
+      const match =
+        flatQuestions.find(q => String(q.id).toLowerCase() === needle) ||
+        flatQuestions.find(q => String(q.q_num || '').replace(/\s+/g, '').toLowerCase() === needle);
+      if (!match) return;
+      const rowEl = document.getElementById(`q-row-${match.id}`);
+      if (rowEl) {
+        rowEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        rowEl.classList.remove('search-hit-pulse');
+        void rowEl.offsetWidth;
+        rowEl.classList.add('search-hit-pulse');
+      }
+      openDrawer(match.id, updateHash);
+    }
+
     function updateChromeVisibility() {
-      const searchWrap = document.getElementById('home-search-wrap');
       const confWrap = document.getElementById('header-confidence-wrap');
       const aiBtn = document.getElementById('header-deepseek-btn');
       const toolbar = document.getElementById('paper-toolbar');
@@ -1154,7 +1248,6 @@
 
       if (state.view === 'home') {
         document.title = 'JU EE Archive — 3rd Year Sem I (2022–2026)';
-        searchWrap.classList.remove('hidden');
         confWrap.classList.add('hidden');
         confWrap.classList.remove('md:flex');
         aiBtn.classList.add('hidden');
@@ -1162,7 +1255,6 @@
         toolbar.classList.add('hidden');
         main.className = 'flex-1 max-w-6xl w-full mx-auto p-4 sm:p-6 lg:p-8';
       } else if (state.view === 'subject') {
-        searchWrap.classList.add('hidden');
         confWrap.classList.add('hidden');
         confWrap.classList.remove('md:flex');
         aiBtn.classList.add('hidden');
@@ -1170,7 +1262,6 @@
         toolbar.classList.add('hidden');
         main.className = 'flex-1 max-w-6xl w-full mx-auto p-4 sm:p-6 lg:p-8';
       } else {
-        searchWrap.classList.add('hidden');
         confWrap.classList.remove('hidden');
         confWrap.classList.add('md:flex');
         aiBtn.classList.remove('hidden');
@@ -1345,6 +1436,8 @@
         clearBtn.addEventListener('click', () => {
           state.searchQuery = '';
           document.getElementById('subject-search').value = '';
+          updateSearchClearBtn();
+          closeSearchDropdown();
           renderHome();
         });
       }
@@ -1815,10 +1908,13 @@
     // =========================================================================
     // DRAWER OPEN / CLOSE / NAVIGATION
     // =========================================================================
-    function openDrawer(qId) {
+    function openDrawer(qId, updateHash = true) {
       activeQuestion = flatQuestions.find(q => q.id === qId);
       activeQuestionIndex = flatQuestions.findIndex(q => q.id === qId);
       if (!activeQuestion) return;
+
+      state.questionId = activeQuestion.id;
+      if (updateHash && state.view === 'paper') syncHash(true);
 
       document.getElementById('drawer-q-badge').textContent = `Q${activeQuestion.q_num}`;
       document.getElementById('drawer-q-title').textContent = activeQuestion.module || `Question ${activeQuestion.q_num}`;
@@ -1887,7 +1983,7 @@
       panel.focus({ preventScroll: true });
     }
 
-    function closeDrawer() {
+    function closeDrawer(updateHash = true) {
       const backdrop = document.getElementById('drawer-backdrop');
       const panel = document.getElementById('drawer-panel');
       backdrop.classList.remove('opacity-100', 'pointer-events-auto');
@@ -1895,7 +1991,10 @@
       panel.classList.add('translate-x-full');
       panel.inert = true;
       setDrawerBackgroundInert(false);
-      document.getElementById(`q-row-${activeQuestion?.id}`)?.focus({ preventScroll: true });
+      const prevQId = activeQuestion?.id;
+      state.questionId = null;
+      if (updateHash && state.view === 'paper') syncHash(true);
+      if (prevQId) document.getElementById(`q-row-${prevQId}`)?.focus({ preventScroll: true });
     }
 
     function setDrawerBackgroundInert(inert) {
@@ -2065,14 +2164,255 @@ Provide precise, mathematically rigorous, exam-focused responses in clean Markdo
     }
 
     // =========================================================================
+    // GLOBAL QUESTION INDEX & KEYWORD SEARCH
+    // =========================================================================
+    function formatSearchSnippet(raw) {
+      return String(raw || '')
+        .replace(/<br\s*\/?>/gi, ' ')
+        .replace(/<[^>]*>/g, ' ')
+        .replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '$1/$2')
+        .replace(/\\alpha/g, 'α')
+        .replace(/\\beta/g, 'β')
+        .replace(/\\phi/g, 'φ')
+        .replace(/\\theta/g, 'θ')
+        .replace(/\\omega/g, 'ω')
+        .replace(/\\Omega/g, 'Ω')
+        .replace(/\\mu/g, 'μ')
+        .replace(/\\circ/g, '°')
+        .replace(/\$\$/g, ' ')
+        .replace(/\$/g, '')
+        .replace(/[{}]/g, '')
+        .replace(/\\/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function buildQuestionIndexEntry(item) {
+      const cleanText = formatSearchSnippet(item.textLatex || '');
+      const rawFields = [
+        item.subjectName,
+        item.subjectId,
+        item.subjectCode,
+        item.yearLabel,
+        item.examType,
+        item.part,
+        item.qNum,
+        item.topic,
+        item.noteSection,
+        item.textLatex,
+        cleanText
+      ].filter(Boolean).join(' ').toLowerCase();
+      return {
+        ...item,
+        _cleanText: cleanText,
+        _topicLow: String(item.topic || '').toLowerCase(),
+        _cleanLow: cleanText.toLowerCase(),
+        _blob: rawFields
+      };
+    }
+
+    function highlightTerms(text, tokens) {
+      const safe = escapeHtml(text);
+      if (!tokens.length) return safe;
+      const escapedTokens = tokens
+        .map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+        .filter(Boolean);
+      if (!escapedTokens.length) return safe;
+      const re = new RegExp(`(${escapedTokens.join('|')})`, 'gi');
+      return safe.replace(re, '<mark class="search-mark">$1</mark>');
+    }
+
+    function closeSearchDropdown() {
+      const dd = document.getElementById('question-search-dropdown');
+      if (dd) dd.classList.add('hidden');
+      searchActiveIdx = -1;
+    }
+
+    function updateSearchClearBtn() {
+      const btn = document.getElementById('search-clear-x');
+      if (!btn) return;
+      const hasVal = Boolean(state.searchQuery.trim());
+      btn.classList.toggle('hidden', !hasVal);
+      btn.classList.toggle('flex', hasVal);
+    }
+
+    function runQuestionSearch() {
+      const dd = document.getElementById('question-search-dropdown');
+      const resultsEl = document.getElementById('question-search-results');
+      const metaEl = document.getElementById('search-results-meta');
+      const scopeBtn = document.getElementById('search-scope-toggle');
+      if (!dd || !resultsEl || !metaEl || !scopeBtn) return;
+
+      const qRaw = state.searchQuery.trim().toLowerCase();
+      if (!qRaw) {
+        closeSearchDropdown();
+        return;
+      }
+
+      const tokens = qRaw.split(/\s+/).filter(Boolean);
+      const canScope = Boolean(state.subjectId && currentSubject);
+      scopeBtn.classList.toggle('hidden', !canScope);
+      if (canScope) {
+        scopeBtn.textContent = searchScopeSubjectOnly
+          ? `${currentSubject.id.toUpperCase()} only (switch to All)`
+          : `All subjects (filter ${currentSubject.id.toUpperCase()})`;
+      } else {
+        searchScopeSubjectOnly = false;
+      }
+
+      const scored = [];
+      for (const item of questionIndex) {
+        if (searchScopeSubjectOnly && state.subjectId && item.subjectId !== state.subjectId) continue;
+        let allMatch = true;
+        for (const tok of tokens) {
+          if (!item._blob.includes(tok)) {
+            allMatch = false;
+            break;
+          }
+        }
+        if (!allMatch) continue;
+
+        let score = 0;
+        if (state.subjectId && item.subjectId === state.subjectId) score += 25;
+        if (item._topicLow.includes(qRaw)) score += 60;
+        if (item._cleanLow.includes(qRaw)) score += 35;
+        for (const tok of tokens) {
+          if (item._topicLow.includes(tok)) score += 18;
+        }
+        if (item.hasSolution) score += 10;
+        score += (Number(item.year || 2022) - 2020);
+        scored.push({ item, score });
+      }
+
+      scored.sort((a, b) => b.score - a.score || Number(b.item.year || 0) - Number(a.item.year || 0));
+      searchMatches = scored.slice(0, 40).map(s => s.item);
+      searchActiveIdx = searchMatches.length ? 0 : -1;
+
+      metaEl.textContent = scored.length === 0
+        ? `No questions matched "${state.searchQuery.trim()}"`
+        : `${scored.length} ${scored.length === 1 ? 'question' : 'questions'} matched${scored.length > 40 ? ' (showing top 40)' : ''}`;
+
+      if (!searchMatches.length) {
+        resultsEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-500">Try keywords like <span class="font-mono text-slate-700">buck boost</span>, <span class="font-mono text-slate-700">freewheeling</span>, <span class="font-mono text-slate-700">igbt</span>, or <span class="font-mono text-slate-700">three phase 45</span>.</div>`;
+      } else {
+        resultsEl.innerHTML = searchMatches.map((m, idx) => {
+          const tone = SUBJECT_BADGE_TONES[m.subjectId] || 'bg-slate-100 text-slate-700 border-slate-200';
+          const snippet = m._cleanText.length > 175 ? `${m._cleanText.slice(0, 175)}…` : m._cleanText;
+          const activeCls = idx === searchActiveIdx ? 'bg-indigo-50/70' : 'bg-white';
+          return `
+            <button
+              type="button"
+              data-search-idx="${idx}"
+              class="search-result-btn w-full text-left px-3.5 py-2.5 hover:bg-indigo-50/60 transition flex flex-col gap-1 ${activeCls}"
+            >
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-1.5 py-0.5 text-[10px] font-bold uppercase rounded border ${tone}">${escapeHtml(m.subjectId)}</span>
+                  <span class="text-[11px] font-semibold text-slate-800">${escapeHtml(m.yearLabel || '')} ${escapeHtml(m.examType && m.examType !== 'Regular' ? m.examType : '')}</span>
+                  <span class="text-[11px] text-slate-400">·</span>
+                  <span class="text-[11px] font-mono font-semibold text-indigo-700">Q${escapeHtml(m.qNum || '')}</span>
+                  ${m.marks ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-medium">${escapeHtml(m.marks)}M</span>` : ''}
+                  ${m.hasSolution ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold">Solved</span>` : ''}
+                </div>
+                <span class="text-[10px] text-slate-400 truncate max-w-[140px]">${escapeHtml(m.part || '')}</span>
+              </div>
+              ${m.topic ? `<div class="text-[11px] font-semibold text-slate-700">${highlightTerms(m.topic, tokens)}</div>` : ''}
+              <div class="text-xs text-slate-600 leading-snug line-clamp-2">${highlightTerms(snippet, tokens)}</div>
+            </button>
+          `;
+        }).join('');
+
+        resultsEl.querySelectorAll('.search-result-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const m = searchMatches[Number(btn.dataset.searchIdx)];
+            if (m) openPaper(m.subjectId, m.paperId, true, m.questionId);
+          });
+        });
+      }
+      dd.classList.remove('hidden');
+    }
+
+    function updateSearchHighlightRow() {
+      const resultsEl = document.getElementById('question-search-results');
+      if (!resultsEl) return;
+      resultsEl.querySelectorAll('.search-result-btn').forEach((btn, idx) => {
+        const active = idx === searchActiveIdx;
+        btn.classList.toggle('bg-indigo-50/70', active);
+        btn.classList.toggle('bg-white', !active);
+        if (active) btn.scrollIntoView({ block: 'nearest' });
+      });
+    }
+
+    // =========================================================================
     // BOOT & GLOBAL EVENTS
     // =========================================================================
     async function boot() {
+      const searchInput = document.getElementById('subject-search');
+      const clearX = document.getElementById('search-clear-x');
+      const scopeBtn = document.getElementById('search-scope-toggle');
+      const searchWrap = document.getElementById('home-search-wrap');
+
       document.getElementById('nav-home-btn').addEventListener('click', () => goHome(true));
-      document.getElementById('subject-search').addEventListener('input', e => {
+
+      searchInput.addEventListener('input', e => {
         state.searchQuery = e.target.value;
-        if (state.view !== 'home') goHome(true);
-        else renderHome();
+        updateSearchClearBtn();
+        if (state.view === 'home') renderHome();
+        clearTimeout(searchDebounceTimer);
+        searchDebounceTimer = setTimeout(runQuestionSearch, 90);
+      });
+
+      searchInput.addEventListener('focus', () => {
+        if (state.searchQuery.trim()) runQuestionSearch();
+      });
+
+      searchInput.addEventListener('keydown', e => {
+        const dd = document.getElementById('question-search-dropdown');
+        const isOpen = dd && !dd.classList.contains('hidden');
+        if (e.key === 'ArrowDown' && isOpen && searchMatches.length) {
+          e.preventDefault();
+          searchActiveIdx = (searchActiveIdx + 1) % searchMatches.length;
+          updateSearchHighlightRow();
+        } else if (e.key === 'ArrowUp' && isOpen && searchMatches.length) {
+          e.preventDefault();
+          searchActiveIdx = (searchActiveIdx - 1 + searchMatches.length) % searchMatches.length;
+          updateSearchHighlightRow();
+        } else if (e.key === 'Enter' && isOpen && searchActiveIdx >= 0 && searchMatches[searchActiveIdx]) {
+          e.preventDefault();
+          const m = searchMatches[searchActiveIdx];
+          openPaper(m.subjectId, m.paperId, true, m.questionId);
+        } else if (e.key === 'Escape') {
+          if (isOpen) {
+            e.preventDefault();
+            closeSearchDropdown();
+          } else if (state.searchQuery) {
+            state.searchQuery = '';
+            searchInput.value = '';
+            updateSearchClearBtn();
+            if (state.view === 'home') renderHome();
+          }
+          searchInput.blur();
+        }
+      });
+
+      clearX.addEventListener('click', () => {
+        state.searchQuery = '';
+        searchInput.value = '';
+        updateSearchClearBtn();
+        closeSearchDropdown();
+        if (state.view === 'home') renderHome();
+        searchInput.focus();
+      });
+
+      scopeBtn.addEventListener('click', () => {
+        searchScopeSubjectOnly = !searchScopeSubjectOnly;
+        runQuestionSearch();
+      });
+
+      document.addEventListener('click', e => {
+        if (searchWrap && !searchWrap.contains(e.target)) {
+          closeSearchDropdown();
+        }
       });
 
       window.addEventListener('hashchange', () => {
@@ -2099,10 +2439,23 @@ Provide precise, mathematically rigorous, exam-focused responses in clean Markdo
           return;
         }
 
+        if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !['input', 'textarea'].includes(e.target?.tagName?.toLowerCase()))) {
+          if (document.getElementById('api-modal').classList.contains('hidden')) {
+            e.preventDefault();
+            searchInput.focus();
+            searchInput.select();
+            if (state.searchQuery.trim()) runQuestionSearch();
+            return;
+          }
+        }
+
         const tag = e.target?.tagName?.toLowerCase();
         if (tag === 'input' || tag === 'textarea') return;
         if (e.key === 'Escape') {
-          if (!document.getElementById('api-modal').classList.contains('hidden')) {
+          const dd = document.getElementById('question-search-dropdown');
+          if (dd && !dd.classList.contains('hidden')) {
+            closeSearchDropdown();
+          } else if (!document.getElementById('api-modal').classList.contains('hidden')) {
             closeApiModal();
           } else if (state.view === 'paper' && state.subjectId) {
             openSubject(state.subjectId, true);
@@ -2113,13 +2466,23 @@ Provide precise, mathematically rigorous, exam-focused responses in clean Markdo
       });
 
       try {
-        const res = await fetch('data/index.json', { cache: 'no-store' });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        dbIndex = await res.json();
+        const [idxRes, qsRes] = await Promise.all([
+          fetch('data/index.json', { cache: 'no-store' }),
+          fetch('data/questions.json', { cache: 'no-store' }).catch(() => null)
+        ]);
+        if (!idxRes.ok) throw new Error(`HTTP ${idxRes.status}`);
+        dbIndex = await idxRes.json();
         if (dbIndex && Array.isArray(dbIndex.subjects)) {
           dbIndex.subjects.forEach(subj => {
             subj.papers = (subj.papers || []).filter(p => Number(p.year || 0) >= 2022);
           });
+        }
+        if (qsRes && qsRes.ok) {
+          const qData = await qsRes.json();
+          questionIndex = (qData.questions || [])
+            .filter(item => Number(item.year || 2022) >= 2022)
+            .map(buildQuestionIndexEntry);
+          searchInput.placeholder = `Search ${questionIndex.length} questions… ( / )`;
         }
         await prefetchLatestPreviews();
         await applyRouteFromHash();

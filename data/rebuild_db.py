@@ -195,6 +195,7 @@ def rebuild() -> None:
                                     "svg": row.get("diagramSvg"),
                                 })
 
+                            note_ref = row.get("note_ref")
                             flat_questions.append({
                                 "questionId": qid,
                                 "subjectId": sid,
@@ -212,6 +213,8 @@ def rebuild() -> None:
                                 "marks": row.get("marks"),
                                 "co": row.get("co"),
                                 "topic": row.get("topic"),
+                                "noteSection": (note_ref.get("section") if isinstance(note_ref, dict) else None),
+                                "hasSolution": bool(row.get("solution") or row.get("solutionLatex")),
                                 "textLatex": row.get("textLatex") or "",
                                 "images": imgs,
                                 "diagramSvg": row.get("diagramSvg"),
