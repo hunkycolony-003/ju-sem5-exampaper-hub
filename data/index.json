@@ -3,7 +3,7 @@
   "university": "Jadavpur University",
   "program": "B.E. Electrical Engineering · 3rd Year 1st Semester",
   "assetsDir": "data/assets",
-  "updatedAt": "2026-12-09T15:52:16+00:00",
+  "updatedAt": "2026-12-09T17:14:08+00:00",
   "subjects": [
     {
       "order": 1,
@@ -281,7 +281,7 @@
           "examType": "Regular",
           "sourcePdf": "2025 - Linear Control System.pdf",
           "hasDiagram": false,
-          "hasSolutions": false,
+          "hasSolutions": true,
           "partCount": 2,
           "questionCount": 11,
           "path": "data/papers/lcs/2025.json"
