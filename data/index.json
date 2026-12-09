@@ -3,7 +3,7 @@
   "university": "Jadavpur University",
   "program": "B.E. Electrical Engineering · 3rd Year 1st Semester",
   "assetsDir": "data/assets",
-  "updatedAt": "2026-12-09T19:38:36+00:00",
+  "updatedAt": "2026-12-09T20:28:29+00:00",
   "subjects": [
     {
       "order": 1,
@@ -86,6 +86,19 @@
       "name": "Introduction to Statistical and Probabilistic Methods",
       "paperTitle": "INTRODUCTION TO STATISTICAL AND PROBABILISTIC METHODS",
       "papers": [
+        {
+          "id": "ispm-2027",
+          "year": 2027,
+          "sortKey": 2027.0,
+          "yearLabel": "2027",
+          "examType": "Regular",
+          "sourcePdf": "2027 - Introduction to Statistical and Probabilistic Methods.pdf",
+          "hasDiagram": true,
+          "hasSolutions": true,
+          "partCount": 2,
+          "questionCount": 28,
+          "path": "data/papers/ispm/2027.json"
+        },
         {
           "id": "ispm-2026",
           "year": 2026,
@@ -421,6 +434,19 @@
       "name": "Prog. Logic & Microcontroller",
       "paperTitle": "PROGRAMMABLE LOGIC & MICROCONTROLLER",
       "papers": [
+        {
+          "id": "plm-2027",
+          "year": 2027,
+          "sortKey": 2027.0,
+          "yearLabel": "2027",
+          "examType": "Regular",
+          "sourcePdf": "2027 - Programmable Logic & Microcontroller.pdf",
+          "hasDiagram": true,
+          "hasSolutions": true,
+          "partCount": 2,
+          "questionCount": 26,
+          "path": "data/papers/plm/2027.json"
+        },
         {
           "id": "plm-2026",
           "year": 2026,

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
-  "updatedAt": "2026-12-09T19:38:36+00:00",
-  "totalImages": 13,
+  "updatedAt": "2026-12-09T20:28:29+00:00",
+  "totalImages": 14,
   "images": [
     {
       "imageId": "pspd-2023-p2-1b-img1",
@@ -249,6 +249,25 @@
       "caption": "Fig. P-2",
       "width": 797,
       "height": 281
+    },
+    {
+      "imageId": "plm-2027-p1-4b-img1",
+      "kind": "raster",
+      "questionId": "plm-2027-p1-4b",
+      "subjectId": "plm",
+      "subjectName": "Prog. Logic & Microcontroller",
+      "subjectCode": "Ex/EE/PC/B/T/316",
+      "paperId": "plm-2027",
+      "year": 2027,
+      "yearLabel": "2027",
+      "part": "PART I",
+      "qNum": "4.(b)",
+      "topic": "Structural VHDL and waveform testbench (Fig-A)",
+      "src": "data/assets/plm/plm-2027/p1-4b-figA.png",
+      "alt": "Input timing waveforms A, B, and C for Fig-A",
+      "caption": "Fig-A: Input signal waveforms A, B, and C at 0, 50 ns, 100 ns, 220 ns, 280 ns, and 340 ns",
+      "width": 710,
+      "height": 790
     }
   ]
 }

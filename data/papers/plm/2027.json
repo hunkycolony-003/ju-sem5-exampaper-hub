@@ -1,0 +1,627 @@
+{
+  "id": "plm-2027",
+  "subjectId": "plm",
+  "year": 2027,
+  "sortKey": 2027.0,
+  "yearLabel": "2027",
+  "examType": "Regular",
+  "sourcePdf": "2027 - Programmable Logic & Microcontroller.pdf",
+  "hasDiagram": true,
+  "parts": [
+    {
+      "partLabel": "PART I",
+      "refCode": "Ex/EE/PC/B/T/316/2027",
+      "headerLines": [
+        "B.E. ELECTRICAL ENGINEERING 3RD YEAR 1ST SEMESTER EXAMINATION, 2027",
+        "SUBJECT: - PROGRAMMABLE LOGIC AND MICROCONTROLLER"
+      ],
+      "timeText": "Time: Three hours",
+      "marksText": "Full Marks 100",
+      "subMarksText": "(50 marks for each part)",
+      "scriptNote": "Use a separate Answer-Script for each part",
+      "instructions": "Answer all questions.",
+      "sharedNote": null,
+      "footerNote": "[ Turn over",
+      "rows": [
+        {
+          "kind": "group",
+          "label": "1. Compare (any TWO) · 5+5 marks"
+        },
+        {
+          "kind": "question",
+          "questionId": "plm-2027-p1-1a",
+          "qNum": "1.(a)",
+          "marks": "5",
+          "co": "CO1-K1",
+          "topic": "Fixed-function IC and ASIC",
+          "textLatex": "Fixed function IC and ASIC",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "solution": "| Basis | Fixed-function IC | ASIC (Application-Specific IC) |\n| :--- | :--- | :--- |\n| **Purpose** | Implements a predefined standard logic function intended for general-purpose use across many systems. | Custom-designed chip fabricated to meet the specific logic and interface requirements of a particular application. |\n| **Customization & Design** | End users select an off-the-shelf part with fixed behaviour; no internal circuit customization is possible. | Engineers specify and optimize the circuit blocks, density, and timing from the design stage using CAD tools. |\n| **Cost & Lead Time** | Very low unit cost and zero design NRE (Non-Recurring Engineering) cost; immediately available. | High NRE tooling cost and longer manufacturing turnaround time; economical mainly at large production volumes. |\n| **Integration** | Multiple discrete ICs (gates, counters, MUXs) are typically required on a PCB to build a system. | Integrates the complete custom digital subsystem onto a single die, lowering board area and power. |\n| **Examples** | 74-series standard logic gates, flip-flops, counters, decoders. | Custom motor-control IC, telecommunications/signal-processing chip designed for one product. |",
+          "note_ref": {
+            "pdf_file": "Programmable_ Logic_ Devices.pdf",
+            "pages": "PDF pp. 2–3",
+            "section": "Introduction: Fixed-function ICs, ASICs, and general PLDs"
+          }
+        },
+        {
+          "kind": "question",
+          "questionId": "plm-2027-p1-1b",
+          "qNum": "1.(b)",
+          "marks": "5",
+          "co": "CO1-K1",
+          "topic": "FAMOS and SRAM programmable switching technologies",
+          "textLatex": "FAMOS and SRAM based switch",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "solution": "| Basis | FAMOS-based switch | SRAM-based switch |\n| :--- | :--- | :--- |\n| **Operating Principle** | **Floating-gate Avalanche Injection MOS:** stores trapped electrons on an insulated floating gate ($G_1$) to hold the channel conductive. | **Static MOS RAM Cell:** uses a bistable latch (at least 5–6 transistors) holding a configuration bit (`0`/`1`) that drives a pass transistor or MUX select line. |\n| **Volatility** | **Non-volatile:** charge remains trapped on the floating gate without power. | **Volatile:** stored configuration is lost on power-off and must be reloaded at every power-up (e.g., via JTAG or external EEPROM). |\n| **Programming & Erasure** | Programmed by avalanche injection (`V_{SX}, V_{DX} < 0`, positive $G_2$). Erased electrically via negative $G_2$ (EEPROM) or by UV light (EPROM). | Fast, in-system electrical write (`W = 1, A_x = 1, A_y = 1`); permits rapid unlimited re-programmability. |\n| **Silicon Area** | Compact single-transistor storage element. | Consumes more die area per bit due to $\\ge 5$ transistors per memory cell plus pass gate. |\n| **Radiation Hardness** | Less susceptible to single-event upsets once programmed. | Prone to radiation-induced bit flips, hence unsuitable for radiation-heavy space applications. |",
+          "note_ref": {
+            "pdf_file": "Programmable_ Logic_ Devices.pdf",
+            "pages": "PDF pp. 8–12, 35–36",
+            "section": "FAMOS technology (EPROM/EEPROM) and Static MOS RAM Cell switch"
+          }
+        },
+        {
+          "kind": "question",
+          "questionId": "plm-2027-p1-1c",
+          "qNum": "1.(c)",
+          "marks": "5",
+          "co": "CO1-K1",
+          "topic": "CPLD and FPGA architecture",
+          "textLatex": "CPLD and FPGA",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "solution": "| Basis | CPLD | FPGA |\n| :--- | :--- | :--- |\n| **Architecture** | Coarse-grained array of SPLD-like Logic Array Blocks (LABs) and macrocells linked via a central Programmable Interconnect Array (PIA). | Fine-grained 2D array of configurable logic blocks (LUTs/MUXs/transistor pairs + flip-flops) linked by segmented routing channels. |\n| **Logic Capacity** | Moderate logic capacity suited for combinational/control logic. | Very high logic capacity (equivalent to many more gates and complex logic). |\n| **Configuration Technology** | Typically non-volatile EPROM or EEPROM cells (instant-on at power-up). | SRAM cells (requires power-up reload) or OTP antifuses (PLICE / ViaLink). |\n| **Timing Predictability** | Pin-to-pin delay is relatively deterministic due to the unified interconnect matrix. | Delay depends strongly on CAD placement and multi-segment routing paths. |\n| **Memory & Clocking** | Not optimized for on-chip RAM/ROM blocks or full processor implementation; needs external clock for sequential circuits. | Includes dedicated on-chip memory blocks and internal clock resources; capable of soft-core processors and DSP. |",
+          "note_ref": {
+            "pdf_file": "Programmable_ Logic_ Devices.pdf",
+            "pages": "PDF pp. 27–29, 34–38, 43–48",
+            "section": "CPLD structure (MAX 7000) vs FPGA organization and switching technologies"
+          }
+        },
+        {
+          "kind": "group",
+          "label": "2. Answer either alternative · 10 marks"
+        },
+        {
+          "kind": "question",
+          "questionId": "plm-2027-p1-2",
+          "qNum": "2.",
+          "marks": "10",
+          "co": "CO2-K1",
+          "topic": "Decoder and diode-switch PLD matrix",
+          "textLatex": "Draw a complete matrix including diodes, programmable switches and decoders to implement the Boolean function: $Y=\\sum m(0, 1, 4, 9, 12)$.",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "solution": "Following the 4-variable diode-switch PLD structure in `Programmable_ Logic_ Devices.pdf` (Figs. 1–4, PDF pp. 4–6), use a $4 \\times 4$ diode-switch matrix addressed by two **2-to-4 decoders**:\n- **Row decoder $D_L$** takes the lower bits $(A_1, A_0)$ to drive Rows $0$–$3$ (`00`–`11`).\n- **Column decoder $D_H$** takes the upper bits $(A_3, A_2)$ to enable Column Sense Amplifiers $0$–$3$ (`00`–`11`).\n\n![4x4 Diode-Switch Matrix and Dual 2-to-4 Decoders for Y = sum m(0, 1, 4, 9, 12).](data/assets/plm/solutions/plm_2027_p1_2_diode_matrix.png)\n*Complete $4\\times 4$ diode-switch matrix with closed crosspoint switches at $D_{00}, D_{10}, D_{01}, D_{12}, D_{03}$ (`Programmable_ Logic_ Devices.pdf`, Figs. 1–3, PDF pp. 4–5).*\n\n**Minterm-to-Crosspoint Programming Table ($m = 8A_3 + 4A_2 + 2A_1 + A_0$):**\n\n| Minterm | Binary $(A_3 A_2 A_1 A_0)$ | Row $(A_1 A_0)$ | Column $(A_3 A_2)$ | Crosspoint Switch $D_{rc}$ |\n| :---: | :---: | :---: | :---: | :---: |\n| $m_0$ | `0000` | Row 0 (`00`) | Col 0 (`00`) | $D_{00}$ — **Closed** |\n| $m_1$ | `0001` | Row 1 (`01`) | Col 0 (`00`) | $D_{10}$ — **Closed** |\n| $m_4$ | `0100` | Row 0 (`00`) | Col 1 (`01`) | $D_{01}$ — **Closed** |\n| $m_9$ | `1001` | Row 1 (`01`) | Col 2 (`10`) | $D_{12}$ — **Closed** |\n| $m_{12}$ | `1100` | Row 0 (`00`) | Col 3 (`11`) | $D_{03}$ — **Closed** |\n\nAll remaining 11 switches ($D_{02}, D_{11}, D_{13}, D_{20}$–$D_{23}, D_{30}$–$D_{33}$) are left **open**. When `Read Enable` is active and an input $(A_3,A_2,A_1,A_0)$ selects one row and one column, a **closed** switch lets the diode pull the sensed column line high ($Y = 1$), whereas an **open** switch leaves the column pulled down ($Y = 0$).",
+          "note_ref": {
+            "pdf_file": "Programmable_ Logic_ Devices.pdf",
+            "pages": "PDF pp. 4–6",
+            "section": "General structure of PLD: Diode-switch matrix and decoders (Figs. 1–4)"
+          }
+        },
+        {
+          "kind": "or",
+          "label": "OR"
+        },
+        {
+          "kind": "question",
+          "questionId": "plm-2027-p1-2-or",
+          "qNum": "2. (OR)",
+          "marks": "10",
+          "co": "CO2-K1",
+          "topic": "FPGA Transistor-Pair Array Logic",
+          "textLatex": "Using array of transistor pairs, implement the following Boolean function showing all the necessary connections and working principle:\n$$Y = \\bar{a} + \\bar{b}\\cdot c$$",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "solution": "Following the **Crosspoint Solutions FPGA transistor-pair logic** in `Programmable_ Logic_ Devices.pdf` (Figs. 50–56, PDF pp. 38–40), each logic tile contains pairs of complementary switching transistors `(k', k)` sharing a common input literal:\n- **Top primed transistor ($k'$)** acts as a **closed switch when its input is logic `0`**.\n- **Bottom unprimed transistor ($k$)** acts as a **closed switch when its input is logic `1`**.\n- **Unused intervening pair ($3', 3$)** is biased off (grounding its gate control appropriately / leaving channel unconnected) for electrical isolation between neighbouring sections.\n\n![Crosspoint Transistor-Pair Array implementing Y = a' + b' c.](data/assets/plm/solutions/plm_2027_p1_2or_transistor_pairs.png)\n*Transistor-pair array connections for $Y = \\bar{a} + \\bar{b}\\cdot c$ using Pair 1 ($a$), Pair 2 ($b$), Isolation Pair 3, and Pair 4 ($c$).* \n\n**Circuit Connections:**\n1. **Pull-up path ($+5\\,\\text{V} \\to Y$, for $Y = 1$):**\n   $1'$ ($a=0$) is wired in **parallel** with the series path of $2'$ ($b=0$) followed by $4$ ($c=1$): $Y = 1$ whenever $\\bar{a} + \\bar{b}\\cdot c = 1$.\n2. **Pull-down path ($\\text{GND} \\to Y$, for $Y = 0$):**\n   $1$ ($a=1$) is wired in **series** with the parallel combination $[2\\;(b=1) \\parallel 4'\\;(c=0)]$: $Y = 0$ whenever $\\bar{Y} = a(b + \\bar{c}) = 1$.\n\n**Working Principle (Truth-Table Verification):**\n\n| $a$ | $b$ | $c$ | Active Pull-Up Path ($+5\\,\\text{V} \\to Y$) | Active Pull-Down Path ($Y \\to \\text{GND}$) | Output $Y = \\bar{a} + \\bar{b}c$ |\n| :---: | :---: | :---: | :--- | :--- | :---: |\n| 0 | 0 | 0 | $1'$ ON | $1$ OFF | **1** |\n| 0 | 0 | 1 | $1'$ ON (and $2'$–$4$ ON) | $1$ OFF | **1** |\n| 0 | 1 | 0 | $1'$ ON | $1$ OFF | **1** |\n| 0 | 1 | 1 | $1'$ ON | $1$ OFF | **1** |\n| 1 | 0 | 0 | $1'$ OFF, $4$ OFF | $1$ & $4'$ ON | **0** |\n| 1 | 0 | 1 | $2'$ & $4$ ON | $2$ OFF, $4'$ OFF | **1** |\n| 1 | 1 | 0 | $1'$ OFF, $2'$ OFF | $1$ & ($2 \\parallel 4'$) ON | **0** |\n| 1 | 1 | 1 | $1'$ OFF, $2'$ OFF | $1$ & $2$ ON | **0** |\n\nBecause the pull-up and pull-down switch expressions are exact complements, no $+5\\,\\text{V}$-to-$\text{GND}$ short occurs and $Y$ is actively driven for every input combination.",
+          "note_ref": {
+            "pdf_file": "Programmable_ Logic_ Devices.pdf",
+            "pages": "PDF pp. 38–40",
+            "section": "FPGA Structure: Crosspoint transistor-pair array (Figs. 50–56)"
+          }
+        },
+        {
+          "kind": "group",
+          "label": "3. Write short note on any ONE · 10 marks"
+        },
+        {
+          "kind": "question",
+          "questionId": "plm-2027-p1-3a",
+          "qNum": "3.(a)",
+          "marks": "10",
+          "co": "CO3-K2",
+          "topic": "Antifuse switching technology and applications",
+          "textLatex": "Antifuse and its application",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "solution": "**1. Definition & Principle:**\nAn **antifuse** performs the electrical opposite of a traditional fuse:\n- **Unprogrammed state:** presents an open circuit (very high resistance) between two crossing interconnect conductors separated by a thin insulating layer.\n- **Programmed state:** applying a high voltage pulse across the terminals permanently breaks down the dielectric barrier and converts it into a low-resistance conductive link.\n- Because the state change is physical and irreversible, antifuse switches are **One-Time Programmable (OTP)** and **non-volatile**.\n\n**2. Physical Implementations (from lecture notes):**\n- **Actel PLICE (Programmable Low-Impedance Circuit Element):** sandwiched structure of **Poly-Si** (top conductor), **ONO** (Oxide-Nitride-Oxide insulator), and **$n^+$ diffusion** (bottom conductor), compatible with modified CMOS fabrication (`Figs. 47–48`, PDF p. 36).\n- **QuickLogic ViaLink:** sandwiched structure of **top metal**, **amorphous silicon** insulating layer, and **bottom metal** — yields lower on-resistance and smaller parasitic capacitance (`PDF p. 37`).\n\n**3. Characteristics & Trade-offs:**\n- Very small physical footprint (fits directly at wire intersections, enabling high routing density).\n- Lower series resistance and lower parasitic capacitance than SRAM pass transistors, giving **higher speed**.\n- Retains configuration permanently without external memory or boot-time loading.\n- Cannot be reprogrammed once blown.\n\n**4. Applications:**\n- **High-density OTP FPGAs** (e.g., Actel/Microsemi and QuickLogic families) replacing fixed gate arrays or ASICs in fixed-firmware production.\n- **Aerospace, military, and space-borne electronics** where SRAM configuration cells are vulnerable to radiation-induced Single-Event Upsets (SEUs).\n- **High-speed signal routing and secure systems** (bitstream cannot be intercepted on external power-up lines).",
+          "note_ref": {
+            "pdf_file": "Programmable_ Logic_ Devices.pdf",
+            "pages": "PDF pp. 36–37",
+            "section": "FPGA Switching Technologies: Actel PLICE and QuickLogic ViaLink Antifuse (Figs. 47–48)"
+          }
+        },
+        {
+          "kind": "question",
+          "questionId": "plm-2027-p1-3b",
+          "qNum": "3.(b)",
+          "marks": "10",
+          "co": "CO3-K2",
+          "topic": "Macrocell-based configurable hardware",
+          "textLatex": "Macrocell based configurable hardware",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "solution": "A **macrocell** is the configurable output and storage stage sitting between the programmable AND/OR logic array and the external I/O pins in SPLDs (PAL/GAL) and CPLDs (`Programmable_ Logic_ Devices.pdf`, Figs. 38–42, PDF pp. 24–29).\n\n![Configurable Macrocell Structure showing D Flip-Flop, Path MUX S1, Polarity MUX S0, OE Buffer, and Feedback MUX.](data/assets/plm/solutions/plm_2027_p1_3b_macrocell.png)\n*Macrocell architecture with switch-controlled path ($S_1$), polarity ($S_0$), tri-state OE control, and feedback selection (`Programmable_ Logic_ Devices.pdf`, Fig. 38, PDF p. 25).*\n\n**1. Functional Elements:**\n- **OR Plane / Product-Term Selection:** sums product terms from the AND array.\n- **Configurable D Flip-Flop:** stores sequential state on the clock (`CLK`) edge, with **Asynchronous Reset (`AR`)** and **Synchronous Preset (`SP`)**.\n- **Path Selection MUX ($S_1$):** chooses between direct combinational OR output (`0`) and registered flip-flop output (`1`).\n- **Polarity Selection MUX ($S_0$):** passes the true (`0`) or complemented (`1`) output.\n- **Tri-State Output Buffer:** controlled by a dedicated Output-Enable (`OE`) product term, allowing the pin to act as output, input, or bidirectional I/O.\n- **Feedback MUX:** returns either the external pin level (`0`) or the register $\\bar{Q}$ state (`1`) back to the AND/interconnect array.\n\n**2. Four Switch-Controlled Macrocell Forms (Fig. 39, PDF pp. 25–26):**\n\n| Configuration | Switch $S_1$ (Path) | Switch $S_0$ (Polarity) | Resulting Output Mode |\n| :---: | :---: | :---: | :--- |\n| **Form (a)** | Intact (closed) | Intact (closed) | **Registered, inverted** output (through D flip-flop and output inverter). |\n| **Form (b)** | $S_1$ intact | $S_0$ open (pulled up to $+5\\,\\text{V}$) | **Registered, non-inverted** output. |\n| **Form (c)** | $S_1$ open | $S_0$ intact | **Combinational, inverted** output (bypasses flip-flop). |\n| **Form (d)** | $S_1$ open | $S_0$ open | **Combinational, non-inverted** direct output. |\n\n**3. Extension to CPLDs (Altera MAX 7000, Figs. 40–42):** Multiple macrocells (e.g., 16 per Logic Array Block) share a Product-Term Select Matrix and expander terms connected by the Programmable Interconnect Array (PIA), enabling complex state machines and arithmetic functions.",
+          "note_ref": {
+            "pdf_file": "Programmable_ Logic_ Devices.pdf",
+            "pages": "PDF pp. 23–29",
+            "section": "Feedback, Macrocell architecture, four forms (Figs. 38–39), and MAX 7000 CPLD"
+          }
+        },
+        {
+          "kind": "group",
+          "label": "4. Write a complete program in VHDL to (any ONE) · 10 marks"
+        },
+        {
+          "kind": "question",
+          "questionId": "plm-2027-p1-4a",
+          "qNum": "4.(a)",
+          "marks": "10",
+          "co": "CO4-K3",
+          "topic": "VHDL implementation of XOR / sum-of-products function",
+          "textLatex": "Develop a Boolean function: $f = a.\\bar{b} + \\bar{a}.b$. Testbench not required.",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "solution": "Using the entity–architecture structure from `VHDL_BjB.pdf` (PDF pp. 2–4, 9–10), declare the IEEE 1164 `std_logic` library before the entity and express $f = a\\bar{b} + \\bar{a}b$ cleanly in **dataflow style**:\n\n```vhdl\nlibrary ieee;\nuse ieee.std_logic_1164.all;\n\nentity xor_func is\n    port (\n        a, b : in  std_logic;\n        f    : out std_logic\n    );\nend entity xor_func;\n\narchitecture dataflow of xor_func is\nbegin\n    f <= (a and (not b)) or ((not a) and b);\nend architecture dataflow;\n```\n\n**Notes (per `VHDL_BjB.pdf`):**\n1. `library ieee; use ieee.std_logic_1164.all;` provides the 9-valued `std_logic` type and resolution function.\n2. Inputs `a` and `b` have mode `in`, output `f` has mode `out`, and `<=` is the concurrent signal assignment operator.\n3. Functional truth table ($f = a \\oplus b$):\n   - `(a,b) = ('0','0')` $\\implies$ `f = '0'`\n   - `(a,b) = ('0','1')` $\\implies$ `f = '1'`\n   - `(a,b) = ('1','0')` $\\implies$ `f = '1'`\n   - `(a,b) = ('1','1')` $\\implies$ `f = '0'`",
+          "note_ref": {
+            "pdf_file": "VHDL_BjB.pdf",
+            "pages": "PDF pp. 2–4, 9–10",
+            "section": "Entity/Architecture declarations, IEEE 1164 std_logic, and dataflow gate expressions"
+          }
+        },
+        {
+          "kind": "question",
+          "questionId": "plm-2027-p1-4b",
+          "qNum": "4.(b)",
+          "marks": "10",
+          "co": "CO4-K3",
+          "topic": "Structural VHDL and waveform testbench (Fig-A)",
+          "textLatex": "Implement the function $Y = A.B + \\bar{A}.C$ assuming that standard AND, OR and NOT gates are already available. Write a testbench program for the function $Y$ with the input signals as shown in Fig-A:",
+          "diagramSvg": null,
+          "diagramCaption": "Fig-A: Input waveforms A, B, and C vs time",
+          "images": [
+            {
+              "imageId": "plm-2027-p1-4b-img1",
+              "src": "data/assets/plm/plm-2027/p1-4b-figA.png",
+              "alt": "Input timing waveforms A, B, and C for Fig-A",
+              "caption": "Fig-A: Input signal waveforms A, B, and C at 0, 50 ns, 100 ns, 220 ns, 280 ns, and 340 ns"
+            }
+          ],
+          "solution": "Assuming standard 2-input `and2(x,y -> z)`, 2-input `or2(x,y -> z)`, and inverter `not1(x -> z)` entities are already compiled in `WORK` (`VHDL_BjB.pdf`, PDF pp. 4–5, 11, 19), use **structural modelling** with internal signals `nA`, `t1`, `t2`:\n\n**1. Main Design Unit (`Y = A.B + A'.C`):**\n```vhdl\nlibrary ieee;\nuse ieee.std_logic_1164.all;\n\nentity logic_fn is\n    port (\n        A, B, C : in  std_logic;\n        Y       : out std_logic\n    );\nend entity logic_fn;\n\narchitecture structural of logic_fn is\n    signal nA, t1, t2 : std_logic;\nbegin\n    u_not : entity WORK.not1(exm1) port map (x => A,  z => nA);\n    u_and1: entity WORK.and2(exm1) port map (x => A,  y => B, z => t1);\n    u_and2: entity WORK.and2(exm1) port map (x => nA, y => C, z => t2);\n    u_or  : entity WORK.or2(exm1)  port map (x => t1, y => t2, z => Y);\nend architecture structural;\n```\n*(Note: If explicit `component` declarations are preferred over direct `WORK` entity instantiation, declare `component not1`, `component and2`, and `component or2` in the architecture declarative region before `begin`.)*\n\n**2. Testbench Program (matching Fig-A waveforms):**\nReading breakpoints directly from **Fig-A**:\n- `A`: `1` (`0–100 ns`), `0` (`100–220 ns`), `1` (`220–280 ns`), `0` (`280 ns+`)\n- `B`: `1` (`0–50 ns`), `0` (`50–100 ns`), `1` (`100–340 ns`), `0` (`340 ns+`)\n- `C`: `1` (`0–50 ns`), `0` (`50–220 ns`), `1` (`220–340 ns`), `0` (`340 ns+`)\n\n```vhdl\nlibrary ieee;\nuse ieee.std_logic_1164.all;\n\nentity tb_logic_fn is\nend entity tb_logic_fn;\n\narchitecture io of tb_logic_fn is\n    signal sA, sB, sC, sY : std_logic;\nbegin\n    dut: entity WORK.logic_fn(structural)\n        port map (A => sA, B => sB, C => sC, Y => sY);\n\n    sA <= '1', '0' after 100 ns, '1' after 220 ns, '0' after 280 ns;\n    sB <= '1', '0' after 50 ns,  '1' after 100 ns, '0' after 340 ns;\n    sC <= '1', '0' after 50 ns,  '1' after 220 ns, '0' after 340 ns;\nend architecture io;\n```\n\n**Expected Output $Y = A\\cdot B + \\bar{A}\\cdot C$ over Time:**\n\n| Time Interval | $A$ | $B$ | $C$ | $Y$ |\n| :--- | :---: | :---: | :---: | :---: |\n| `0 – 50 ns` | `1` | `1` | `1` | **`1`** |\n| `50 – 100 ns` | `1` | `0` | `0` | **`0`** |\n| `100 – 220 ns` | `0` | `1` | `0` | **`0`** |\n| `220 – 280 ns` | `1` | `1` | `1` | **`1`** |\n| `280 – 340 ns` | `0` | `1` | `1` | **`1`** |\n| `> 340 ns` | `0` | `0` | `0` | **`0`** |",
+          "note_ref": {
+            "pdf_file": "VHDL_BjB.pdf",
+            "pages": "PDF pp. 4–5, 11–13, 19",
+            "section": "Structural entity instantiation, port map, and timed waveform testbench"
+          }
+        },
+        {
+          "kind": "group",
+          "label": "5. Answer any TWO · 5+5=10 marks"
+        },
+        {
+          "kind": "question",
+          "questionId": "plm-2027-p1-5a",
+          "qNum": "5.(a)",
+          "marks": "5",
+          "co": "CO5-K4",
+          "topic": "VHDL Resolution Function and IEEE 1164",
+          "textLatex": "What is a resolution function?",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "solution": "When **two or more signal drivers connect to the same node** in VHDL and simultaneously apply conflicting logic levels (for example, one driver forces `'1'` while another forces `'0'`), the resultant node voltage would remain undefined without an arbitration rule. A **resolution function** resolves all driver values into a single deterministic logic state (`VHDL_BjB.pdf`, PDF pp. 9–10).\n\n**1. User-Defined Example (`tri_var = ('0', '1', 'Z')`):**\nIf a 3-state resolution table defines `'Z'` (highest dominance) overriding `'0'`, and `'0'` overriding `'1'`:\n\n| Driver 1 \\ Driver 2 | `'0'` | `'1'` | `'Z'` |\n| :---: | :---: | :---: | :---: |\n| **`'0'`** | `'0'` | `'0'` | `'Z'` |\n| **`'1'`** | `'0'` | `'1'` | `'Z'` |\n| **`'Z'`** | `'Z'` | `'Z'` | `'Z'` |\n\n*(Different designers can assign other priority rules as needed.)*\n\n**2. Built-in IEEE 1164 `std_logic` Resolution Function:**\nThe `ieee.std_logic_1164` package provides `std_logic` as a resolved 9-valued type (`'U', 'X', '0', '1', 'Z', 'W', 'L', 'H', '-'`) with a standardized resolution table where:\n- `'U'` overrides everything $\\to$ `'U'` (highest strength/priority)\n- `'X'` overrides remaining states $\\to$ `'X'`\n- Forcing `'0'` vs `'1'` conflict $\\to$ `'X'` (strong unknown)\n- Weak `'Z'` yields to any active driver (`0, 1, W, L, H`), acting as high-impedance/floating unless all drivers drive `'Z'`.",
+          "note_ref": {
+            "pdf_file": "VHDL_BjB.pdf",
+            "pages": "PDF pp. 9–10",
+            "section": "IEEE 1164 nine-valued logic and Resolution Function"
+          }
+        },
+        {
+          "kind": "question",
+          "questionId": "plm-2027-p1-5b",
+          "qNum": "5.(b)",
+          "marks": "5",
+          "co": "CO5-K4",
+          "topic": "FPGA design constraints in CAD flow",
+          "textLatex": "What are the different constraints that may be used by a programmer while configuring an FPGA? What do they mean in practice?",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "solution": "During **device fitting** (placement and routing in the CAD environment), a programmer imposes physical and electrical constraints (`Programmable_ Logic_ Devices.pdf`, PDF pp. 31–32):\n\n1. **Pin-Constraints (Location Constraints):**\n   - **Definition:** Pre-assigning specific internal I/O signals to fixed physical package pins before running the fitter.\n   - **Meaning in practice:** Prevents the fitter from choosing pins freely according to its optimization heuristic; essential when PCB traces and external connectors are already fixed. Tight pin locks can restrict routing flexibility.\n2. **Time-Constraints (Timing Constraints):**\n   - **Definition:** Specifying maximum permissible pin-to-pin (or register-to-register) propagation delays that the design can tolerate.\n   - **Meaning in practice:** Guides the CAD **router** to allocate shorter/faster interconnect segments and adjacent CLBs on critical paths so high-speed or synchronous timing specifications are satisfied.\n3. **Drive Strength Constraints:**\n   - **Definition:** Setting the minimum guaranteed output sink/source current an I/O pin must deliver under worst-case conditions (hottest junction temperature, slowest silicon process corner, lowest supply voltage).\n   - **Meaning in practice:** Ensures external loads (LEDs, buses, capacitive lines) receive valid logic voltage levels without slowing edges.\n\n*If any constraint cannot be met simultaneously during fitting, the CAD tool aborts and reports a **fitting error** so the designer can relax constraints or adjust logic partitioning.*",
+          "note_ref": {
+            "pdf_file": "Programmable_ Logic_ Devices.pdf",
+            "pages": "PDF pp. 31–32",
+            "section": "CAD System: Device Fitter, Router, Pin/Time Constraints and Drive Strength"
+          }
+        },
+        {
+          "kind": "question",
+          "questionId": "plm-2027-p1-5c",
+          "qNum": "5.(c)",
+          "marks": "5",
+          "co": "CO5-K4",
+          "topic": "Configuration file and CAD bitstream",
+          "textLatex": "What is a configuration file? What is its role?",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "solution": "**1. What Is a Configuration File:**\nA **configuration file** (bitstream or fuse-map file) is the final binary output produced by the CAD **device fitter** after equation optimization, place-and-route, and post-fit timing simulation succeed (`Programmable_ Logic_ Devices.pdf`, PDF pp. 32–33).\n\n**2. Its Role in Hardware Realization:**\n- **Encodes Switch States:** Contains the exact sequence of configuration bits specifying every programmable switch state inside the target device (intact/blown fuses, programmed antifuses, SRAM pass-gate controls, LUT truth-table bits, and macrocell MUX/polarity selects).\n- **Hardware Programming Input:** Passed to a **Programming Unit** or downloaded directly in-system via a **JTAG cable** (or stored in external serial EEPROM for SRAM FPGAs to auto-load at power-up).\n- **Transforms Blank Silicon into Functional Hardware:** Once downloaded into the PLD/CPLD/FPGA, these bits physically close or open internal switches and configure CLBs/LABs so the generic programmable chip behaves as the user's designed digital circuit.",
+          "note_ref": {
+            "pdf_file": "Programmable_ Logic_ Devices.pdf",
+            "pages": "PDF pp. 32–33, 35–36",
+            "section": "CAD System Flow: Fitting, Configuration File, and Programming Unit / JTAG"
+          }
+        }
+      ]
+    },
+    {
+      "partLabel": "PART II",
+      "refCode": "EX/EE/PC/B/T/316/2027",
+      "headerLines": [
+        "B. E. ELECTRICAL ENGINEERING 3RD YEAR 1ST SEMESTER EXAMINATION 2027",
+        "SUBJECT: - PROGRAMMABLE LOGIC AND MICROCONTROLLER"
+      ],
+      "timeText": "Time: Three hours",
+      "marksText": "Full Marks 100",
+      "subMarksText": "(50 marks for each part)",
+      "scriptNote": "Use a separate Answer-Script for each part",
+      "instructions": "Please note that 'Microcontroller' refers to ATmega2560 in particular.",
+      "sharedNote": "Notes check: Part II Q1(b) (Idle vs Run mode sleep controller) is not detailed in the lecture slide deck and is answered using standard ATmega2560 SMCR architecture. Part II Q3(a)(iii) asks for 'any edge' on Counter-5; hardware clock-select CS52:50 supports falling (110) or rising (111) edge only.",
+      "footerNote": "[ Turn over",
+      "rows": [
+        {
+          "kind": "group",
+          "label": "1. Compare any TWO · 5+5 marks"
+        },
+        {
+          "kind": "question",
+          "questionId": "plm-2027-p2-1a",
+          "qNum": "1.(a)",
+          "marks": "5",
+          "co": "CO1-K1",
+          "topic": "I2C (TWI) and SPI communication protocols",
+          "textLatex": "$\\mathrm{I}^2\\mathrm{C}$ and $\\mathrm{SPI}$ communication",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "solution": "Both **TWI/$\\mathrm{I}^2\\mathrm{C}$** and **SPI** are on-chip synchronous serial communication interfaces available on the ATmega2560 (`2_ATmega2560_HARDWARE_ORGANIZATION.pdf`, p. 7):\n\n| Basis | $\\mathrm{I}^2\\mathrm{C}$ (TWI on ATmega2560) | SPI (Serial Peripheral Interface) |\n| :--- | :--- | :--- |\n| **Signal Lines** | **2 wires:** `SDA` (data, `PD1/D20`) and `SCL` (clock, `PD0/D21`). | **4 wires:** `MOSI` (`PB2`), `MISO` (`PB3`), `SCK` (`PB1`), and Chip Select `/SS` (`PB0`). |\n| **Duplex Mode** | **Half-duplex** (single bidirectional data line `SDA`). | **Full-duplex** (simultaneous transmit on `MOSI` and receive on `MISO`). |\n| **Device Selection** | **Software addressing:** 7-bit (or 10-bit) slave address + R/W bit sent in frame. | **Hardware selection:** dedicated active-low `/SS` pin per slave device. |\n| **Electrical Drive** | Open-drain/open-collector drivers requiring external pull-up resistors. | Push-pull CMOS outputs (no external pull-ups needed for data/clock). |\n| **Speed & Overhead** | Lower speed (100 kbps Standard, 400 kbps Fast); framing includes START, STOP, address, and ACK/NACK bit per byte. | Higher speed (up to several Mbps); minimal protocol overhead (raw shift-register transfer). |\n| **Multi-Master** | Inherently supports multi-master arbitration and clock stretching. | Single-master standard; multiple masters require external arbitration logic. |",
+          "note_ref": {
+            "pdf_file": "2_ATmega2560_HARDWARE_ORGANIZATION.pdf",
+            "pages": "PDF p. 7",
+            "section": "Communication interfaces: TWI/I2C and SPI"
+          },
+          "note_refs": [
+            {
+              "pdf_file": "6_ATmega2560_INTERRUPT_programming.pdf",
+              "pages": "PDF pp. 5, 40",
+              "section": "Interrupt sources (SPI/TWI) and PD0/SCL, PD1/SDA pin mapping"
+            }
+          ]
+        },
+        {
+          "kind": "question",
+          "questionId": "plm-2027-p2-1b",
+          "qNum": "1.(b)",
+          "marks": "5",
+          "co": "CO1-K1",
+          "topic": "Idle mode vs Run mode of ATmega2560",
+          "textLatex": "Idle mode and Run mode of microcontroller",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "solution": "*(Syllabus note: Lecture overview slides highlight power consumption trade-offs in `1_ATmega2560_overview.pdf` p. 43; the specific sleep-mode register behaviour below follows standard ATmega2560 power-management architecture.)*\n\n| Basis | Run Mode (Active Mode) | Idle Mode (`SM2:0 = 000` in `SMCR` + `SLEEP`) |\n| :--- | :--- | :--- |\n| **CPU & Flash Clocks** | Both `clk_CPU` and `clk_FLASH` run continuously; instructions execute normally. | Both `clk_CPU` and `clk_FLASH` are **halted**; code execution pauses. |\n| **Peripheral Clocks** | `clk_I/O`, `clk_ADC`, and `clk_ASY` run normally. | `clk_I/O`, `clk_ADC`, and `clk_ASY` remain **active** (Timers/Counters, SPI, USART, TWI, ADC, WDT, External Interrupts keep operating). |\n| **Power Consumption** | Highest active power draw (proportional to active CPU + peripheral switching). | Significantly **reduced dynamic power** because the CPU core and Flash fetch are stopped. |\n| **Wake-Up & Exit** | Already executing; no wake-up needed. | Wakes immediately via **any enabled internal or external interrupt** (timer overflow/compare, ADC, USART, `INT0`–`INT7`, pin-change) or Reset; resumes right after the `SLEEP` instruction following the ISR. |\n| **Typical Use** | Active computation, control loops, data processing. | Background waiting between timer ticks, UART bytes, or sensor conversions in battery-powered designs. |",
+          "note_ref": {
+            "pdf_file": "1_ATmega2560_overview.pdf",
+            "pages": "PDF p. 43",
+            "section": "Selection criteria: Power consumption (SMCR sleep details from ATmega2560 architecture)"
+          }
+        },
+        {
+          "kind": "question",
+          "questionId": "plm-2027-p2-1c",
+          "qNum": "1.(c)",
+          "marks": "5",
+          "co": "CO1-K1",
+          "topic": "Von Neumann vs Harvard memory architecture",
+          "textLatex": "Von Neumann and Harvard architecture of memory",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "solution": "Directly from `1_ATmega2560_overview.pdf` (PDF pp. 34–35):\n\n| Basis | Von Neumann (Princeton) Architecture | Harvard Architecture (used by ATmega2560) |\n| :--- | :--- | :--- |\n| **Memory Spaces** | Single unified memory space storing both program instructions and data. | Physically separate **Program Memory** (Flash) and **Data Memory** (SRAM / Registers). |\n| **Bus Structure** | **Two sets of buses** (one shared address/data bus path for instructions and data). | **Four sets of buses** (separate address and data buses for instruction fetch and data access). |\n| **Simultaneous Access** | Simultaneous fetching of code and data is **not possible** (creates the Von Neumann bottleneck). | Allows **simultaneous fetching of code and data** within the same clock cycle. |\n| **Execution Speed** | **Slower processing** because instruction fetch and data load compete for the same bus. | **Faster processing** and single-cycle instruction pipelining. |\n| **Wiring & Cost** | External memory requires longer off-chip traces, so keeping only two bus sets reduces external conductor/pin cost. | Because both memories reside on-chip inside the IC, conductor lengths are at micron/millimetre scale, making four internal buses cost-effective. |",
+          "note_ref": {
+            "pdf_file": "1_ATmega2560_overview.pdf",
+            "pages": "PDF pp. 34–35",
+            "section": "Processor Architectures: Von Neumann (Princeton) vs Harvard Architecture"
+          }
+        },
+        {
+          "kind": "group",
+          "label": "2. Answer any TWO · 2×6=12 marks"
+        },
+        {
+          "kind": "question",
+          "questionId": "plm-2027-p2-2a",
+          "qNum": "2.(a)",
+          "marks": "6",
+          "co": "CO2-K1",
+          "topic": "Generalized Timer/Counter schematic diagram and operation",
+          "textLatex": "Draw the generalized schematic diagram of on-chip timer and counter showing various functional elements, their interconnection and relevant flag bits. Explain the diagram in brief.",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "solution": "![Generalized Schematic Diagram of ATmega2560 On-Chip Timer and Counter.](data/assets/plm/solutions/plm_2027_p2_2a_timer_counter.png)\n*Generalized schematic diagram of on-chip Timer/Counter showing clock paths, Control Unit, TCNT, OCR, Comparator, and flags TOV / OCF (`4_ATmega2560_TC_programming.pdf`, PDF p. 7).*\n\n**Brief Explanation of Functional Elements:**\n1. **Clock Source Selection MUX (`CSn2:0` in `TCCRnB`):** Selects between:\n   - **Timer Operation:** Internal system oscillator clock divided by the **Prescaler** ($1, 8, 64, 256, 1024$).\n   - **Counter Operation:** External pulses on pin $T_n$ conditioned by the **Edge Detector** (rising or falling edge).\n2. **Control Unit & Mode Selector (`WGM` bits in `TCCRnA/B`):** Controls whether the register counts up/down in Normal mode, CTC mode, or PWM modes, based on the **Timer/Counter Control Registers (`TCCRnA`, `TCCRnB`)**.\n3. **Count Up/Down Register (`TCNTn`):** Increments (or decrements) on every selected clock tick. Rolling over past its maximum (`0xFF` for 8-bit, `0xFFFF` for 16-bit) sets the **Timer Overflow Flag (`TOVn`)** in `TIFRn`.\n4. **Output Compare Register (`OCRnA/B/C`) & Comparator:** The comparator continuously checks `TCNTn = OCRn`. Whenever they match, it sets the **Output Compare Flag (`OCFnA/B/C`)** in `TIFRn` (and can clear `TCNTn` in CTC mode or trigger waveform output / interrupt).",
+          "note_ref": {
+            "pdf_file": "4_ATmega2560_TC_programming.pdf",
+            "pages": "PDF pp. 3–9",
+            "section": "Generalized Schematic Diagram of Timer/Counter (PDF p. 7) and Register Overview"
+          }
+        },
+        {
+          "kind": "question",
+          "questionId": "plm-2027-p2-2b",
+          "qNum": "2.(b)",
+          "marks": "6",
+          "co": "CO2-K1",
+          "topic": "Timer/Counter interrupt requests and activation",
+          "textLatex": "Prepare a list of all interrupt requests that are generated out of timer operation. How do you activate them?",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "solution": "**1. List of Timer/Counter Interrupt Requests (`4_ATmega2560_TC_programming.pdf`, pp. 19–24, 69–71 & `6_ATmega2560_INTERRUPT_programming.pdf`, pp. 12–16):**\n\n| Interrupt Request | Flag Bit (in `TIFRn`) | Local Enable Bit (in `TIMSKn`) | Trigger Condition |\n| :--- | :--- | :--- | :--- |\n| **Timer/Counter Overflow Interrupt** | `TOVn` | `TOIEn` | Counter `TCNTn` overflows (`0xFF -> 0x00` or `0xFFFF -> 0x0000`). |\n| **Output Compare Match A Interrupt** | `OCFnA` | `OCIEnA` | `TCNTn` equals `OCRnA`. |\n| **Output Compare Match B Interrupt** | `OCFnB` | `OCIEnB` | `TCNTn` equals `OCRnB`. |\n| **Output Compare Match C Interrupt** *(16-bit Timers 1, 3, 4, 5)* | `OCFnC` | `OCIEnC` | `TCNTn` equals `OCRnC`. |\n| **Input Capture Interrupt** *(16-bit Timers 1, 3, 4, 5)* | `ICFn` | `ICIEn` | External edge event detected on `ICPn` (copies `TCNTn` into `ICRn`). |\n\n**2. How to Activate Timer Interrupts (`6_ATmega2560_INTERRUPT_programming.pdf`, pp. 11, 20–21):**\nAccording to the lecture notes, **two conditions** must hold simultaneously for activation:\n1. **Local Enable (`TIMSKn`):** Set the corresponding interrupt-enable bit (`TOIEn`, `OCIEnA/B/C`, or `ICIEn`) to `1` inside `TIMSKn` (e.g., `TIMSK3 |= (1<<TOIE3);`). Also configure the timer clock/mode in `TCCRnA`/`TCCRnB` so the flag sets when the event occurs.\n2. **Global Enable (`I`-bit in `SREG`):** Set bit 7 (`I = 1`) of `SREG` using `sei();` (along with defining the corresponding `ISR(...)` handler using `<avr/interrupt.h>`). Hardware clears the flag automatically upon entering the ISR.",
+          "note_ref": {
+            "pdf_file": "6_ATmega2560_INTERRUPT_programming.pdf",
+            "pages": "PDF pp. 5, 11–16, 20–26",
+            "section": "Timer/Counter interrupt signals, activation rules, TIMSKn and SREG I-bit"
+          },
+          "note_refs": [
+            {
+              "pdf_file": "4_ATmega2560_TC_programming.pdf",
+              "pages": "PDF pp. 19–24, 69–71",
+              "section": "TIFRn flags (TOV, OCF, ICF)"
+            }
+          ]
+        },
+        {
+          "kind": "question",
+          "questionId": "plm-2027-p2-2c",
+          "qNum": "2.(c)",
+          "marks": "6",
+          "co": "CO2-K1",
+          "topic": "Function of ADLAR, ADSC, and TOVx bits",
+          "textLatex": "Present the function of following bits:<br>(i) ADLAR &nbsp;&nbsp;&nbsp; (ii) ADSC &nbsp;&nbsp;&nbsp; (iii) TOVx",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "solution": "**(i) `ADLAR` — ADC Left Adjust Result (Bit 5 of `ADMUX`):**\n- Controls how the 10-bit ADC conversion result is placed across the 16-bit register pair `ADCH:ADCL` (`5_ATmega2560_ADC_programming.pdf`, pp. 18, 25–26):\n  - **`ADLAR = 0` (Right-justified):** Bits `9:8` occupy the lowest 2 bits of `ADCH` (`ADCH[1:0]`) and bits `7:0` occupy `ADCL`. Must read `ADCL` first, then `ADCH`.\n  - **`ADLAR = 1` (Left-justified):** The upper 8 bits (`9:2`) fill `ADCH[7:0]` and the lowest 2 bits (`1:0`) sit in `ADCL[7:6]`. Useful when 8-bit precision suffices by reading `ADCH` directly.\n\n**(ii) `ADSC` — ADC Start Conversion (Bit 6 of `ADCSRA`):**\n- Writing **`1`** to `ADSC` initiates a single ADC conversion (or the first conversion in Free-Running mode) (`5_ATmega2560_ADC_programming.pdf`, p. 11).\n- While conversion is in progress, reading `ADSC` returns **`1`**.\n- When conversion completes, hardware **automatically resets `ADSC` to `0`** (and sets `ADIF = 1`).\n\n**(iii) `TOVx` — Timer/Counter $x$ Overflow Flag (Bit 0 of `TIFRx`):**\n- Set to **`1`** by hardware whenever Timer/Counter $x$ (`TCNTx`) overflows past its maximum value (`0xFF` for 8-bit `x=0,2`; `0xFFFF` for 16-bit `x=1,3,4,5`) (`4_ATmega2560_TC_programming.pdf`, pp. 21, 44).\n- Cleared either by **writing logic `1` to `TOVx`** (`TIFRx = (1<<TOVx);`) during polling, or **automatically by hardware** when executing the corresponding overflow ISR (`TIMERx_OVF_vect`).",
+          "note_ref": {
+            "pdf_file": "5_ATmega2560_ADC_programming.pdf",
+            "pages": "PDF pp. 11, 18, 25–26",
+            "section": "ADMUX (ADLAR) and ADCSRA (ADSC) bit definitions"
+          },
+          "note_refs": [
+            {
+              "pdf_file": "4_ATmega2560_TC_programming.pdf",
+              "pages": "PDF pp. 21, 44, 69–71",
+              "section": "TIFRx overflow flag TOVx behaviour"
+            }
+          ]
+        },
+        {
+          "kind": "group",
+          "label": "3. Answer any TWO · 2×6=12 marks"
+        },
+        {
+          "kind": "question",
+          "questionId": "plm-2027-p2-3a",
+          "qNum": "3.(a)",
+          "marks": "6",
+          "co": "CO3-K2",
+          "topic": "AVR C commands for I/O, Timer/Counter, ADC, and Interrupts",
+          "textLatex": "Write command (instructions) for the microcontroller to:<br>(i) Toggle PB7<br>(ii) Set the prescalar of Timer-4 at 256<br>(iii) Set the input pulse of Counter-5 sensitive to any edge<br>(iv) Set the reference voltage of ADC clock with a prescalar of 64<br>(v) Enable the external interrupt-6<br>(vi) Reset PA1 keeping other bits unchanged",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "solution": "```cpp\n// (i) Toggle PB7 (ensure output direction first)\nDDRB |= (1<<PB7);\nPORTB ^= (1<<PB7);\n\n// (ii) Set Timer-4 prescaler to 256 (CS42:40 = 100 in TCCR4B)\nTCCR4B = (TCCR4B & ~((1<<CS42) | (1<<CS41) | (1<<CS40))) | (1<<CS42);\n\n// (iii) Counter-5 external clock (T5 / PL2): hardware supports ONLY falling (110) or rising (111) edge.\nDDRL &= ~(1<<PL2); // T5 pin as input\nTCCR5B = (TCCR5B & ~((1<<CS52) | (1<<CS51) | (1<<CS50))) | (1<<CS52) | (1<<CS51);          // Falling edge (0x06)\n// OR for rising edge: (1<<CS52) | (1<<CS51) | (1<<CS50) (0x07)\n// Hardware note: ATmega2560 Timer/Counter T5 clock-select does NOT support 'any edge' in hardware;\n// to count both edges in software, configure an external/pin-change interrupt (e.g. EICRB |= (1<<ISC60)).\n\n// (iv) Set 5V AVCC ADC reference (REFS1:0 = 01 in ADMUX) AND ADC clock prescaler = 64 (ADPS2:0 = 110 in ADCSRA)\nADMUX  = (ADMUX  & ~((1<<REFS1) | (1<<REFS0))) | (1<<REFS0);                  // AVCC (5V) reference\nADCSRA = (ADCSRA & ~((1<<ADPS2) | (1<<ADPS1) | (1<<ADPS0))) | (1<<ADPS2) | (1<<ADPS1); // /64 prescaler\n\n// (v) Enable external interrupt-6 (INT6 on PE6)\nDDRE  &= ~(1<<PE6);\nEIMSK |= (1<<INT6);\nsei();             // Enable global interrupts (I-bit in SREG)\n\n// (vi) Reset PA1 keeping all other bits of PORTA unchanged\nDDRA  |= (1<<PA1);\nPORTA &= ~(1<<PA1);\n```",
+          "note_ref": {
+            "pdf_file": "4_ATmega2560_TC_programming.pdf",
+            "pages": "PDF pp. 69–71, 79–82",
+            "section": "Timer4 and Counter5 clock-select fields CS42:40 and CS52:50"
+          },
+          "note_refs": [
+            {
+              "pdf_file": "3_ATmega2560_IO_programming.pdf",
+              "pages": "PDF pp. 20, 43–49",
+              "section": "Bit manipulation: toggling, clearing, and DDRx"
+            },
+            {
+              "pdf_file": "5_ATmega2560_ADC_programming.pdf",
+              "pages": "PDF pp. 18–20, 27–30",
+              "section": "ADMUX REFS1:0 and ADCSRA ADPS2:0"
+            },
+            {
+              "pdf_file": "6_ATmega2560_INTERRUPT_programming.pdf",
+              "pages": "PDF pp. 35–40",
+              "section": "EIMSK, EICRB, and sei()"
+            }
+          ]
+        },
+        {
+          "kind": "question",
+          "questionId": "plm-2027-p2-3b",
+          "qNum": "3.(b)",
+          "marks": "6",
+          "co": "CO3-K2",
+          "topic": "ATmega2560 On-Chip ADC Registers and Bits",
+          "textLatex": "Write the name of different registers that are associated with on-chip ADC. Mention the name of all the bits and the functions associated with ADC operation.",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "solution": "From `5_ATmega2560_ADC_programming.pdf` (PDF pp. 10–33), the ATmega2560 ADC uses five control/data registers (plus digital input disable `DIDR0`/`DIDR2`):\n\n**1. `ADMUX` — ADC Multiplexer Selection Register:**\n```text\nBit:     7       6       5       4       3       2       1       0\nADMUX: REFS1 | REFS0 | ADLAR | MUX4  | MUX3  | MUX2  | MUX1  | MUX0\n```\n- `REFS1:0`: Selects voltage reference (`00`: `AREF`, `01`: `AVCC` with ext. cap at `AREF`, `10`: Internal $1.1\\,\\text{V}$, `11`: Internal $2.56\\,\\text{V}$).\n- `ADLAR`: ADC Left Adjust Result (`0`: right-justified; `1`: left-justified in `ADCH:ADCL`).\n- `MUX4:0`: Selects analog input channel (and differential/gain mode) together with `MUX5` in `ADCSRB`.\n\n**2. `ADCSRA` — ADC Control and Status Register A:**\n```text\nBit:      7      6      5       4      3      2       1       0\nADCSRA: ADEN | ADSC | ADATE | ADIF | ADIE | ADPS2 | ADPS1 | ADPS0\n```\n- `ADEN`: ADC Enable (`1`: enable ADC; `0`: turn ADC off).\n- `ADSC`: ADC Start Conversion (`1` starts conversion; stays `1` until done, cleared by hardware).\n- `ADATE`: ADC Auto Trigger Enable (`1`: starts conversion automatically on trigger source selected by `ADTS2:0`).\n- `ADIF`: ADC Interrupt Flag (set to `1` on conversion completion; cleared by writing `1` or entering ADC ISR).\n- `ADIE`: ADC Interrupt Enable (`1` + `SREG` `I=1` triggers conversion-complete ISR).\n- `ADPS2:0`: Prescaler select bits dividing $f_{\\text{CPU}}$ by $2, 2, 4, 8, 16, 32, 64, 128$ (`000`–`111`).\n\n**3. `ADCSRB` — ADC Control and Status Register B:**\n```text\nBit:      7     6      5     4      3      2      1      0\nADCSRB:  —   | ACME |  —  |  —   | MUX5 | ADTS2 | ADTS1 | ADTS0\n```\n- `ACME`: Analog Comparator Multiplexer Enable.\n- `MUX5`: MSB of 6-bit channel selector (`0` for `ADC0`–`ADC7`, `1` for `ADC8`–`ADC15`).\n- `ADTS2:0`: Auto-trigger source (`000` Free-Running, `001` Analog Comparator, `010` INT0, `011` Timer0 Compare Match A, `100` Timer0 Overflow, `101` Timer1 Compare Match B, `110` Timer1 Overflow, `111` Timer1 Capture Event).\n\n**4. `ADCL` & `ADCH` — ADC Data Registers:**\n- Hold the 10-bit result (`ADCL` low byte, `ADCH` high byte). Read `ADCL` before `ADCH` so hardware locks the pair until `ADCH` is read.\n\n**5. `DIDR0` (`ADC7D:0D`) & `DIDR2` (`ADC15D:8D`):**\n- Disable the digital input buffers on pins used as analog inputs to reduce power consumption.",
+          "note_ref": {
+            "pdf_file": "5_ATmega2560_ADC_programming.pdf",
+            "pages": "PDF pp. 10–33",
+            "section": "ADC Registers: ADMUX, ADCSRA, ADCSRB, ADCL/ADCH, and DIDR0/2"
+          }
+        },
+        {
+          "kind": "question",
+          "questionId": "plm-2027-p2-3c",
+          "qNum": "3.(c)",
+          "marks": "6",
+          "co": "CO3-K2",
+          "topic": "ATmega2560 External Interrupt Registers and Functions",
+          "textLatex": "Write the name of registers and their functions in context with the operation of external interrupts.",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "solution": "From `6_ATmega2560_INTERRUPT_programming.pdf` (PDF pp. 35–40), external hardware interrupts (`INT0`–`INT7`, mapped to `PD0`–`PD3` and `PE4`–`PE7`) use the following registers:\n\n**1. `SREG` — Status Register (Bit 7: Global Interrupt Enable `I`):**\n- Setting `I = 1` (`sei();`) globally enables the interrupt system. All individual interrupts remain blocked unless `I = 1`. Cleared automatically on ISR entry (`cli()`) and restored by `RETI`.\n\n**2. `EICRA` — External Interrupt Control Register A (`INT0`–`INT3`):**\n```text\nBit:     7      6      5      4      3      2      1      0\nEICRA: ISC31 | ISC30 | ISC21 | ISC20 | ISC11 | ISC10 | ISC01 | ISC00\n```\n- Sets the sense mode for `INT3:0` (`00`: low level, `01`: any logical change, `10`: falling edge, `11`: rising edge).\n\n**3. `EICRB` — External Interrupt Control Register B (`INT4`–`INT7`):**\n```text\nBit:     7      6      5      4      3      2      1      0\nEICRB: ISC71 | ISC70 | ISC61 | ISC60 | ISC51 | ISC50 | ISC41 | ISC40\n```\n- Sets the trigger sense mode (`00`, `01`, `10`, `11`) for `INT4`–`INT7` identically to `EICRA`.\n\n**4. `EIMSK` — External Interrupt Mask Register (`INT7:INT0`):**\n```text\nBit:     7     6     5     4     3     2     1     0\nEIMSK: INT7 | INT6 | INT5 | INT4 | INT3 | INT2 | INT1 | INT0\n```\n- Individual local enable/mask register: writing `1` enables `INTn`; `0` masks `INTn`.\n\n**5. `EIFR` — External Interrupt Flag Register (`INTF7:INTF0`):**\n```text\nBit:    7      6      5      4      3      2      1      0\nEIFR: INTF7 | INTF6 | INTF5 | INTF4 | INTF3 | INTF2 | INTF1 | INTF0\n```\n- Hardware sets `INTFn = 1` when a valid edge/trigger occurs. Cleared automatically when the ISR executes (edge/any-change triggers), or cleared manually by writing `1` to `INTFn` (or for level-triggered mode, released when the pin returns high).\n\n*(ATmega2560 also provides Pin-Change Interrupt registers `PCICR`, `PCMSK2:0`, and `PCIFR` for `PCINT23:0`.)*",
+          "note_ref": {
+            "pdf_file": "6_ATmega2560_INTERRUPT_programming.pdf",
+            "pages": "PDF pp. 35–40",
+            "section": "External Interrupts: SREG, EICRA, EICRB, EIMSK, EIFR and pin assignments"
+          }
+        },
+        {
+          "kind": "group",
+          "label": "4. Answer the following questions (any TWO) · 2×5=10 marks"
+        },
+        {
+          "kind": "question",
+          "questionId": "plm-2027-p2-4a",
+          "qNum": "4.(a)",
+          "marks": "5",
+          "co": "CO4-K3",
+          "topic": "AVR Timer Pulse Train Generation (20 Hz, 80% Duty Cycle)",
+          "textLatex": "Write a program to generate a pulse train at a frequency of 20 Hz and duty cycle 80%. Explain your solution.",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "solution": "**Assumptions & Calculations (`4_ATmega2560_TC_programming.pdf`, Tutorial 14, pp. 54–62):**\n- System clock $f_{\\text{CPU}} = 16\\,\\text{MHz}$. Use output pin `PH3` (D6) and **16-bit Timer-4 in CTC mode** with prescaler $N = 64$.\n- Timer tick = $N / f_{\\text{CPU}} = 64 / 16\\,\\text{MHz} = 4\\,\\mu\\text{s}$.\n- Required frequency $f = 20\\,\\text{Hz} \\implies T = \\frac{1}{20} = 50\\,\\text{ms}$:\n  - **ON time ($80\\%$):** $T_{\\text{HIGH}} = 0.8 \\times 50\\,\\text{ms} = 40\\,\\text{ms} \\implies \\frac{40{,}000\\,\\mu\\text{s}}{4\\,\\mu\\text{s}} = 10{,}000$ ticks $\\implies \\text{OCR4A} = 10{,}000 - 1 = \\mathbf{9999}$.\n  - **OFF time ($20\\%$):** $T_{\\text{LOW}} = 0.2 \\times 50\\,\\text{ms} = 10\\,\\text{ms} \\implies \\frac{10{,}000\\,\\mu\\text{s}}{4\\,\\mu\\text{s}} = 2{,}500$ ticks $\\implies \\text{OCR4A} = 2{,}500 - 1 = \\mathbf{2499}$.\n\n```cpp\n#define pulsePin 3  // PH3 (Arduino Mega D6)\n\nvoid T4delay(unsigned int compare);\n\nvoid setup() {\n  PORTH &= ~(1<<pulsePin);\n  DDRH  |= (1<<pulsePin);   // Configure PH3 as output\n  TCCR4A = 0x00;\n  TCCR4B = 0x00;\n  TIMSK4 = 0x00;            // Polling mode (no interrupt)\n}\n\nvoid loop() {\n  PORTH |= (1<<pulsePin);   // HIGH for 40 ms (80% duty)\n  T4delay(9999);\n  PORTH &= ~(1<<pulsePin);  // LOW for 10 ms (20% duty)\n  T4delay(2499);\n}\n\nvoid T4delay(unsigned int compare) {\n  OCR4AH = compare >> 8;\n  OCR4AL = compare & 0xFF;\n  TCNT4H = 0x00;\n  TCNT4L = 0x00;\n  TIFR4  = (1<<OCF4A);      // Clear previous compare flag\n  TCCR4B = 0x0B;            // CTC mode (WGM42=1), prescaler = 64 (CS41:0=11)\n\n  while ((TIFR4 & (1<<OCF4A)) == 0) {} // Wait for match\n  TCCR4B = 0x00;            // Stop Timer-4\n  TIFR4  = (1<<OCF4A);      // Clear OCF4A by writing 1\n}\n```\n\n**Explanation:** `T4delay` resets `TCNT4`, loads `OCR4A`, and starts Timer-4 in CTC mode (`WGM43:40 = 0100`) at $f_{\\text{CPU}}/64$. Polling `OCF4A` holds `PH3` high for $10{,}000 \\times 4\\,\\mu\\text{s} = 40\\,\\text{ms}$ and low for $2{,}500 \\times 4\\,\\mu\\text{s} = 10\\,\\text{ms}$, giving a $20\\,\\text{Hz}$, $80\\%$ duty-cycle pulse train.",
+          "note_ref": {
+            "pdf_file": "4_ATmega2560_TC_programming.pdf",
+            "pages": "PDF pp. 54–62, 69–71",
+            "section": "Tutorial 14: CTC polling delay routine adapted to Timer-4 (20 Hz, 80% duty)"
+          }
+        },
+        {
+          "kind": "question",
+          "questionId": "plm-2027-p2-4b",
+          "qNum": "4.(b)",
+          "marks": "5",
+          "co": "CO4-K3",
+          "topic": "Timer-5 2 Hz LED Blink Program",
+          "textLatex": "Write a program using on-chip Timer-5 of microcontroller to blink LED at a frequency of 2Hz. Explain your solution stating necessary assumptions.",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "solution": "**Assumptions (`4_ATmega2560_TC_programming.pdf`, pp. 54–62, 79–82):**\n- System clock $f_{\\text{CPU}} = 16\\,\\text{MHz}$.\n- Active-high LED connected through a series current-limiting resistor to `PB7` (on-board LED, D13).\n- A **2 Hz blink cycle** means period $T = 0.5\\,\\text{s} = 500\\,\\text{ms}$, so the LED toggles every $T/2 = \\mathbf{250\\,\\text{ms}}$.\n- Using **Timer-5 in CTC mode** with prescaler $N = 256$ (tick $= 256 / 16\\,\\text{MHz} = 16\\,\\mu\\text{s}$):\n  $$\\text{Ticks for } 250\\,\\text{ms} = \\frac{0.25\\,\\text{s}}{16\\,\\mu\\text{s}} = 15{,}625 \\implies \\text{OCR5A} = 15{,}625 - 1 = \\mathbf{15624}.$$\n\n```cpp\n#define ledPin 7  // PB7 (Arduino Mega D13)\n\nvoid T5delay_250ms(void);\n\nvoid setup() {\n  PORTB &= ~(1<<ledPin);\n  DDRB  |= (1<<ledPin);   // PB7 as output\n  TCCR5A = 0x00;\n  TCCR5B = 0x00;\n  TIMSK5 = 0x00;          // Polling mode\n}\n\nvoid loop() {\n  PORTB ^= (1<<ledPin);   // Toggle LED every 250 ms -> 2 Hz blink\n  T5delay_250ms();\n}\n\nvoid T5delay_250ms(void) {\n  OCR5AH = (15624 >> 8);\n  OCR5AL = (15624 & 0xFF);\n  TCNT5H = 0x00;\n  TCNT5L = 0x00;\n  TIFR5  = (1<<OCF5A);    // Clear OCF5A flag\n  TCCR5B = 0x0C;          // CTC mode (WGM52=1), prescaler = 256 (CS52:50 = 100)\n\n  while ((TIFR5 & (1<<OCF5A)) == 0) {}\n  TCCR5B = 0x00;          // Stop Timer-5\n  TIFR5  = (1<<OCF5A);\n}\n```\n\n**Explanation:** Starting Timer-5 in CTC mode (`WGM53:50 = 0100`, `CS52:50 = 100` for `/256`) increments `TCNT5` every $16\\,\\mu\\text{s}$. After $15{,}625$ counts ($250\\,\\text{ms}$), `TCNT5 == OCR5A` sets `OCF5A`, ending the wait and toggling `PB7`. Two half-periods give one full ON/OFF blink in $500\\,\\text{ms}$ ($2\\,\\text{Hz}$).",
+          "note_ref": {
+            "pdf_file": "4_ATmega2560_TC_programming.pdf",
+            "pages": "PDF pp. 54–62, 79–82",
+            "section": "CTC delay routine and Timer-5 control/flag registers (TCCR5A/B, OCR5A, TIFR5)"
+          }
+        },
+        {
+          "kind": "question",
+          "questionId": "plm-2027-p2-4c",
+          "qNum": "4.(c)",
+          "marks": "5",
+          "co": "CO4-K3",
+          "topic": "Continuous ADC Channel-1 to PORTA at 125 kHz",
+          "textLatex": "Write a program to read analog data continuously through channel-1 of the on-chip ADC of microcontroller. The analog data once received by the ADC should be sent to PORTA. Use 5V as reference and configure ADC clock at 125kHz. The system clock pulsates with 16MHz frequency. Explain your solution.",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "solution": "**Configuration Calculation (`5_ATmega2560_ADC_programming.pdf`, Tutorial 19, pp. 18–20, 27–38):**\n- **Channel-1 (`ADC1`):** Connected to `PF1` (`A1`), selected by `MUX5 = 0` (`ADCSRB = 0x00`) and `MUX4:0 = 00001`.\n- **Reference voltage:** $5\\,\\text{V}$ `AVCC` with bypass capacitor on `AREF` $\\implies \\text{REFS1:0} = 01$.\n- **Output to 8-bit `PORTA`:** Set `ADLAR = 1` (left-justified) so bits $9$–$2$ reside directly in `ADCH`, yielding `ADMUX = 0b0110_0001 = 0x61`.\n- **ADC clock $125\\,\\text{kHz}$ from $16\\,\\text{MHz}$:**\n  $$\\text{Prescaler} = \\frac{16\\,\\text{MHz}}{125\\,\\text{kHz}} = 128 \\implies \\text{ADPS2:0} = 111.$$\n  With `ADEN = 1`: `ADCSRA = 0b1000_0111 = 0x87`.\n\n```cpp\nvoid setup() {\n  PORTA = 0x00;\n  DDRA  = 0xFF;               // PORTA as 8-bit output\n  DDRF &= ~(1<<PF1);          // PF1 (ADC1) as analog input\n  PORTF &= ~(1<<PF1);         // Ensure internal pull-up is off\n  DIDR0 |= (1<<ADC1D);        // Disable digital input buffer on ADC1\n\n  ADCSRB = 0x00;              // MUX5 = 0\n  ADMUX  = 0x61;              // REFS1:0=01 (AVCC 5V), ADLAR=1, MUX4:0=00001 (ADC1)\n  ADCSRA = 0x87 | (1<<ADIF);  // ADEN=1, prescaler=128 (125 kHz), clear ADIF\n}\n\nvoid loop() {\n  ADCSRA |= (1<<ADSC);                    // Start conversion\n  while ((ADCSRA & (1<<ADIF)) == 0) {}    // Poll until conversion completes\n  PORTA = ADCH;                           // Output 8 MSB of result to PORTA\n  ADCSRA = 0x87 | (1<<ADIF);              // Clear ADIF by writing 1\n}\n```\n\n**Explanation:** `setup()` configures `PF1` as a pure analog input, sets `PORTA` as output, and initializes the ADC at $16\\,\\text{MHz}/128 = 125\\,\\text{kHz}$ (within the $50$–$200\\,\\text{kHz}$ datasheet range for full accuracy). In `loop()`, each conversion is triggered via `ADSC`, polled via `ADIF`, and its upper 8 bits (`ADCH`) are continuously written to `PORTA`.",
+          "note_ref": {
+            "pdf_file": "5_ATmega2560_ADC_programming.pdf",
+            "pages": "PDF pp. 18–20, 27–38",
+            "section": "Tutorial 19: Continuous ADC polling adapted to Channel-1 (ADC1), ADLAR=1, and PORTA output"
+          },
+          "note_refs": [
+            {
+              "pdf_file": "3_ATmega2560_IO_programming.pdf",
+              "pages": "PDF pp. 20, 52–53",
+              "section": "8-bit Port direction and output (DDRA/PORTA)"
+            }
+          ]
+        },
+        {
+          "kind": "group",
+          "label": "5. Answer any ONE · 1×6=6 marks"
+        },
+        {
+          "kind": "question",
+          "questionId": "plm-2027-p2-5a",
+          "qNum": "5.(a)",
+          "marks": "6",
+          "co": "CO5-K4",
+          "topic": "External Interrupts INT6 and INT7 Variable Blink Rate",
+          "textLatex": "Two external signals are received through pins PE6 and PE7 that are treated as INT6 and INT7 interrupts, respectively. While the main program toggles an LED at a rate of 1Hz, the rate changes to 0.5Hz or 2Hz when external interrupts INT6 or INT7 arrive. The LED is connected to PB7 of microcontroller. Write a program. Explanation not required.",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "solution": "```cpp\n#include <avr/interrupt.h>\n\n#define ledPin 7   // PB7 (Arduino Mega D13)\n\n// Half-period in ms for blink frequency (1 Hz = 500 ms half-period;\n// 0.5 Hz = 1000 ms; 2 Hz = 250 ms)\nvolatile unsigned int halfPeriodMs = 500;\n\nvoid setup() {\n  PORTB &= ~(1<<ledPin);\n  DDRB  |= (1<<ledPin);              // PB7 as LED output\n\n  DDRE  &= ~((1<<PE6) | (1<<PE7));   // PE6 (INT6) & PE7 (INT7) as inputs\n  EICRB  = (1<<ISC71) | (1<<ISC61);  // Falling-edge trigger on INT7 and INT6\n  EIMSK  = (1<<INT7)  | (1<<INT6);   // Enable external interrupts INT7 & INT6\n  sei();                             // Global interrupt enable\n}\n\nvoid loop() {\n  PORTB ^= (1<<ledPin);\n  delay(halfPeriodMs);\n}\n\nISR(INT6_vect) {\n  halfPeriodMs = 1000;               // Change LED blink rate to 0.5 Hz\n}\n\nISR(INT7_vect) {\n  halfPeriodMs = 250;                // Change LED blink rate to 2 Hz\n}\n```",
+          "note_ref": {
+            "pdf_file": "6_ATmega2560_INTERRUPT_programming.pdf",
+            "pages": "PDF pp. 35–44",
+            "section": "Tutorial 18: External Interrupt programming (EICRB, EIMSK, ISR(INTx_vect))"
+          }
+        },
+        {
+          "kind": "question",
+          "questionId": "plm-2027-p2-5b",
+          "qNum": "5.(b)",
+          "marks": "6",
+          "co": "CO5-K4",
+          "topic": "Memory organization of ATmega2560 microcontroller",
+          "textLatex": "Elucidate memory organization of microcontroller.",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "solution": "The ATmega2560 employs a **Harvard memory architecture** with physically separate Program and Data memories accessed over independent buses (`1_ATmega2560_overview.pdf`, pp. 22–35 & `2_ATmega2560_HARDWARE_ORGANIZATION.pdf`, p. 16 & `3_ATmega2560_IO_programming.pdf`, p. 7):\n\n![ATmega2560 Harvard Memory Organization: 256 KB Flash, 8 KB Internal SRAM + Register Space, and 4 KB EEPROM.](data/assets/plm/solutions/plm_2027_p2_5b_memory_org.png)\n*ATmega2560 memory organization showing separate Program Flash, Data Memory address space, and On-Chip EEPROM.*\n\n**1. Program Memory — 256 KB In-System Self-Programmable Flash:**\n- Organized as $128\\text{K} \\times 16$-bit words (non-volatile).\n- Divided into two sections:\n  - **Application Program Section:** holds main user firmware starting at `0x0000`.\n  - **Boot Loader Section (RWW/NRWW):** holds the self-programming bootloader (`2_ATmega2560_HARDWARE_ORGANIZATION.pdf`, pp. 16–18) that loads sketches via serial/USB.\n\n**2. Data Memory Address Space (8-bit wide):**\nA unified linear address map combining registers and RAM:\n- **32 General Purpose Working Registers (`R0`–`R31`):** `0x0000 – 0x001F` (directly coupled to ALU).\n- **64 Standard I/O Registers:** `0x0020 – 0x005F` (`PORTx`, `DDRx`, `PINx`, `SREG`, `SP`, `EIMSK`, etc.).\n- **416 Extended I/O Registers:** `0x0060 – 0x01FF` (control/data registers for Timers 3/4/5, ADC, USARTs, etc.).\n- **8 KB Internal SRAM (`0x0200 – 0x21FF`):** volatile read/write storage for variables, buffers, and the hardware stack (`3_ATmega2560_IO_programming.pdf`, p. 7).\n- **Optional External Memory (`0x2200 – 0xFFFF`):** expandable up to $64\\,\\text{KB}$ via external memory interface.\n\n**3. Data EEPROM — 4 KB On-Chip Non-Volatile Memory:**\n- Separate byte-addressable space (`0x0000 – 0x0FFF`) accessed indirectly through EEPROM address/data/control registers (`EEAR`, `EEDR`, `EECR`) for persistent configuration data across power loss (`1_ATmega2560_overview.pdf`, pp. 24–26).",
+          "note_ref": {
+            "pdf_file": "1_ATmega2560_overview.pdf",
+            "pages": "PDF pp. 22–35, 55",
+            "section": "Memory types (ROM/Flash/EEPROM/SRAM) and Harvard Architecture"
+          },
+          "note_refs": [
+            {
+              "pdf_file": "2_ATmega2560_HARDWARE_ORGANIZATION.pdf",
+              "pages": "PDF pp. 16–18",
+              "section": "Flash Bootloader section"
+            },
+            {
+              "pdf_file": "3_ATmega2560_IO_programming.pdf",
+              "pages": "PDF p. 7",
+              "section": "ATmega2560 8 KB SRAM and 256 KB Flash specification"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sourceNotes": [
+    "Four-page paper combining Part I (pp. 1–2) and Part II (pp. 3–4), Ref No: Ex/EE/PC/B/T/316/2027.",
+    "Part II Q1(b) (Idle mode vs Run mode) is not detailed in the course slide deck; answered from ATmega2560 power-management specification.",
+    "Part II Q3(a)(iii) specifies 'sensitive to any edge' for Counter-5; hardware clock-select CS52:50 on T5 supports only falling edge (110) or rising edge (111)."
+  ]
+}

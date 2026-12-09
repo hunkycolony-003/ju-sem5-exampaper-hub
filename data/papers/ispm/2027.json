@@ -1,0 +1,608 @@
+{
+  "id": "ispm-2027",
+  "subjectId": "ispm",
+  "year": 2027,
+  "sortKey": 2027.0,
+  "yearLabel": "2027",
+  "examType": "Regular",
+  "sourcePdf": "2027 - Introduction to Statistical and Probabilistic Methods.pdf",
+  "hasDiagram": true,
+  "parts": [
+    {
+      "partLabel": "Part-I",
+      "refCode": "Ex/EE/PC/B/T/315/2027",
+      "headerLines": [
+        "B.E. ELECTRICAL ENGINEERING THIRD YEAR FIRST SEMESTER EXAM 2027",
+        "SUBJECT: - INTRODUCTION TO STATISTICAL AND PROBABILISTIC METHODS"
+      ],
+      "timeText": "Time: Three hours",
+      "marksText": "Full Marks 100",
+      "subMarksText": "(50 marks for each part)",
+      "scriptNote": "Use a separate Answer-Script for each part",
+      "instructions": "Answer all the questions.",
+      "sharedNote": null,
+      "footerNote": "[ Turn over",
+      "rows": [
+        {
+          "kind": "group",
+          "label": "1. Answer all the questions · (CO1-K1)"
+        },
+        {
+          "kind": "question",
+          "questionId": "ispm-2027-p1-1a",
+          "qNum": "1.(a)",
+          "marks": "3",
+          "co": "CO1-K1",
+          "topic": "Outcomes vs Events and Theorem of Compound Probability",
+          "textLatex": "In the theory of probability, is there any difference between \"outcomes\" and \"events\"? What is the theorem of compound probability?",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "note_ref": {
+            "pdf_file": "Prob/MM_01.pdf",
+            "pages": "pp. 10–12, 18",
+            "section": "1.3.2 Outcome, 1.3.3 Event & 1.9 Theorem of Compound Probability"
+          },
+          "solution": "**1. Difference Between \"Outcomes\" and \"Events\" (`Prob/MM_01.pdf`, pp. 10–11):**\n\n| Term | Meaning | Mathematical Representation |\n| :--- | :--- | :--- |\n| **Outcome** (Elementary Outcome) | A single, indivisible, ultimate result of performing a random experiment once. | A single element $\\zeta \\in S$ in the sample space. |\n| **Event** | Any defined collection (subset) of one or more possible outcomes sharing a stated property. | A subset $A \\subseteq S$ ($A = \\{\\zeta\\}$ is an *elementary event*, $A$ with multiple elements is a *compound event*). |\n\n*Example (`MM_01.pdf`, p. 11):* Rolling two dice yields $36$ elementary outcomes $(i,j)$, whereas \"sum equals $7$\" is an event containing $6$ outcomes.\n\n**2. Theorem of Compound Probability (Multiplication Theorem, `MM_01.pdf`, p. 18):**\nThe joint probability of two events $A$ and $B$ occurring together equals the unconditional probability of $A$ multiplied by the conditional probability of $B$ given $A$ (for $P(A) > 0$):\n\n$$\\boxed{P(AB) = P(A \\cap B) = P(A)\\,P(B \\mid A) = P(B)\\,P(A \\mid B).}$$\n\n*(For $n$ events, by induction: $P(A_1 A_2 \\cdots A_n) = P(A_1)\\,P(A_2 \\mid A_1)\\cdots P(A_n \\mid A_1 \\cdots A_{n-1})$.)*"
+        },
+        {
+          "kind": "question",
+          "questionId": "ispm-2027-p1-1b",
+          "qNum": "1.(b)",
+          "marks": "5",
+          "co": "CO1-K1",
+          "topic": "Law of Total Probability",
+          "textLatex": "How can the total probability of any event $A$ be defined on a sample space $S$ in terms of conditional probabilities? Derive the relation.",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "note_ref": {
+            "pdf_file": "Prob/MM_01.pdf",
+            "pages": "pp. 17–19",
+            "section": "1.8 Total Probability & Partitioning of Sample Space S"
+          },
+          "solution": "**1. Statement (Law of Total Probability):**\nLet $B_1, B_2, \\dots, B_n$ be a **mutually exclusive and exhaustive partition** of the sample space $S$ such that $B_i \\cap B_j = \\emptyset$ ($i \\neq j$), $\\bigcup_{i=1}^n B_i = S$, and $P(B_i) > 0$. Then for any event $A \\subseteq S$:\n\n$$\\boxed{P(A) = \\sum_{i=1}^{n} P(B_i)\\,P(A \\mid B_i).}$$\n\n**2. Derivation:**\n1. Since $\\{B_i\\}$ partitions $S$, express $A$ as its intersection with $S$:\n   $$A = A \\cap S = A \\cap \\left(\\bigcup_{i=1}^{n} B_i\\right) = \\bigcup_{i=1}^{n} (A \\cap B_i).$$\n2. Because the partition events $B_1, \\dots, B_n$ are pairwise disjoint, the subsets $A \\cap B_1, \\dots, A \\cap B_n$ are also mutually exclusive: $(A \\cap B_i) \\cap (A \\cap B_j) = \\emptyset$ for $i \\neq j$.\n3. Applying Axiom III (finite additivity of mutually exclusive events, `MM_01.pdf`, p. 17):\n   $$P(A) = \\sum_{i=1}^{n} P(A \\cap B_i).$$\n4. Applying the Theorem of Compound Probability (`MM_01.pdf`, p. 18), $P(A \\cap B_i) = P(B_i)\\,P(A \\mid B_i)$, gives:\n   $$P(A) = \\sum_{i=1}^{n} P(A \\mid B_i)\\,P(B_i).$$"
+        },
+        {
+          "kind": "or",
+          "label": "OR"
+        },
+        {
+          "kind": "question",
+          "questionId": "ispm-2027-p1-1b-or",
+          "qNum": "1.(b) (OR)",
+          "marks": "5",
+          "co": "CO1-K1",
+          "topic": "Bayes' Theorem and MAP Estimation",
+          "textLatex": "What is Bayes theorem? How is it utilized in maximum a posteriori (MAP) estimation? Describe the significance of posterior probability, likelihood, prior probability and evidence in this context.",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "note_ref": {
+            "pdf_file": "Prob/MM_01.pdf",
+            "pages": "pp. 17–19",
+            "section": "1.8–1.9 Conditional Probability & Bayes' Formula"
+          },
+          "solution": "**1. Bayes' Theorem (`MM_01.pdf`, pp. 17–19):**\nFor an observation event $D$ (with $P(D) > 0$) and mutually exclusive, exhaustive hypotheses $\\{H_1, \\dots, H_n\\}$ (or parameter $\\theta$):\n\n$$\\boxed{P(H_i \\mid D) = \\frac{P(D \\mid H_i)\\,P(H_i)}{P(D)} = \\frac{P(D \\mid H_i)\\,P(H_i)}{\\sum_{j=1}^{n} P(D \\mid H_j)\\,P(H_j)}.}$$\n\n**2. Utilization in Maximum A Posteriori (MAP) Estimation:**\nGiven observed data $D$, MAP selects the hypothesis or parameter $\\hat{\\theta}_{\\text{MAP}}$ that maximizes the **posterior probability**:\n\n$$\\hat{\\theta}_{\\text{MAP}} = \\arg\\max_{\\theta} P(\\theta \\mid D) = \\arg\\max_{\\theta} \\frac{P(D \\mid \\theta)\\,P(\\theta)}{P(D)} = \\arg\\max_{\\theta} \\big[P(D \\mid \\theta)\\,P(\\theta)\\big],$$\n\nsince the evidence $P(D)$ does not depend on $\\theta$. (Notice that when the prior $P(\\theta)$ is uniform, MAP reduces to Maximum Likelihood Estimation.)\n\n**3. Significance of Each Factor:**\n- **Posterior probability $P(\\theta \\mid D)$:** Updated probability/belief in hypothesis $\\theta$ *after* observing data $D$ (the objective maximized by MAP).\n- **Likelihood $P(D \\mid \\theta)$:** Probability of observing data $D$ assuming parameter $\\theta$ is true; measures how well model $\\theta$ explains the data.\n- **Prior probability $P(\\theta)$:** Initial degree of belief in $\\theta$ *before* collecting data $D$ (regularizes estimation and prevents overfitting on small samples).\n- **Evidence (Marginal Likelihood) $P(D) = \\sum_{\\theta} P(D \\mid \\theta)P(\\theta)$:** Normalizing constant ensuring $\\sum_\\theta P(\\theta \\mid D) = 1$; cancels out during optimization over $\\theta$."
+        },
+        {
+          "kind": "group",
+          "label": "2. Answer any two questions · (CO2-K2)"
+        },
+        {
+          "kind": "question",
+          "questionId": "ispm-2027-p1-2ai",
+          "qNum": "2.(a)(i)",
+          "marks": "4",
+          "co": "CO2-K2",
+          "topic": "Markov's Inequality",
+          "textLatex": "State and prove Markov's inequality.",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "note_ref": {
+            "pdf_file": "Prob/MM_02.pdf",
+            "pages": "pp. 35–36",
+            "section": "Markov's Inequality: Statement and Proof"
+          },
+          "solution": "**Statement (`Prob/MM_02.pdf`, pp. 35–36):**\nLet $X$ be a **non-negative** random variable ($X \\ge 0$) with finite expectation $E[X]$. Then for any constant $\\alpha > 0$:\n\n$$\\boxed{P(X \\ge \\alpha) \\le \\frac{E[X]}{\\alpha}.}$$\n\n**Proof (for continuous $X \\ge 0$; analogous with $\\sum$ for discrete):**\nSince $f_X(x) = 0$ for $x < 0$, write the expectation as an integral over $[0, \\infty)$ and split at $x = \\alpha > 0$:\n\n$$E[X] = \\int_{0}^{\\infty} x\\,f_X(x)\\,dx = \\int_{0}^{\\alpha} x\\,f_X(x)\\,dx + \\int_{\\alpha}^{\\infty} x\\,f_X(x)\\,dx.$$\n\nSince $x \\ge 0$ and $f_X(x) \\ge 0$, the first integral is $\\ge 0$. Dropping it yields:\n\n$$E[X] \\ge \\int_{\\alpha}^{\\infty} x\\,f_X(x)\\,dx.$$\n\nOver the integration region $x \\ge \\alpha$, replacing $x$ by the smaller value $\\alpha$ preserves the inequality:\n\n$$E[X] \\ge \\int_{\\alpha}^{\\infty} \\alpha\\,f_X(x)\\,dx = \\alpha \\int_{\\alpha}^{\\infty} f_X(x)\\,dx = \\alpha\\,P(X \\ge \\alpha).$$\n\nDividing by $\\alpha > 0$ proves:\n\n$$P(X \\ge \\alpha) \\le \\frac{E[X]}{\\alpha}.$$"
+        },
+        {
+          "kind": "question",
+          "questionId": "ispm-2027-p1-2aii",
+          "qNum": "2.(a)(ii)",
+          "marks": "4",
+          "co": "CO2-K2",
+          "topic": "Binomial System Reliability (5 vs 3 Components)",
+          "textLatex": "A communication system consists of $n$ components, each of which will independently function with probability $p$. The total system will be able to operate effectively if at least one-half of its components function. For what values of $p$ is a 5-component system more likely to operate effectively than a 3-component system?",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "note_ref": {
+            "pdf_file": "Prob/MM_03.pdf",
+            "pages": "pp. 2–5",
+            "section": "Binomial Distribution and Independent Trials"
+          },
+          "solution": "Let $X \\sim \\text{Binomial}(n, p)$ be the number of functioning components. \"At least one-half\" requires $X \\ge 3$ for $n = 5$, and $X \\ge 2$ for $n = 3$:\n\n- **For $n = 5$:**\n  $$P_5(p) = \\binom{5}{3}p^3(1-p)^2 + \\binom{5}{4}p^4(1-p) + \\binom{5}{5}p^5 = 10p^3(1-p)^2 + 5p^4(1-p) + p^5.$$\n- **For $n = 3$:**\n  $$P_3(p) = \\binom{3}{2}p^2(1-p) + \\binom{3}{3}p^3 = 3p^2(1-p) + p^3.$$\n\nCompare $P_5(p) > P_3(p)$ directly:\nExpanding and grouping terms (or factoring cleanly via the symmetric condition on the 4th & 5th components given the first 3):\n- With 3 components already evaluated, $n=5$ wins over $n=3$ only if the first 3 have exactly $1$ working component (probability $3p(1-p)^2$) and both extra components work ($p^2$), minus the case where the first 3 have exactly $2$ working components ($3p^2(1-p)$) and both extra components fail ($(1-p)^2$):\n\n$$\\begin{aligned}\nP_5(p) - P_3(p) &= 3p(1-p)^2 \\cdot p^2 - 3p^2(1-p)\\cdot (1-p)^2 \\\\\n&= 3p^2(1-p)^2\\big[p - (1-p)\\big] \\\\\n&= 3p^2(1-p)^2(2p - 1).\n\\end{aligned}$$\n\n![System reliability curves P5(p) and P3(p) showing intersection at p=0.5.](data/assets/ispm/solutions/ispm_2027_p1_2aii_reliability.png)\n*Operating probabilities for $n=5$ and $n=3$ systems (`MM_03.pdf`).*\n\nFor $p \\in (0, 1)$, $3p^2(1-p)^2 > 0$, so $P_5(p) > P_3(p) \\iff 2p - 1 > 0 \\iff$:\n\n$$\\boxed{\\frac{1}{2} < p < 1.}$$\n\n*(At $p = 0, \\tfrac{1}{2}, 1$, both systems have identical reliability: $0$, $0.5$, and $1$ respectively.)*"
+        },
+        {
+          "kind": "question",
+          "questionId": "ispm-2027-p1-2bi",
+          "qNum": "2.(b)(i)",
+          "marks": "5",
+          "co": "CO2-K2",
+          "topic": "MGF, Mean and Variance of Uniform Distribution",
+          "textLatex": "Using Moment Generating Function, derive the expressions of $E(X)$ and $\\operatorname{Var}(X)$ for a uniformly distributed random variable $X$.",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "note_ref": {
+            "pdf_file": "Prob/MM_03.pdf",
+            "pages": "pp. 12–13",
+            "section": "C.1 Uniform Distribution & Moment Generating Function (MM_02.pdf, pp. 38–39)"
+          },
+          "solution": "Let $X \\sim \\mathcal{U}(a, b)$ with PDF $f_X(x) = \\frac{1}{b - a}$ for $a \\le x \\le b$ (`MM_03.pdf`, p. 12).\n\n**1. Moment Generating Function $M_X(t)$:**\n\n$$M_X(t) = E\\big[e^{tX}\\big] = \\int_{a}^{b} \\frac{e^{tx}}{b - a}\\,dx = \\frac{e^{bt} - e^{at}}{(b - a)t}, \\qquad (t \\neq 0;\\quad M_X(0) = 1).$$\n\nExpand $e^{bt}$ and $e^{at}$ in Taylor series about $t = 0$ so derivatives at $t = 0$ avoid $0/0$ indeterminate forms:\n\n$$M_X(t) = \\frac{1}{(b-a)t}\\sum_{k=1}^{\\infty}\\frac{(b^k - a^k)t^k}{k!} = 1 + \\frac{a + b}{2}t + \\frac{b^2 + ab + a^2}{3}\\frac{t^2}{2!} + \\cdots$$\n\n**2. Moments via Derivatives at $t = 0$ (`MM_02.pdf`, pp. 38–39):**\n- **First Moment (Mean) $E[X]$:**\n\n$$E[X] = M_X'(0) = \\left.\\frac{d}{dt}M_X(t)\\right|_{t=0} = \\boxed{\\frac{a + b}{2}.}$$\n\n- **Second Moment $E[X^2]$:**\n\n$$E[X^2] = M_X''(0) = \\left.\\frac{d^2}{dt^2}M_X(t)\\right|_{t=0} = \\frac{a^2 + ab + b^2}{3}.$$\n\n- **Variance $\\operatorname{Var}(X)$:**\n\n$$\\begin{aligned}\n\\operatorname{Var}(X) &= E[X^2] - (E[X])^2 \\\\\n&= \\frac{a^2 + ab + b^2}{3} - \\frac{(a + b)^2}{4} \\\\\n&= \\frac{4a^2 + 4ab + 4b^2 - 3a^2 - 6ab - 3b^2}{12} = \\boxed{\\frac{(b - a)^2}{12}.}\n\\end{aligned}$$"
+        },
+        {
+          "kind": "question",
+          "questionId": "ispm-2027-p1-2bii",
+          "qNum": "2.(b)(ii)",
+          "marks": "3",
+          "co": "CO2-K2",
+          "topic": "Expected Power Dissipated from Normal Voltage",
+          "textLatex": "The power $W$ dissipated in a resistor is related to the voltage as: $W = cV^2$, where $c$ is a constant and $c = 4$. If $V$ is a normal random variable with mean $8$ and standard deviation $2$, determine $E[W]$.",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "note_ref": {
+            "pdf_file": "Prob/MM_02.pdf",
+            "pages": "pp. 28–32",
+            "section": "2.4 Expectation and Second Moment E[V^2] = Var(V) + (E[V])^2"
+          },
+          "solution": "Given $W = cV^2$ with $c = 4$, and $V \\sim \\mathcal{N}(\\mu_V = 8,\\; \\sigma_V^2 = 2^2 = 4)$.\n\nBy linearity of expectation (`MM_02.pdf`, pp. 29–30):\n\n$$E[W] = E[cV^2] = c\\,E[V^2].$$\n\nUsing the variance identity $\\operatorname{Var}(V) = E[V^2] - (E[V])^2$:\n\n$$E[V^2] = \\operatorname{Var}(V) + (E[V])^2 = 2^2 + 8^2 = 4 + 64 = 68.$$\n\nSubstituting $c = 4$:\n\n$$E[W] = 4 \\times 68 = \\boxed{272.}$$"
+        },
+        {
+          "kind": "question",
+          "questionId": "ispm-2027-p1-2ci",
+          "qNum": "2.(c)(i)",
+          "marks": "3",
+          "co": "CO2-K2",
+          "topic": "Third Central Moment in Terms of Raw Moments and Variance",
+          "textLatex": "Determine the expression of the third central moment of a random variable $X$ in terms of its raw moments and its variance.",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "note_ref": {
+            "pdf_file": "Prob/MM_02.pdf",
+            "pages": "pp. 30–32",
+            "section": "2.4.2–2.4.3 Moments about Origin m_n and Central Moments mu_n"
+          },
+          "solution": "Let $m_k = E[X^k]$ denote the $k$-th moment about the origin (with mean $\\bar{X} = m_1 = E[X]$) and $\\sigma_X^2 = \\operatorname{Var}(X) = m_2 - m_1^2$ (`Prob/MM_02.pdf`, pp. 30–31).\n\nBy definition, the **third central moment** $\\mu_3$ is:\n\n$$\\begin{aligned}\n\\mu_3 &= E\\big[(X - m_1)^3\\big] \\\\\n&= E\\big[X^3 - 3m_1 X^2 + 3m_1^2 X - m_1^3\\big] \\\\\n&= E[X^3] - 3m_1 E[X^2] + 3m_1^2 E[X] - m_1^3 \\\\\n&= m_3 - 3m_1 m_2 + 2m_1^3.\n\\end{aligned}$$\n\nTo write $\\mu_3$ explicitly in terms of raw moments and $\\sigma_X^2 = m_2 - m_1^2$, substitute $m_2 = \\sigma_X^2 + m_1^2$ into the $-3m_1 m_2$ term (or factor $-m_1(m_2 - m_1^2)$):\n\n$$\\begin{aligned}\n\\mu_3 &= m_3 - 3m_1(\\sigma_X^2 + m_1^2) + 2m_1^3 \\\\\n&= \\boxed{m_3 - 3m_1\\sigma_X^2 - m_1^3} \\quad \\Big(\\text{equivalently } m_3 - 2m_1 m_2 - m_1\\sigma_X^2 \\text{ or } m_3 - 3m_1 m_2 + 2m_1^3\\Big).\n\\end{aligned}$$"
+        },
+        {
+          "kind": "question",
+          "questionId": "ispm-2027-p1-2cii",
+          "qNum": "2.(c)(ii)",
+          "marks": "5",
+          "co": "CO2-K2",
+          "topic": "Continuous PDF Normalization Constant K and Tail Probability",
+          "textLatex": "$X$ is a continuous random variable whose probability density function $f_X(x)$ is given as:\n$$f_X(x) = \\begin{cases} K(10x - 3x^2), & 0 < x < 4 \\\\ 0, & \\text{otherwise} \\end{cases}$$\n(i) What is the value of $K$? &nbsp;&nbsp; (ii) Find $P(X > 2)$.",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "note_ref": {
+            "pdf_file": "Prob/MM_02.pdf",
+            "pages": "pp. 18–21",
+            "section": "2.3.4 Properties of Probability Density Function (Unit Total Area)"
+          },
+          "solution": "![Plot of f_X(x) = (1/16)(10x - 3x^2) on (0,4) showing P(X>2) and sign change past 10/3.](data/assets/ispm/solutions/ispm_2027_p1_2cii_pdf.png)\n*Density curve $f_X(x)$ on $(0,4)$ (`MM_02.pdf`, pp. 18–21).*\n\n**(i) Value of $K$:**\nApplying total-area normalization $\\int_{-\\infty}^{\\infty} f_X(x)\\,dx = 1$ over $(0, 4)$:\n\n$$\\int_{0}^{4} K(10x - 3x^2)\\,dx = K\\Big[5x^2 - x^3\\Big]_{0}^{4} = K\\big(5(16) - 64\\big) = 16K = 1 \\implies \\boxed{K = \\frac{1}{16}.}$$\n\n**(ii) Probability $P(X > 2)$:**\n\n$$P(X > 2) = \\int_{2}^{4} \\frac{1}{16}(10x - 3x^2)\\,dx = \\frac{1}{16}\\Big[5x^2 - x^3\\Big]_{2}^{4} = \\frac{1}{16}\\big[(80 - 64) - (20 - 8)\\big] = \\frac{16 - 12}{16} = \\frac{4}{16} = \\boxed{\\frac{1}{4} = 0.25.}$$\n\n*(Mathematical note: On $(10/3,\\; 4)$, $10x - 3x^2 = x(10-3x) < 0$, so the printed support $(0, 4)$ technically violates $f_X(x) \\ge 0$ near $x \\in (3.333, 4)$; the calculation above follows the printed limits directly.)*"
+        },
+        {
+          "kind": "group",
+          "label": "3. Write short notes on any two · 06+06 marks"
+        },
+        {
+          "kind": "question",
+          "questionId": "ispm-2027-p1-3i",
+          "qNum": "3.(i)",
+          "marks": "6",
+          "co": "CO2-K2",
+          "topic": "Engineering Applications of Moments & Kalman Filter Overview",
+          "textLatex": "Engineering applications of moments and overview of Kalman filter.",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "note_ref": {
+            "pdf_file": "Prob/MM_02.pdf",
+            "pages": "pp. 28–33",
+            "section": "2.4.2–2.4.4 Moments, Variance, Skew (Kalman overview outside PDF deck)"
+          },
+          "solution": "**1. Engineering Applications of Moments (`Prob/MM_02.pdf`, pp. 28–33):**\n- **First moment ($m_1 = E[X]$):** DC/mean component of random noise or signal voltage, expected reliability/lifetime (MTTF), center of gravity of probability mass.\n- **Second central moment ($\\mu_2 = \\sigma_X^2$) & Second raw moment ($m_2 = E[X^2]$):** $m_2$ gives total **average power** of a signal ($E[V^2]/R$); variance $\\sigma_X^2$ gives **AC noise power / fluctuation energy** and measurement precision/tolerance spread.\n- **Third & fourth central moments ($\\mu_3, \\mu_4$):** Measure distribution **skewness** (asymmetry of component tolerances or fading channels) and **kurtosis** (heavy-tailed impulse noise sensitivity).\n\n**2. Overview of the Kalman Filter:** *(Not covered in the saved course PDF set; summarized from standard discrete-time estimation theory.)*\nA **Kalman filter** is a recursive minimum-mean-square-error (MMSE) estimator that tracks the **first two moments** (mean state $\\hat{x}_k$ and error covariance $P_k$) of a linear dynamic system perturbed by Gaussian white noise:\n- **System Model:** $x_k = A x_{k-1} + B u_{k-1} + w_k$ ($w_k \\sim \\mathcal{N}(0, Q)$), measurement $z_k = H x_k + v_k$ ($v_k \\sim \\mathcal{N}(0, R)$).\n- **1. Time Update (Predict):** Projects prior mean and covariance forward:\n  $$\\hat{x}_{k|k-1} = A\\hat{x}_{k-1|k-1} + B u_{k-1}, \\qquad P_{k|k-1} = A P_{k-1|k-1} A^T + Q.$$\n- **2. Measurement Update (Correct):** Computes optimal **Kalman Gain** $K_k$ and updates state/covariance using new measurement $z_k$:\n  $$K_k = P_{k|k-1} H^T (H P_{k|k-1} H^T + R)^{-1}, \\qquad \\hat{x}_{k|k} = \\hat{x}_{k|k-1} + K_k(z_k - H\\hat{x}_{k|k-1}), \\qquad P_{k|k} = (I - K_k H) P_{k|k-1}.$$\n- **Applications:** Navigation/IMU sensor fusion, radar target tracking, power-system dynamic state estimation, and battery State-of-Charge (SoC) tracking."
+        },
+        {
+          "kind": "question",
+          "questionId": "ispm-2027-p1-3ii",
+          "qNum": "3.(ii)",
+          "marks": "6",
+          "co": "CO2-K2",
+          "topic": "Characteristic Function of a Random Variable",
+          "textLatex": "Characteristic function of a random variable.",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "note_ref": {
+            "pdf_file": "Prob/MM_02.pdf",
+            "pages": "pp. 36–38",
+            "section": "2.6.1 Characteristic Function and Moment Generation"
+          },
+          "solution": "**1. Definition (`Prob/MM_02.pdf`, pp. 36–38):**\nThe **characteristic function** $\\Phi_X(\\omega)$ of a random variable $X$ is defined as the expectation of $e^{j\\omega X}$ ($j = \\sqrt{-1}$, real frequency variable $\\omega \\in \\mathbb{R}$):\n\n$$\\Phi_X(\\omega) = E\\big[e^{j\\omega X}\\big] = \\int_{-\\infty}^{\\infty} f_X(x)\\,e^{j\\omega x}\\,dx \\quad \\text{(or } \\sum_i P(x_i)e^{j\\omega x_i}\\text{ for discrete } X\\text{)}.$$\n\nIt is the Fourier transform (with $+j\\omega x$ convention) of $f_X(x)$, and **always exists** for every real RV because $|e^{j\\omega x}| = 1$.\n\n**2. Key Properties:**\n- **Normalization & Bound:** $\\Phi_X(0) = 1$, and $|\\Phi_X(\\omega)| \\le 1$ for all $\\omega \\in \\mathbb{R}$.\n- **Uniqueness & Inversion:** $\\Phi_X(\\omega)$ uniquely determines the distribution; the PDF is recovered via inverse Fourier transform:\n  $$f_X(x) = \\frac{1}{2\\pi}\\int_{-\\infty}^{\\infty} \\Phi_X(\\omega)\\,e^{-j\\omega x}\\,d\\omega.$$\n- **Moment Generation:** Expanding $e^{j\\omega X}$ gives $n$-th raw moments whenever $E[|X|^n] < \\infty$:\n  $$E[X^n] = \\left.\\frac{1}{j^n}\\frac{d^n \\Phi_X(\\omega)}{d\\omega^n}\\right|_{\\omega = 0}.$$\n- **Sums of Independent RVs:** If $Y = \\sum_{i=1}^n X_i$ for independent $X_i$, then $\\Phi_Y(\\omega) = \\prod_{i=1}^n \\Phi_{X_i}(\\omega)$ (converts PDF convolution into multiplication)."
+        },
+        {
+          "kind": "question",
+          "questionId": "ispm-2027-p1-3iii",
+          "qNum": "3.(iii)",
+          "marks": "6",
+          "co": "CO2-K2",
+          "topic": "Mean and Standard Deviation of Poisson Distribution",
+          "textLatex": "Mean and standard deviation of the Poisson distribution.",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "note_ref": {
+            "pdf_file": "Prob/MM_03.pdf",
+            "pages": "pp. 6–8",
+            "section": "B. Poisson Distribution, Mean and Variance"
+          },
+          "solution": "A discrete random variable $X \\sim \\text{Poisson}(\\lambda)$ (parameter $\\lambda > 0$, or $b = \\lambda t$ in Poisson process `MM_03.pdf`, pp. 6–8) has PMF:\n\n$$P(X = k) = \\frac{e^{-\\lambda}\\lambda^k}{k!}, \\qquad k = 0, 1, 2, \\dots$$\n\n**1. Derivation of Mean $E[X]$:**\n\n$$E[X] = \\sum_{k=0}^{\\infty} k\\frac{e^{-\\lambda}\\lambda^k}{k!} = \\sum_{k=1}^{\\infty} \\frac{e^{-\\lambda}\\lambda^k}{(k-1)!} = \\lambda e^{-\\lambda}\\sum_{k=1}^{\\infty}\\frac{\\lambda^{k-1}}{(k-1)!} = \\lambda e^{-\\lambda}\\,e^{\\lambda} = \\boxed{\\lambda.}$$\n\n**2. Derivation of Variance $\\operatorname{Var}(X)$ and Standard Deviation $\\sigma_X$:**\nFirst compute the factorial moment $E[X(X-1)]$:\n\n$$E[X(X-1)] = \\sum_{k=0}^{\\infty} k(k-1)\\frac{e^{-\\lambda}\\lambda^k}{k!} = \\sum_{k=2}^{\\infty} \\frac{e^{-\\lambda}\\lambda^k}{(k-2)!} = \\lambda^2 e^{-\\lambda}\\sum_{m=0}^{\\infty}\\frac{\\lambda^m}{m!} = \\lambda^2 e^{-\\lambda} e^{\\lambda} = \\lambda^2.$$\n\nHence $E[X^2] = E[X(X-1)] + E[X] = \\lambda^2 + \\lambda$, and:\n\n$$\\operatorname{Var}(X) = E[X^2] - (E[X])^2 = (\\lambda^2 + \\lambda) - \\lambda^2 = \\lambda \\implies \\boxed{\\sigma_X = \\sqrt{\\operatorname{Var}(X)} = \\sqrt{\\lambda}.}$$\n\n*(Notice that for a Poisson distribution, both mean and variance equal $\\lambda$.)*"
+        },
+        {
+          "kind": "group",
+          "label": "4. Joint Random Variables"
+        },
+        {
+          "kind": "question",
+          "questionId": "ispm-2027-p1-4a",
+          "qNum": "4.(a)",
+          "marks": "4",
+          "co": "CO3-K2",
+          "topic": "Joint CDF/PDF for N Random Variables and Marginal PDFs",
+          "textLatex": "How are the joint distribution functions and the joint density functions related for (i) $N$ discrete random variables and (ii) $N$ continuous random variables? How can marginal density functions be obtained from joint density functions?",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "note_ref": {
+            "pdf_file": "Prob/MM_04.pdf",
+            "pages": "pp. 7–11, 23–27",
+            "section": "4.2–4.4 Joint/Marginal CDF & PDF and 4.7 Several (N) Random Variables"
+          },
+          "solution": "**1. Relation Between Joint CDF $F_{X_1,\\dots,X_N}$ and Joint PDF/PMF (`Prob/MM_04.pdf`, pp. 7–11, 23–25):**\n- **(i) $N$ Discrete Random Variables:**\n  Let $X_1, \\dots, X_N$ take discrete values with joint PMF $p(x_{i_1}, \\dots, x_{i_N}) = P(X_1 = x_{i_1}, \\dots, X_N = x_{i_N})$:\n  - Joint PDF (impulsive representation): $f_{X_1,\\dots,X_N}(x_1,\\dots,x_N) = \\sum \\cdots \\sum p(x_{i_1},\\dots,x_{i_N})\\prod_{k=1}^N \\delta(x_k - x_{i_k})$.\n  - Joint CDF: step sum over all lattice points $\\le (x_1, \\dots, x_N)$:\n    $$F_{X_1,\\dots,X_N}(x_1,\\dots,x_N) = \\sum_{x_{i_1} \\le x_1}\\cdots\\sum_{x_{i_N} \\le x_N} P(X_1 = x_{i_1}, \\dots, X_N = x_{i_N}).$$\n- **(ii) $N$ Continuous Random Variables:**\n  Assuming the $N$-th mixed partial derivative exists:\n  $$f_{X_1,\\dots,X_N}(x_1,\\dots,x_N) = \\frac{\\partial^N F_{X_1,\\dots,X_N}(x_1,\\dots,x_N)}{\\partial x_1\\,\\partial x_2\\cdots\\partial x_N},$$\n  $$F_{X_1,\\dots,X_N}(x_1,\\dots,x_N) = \\int_{-\\infty}^{x_1}\\cdots\\int_{-\\infty}^{x_N} f_{X_1,\\dots,X_N}(u_1,\\dots,u_N)\\,du_1\\cdots du_N.$$\n\n**2. Obtaining Marginal Density Functions (`MM_04.pdf`, pp. 9–11, 26):**\nIntegrate (or sum, for discrete RVs) the joint density over **all other variables** over $(-\\infty, \\infty)$. For instance, the marginal PDF of $X_k$ is:\n\n$$\\boxed{f_{X_k}(x_k) = \\int_{-\\infty}^{\\infty}\\cdots\\int_{-\\infty}^{\\infty} f_{X_1,\\dots,X_N}(x_1,\\dots,x_N)\\,dx_1\\cdots dx_{k-1}\\,dx_{k+1}\\cdots dx_N.}$$"
+        },
+        {
+          "kind": "or",
+          "label": "OR"
+        },
+        {
+          "kind": "question",
+          "questionId": "ispm-2027-p1-4a-or",
+          "qNum": "4.(a) (OR)",
+          "marks": "4",
+          "co": "CO3-K2",
+          "topic": "Joint Moments, Correlation R_XY, and Correlation Coefficient = -1",
+          "textLatex": "For two random variables $X$ and $Y$, define their joint moments about the origin. Define correlation $R_{XY}$ of $X$ and $Y$. When does the correlation coefficient between $X$ and $Y$ become $-1$?",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "note_ref": {
+            "pdf_file": "Prob/MM_04.pdf",
+            "pages": "pp. 28–34",
+            "section": "4.8.2–4.8.4 Joint Moments about Origin, Correlation R_XY, and Correlation Coefficient"
+          },
+          "solution": "**1. Joint Moments About the Origin (`Prob/MM_04.pdf`, p. 28):**\nFor two random variables $X$ and $Y$ of order $n + k$, the $(n, k)$-th joint moment about the origin is denoted $m_{nk}$ and defined by:\n\n$$m_{nk} = E[X^n Y^k] = \\int_{-\\infty}^{\\infty}\\int_{-\\infty}^{\\infty} x^n y^k f_{X,Y}(x, y)\\,dx\\,dy.$$\n\n**2. Correlation $R_{XY}$ (`MM_04.pdf`, p. 29):**\nThe $(1, 1)$-th joint moment about the origin is called the **correlation** of $X$ and $Y$:\n\n$$R_{XY} = m_{11} = E[XY] = \\int_{-\\infty}^{\\infty}\\int_{-\\infty}^{\\infty} xy\\,f_{X,Y}(x, y)\\,dx\\,dy.$$\n\n**3. When the Correlation Coefficient $\\rho_{XY}$ Becomes $-1$ (`MM_04.pdf`, pp. 31–34):**\nThe normalized correlation coefficient is $\\rho_{XY} = \\frac{C_{XY}}{\\sigma_X\\sigma_Y} \\in [-1, 1]$, where $C_{XY} = E[(X - \\bar{X})(Y - \\bar{Y})]$. By Cauchy–Schwarz on centered variables, $\\rho_{XY} = -1$ occurs if and only if $X$ and $Y$ satisfy an **exact linear relationship with strictly negative slope** with probability $1$:\n\n$$\\boxed{Y = aX + b \\quad \\text{with } a < 0 \\quad \\Big(\\text{specifically } \\frac{Y - \\bar{Y}}{\\sigma_Y} = -\\frac{X - \\bar{X}}{\\sigma_X}\\Big).}$$"
+        },
+        {
+          "kind": "question",
+          "questionId": "ispm-2027-p1-4b",
+          "qNum": "4.(b)",
+          "marks": "4",
+          "co": "CO3-K2",
+          "topic": "Joint Exponential PDF and Statistical Independence",
+          "textLatex": "The joint density of two random variables $X$ and $Y$ is:\n$$f_{X,Y}(x, y) = \\frac{1}{30} u(x) u(y) e^{-(x/6) - (y/5)}$$\nDetermine if $X$ and $Y$ are statistically independent.",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "note_ref": {
+            "pdf_file": "Prob/MM_04.pdf",
+            "pages": "pp. 10–12, 18–19",
+            "section": "4.3–4.5 Marginal PDFs and Statistical Independence"
+          },
+          "solution": "Compute the marginal PDFs $f_X(x)$ and $f_Y(y)$ from $f_{X,Y}(x, y) = \\frac{1}{30} u(x) u(y) e^{-x/6} e^{-y/5}$ (`Prob/MM_04.pdf`, pp. 8–12):\n\n1. **Marginal PDF of $X$:** For $x \\ge 0$ (and $0$ for $x < 0$):\n   $$f_X(x) = \\int_{-\\infty}^{\\infty} f_{X,Y}(x, y)\\,dy = \\frac{1}{30} u(x) e^{-x/6} \\int_{0}^{\\infty} e^{-y/5}\\,dy = \\frac{1}{30} u(x) e^{-x/6} \\cdot 5 = \\frac{1}{6} e^{-x/6} u(x).$$\n\n2. **Marginal PDF of $Y$:** For $y \\ge 0$ (and $0$ for $y < 0$):\n   $$f_Y(y) = \\int_{-\\infty}^{\\infty} f_{X,Y}(x, y)\\,dx = \\frac{1}{30} u(y) e^{-y/5} \\int_{0}^{\\infty} e^{-x/6}\\,dx = \\frac{1}{30} u(y) e^{-y/5} \\cdot 6 = \\frac{1}{5} e^{-y/5} u(y).$$\n\n3. **Independence Test:** Multiply the two marginals:\n   $$f_X(x)\\,f_Y(y) = \\left(\\frac{1}{6} e^{-x/6} u(x)\\right)\\left(\\frac{1}{5} e^{-y/5} u(y)\\right) = \\frac{1}{30} u(x) u(y) e^{-(x/6) - (y/5)} = f_{X,Y}(x, y).$$\n\nSince $f_{X,Y}(x, y) = f_X(x)\\,f_Y(y)$ holds for all $(x, y) \\in \\mathbb{R}^2$, **$X$ and $Y$ are statistically independent**."
+        },
+        {
+          "kind": "group",
+          "label": "5. Random Processes & Spectral Density · Answer either alternative · 06 marks"
+        },
+        {
+          "kind": "question",
+          "questionId": "ispm-2027-p1-5",
+          "qNum": "5.",
+          "marks": "6",
+          "co": "CO4-K3",
+          "topic": "Strict-Sense Stationarity, Autocorrelation Function & Average Power",
+          "textLatex": "When can a random process be called stationary in strict sense? What is autocorrelation function of a random process? How can average power of a stationary random process be obtained from its autocorrelation function?",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "note_ref": {
+            "pdf_file": "Prob/MM_05.pdf",
+            "pages": "pp. 23–27, 33–35",
+            "section": "5.3.1–5.3.2 Strict-Sense Stationarity, Autocorrelation and Average Power"
+          },
+          "solution": "**1. Strict-Sense Stationary (SSS) Random Process (`Prob/MM_05.pdf`, pp. 23–27):**\nA random process $X(t)$ is **strict-sense stationary** if it is stationary to **all orders $N = 1, 2, 3, \\dots$** — that is, for any positive integer $N$, any set of time instants $t_1, \\dots, t_N$, and any arbitrary time shift $\\tau$, the $N$-th order joint PDF is invariant under time translation:\n\n$$f_X(x_1, \\dots, x_N;\\; t_1, \\dots, t_N) = f_X(x_1, \\dots, x_N;\\; t_1 + \\tau, \\dots, t_N + \\tau).$$\n\n**2. Autocorrelation Function (`MM_05.pdf`, pp. 25, 33):**\nThe **autocorrelation function** $R_{XX}(t_1, t_2)$ measures linear time-domain correlation between process samples at two instants $t_1$ and $t_2$:\n\n$$R_{XX}(t_1, t_2) = E\\big[X(t_1) X^*(t_2)\\big] \\quad \\text{(for real processes: } E[X(t_1)X(t_2)]\\text{)}.$$\n\nFor a stationary (or WSS) process, it depends only on the time lag $\\tau = t_2 - t_1$ (or $t_1 - t_2$): $R_{XX}(\\tau) = E[X(t)X(t + \\tau)]$.\n\n**3. Average Power from Autocorrelation (`MM_05.pdf`, p. 26):**\nSetting $\\tau = 0$ evaluates the mean-square value (normalized average power in $1\\,\\Omega$):\n\n$$\\boxed{P_{\\text{avg}} = E\\big[|X(t)|^2\\big] = R_{XX}(0).}$$"
+        },
+        {
+          "kind": "or",
+          "label": "OR"
+        },
+        {
+          "kind": "question",
+          "questionId": "ispm-2027-p1-5-or",
+          "qNum": "5. (OR)",
+          "marks": "6",
+          "co": "CO4-K3",
+          "topic": "Wiener-Khinchin Theorem (PSD vs R_XX), Cross-PSD, and Average Power",
+          "textLatex": "How are the power spectral density and the autocorrelation function of a stationary random process related? What is cross spectral density of two jointly stationary random processes? Establish that the average power of a stationary random process equals the total area under the graph of the PSD.",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "note_ref": {
+            "pdf_file": "Prob/MM_05.pdf",
+            "pages": "pp. 42–49",
+            "section": "5.6 Wiener–Khinchin Relation, Power Spectral Density & Cross-PSD"
+          },
+          "solution": "**1. Relation Between PSD and Autocorrelation (Wiener–Khinchin Theorem, `Prob/MM_05.pdf`, pp. 42–45):**\nFor a wide-sense stationary random process $X(t)$, the **Power Spectral Density (PSD)** $S_{XX}(\\omega)$ and the **autocorrelation function** $R_{XX}(\\tau)$ form a **Fourier transform pair**:\n\n$$S_{XX}(\\omega) = \\int_{-\\infty}^{\\infty} R_{XX}(\\tau)\\,e^{-j\\omega\\tau}\\,d\\tau, \\qquad R_{XX}(\\tau) = \\frac{1}{2\\pi}\\int_{-\\infty}^{\\infty} S_{XX}(\\omega)\\,e^{j\\omega\\tau}\\,d\\omega.$$\n\n**2. Cross Power Spectral Density (`MM_05.pdf`, pp. 47–49):**\nFor two jointly wide-sense stationary random processes $X(t)$ and $Y(t)$ with cross-correlation function $R_{XY}(\\tau) = E[X(t)Y^*(t + \\tau)]$, the **cross spectral density** $S_{XY}(\\omega)$ is the Fourier transform of $R_{XY}(\\tau)$:\n\n$$S_{XY}(\\omega) = \\int_{-\\infty}^{\\infty} R_{XY}(\\tau)\\,e^{-j\\omega\\tau}\\,d\\tau.$$\n\n**3. Proof that Average Power Equals Total Area Under PSD:**\nFrom the inverse Fourier transform of $S_{XX}(\\omega)$ evaluated at $\\tau = 0$:\n\n$$P_{\\text{avg}} = E\\big[|X(t)|^2\\big] = R_{XX}(0) = \\frac{1}{2\\pi}\\int_{-\\infty}^{\\infty} S_{XX}(\\omega)\\,e^{j\\omega\\cdot 0}\\,d\\omega = \\boxed{\\frac{1}{2\\pi}\\int_{-\\infty}^{\\infty} S_{XX}(\\omega)\\,d\\omega = \\int_{-\\infty}^{\\infty} S_{XX}(f)\\,df,}$$\n\nwhich is the total area under the PSD curve (with $\\omega = 2\\pi f$, $d\\omega = 2\\pi\\,df$)."
+        }
+      ]
+    },
+    {
+      "partLabel": "Part-II",
+      "refCode": "Ex/EE/PC/B/T/315/2027",
+      "headerLines": [
+        "B.E. ELECTRICAL ENGINEERING THIRD YEAR FIRST SEMESTER - 2027",
+        "SUBJECT: INTRODUCTION TO STATISTICAL AND PROBABILISTIC METHODS"
+      ],
+      "timeText": "Time: Three Hours",
+      "marksText": "Full Marks: 100",
+      "subMarksText": "(50 Marks for each part)",
+      "scriptNote": "Use separate Answer-Script for each part · Two marks are reserved for neat and well-organized answers",
+      "instructions": "Answer any three questions. (The symbols used have their usual meanings)",
+      "sharedNote": "To answer the following questions, you can use (with linear interpolation and extrapolation if necessary) the following standard normal distribution table where ever required:<br><table><thead><tr><th>$z$</th><th>1.6</th><th>1.65</th><th>1.70</th><th>1.80</th><th>1.90</th><th>1.95</th><th>2.0</th><th>2.5</th></tr></thead><tbody><tr><th>$P(z)$</th><td>0.9452</td><td>0.9505</td><td>0.9554</td><td>0.9641</td><td>0.9713</td><td>0.9744</td><td>0.9772</td><td>0.9938</td></tr></tbody></table><table><thead><tr><th>$z$</th><th>2.55</th><th>2.60</th><th>2.65</th><th>2.70</th></tr></thead><tbody><tr><th>$P(z)$</th><td>0.9948</td><td>0.9953</td><td>0.9960</td><td>0.9965</td></tr></tbody></table>",
+      "footerNote": "[ Turn over",
+      "rows": [
+        {
+          "kind": "group",
+          "label": "1. Sampling Theory & Normal Approximation"
+        },
+        {
+          "kind": "question",
+          "questionId": "ispm-2027-p2-1a",
+          "qNum": "1.(a)",
+          "marks": "2+4",
+          "co": "CO5",
+          "topic": "Sample Variance Definition and Unbiasedness E[S^2] = sigma^2",
+          "textLatex": "Define sample variance. Show that the expected value of sample variance becomes equal to the population variance.",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "note_ref": {
+            "pdf_file": "Stats/Notes 1 (1).pdf",
+            "pages": "pp. 2, 9–10",
+            "section": "Sample Mean, Sample Variance & Proof of E[S^2] = sigma^2"
+          },
+          "solution": "**1. Definition (`Stats/Notes 1 (1).pdf`, pp. 2, 9):**\nFor a random sample $X_1, X_2, \\dots, X_n$ from a population with mean $\\mu$ and variance $\\sigma^2$, with sample mean $\\bar{X} = \\frac{1}{n}\\sum_{i=1}^n X_i$, the **sample variance** $S^2$ is defined as:\n\n$$\\boxed{S^2 = \\frac{\\sum_{i=1}^{n} (X_i - \\bar{X})^2}{n - 1}.}$$\n\n**2. Proof that $E[S^2] = \\sigma^2$:**\nExpand $(X_i - \\mu)^2 = \\big[(X_i - \\bar{X}) + (\\bar{X} - \\mu)\\big]^2$ and sum over $i = 1, \\dots, n$:\n\n$$\\sum_{i=1}^{n}(X_i - \\mu)^2 = \\sum_{i=1}^{n}(X_i - \\bar{X})^2 + 2(\\bar{X} - \\mu)\\underbrace{\\sum_{i=1}^{n}(X_i - \\bar{X})}_{=\\,0} + n(\\bar{X} - \\mu)^2.$$\n\nThus:\n\n$$(n - 1)S^2 = \\sum_{i=1}^{n}(X_i - \\bar{X})^2 = \\sum_{i=1}^{n}(X_i - \\mu)^2 - n(\\bar{X} - \\mu)^2.$$\n\nTaking expectations on both sides:\n\n$$E\\big[(n - 1)S^2\\big] = \\sum_{i=1}^{n} E\\big[(X_i - \\mu)^2\\big] - n\\,E\\big[(\\bar{X} - \\mu)^2\\big] = n\\operatorname{Var}(X_i) - n\\operatorname{Var}(\\bar{X}).$$\n\nUsing $\\operatorname{Var}(X_i) = \\sigma^2$ and $\\operatorname{Var}(\\bar{X}) = \\frac{\\sigma^2}{n}$ (`Notes 1 (1).pdf`, p. 2):\n\n$$(n - 1)E[S^2] = n\\sigma^2 - n\\left(\\frac{\\sigma^2}{n}\\right) = (n - 1)\\sigma^2 \\implies \\boxed{E[S^2] = \\sigma^2.}$$"
+        },
+        {
+          "kind": "question",
+          "questionId": "ispm-2027-p2-1b",
+          "qNum": "1.(b)",
+          "marks": "2",
+          "co": "CO5",
+          "topic": "Sample Size Validity for Normal Approximation",
+          "textLatex": "How large does the sample size need to be for the normal approximation to be valid?",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "note_ref": {
+            "pdf_file": "Stats/Notes 1 (1).pdf",
+            "pages": "pp. 7–9",
+            "section": "Central Limit Theorem Sample Size & Normal Approximation to Binomial"
+          },
+          "solution": "From `Stats/Notes 1 (1).pdf` (pp. 7–9):\n\n1. **General Central Limit Theorem (distribution of $\\bar{X}$):** For a general non-normal population (without strong extreme skewness), the sampling distribution of $\\bar{X}$ is well approximated as normal whenever the sample size satisfies:\n   $$\\boxed{n \\ge 30.}$$\n2. **Normal approximation to Binomial $\\text{Bin}(n, p)$:** In addition to large $n$, both expected counts should avoid boundary skew:\n   $$np \\ge 5 \\quad \\text{and} \\quad n(1 - p) \\ge 5 \\quad \\text{(commonly } np(1-p) \\ge 5\\text{ or } n \\ge 30\\text{)}.$$"
+        },
+        {
+          "kind": "question",
+          "questionId": "ispm-2027-p2-1c",
+          "qNum": "1.(c)",
+          "marks": "8",
+          "co": "CO5",
+          "topic": "Central Limit Theorem Application (Daily Snowfall and Salt Supply)",
+          "textLatex": "A highway department has enough salt to handle a total of $80$ inches of snow fall. Suppose the daily amount of snow has a mean of $1.5$ inches and a standard deviation of $0.3$ inches.<br>(i) Approximate the probability that the salt on hand will suffice for the next $50$ days.<br>(ii) What assumption did you make in solving part (i)?<br>(iii) Do you think this assumption is justified? Explain briefly.",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "note_ref": {
+            "pdf_file": "Stats/Notes 1 (1).pdf",
+            "pages": "pp. 3–7",
+            "section": "Central Limit Theorem for Sums of Independent Random Variables"
+          },
+          "solution": "Let $X_i$ denote the snowfall (in inches) on day $i$ ($i = 1, \\dots, 50$), with $\\mu = 1.5\\text{ in.}$ and $\\sigma = 0.3\\text{ in.}$ Total snowfall over $n = 50$ days is $S_{50} = \\sum_{i=1}^{50} X_i$.\n\n**(i) Approximate Probability that Salt Suffices ($P(S_{50} \\le 80)$):**\nBy the Central Limit Theorem for large $n = 50$:\n- Mean of $S_{50}$: $\\mu_S = n\\mu = 50 \\times 1.5 = 75\\text{ in.}$\n- Standard deviation of $S_{50}$: $\\sigma_S = \\sqrt{n}\\,\\sigma = \\sqrt{50} \\times 0.3 \\approx 2.1213\\text{ in.}$\n\nStandardize at $80$ inches:\n\n$$z = \\frac{80 - 75}{\\sqrt{50} \\times 0.3} = \\frac{5}{2.1213} \\approx 2.3570.$$\n\nUsing **linear interpolation** from the attached normal table between $z = 2.0\\;(P = 0.9772)$ and $z = 2.5\\;(P = 0.9938)$:\n\n$$P(Z \\le 2.3570) \\approx 0.9772 + \\frac{2.3570 - 2.0}{2.5 - 2.0}(0.9938 - 0.9772) = 0.9772 + 0.7140 \\times 0.0166 \\approx \\boxed{0.9891 \\text{ (about } 98.9\\%\\text{)}.}$$\n\n*(Exact standard normal value $\\Phi(2.3570) = 0.9908$.)*\n\n**(ii) Assumption Made:**\nWe assumed that the daily snowfall amounts $X_1, X_2, \\dots, X_{50}$ are **statistically independent** (and identically distributed), so that $\\operatorname{Var}\\!\\left(\\sum X_i\\right) = \\sum \\operatorname{Var}(X_i) = n\\sigma^2$.\n\n**(iii) Is This Assumption Justified?**\n**No.** Weather systems and winter storms typically persist over multiple consecutive days, so high snowfall on day $i$ makes high snowfall on day $i+1$ more likely (positive serial correlation $\\operatorname{Cov}(X_i, X_{i+1}) > 0$). Positive correlation increases $\\operatorname{Var}(S_{50})$ above $n\\sigma^2$."
+        },
+        {
+          "kind": "group",
+          "label": "2. Parameter Estimation & Confidence Intervals"
+        },
+        {
+          "kind": "question",
+          "questionId": "ispm-2027-p2-2a",
+          "qNum": "2.(a)",
+          "marks": "8",
+          "co": "CO5",
+          "topic": "Confidence Interval for Normal Mean (Known Variance) and Derivation",
+          "textLatex": "An electric scale gives a reading equal to the true weight plus a random error that is normally distributed with mean $0$ and standard deviation $\\sigma = 0.1\\text{ mg}$. Suppose that the results of five successive weighing's of the same object are as follows: $3.142,\\; 3.163,\\; 3.155,\\; 3.150,\\; 3.141$. Determine a $95$ percent confidence interval estimate of the true weight. Deduce the expression for confidence interval you might have applied to solve this problem.",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "note_ref": {
+            "pdf_file": "Stats/Prob and Stat_Lesson2_Parameter Estimation.pdf",
+            "pages": "pp. 5–8",
+            "section": "2.2 Interval Estimates: Two-Sided Confidence Interval Derivation & Example"
+          },
+          "solution": "**1. Deduction of the $100(1 - \\alpha)\\%$ Confidence Interval Formula (`Prob and Stat_Lesson2_Parameter Estimation.pdf`, pp. 5–7):**\nLet $X_1, \\dots, X_n \\stackrel{\\text{i.i.d.}}{\\sim} \\mathcal{N}(\\mu, \\sigma^2)$ with unknown true weight $\\mu$ and known $\\sigma$. Then the sample mean satisfies $\\bar{X} \\sim \\mathcal{N}(\\mu, \\sigma^2/n)$, so the pivotal statistic:\n\n$$Z = \\frac{\\bar{X} - \\mu}{\\sigma / \\sqrt{n}} \\sim \\mathcal{N}(0, 1).$$\n\nFor confidence level $1 - \\alpha$, choose $z_{\\alpha/2}$ such that $P(Z > z_{\\alpha/2}) = \\alpha/2$. By symmetry:\n\n$$P\\!\\left(-z_{\\alpha/2} < \\frac{\\bar{X} - \\mu}{\\sigma/\\sqrt{n}} < z_{\\alpha/2}\\right) = 1 - \\alpha \\iff P\\!\\left(\\bar{X} - z_{\\alpha/2}\\frac{\\sigma}{\\sqrt{n}} < \\mu < \\bar{X} + z_{\\alpha/2}\\frac{\\sigma}{\\sqrt{n}}\\right) = 1 - \\alpha.$$\n\nHence the two-sided $100(1-\\alpha)\\%$ confidence interval for $\\mu$ is:\n\n$$\\boxed{\\left(\\bar{x} - z_{\\alpha/2}\\frac{\\sigma}{\\sqrt{n}},\\;\\; \\bar{x} + z_{\\alpha/2}\\frac{\\sigma}{\\sqrt{n}}\\right).}$$\n\n![Two-sided confidence interval vs one-sided upper confidence interval.](data/assets/ispm/solutions/p2_ci_two_sided_vs_upper.png)\n*Two-sided $95\\%$ confidence interval allocation $\\alpha/2 = 0.025$ per tail (`Lesson 2`, pp. 5–7).*\n\n**2. Numerical Calculation ($n = 5$, $1 - \\alpha = 0.95 \\implies \\alpha/2 = 0.025$):**\n*(Taking the five readings in consistent units of $\\text{mg}$ matching $\\sigma = 0.1\\text{ mg}$; note if the readings are interpreted in grams with $\\sigma = 0.1\\text{ mg} = 0.0001\\text{ g}$, divide the margin by $1000$.)*\n- Sample mean:\n  $$\\bar{x} = \\frac{3.142 + 3.163 + 3.155 + 3.150 + 3.141}{5} = \\frac{15.751}{5} = 3.1502\\text{ mg}.$$\n- Standard error: $\\frac{\\sigma}{\\sqrt{n}} = \\frac{0.1}{\\sqrt{5}} = 0.044721\\text{ mg}$.\n- From the attached table ($P(z) = 1 - 0.025 = 0.975$ lies between $z=1.95\\;[0.9744]$ and $z=2.0\\;[0.9772]$):\n  $$z_{0.025} \\approx 1.95 + \\frac{0.975 - 0.9744}{0.9772 - 0.9744}(2.0 - 1.95) \\approx 1.9607 \\quad (\\text{standard } 1.96).$$\n- Margin of error: $1.9607 \\times 0.044721 \\approx 0.0877\\text{ mg}$ ($1.96 \\times 0.044721 = 0.0877\\text{ mg}$).\n\nTherefore, the $95\\%$ confidence interval estimate for the true weight is:\n\n$$3.1502 \\pm 0.0877 \\implies \\boxed{(3.0625,\\; 3.2379)\\text{ mg}.}$$"
+        },
+        {
+          "kind": "question",
+          "questionId": "ispm-2027-p2-2b",
+          "qNum": "2.(b)",
+          "marks": "2+6",
+          "co": "CO5",
+          "topic": "Maximum Likelihood Estimator (Definition & Normal Population MLEs)",
+          "textLatex": "What do you mean by maximum Likelihood Estimator? What are the maximum likelihood estimator of the parameters relating to the normal distribution of the population?",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "note_ref": {
+            "pdf_file": "Stats/Prob and Stat_Lesson2_Parameter Estimation.pdf",
+            "pages": "pp. 1–4",
+            "section": "2.1 Maximum Likelihood Estimators for Normal Distribution"
+          },
+          "solution": "**1. Meaning of Maximum Likelihood Estimator (MLE, `Lesson 2`, pp. 1–2):**\nGiven an i.i.d. random sample $X_1, \\dots, X_n$ from a density/PMF $f(x;\\,\\theta)$ with unknown parameter(s) $\\theta$, the **likelihood function** is the joint density evaluated at the observed sample as a function of $\\theta$:\n\n$$L(\\theta) = \\prod_{i=1}^{n} f(X_i;\\,\\theta).$$\n\nThe **Maximum Likelihood Estimator** $\\hat{\\theta}$ is the value of $\\theta$ that maximizes $L(\\theta)$ (equivalently maximizes $\\ln L(\\theta)$) — i.e., makes the observed sample data most probable.\n\n**2. MLEs for a Normal Population $\\mathcal{N}(\\mu, \\sigma^2)$ (`Lesson 2`, pp. 2–3):**\nWrite the likelihood and log-likelihood for $\\theta = (\\mu, \\sigma^2)$:\n\n$$L(\\mu, \\sigma^2) = \\prod_{i=1}^{n} \\frac{1}{\\sqrt{2\\pi\\sigma^2}} \\exp\\!\\left(-\\frac{(X_i - \\mu)^2}{2\\sigma^2}\\right) = (2\\pi\\sigma^2)^{-n/2} \\exp\\!\\left(-\\frac{1}{2\\sigma^2}\\sum_{i=1}^{n}(X_i - \\mu)^2\\right),$$\n\n$$\\ell(\\mu, \\sigma^2) = \\ln L(\\mu, \\sigma^2) = -\\frac{n}{2}\\ln(2\\pi) - \\frac{n}{2}\\ln(\\sigma^2) - \\frac{1}{2\\sigma^2}\\sum_{i=1}^{n}(X_i - \\mu)^2.$$\n\n- **MLE for mean $\\mu$:** Differentiate with respect to $\\mu$ and set to $0$:\n  $$\\frac{\\partial \\ell}{\\partial \\mu} = \\frac{1}{\\sigma^2}\\sum_{i=1}^{n}(X_i - \\mu) = 0 \\implies \\boxed{\\hat{\\mu}_{\\text{MLE}} = \\frac{1}{n}\\sum_{i=1}^{n} X_i = \\bar{X}.}$$\n\n- **MLE for variance $\\sigma^2$ (and $\\sigma$):** Differentiate with respect to $\\sigma$ (or $v = \\sigma^2$) and set to $0$:\n  $$\\frac{\\partial \\ell}{\\partial (\\sigma^2)} = -\\frac{n}{2\\sigma^2} + \\frac{1}{2(\\sigma^2)^2}\\sum_{i=1}^{n}(X_i - \\hat{\\mu})^2 = 0 \\implies \\boxed{\\hat{\\sigma}^2_{\\text{MLE}} = \\frac{1}{n}\\sum_{i=1}^{n}(X_i - \\bar{X})^2, \\quad \\hat{\\sigma}_{\\text{MLE}} = \\sqrt{\\frac{1}{n}\\sum_{i=1}^n (X_i - \\bar{X})^2}.}$$\n\n*(Note: While $\\hat{\\mu}_{\\text{MLE}} = \\bar{X}$ is unbiased, $\\hat{\\sigma}^2_{\\text{MLE}} = \\frac{n-1}{n}S^2$ is biased with $E[\\hat{\\sigma}^2_{\\text{MLE}}] = \\frac{n-1}{n}\\sigma^2$.)*"
+        },
+        {
+          "kind": "group",
+          "label": "3. Hypothesis Testing & Sample Size"
+        },
+        {
+          "kind": "question",
+          "questionId": "ispm-2027-p2-3a",
+          "qNum": "3.(a)",
+          "marks": "8",
+          "co": "CO6",
+          "topic": "Normal Mean Hypothesis Test (Z-Test at 5% Significance Level)",
+          "textLatex": "A colony of laboratory mice consists of several thousand mice. The average weight of all the mice is $32$ grams with a standard deviation of $4$ grams. A laboratory assistant was asked by a scientist to select $25$ mice for an experiment. However, before performing the experiment the scientist decided to weigh the mice as an indicator of whether the assistant's selection constituted a random sample or whether it was made with some unconscious bias (perhaps the mice selected were the ones that were slowest in avoiding the assistant, which might indicate some inferiority about this group). If the sample mean of the $25$ mice was $30.4$ grams, would this be significant evidence, at the $5$ percent level of significance, against the hypothesis that the selection constituted a random sample?",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "note_ref": {
+            "pdf_file": "Stats/Prob and Stat_Lesson3_Hypothesis testing.pdf",
+            "pages": "pp. 4–6",
+            "section": "3.1 Two-Sided & One-Sided Z-Test for Population Mean (Known sigma)"
+          },
+          "solution": "**1. Hypotheses & Parameters (`Prob and Stat_Lesson3_Hypothesis testing.pdf`, pp. 4–6):**\n- Population mean $\\mu_0 = 32\\text{ g}$, known population SD $\\sigma = 4\\text{ g}$, sample size $n = 25$, observed sample mean $\\bar{x} = 30.4\\text{ g}$, significance level $\\alpha = 0.05$.\n- **Null Hypothesis $H_0$:** $\\mu = 32\\text{ g}$ (selection constitutes an unbiased random sample from the colony).\n- **Alternative Hypothesis:**\n  - Two-sided (general bias): $H_1: \\mu \\neq 32\\text{ g}$, **or**\n  - One-sided (inferiority / lower weight bias): $H_1: \\mu < 32\\text{ g}$.\n\n![Standard normal Z-test distribution showing observed z = -2.00 inside rejection region.](data/assets/ispm/solutions/ispm_2027_p2_3a_mice_ztest.png)\n*Rejection regions at $\\alpha = 0.05$ showing observed test statistic $z_{\\text{obs}} = -2.00$.*\n\n**2. Test Statistic:**\n\n$$z_{\\text{obs}} = \\frac{\\bar{x} - \\mu_0}{\\sigma / \\sqrt{n}} = \\frac{30.4 - 32}{4 / \\sqrt{25}} = \\frac{-1.6}{0.8} = \\boxed{-2.00.}$$\n\n**3. Decision at $\\alpha = 0.05$ (from attached table):**\n- **Two-sided test ($H_1: \\mu \\neq 32$):** Critical value $z_{\\alpha/2} = z_{0.025} = 1.96$ (table interpolates $1.9607$). Since $|z_{\\text{obs}}| = 2.00 > 1.96$ ($p$-value $= 2(1 - 0.9772) = 0.0456 < 0.05$), **reject $H_0$**.\n- **One-sided lower-tail test ($H_1: \\mu < 32$):** Critical value $-z_{\\alpha} = -z_{0.05} \\approx -1.645$ (interpolated between $z=1.6$ and $1.65$). Since $z_{\\text{obs}} = -2.00 < -1.645$ ($p$-value $= 0.0228 < 0.05$), **reject $H_0$**.\n\n**Conclusion:** Under either formulation, there **is statistically significant evidence at the $5\\%$ level** against the hypothesis that the sample was randomly selected."
+        },
+        {
+          "kind": "question",
+          "questionId": "ispm-2027-p2-3b",
+          "qNum": "3.(b)",
+          "marks": "8",
+          "co": "CO6",
+          "topic": "Sample Size Requirement for Type-II Error Specification",
+          "textLatex": "Derive the expression of sample size requirement to meet certain specifications concerning type-II error.",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "note_ref": {
+            "pdf_file": "Stats/Prob and Stat_Lesson3_Hypothesis testing.pdf",
+            "pages": "pp. 7–10",
+            "section": "3.1.2 Type-II Error and Sample Size Determination"
+          },
+          "solution": "Consider testing $H_0: \\mu = \\mu_0$ at significance level $\\alpha$ for a normal population with known standard deviation $\\sigma$ (`Prob and Stat_Lesson3_Hypothesis testing.pdf`, pp. 7–10).\n\n![Null and alternative sampling distributions illustrating Type I error alpha and Type II error beta.](data/assets/ispm/solutions/p2_hypothesis_type1_type2.png)\n*Null ($\\mu_0$) vs alternative ($\\mu_1$) sampling distributions showing critical threshold and Type-II error $\\beta$ (`Lesson 3`, pp. 7–10).*\n\n**1. Case 1 — One-Sided Test ($H_0: \\mu = \\mu_0$ vs. $H_1: \\mu > \\mu_0$):**\n- $H_0$ is **not rejected** whenever $\\frac{\\bar{X} - \\mu_0}{\\sigma/\\sqrt{n}} < z_\\alpha$.\n- Suppose the true mean is $\\mu_1 > \\mu_0$, and we require Type-II error $\\beta(\\mu_1) \\le \\beta$. Under $H_1$, $Z = \\frac{\\bar{X} - \\mu_1}{\\sigma/\\sqrt{n}} \\sim \\mathcal{N}(0, 1)$, so:\n  $$\\begin{aligned}\n  \\beta(\\mu_1) &= P_{\\mu_1}\\!\\left(\\frac{\\bar{X} - \\mu_0}{\\sigma/\\sqrt{n}} < z_\\alpha\\right) \\\\\n  &= P\\!\\left(Z < z_\\alpha + \\frac{\\sqrt{n}(\\mu_0 - \\mu_1)}{\\sigma}\\right) = \\Phi\\!\\left(z_\\alpha - \\frac{\\sqrt{n}(\\mu_1 - \\mu_0)}{\\sigma}\\right) \\le \\beta.\n  \\end{aligned}$$\n- Since $\\Phi(-z_\\beta) = \\beta$ and $\\Phi$ is strictly increasing:\n  $$z_\\alpha - \\frac{\\sqrt{n}(\\mu_1 - \\mu_0)}{\\sigma} \\le -z_\\beta \\implies \\frac{\\sqrt{n}|\\mu_1 - \\mu_0|}{\\sigma} \\ge z_\\alpha + z_\\beta \\implies \\boxed{n \\ge \\left[\\frac{(z_\\alpha + z_\\beta)\\sigma}{\\mu_1 - \\mu_0}\\right]^2.}$$\n\n**2. Case 2 — Two-Sided Test ($H_0: \\mu = \\mu_0$ vs. $H_1: \\mu \\neq \\mu_0$):**\nHere $H_0$ is not rejected when $|\\bar{X} - \\mu_0| < z_{\\alpha/2}\\frac{\\sigma}{\\sqrt{n}}$:\n\n$$\\beta(\\mu_1) = \\Phi\\!\\left(z_{\\alpha/2} - \\frac{\\sqrt{n}(\\mu_1 - \\mu_0)}{\\sigma}\\right) - \\Phi\\!\\left(-z_{\\alpha/2} - \\frac{\\sqrt{n}(\\mu_1 - \\mu_0)}{\\sigma}\\right).$$\n\nFor $\\mu_1 > \\mu_0$ (with the far lower-tail term negligible at the needed $n$), replacing $z_\\alpha$ by $z_{\\alpha/2}$ gives:\n\n$$\\boxed{n \\approx \\left[\\frac{(z_{\\alpha/2} + z_\\beta)\\sigma}{\\mu_1 - \\mu_0}\\right]^2.}$$\n\n*(Always round $n$ **up** to the next integer $\\lceil n \\rceil$.)*"
+        },
+        {
+          "kind": "group",
+          "label": "4. Simple Linear Regression"
+        },
+        {
+          "kind": "question",
+          "questionId": "ispm-2027-p2-4a",
+          "qNum": "4.(a)",
+          "marks": "6",
+          "co": "CO6",
+          "topic": "Simple Linear Regression Fit and Prediction (Ordered Units vs Price)",
+          "textLatex": "The following data relate the number of units of a good that were ordered as a function of the price of the good at six different locations.<br><table><thead><tr><th>Number ordered</th><td>88</td><td>112</td><td>123</td><td>136</td><td>158</td><td>172</td></tr></thead><tbody><tr><th>Price</th><td>50</td><td>40</td><td>35</td><td>30</td><td>20</td><td>15</td></tr></tbody></table><br>How many units do you think would be ordered if the price were $25$?",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "note_ref": {
+            "pdf_file": "Stats/Prob and Stat_Lesson4_Regression.pdf",
+            "pages": "pp. 2–3",
+            "section": "4.2 Least Squares Estimators of Linear Regression Parameters"
+          },
+          "solution": "Let $x$ denote **Price** (independent variable) and $Y$ denote **Number ordered** (dependent variable), fitting the simple linear regression line $\\hat{Y} = A + B x$ (`Prob and Stat_Lesson4_Regression.pdf`, pp. 2–3) for $n = 6$ pairs:\n\n| $i$ | $x_i$ (Price) | $Y_i$ (Ordered) | $x_i^2$ | $x_i Y_i$ |\n| :---: | :---: | :---: | :---: | :---: |\n| 1 | 50 | 88 | 2500 | 4400 |\n| 2 | 40 | 112 | 1600 | 4480 |\n| 3 | 35 | 123 | 1225 | 4305 |\n| 4 | 30 | 136 | 900 | 4080 |\n| 5 | 20 | 158 | 400 | 3160 |\n| 6 | 15 | 172 | 225 | 2580 |\n| **Sum** | **$190$** | **$789$** | **$6850$** | **$23005$** |\n\n- Means: $\\bar{x} = \\frac{190}{6} = 31.6667$, $\\bar{Y} = \\frac{789}{6} = 131.5$.\n- Sums of squares:\n  $$S_{xx} = \\sum x_i^2 - n\\bar{x}^2 = 6850 - 6\\left(\\frac{190}{6}\\right)^2 = 6850 - 6016.6667 = 833.3333\\;\\left(\\frac{2500}{3}\\right),$$\n  $$S_{xY} = \\sum x_i Y_i - n\\bar{x}\\bar{Y} = 23005 - 6(31.6667)(131.5) = 23005 - 24985 = -1980.$$\n- Least-squares slope $B$ and intercept $A$:\n  $$B = \\frac{S_{xY}}{S_{xx}} = \\frac{-1980}{2500/3} = -\\frac{297}{125} = \\mathbf{-2.376},$$\n  $$A = \\bar{Y} - B\\bar{x} = 131.5 - (-2.376)\\left(\\frac{95}{3}\\right) = 131.5 + 75.24 = \\mathbf{206.74}.$$\n\nFitted line: $\\hat{Y} = 206.74 - 2.376 x$.\n\n![Observed data and fitted linear regression line showing estimate at price x=25.](data/assets/ispm/solutions/ispm_2027_p2_4a_regression.png)\n*OLS regression fit $\\hat{Y} = 206.74 - 2.376x$ and prediction at $x = 25$.*\n\n**Prediction at Price $x = 25$:**\n\n$$\\hat{Y}(25) = 206.74 - 2.376(25) = 206.74 - 59.40 = \\boxed{147.34 \\text{ units (approx. } 147\\text{ units)}.}$$"
+        },
+        {
+          "kind": "question",
+          "questionId": "ispm-2027-p2-4b",
+          "qNum": "4.(b)",
+          "marks": "10",
+          "co": "CO6",
+          "topic": "Expectation and Variance of Linear Regression Estimators A and B",
+          "textLatex": "Determine the expected values and variance of the parameters of the regression model you have considered in numerical part 4(a).",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "note_ref": {
+            "pdf_file": "Stats/Prob and Stat_Lesson4_Regression.pdf",
+            "pages": "pp. 4–7",
+            "section": "4.3 Distribution, Mean and Variance of Regression Estimators A and B"
+          },
+          "solution": "Under the linear regression model $Y_i = \\alpha + \\beta x_i + e_i$ with independent errors $e_i \\sim \\mathcal{N}(0, \\sigma^2)$, we have $Y_i \\sim \\mathcal{N}(\\alpha + \\beta x_i,\\; \\sigma^2)$ independently (`Prob and Stat_Lesson4_Regression.pdf`, pp. 4–7).\n\n**1. Expected Value and Variance of Slope $B$:**\nFrom the normal equations, $B = \\frac{\\sum_{i=1}^n (x_i - \\bar{x})Y_i}{\\sum_{i=1}^n (x_i - \\bar{x})^2}$ (where $S_{xx} = \\sum x_i^2 - n\\bar{x}^2 = \\sum (x_i - \\bar{x})^2$).\n- **Expected value $E[B]$:** Using $\\sum (x_i - \\bar{x}) = 0$ and $\\sum (x_i - \\bar{x})x_i = S_{xx}$:\n  $$E[B] = \\frac{\\sum_{i=1}^n (x_i - \\bar{x})(\\alpha + \\beta x_i)}{S_{xx}} = \\frac{\\alpha\\sum (x_i - \\bar{x}) + \\beta\\sum (x_i - \\bar{x})x_i}{S_{xx}} = \\boxed{\\beta.}$$ \n  *(Thus $B$ is an unbiased estimator of $\\beta$.)*\n- **Variance $\\operatorname{Var}(B)$:** Since $Y_i$ are independent with $\\operatorname{Var}(Y_i) = \\sigma^2$:\n  $$\\operatorname{Var}(B) = \\frac{\\sum_{i=1}^n (x_i - \\bar{x})^2 \\operatorname{Var}(Y_i)}{S_{xx}^2} = \\frac{\\sigma^2 S_{xx}}{S_{xx}^2} = \\boxed{\\frac{\\sigma^2}{\\sum_{i=1}^n x_i^2 - n\\bar{x}^2}.}$$\n\n**2. Expected Value and Variance of Intercept $A = \\bar{Y} - B\\bar{x}$:**\n- **Expected value $E[A]$:**\n  $$E[A] = E[\\bar{Y}] - \\bar{x}E[B] = (\\alpha + \\beta\\bar{x}) - \\bar{x}\\beta = \\boxed{\\alpha.}$$\n  *(Thus $A$ is an unbiased estimator of $\\alpha$.)*\n- **Variance $\\operatorname{Var}(A)$:** Rewrite $A$ as a single linear combination of $Y_1, \\dots, Y_n$ (`Lesson 4`, pp. 6–7):\n  $$A = \\sum_{i=1}^{n} \\left[\\frac{1}{n} - \\frac{\\bar{x}(x_i - \\bar{x})}{S_{xx}}\\right] Y_i = \\sum_{i=1}^{n} \\frac{\\left(\\sum_{j=1}^n x_j^2\\right) - n\\bar{x}x_i}{n S_{xx}} Y_i.$$\n  Using independence of $Y_i$ and $\\operatorname{Cov}(\\bar{Y}, B) = 0$ (or expanding the sum of squared weights, since $\\sum (x_i - \\bar{x}) = 0$):\n  $$\\operatorname{Var}(A) = \\operatorname{Var}(\\bar{Y}) + \\bar{x}^2\\operatorname{Var}(B) = \\frac{\\sigma^2}{n} + \\frac{\\bar{x}^2\\sigma^2}{S_{xx}} = \\sigma^2\\frac{S_{xx} + n\\bar{x}^2}{n S_{xx}} = \\boxed{\\frac{\\sigma^2 \\sum_{i=1}^n x_i^2}{n\\left(\\sum_{i=1}^n x_i^2 - n\\bar{x}^2\\right)}.}$$\n\n**3. Evaluation for Data in 4(a):**\nWith $n=6$, $\\sum x_i^2 = 6850$, $S_{xx} = \\frac{2500}{3} \\approx 833.33$, residual sum of squares $\\text{SS}_R = \\sum (Y_i - \\hat{Y}_i)^2 = 3.02$, and unbiased error variance estimate $s^2 = \\frac{\\text{SS}_R}{n-2} = \\frac{3.02}{4} = 0.755$:\n- $\\operatorname{Var}(B) = \\frac{\\sigma^2}{833.3333} = 0.0012\\,\\sigma^2$ (estimated $0.0012 \\times 0.755 \\approx 0.000906$).\n- $\\operatorname{Var}(A) = \\frac{6850}{6 \\times 2500/3}\\sigma^2 = 1.37\\,\\sigma^2$ (estimated $1.37 \\times 0.755 \\approx 1.0344$)."
+        },
+        {
+          "kind": "group",
+          "label": "5. Chi-Square Sampling Distribution & Hypothesis Definitions"
+        },
+        {
+          "kind": "question",
+          "questionId": "ispm-2027-p2-5a",
+          "qNum": "5.(a)",
+          "marks": "8",
+          "co": "CO5",
+          "topic": "Proof that (n-1)S^2 / sigma^2 Follows chi^2_{n-1} Distribution",
+          "textLatex": "If $\\bar{X}$ is the sample mean and $S^2$ is the sample variance from a normal population with mean $\\mu$ and standard deviation $\\sigma$ then show that $(n-1) S^2 / \\sigma^2$ has a chi-square distribution with $(n-1)$ degrees of freedom.",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "note_ref": {
+            "pdf_file": "Stats/Notes 1 (1).pdf",
+            "pages": "pp. 10–14",
+            "section": "Distribution of Sample Variance: (n-1)S^2/sigma^2 ~ chi^2_{n-1}"
+          },
+          "solution": "Let $X_1, \\dots, X_n \\stackrel{\\text{i.i.d.}}{\\sim} \\mathcal{N}(\\mu, \\sigma^2)$ (`Stats/Notes 1 (1).pdf`, pp. 10–14).\n\n**Step 1 — Partitioning the Sum of Squares:**\nDecompose each deviation about $\\mu$ via $X_i - \\mu = (X_i - \\bar{X}) + (\\bar{X} - \\mu)$, square, and sum:\n\n$$\\sum_{i=1}^{n}(X_i - \\mu)^2 = \\sum_{i=1}^{n}(X_i - \\bar{X})^2 + n(\\bar{X} - \\mu)^2 \\quad \\Big(\\text{since } 2(\\bar{X} - \\mu)\\sum_{i=1}^n (X_i - \\bar{X}) = 0\\Big).$$\n\nDividing throughout by $\\sigma^2$ and using $(n-1)S^2 = \\sum_{i=1}^n (X_i - \\bar{X})^2$:\n\n$$\\sum_{i=1}^{n}\\left(\\frac{X_i - \\mu}{\\sigma}\\right)^2 = \\frac{(n - 1)S^2}{\\sigma^2} + \\left(\\frac{\\bar{X} - \\mu}{\\sigma/\\sqrt{n}}\\right)^2.$$\n\nWrite this as $W = V + U$, where:\n- $W = \\sum_{i=1}^n Z_i^2$ with $Z_i = \\frac{X_i - \\mu}{\\sigma} \\stackrel{\\text{i.i.d.}}{\\sim} \\mathcal{N}(0, 1)$, so $W \\sim \\chi^2_n$ with MGF $M_W(t) = (1 - 2t)^{-n/2}$ ($t < 1/2$).\n- $U = \\left(\\frac{\\bar{X} - \\mu}{\\sigma/\\sqrt{n}}\\right)^2$ is the square of a single standard normal RV, so $U \\sim \\chi^2_1$ with MGF $M_U(t) = (1 - 2t)^{-1/2}$.\n\n**Step 2 — Independence of $\\bar{X}$ and $S^2$, and MGF Identification:**\nFor a normal sample, $\\bar{X}$ and $S^2$ (hence $U$ and $V = \\frac{(n-1)S^2}{\\sigma^2}$) are **statistically independent**. Therefore:\n\n$$M_W(t) = M_V(t) \\cdot M_U(t) \\implies (1 - 2t)^{-n/2} = M_V(t)\\,(1 - 2t)^{-1/2}.$$\n\nDividing by $(1 - 2t)^{-1/2}$:\n\n$$M_V(t) = (1 - 2t)^{-(n - 1)/2}, \\qquad t < \\frac{1}{2}.$$\n\nBy uniqueness of the MGF, this is the MGF of a Chi-square distribution with $(n - 1)$ degrees of freedom:\n\n$$\\boxed{\\frac{(n - 1)S^2}{\\sigma^2} \\sim \\chi^2_{n-1}.}$$"
+        },
+        {
+          "kind": "question",
+          "questionId": "ispm-2027-p2-5b",
+          "qNum": "5.(b)",
+          "marks": "8",
+          "co": "CO6",
+          "topic": "Hypothesis Testing Definitions: Simple, Composite, Type I & Type II Errors",
+          "textLatex": "Define the terms, (i) Simple Hypothesis, (ii) Composite Hypothesis, (iii) Type I error, (iv) Type II error.",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "note_ref": {
+            "pdf_file": "Stats/Prob and Stat_Lesson3_Hypothesis testing.pdf",
+            "pages": "pp. 1–4",
+            "section": "3.0 Introduction & Terminology of Statistical Hypothesis Testing"
+          },
+          "solution": "From `Stats/Prob and Stat_Lesson3_Hypothesis testing.pdf` (pp. 1–4):\n\n1. **(i) Simple Hypothesis:** A statistical hypothesis that **completely specifies** the probability distribution of the population (every unknown parameter takes a single fixed value; e.g., $H_0: \\mu = 32$ for $\\mathcal{N}(\\mu, \\sigma^2)$ with known $\\sigma$).\n2. **(ii) Composite Hypothesis:** A statistical hypothesis that **does not completely specify** the population distribution — it allows a range/subset of parameter values (e.g., $H_1: \\mu > 32$, $H_1: \\mu \\neq 32$, or $\\mu = 32$ when $\\sigma$ is unknown).\n3. **(iii) Type I Error:** Rejecting the null hypothesis $H_0$ when $H_0$ is actually **true**. Its probability is the **significance level $\\alpha$**:\n   $$\\alpha = P(\\text{Type I error}) = P(\\text{Reject } H_0 \\mid H_0\\text{ is true}).$$\n4. **(iv) Type II Error:** Failing to reject (accepting) the null hypothesis $H_0$ when $H_0$ is actually **false**. Its probability is denoted **$\\beta$**:\n   $$\\beta = P(\\text{Type II error}) = P(\\text{Fail to reject } H_0 \\mid H_0\\text{ is false}).$$\n\n![Critical region showing Type I error alpha and Type II error beta.](data/assets/ispm/solutions/p2_hypothesis_type1_type2.png)\n*Visual summary of Type I ($\\alpha$) and Type II ($\\beta$) error regions (`Lesson 3`, pp. 1–8).*"
+        }
+      ]
+    }
+  ],
+  "sourceNotes": [
+    "Four-page paper combining Part I (pp. 1–2) and Part II (pp. 3–4), Ref No: Ex/EE/PC/B/T/315/2027.",
+    "Part I Q2(c)(ii) specifies f_X(x) = K(10x - 3x^2) on 0 < x < 4; note 10x - 3x^2 < 0 on (10/3, 4), while normalization on (0, 4) yields K = 1/16 and P(X > 2) = 1/4.",
+    "Part I Q3(i) Kalman filter overview is outside the saved PDF note deck and is answered using standard discrete-time linear estimation.",
+    "Part II Q2(a) uses consistent mg units for the five readings matching sigma = 0.1 mg."
+  ]
+}
