@@ -33,7 +33,13 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "pe-2024s-p1-1a"
+          "questionId": "pe-2024s-p1-1a",
+          "note_ref": {
+            "pdf_file": "SR NOTES POWER ELECTRONICS 2nd part.pdf; PowElectronics Part1 Shivani.pdf",
+            "pages": "SR 2nd part pp. 1-2",
+            "section": "Reverse Recovery Phenomenon in a Power Diode"
+          },
+          "solution": "From Prof. SR's notes (`SR NOTES POWER ELECTRONICS 2nd part.pdf` pp. 1–2) & `PowElectronics Part1 Shivani.pdf`:\n\n**1. Definition:**\nWhen a forward-conducting power $P$-$N$ diode carrying forward current $I_F$ is switched rapidly into reverse bias, it does **not block reverse current instantaneously**. Instead, current reverses direction and reaches a negative peak $-I_{rr}$ before decaying back to zero leakage. This transient conduction in the reverse direction is the **reverse recovery phenomenon**.\n\n**2. Physical Cause & Time Intervals ($t_{rr} = t_a + t_b$):**\nExcess minority carriers ($Q_{rr}$) stored in the $n^-$ drift region during forward conduction must be cleared before the junction depletion layer can support reverse voltage:\n- **Storage/sweep-out interval $t_a$:** Current ramps down at rate $di/dt$ from $+I_F$ through zero to peak reverse recovery current $-I_{rr}$ while excess charge near the junction sweeps out.\n- **Fall interval $t_b$:** Depletion layer builds up and reverse current decays from $-I_{rr}$ to $0.25\\,I_{rr}$ (or zero). Total recovery time $t_{rr} = t_a + t_b$, stored recovery charge $Q_{rr} \\approx \\frac{1}{2}I_{rr}t_{rr}$, and peak $I_{rr} = \\sqrt{2\\,Q_{rr}(di/dt)}$.\n\n![Fig: Diode reverse recovery waveform illustrating t_a, t_b, t_rr, peak I_rr, and stored charge Q_rr.](data/assets/pe/solutions/p1_reverse_recovery.png)\n*Fig: Diode reverse recovery waveform illustrating t_a, t_b, t_rr, peak I_rr, and stored charge Q_rr.*"
         },
         {
           "kind": "question",
@@ -45,7 +51,13 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "pe-2024s-p1-1b"
+          "questionId": "pe-2024s-p1-1b",
+          "note_ref": {
+            "pdf_file": "SR_Notes.pdf; SR NOTES POWER ELECTRONICS 2nd part.pdf",
+            "pages": "SR_Notes pp. 16-18; SR 2nd part p. 2",
+            "section": "Classification by t_rr & SRD vs HRD Preference"
+          },
+          "solution": "From Prof. SR's notes (`SR_Notes.pdf` pp. 16–18 & `SR NOTES POWER ELECTRONICS 2nd part.pdf` p. 2):\n\n**1. Classification of Power Diodes by Reverse Recovery Time ($t_{rr}$):**\n1. **Standard / General-Purpose Rectifier Diodes:** Slow recovery ($t_{rr} \\approx 25\\,\\mu\\text{s}$), high current ($> 1\\text{ kA}$) and high blocking voltage ($> 5\\text{ kV}$), used at line frequency ($50/60\\text{ Hz}$).\n2. **Fast-Recovery Diodes:** Fast recovery ($t_{rr} < 5\\,\\mu\\text{s}$, down to tens/hundreds of ns via gold/platinum lifetime killing), used in high-frequency choppers, inverters, and SMPS freewheeling paths.\n3. **Schottky Barrier Diodes:** Negligible minority-carrier storage ($t_{rr} \\approx \\text{ns}$, capacitive only), ultra-low $V_F$, limited to $\\le 100$–$200\\text{ V}$.\n\n**2. Soft Recovery Diode (SRD) vs. Hard (Snappy) Recovery Diode (HRD):**\nDefined by the **snappiness / softness factor $S = t_b / t_a$**:\n- **SRD ($S \\ge 1$, gentle tail $t_b$):** Reverse current decays gradually from $-I_{rr}$ back to zero ($di_b/dt$ is small).\n- **HRD ($S < 1$, abrupt snap $t_b \\ll t_a$):** Reverse current drops abruptly with a very steep slope $di_b/dt$.\n\n**3. Which Is Preferred & Why:**\n**SRD is strongly preferred in real life.** Because any practical circuit has parasitic stray inductance $L$, an abrupt snap-off in an HRD induces a destructive inductive overvoltage spike across the diode:\n$$V_D = \\left|V_d + L\\frac{di}{dt}\\right|$$\n(plus severe EMI ringing). SRD's soft decay limits $di/dt$, preventing overvoltage breakdown without bulky snubbers.\n\n![Fig: Soft-recovery (SRD) vs. hard-recovery (HRD) current decay and induced L*(di/dt) overvoltage.](data/assets/pe/solutions/p1_diode_snubber_rr.png)\n*Fig: Soft-recovery (SRD) vs. hard-recovery (HRD) current decay and induced L*(di/dt) overvoltage.*"
         },
         {
           "kind": "question",
@@ -57,7 +69,13 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "pe-2024s-p1-1c"
+          "questionId": "pe-2024s-p1-1c",
+          "note_ref": {
+            "pdf_file": "SR NOTES POWER ELECTRONICS 2nd part.pdf; PowElectronics Part1 Shivani.pdf",
+            "pages": "SR 2nd part p. 2; Shivani p. 9",
+            "section": "Average Power Loss Calculation from Diode Equivalent Circuit"
+          },
+          "solution": "From Prof. SR's notes (`SR NOTES POWER ELECTRONICS 2nd part.pdf` p. 2) & `PowElectronics Part1 Shivani.pdf`:\n\nUsing the piecewise-linear equivalent circuit of a conducting power diode — an ideal threshold battery **$V_d$** (or $V_T$) in series with bulk resistance **$R_d$** (or $r_d$) — the instantaneous forward drop is $v_d(t) = V_d + i_d(t)\\,R_d$ for $i_d(t) > 0$.\n\n**Derivation of Average Power Loss ($P_{\\text{av}}$):**\nInstantaneous power dissipated in the diode is:\n$$p(t) = v_d(t)\\,i_d(t) = V_d\\,i_d(t) + R_d\\,i_d^2(t)$$\nIntegrating over one switching/line period $T$:\n$$P_{\\text{av}} = \\frac{1}{T}\\int_0^T \\left[V_d\\,i_d(t) + R_d\\,i_d^2(t)\\right]dt = V_d\\left[\\frac{1}{T}\\int_0^T i_d(t)\\,dt\\right] + R_d\\left[\\frac{1}{T}\\int_0^T i_d^2(t)\\,dt\\right]$$\n$$\\boxed{P_{\\text{av}} = V_d\\,I_{d(\\text{av})} + I_{d(\\text{rms})}^2\\,R_d}$$\nwhere $I_{d(\\text{av})}$ is the average forward current and $I_{d(\\text{rms})}$ is the RMS diode current.\n\n![Fig: Diode equivalent circuit (V_d + R_d) and conduction loss derivation.](data/assets/pe/solutions/p1_diode_loss_model.png)\n*Fig: Diode equivalent circuit (V_d + R_d) and conduction loss derivation.*"
         },
         {
           "kind": "question",
@@ -69,7 +87,13 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "pe-2024s-p1-1d"
+          "questionId": "pe-2024s-p1-1d",
+          "note_ref": {
+            "pdf_file": "SR_Notes.pdf; PowElectronics Part1 Shivani.pdf",
+            "pages": "SR_Notes pp. 17-18",
+            "section": "Schottky Diode Advantages and Disadvantages"
+          },
+          "solution": "From Prof. SR's notes (`SR_Notes.pdf` pp. 17–18) & `PowElectronics Part1 Shivani.pdf`:\n\n**Definition:** A **Schottky diode** replaces the semiconductor $P^+$ anode of a $P$-$N$ diode with a **metal–semiconductor barrier** (e.g., tungsten/platinum on an $n^-$ epitaxial layer). Conduction takes place purely via **majority carriers** (electrons).\n\n**Advantages:**\n1. **Low Forward Voltage Drop ($V_F \\approx 0.3$–$0.45\\text{ V}$):** Significantly lowers conduction loss in low-voltage high-current supplies.\n2. **Ultra-Fast Switching / Zero Minority-Carrier Storage:** No minority injection means virtually zero $Q_{rr}$, eliminating reverse recovery spikes and losses.\n\n**Disadvantages:**\n1. **Low Reverse Blocking Voltage:** Breakdown voltage is typically limited to $40\\text{ V}$–$200\\text{ V}$ (Si Schottky).\n2. **Higher Reverse Leakage Current ($I_s$):** Leakage increases sharply with temperature, limiting maximum junction operating temperature.\n\n![Fig: Metal-semiconductor Schottky diode structure and fast majority-carrier behavior.](data/assets/pe/solutions/p1_schottky_diode.png)\n*Fig: Metal-semiconductor Schottky diode structure and fast majority-carrier behavior.*"
         },
         {
           "kind": "question",
@@ -81,7 +105,13 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "pe-2024s-p1-2a"
+          "questionId": "pe-2024s-p1-2a",
+          "note_ref": {
+            "pdf_file": "SR NOTES POWER ELECTRONICS 2nd part.pdf",
+            "pages": "SR 2nd part p. 4",
+            "section": "Quasi-Saturation Operation of Power BJT"
+          },
+          "solution": "From Prof. SR's notes (`SR NOTES POWER ELECTRONICS 2nd part.pdf` p. 4):\n\nA Power BJT is operated in the **quasi-saturation region** (at the edge of hard saturation, rather than deep hard saturation) as an optimal trade-off between **conduction loss** and **turn-off switching speed**:\n\n1. **Why Not Active Region?** In the forward-active region, $V_{CE}$ is large, causing unacceptable on-state conduction loss $V_{CE}I_C$.\n2. **Why Not Deep (Hard) Saturation?** Driving excessive base current $I_B \\gg I_C/\\beta$ saturates the thick $n^-$ collector drift region heavily with minority holes, creating a huge stored charge $Q_s$. Turning the BJT OFF then incurs a very long **storage time $T_{\\text{sg}}$** and sluggish turn-off switching loss.\n3. **Benefit of Quasi-Saturation:** Keeping the base–collector junction just lightly forward-biased (on the boundary of saturation) keeps $V_{CE}$ low (acceptably small conduction loss) while avoiding massive excess charge storage in the $n^-$ drift layer — drastically reducing **$T_{\\text{sg}}$**, **$T_{\\text{off}}$**, and switching losses.\n\n![Fig: Power BJT quasi-saturation operating point vs. hard saturation and Baker clamp implementation.](data/assets/pe/solutions/p1_bjt_quasi_saturation.png)\n*Fig: Power BJT quasi-saturation operating point vs. hard saturation and Baker clamp implementation.*"
         },
         {
           "kind": "question",
@@ -93,7 +123,13 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "pe-2024s-p1-2b"
+          "questionId": "pe-2024s-p1-2b",
+          "note_ref": {
+            "pdf_file": "SR NOTES POWER ELECTRONICS 2nd part.pdf",
+            "pages": "SR 2nd part p. 4",
+            "section": "Baker Clamp Circuit for Quasi-Saturation"
+          },
+          "solution": "From Prof. SR's notes (`SR NOTES POWER ELECTRONICS 2nd part.pdf` p. 4) & standard antisaturation clamp:\n\n**Implementation via Baker Clamp (Antisaturation Clamp):**\nQuasi-saturation is implemented automatically by adding a **Baker clamp** network around the Power BJT base and collector:\n1. **Feedback Schottky/Clamp Diode ($D_2$) between Base ($B$) and Collector ($C$):**\n   - A low-drop Schottky diode (or clamping $P$-$N$ diode) has its anode connected to the pre-driver/base node and cathode to the collector.\n   - A series diode $D_1$ (and optional $D_3$ for reverse charge sweep) sits in the forward base drive path.\n2. **Circuit Action:**\n   - As $I_C$ increases and $V_{CE}$ tries to drop deep into saturation, collector potential falls below base potential ($V_C < V_B$).\n   - Once $V_B - V_C$ exceeds $V_{D2}$, **$D_2$ turns ON** and **diverts excess base drive current directly into the collector** instead of letting it enter the BJT base.\n   - Clamping keeps $V_{CE} \\ge V_{BE} + V_{D1} - V_{D2} \\approx 0.7$–$1.0\\text{ V}$, holding the BJT precisely in **quasi-saturation** regardless of load current variations.\n\n![Fig: Baker clamp circuit implementing quasi-saturation by diverting excess base current via D2.](data/assets/pe/solutions/p1_bjt_quasi_saturation.png)\n*Fig: Baker clamp circuit implementing quasi-saturation by diverting excess base current via D2.*"
         },
         {
           "kind": "question",
@@ -105,7 +141,13 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "pe-2024s-p1-2c"
+          "questionId": "pe-2024s-p1-2c",
+          "note_ref": {
+            "pdf_file": "PowElectronics Part1 Shivani.pdf",
+            "pages": "Shivani Ch. Power MOSFET",
+            "section": "Power MOSFET Structure, Principle & Reverse Blocking Limitation"
+          },
+          "solution": "From `PowElectronics Part1 Shivani.pdf`:\n\n**1. Structure & Working Principle (Vertical DMOS):**\nA vertical $n$-channel enhancement Power MOSFET consists of an $n^+$ drain substrate, a wide lightly doped **$n^-$ drift layer** (supporting forward blocking voltage), diffused $p$-body wells, and $n^+$ source islands insulated from the Gate electrode by $\\text{SiO}_2$.\n- **OFF state ($V_{GS} < V_{\\text{th}}$):** No conductive channel exists; the $p$-body/$n^-$ junction blocks positive drain voltage ($I_D \\approx 0$).\n- **ON state ($V_{GS} > V_{\\text{th}}$):** A positive gate electric field inverts the $p$-body surface beneath the oxide into an $n$-type channel, allowing majority electrons to flow laterally through the channel and vertically down the $n^-$ drift region to the drain.\n\n**2. Why Power MOSFET Cannot Block Reverse Voltage:**\nThe source metallization intentionally shorts the $n^+$ source to the $p$-body to prevent parasitic BJT turn-on. Consequently, a **built-in $P$-$N$ body diode** exists anti-parallel between Source (anode) and Drain (cathode). Under reverse drain polarity ($V_{DS} < -0.7\\text{ V}$), this body diode becomes forward biased and conducts freely — so a Power MOSFET has zero reverse-blocking capability.\n\n![Fig: Vertical N-channel DMOS power MOSFET showing inversion channel and parasitic body diode.](data/assets/pe/solutions/p1_power_mosfet.png)\n*Fig: Vertical N-channel DMOS power MOSFET showing inversion channel and parasitic body diode.*"
         },
         {
           "kind": "question",
@@ -117,7 +159,13 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "pe-2024s-p1-3a"
+          "questionId": "pe-2024s-p1-3a",
+          "note_ref": {
+            "pdf_file": "SR_Notes.pdf",
+            "pages": "SR_Notes pp. 6-7",
+            "section": "Non-Isolated Boost DC-DC Converter"
+          },
+          "solution": "From Prof. SR's notes (`SR_Notes.pdf` pp. 6–7):\n\n**1. Circuit Topology:**\nInput DC source $V_d$ feeds series inductor $L$, followed by controlled switch $S$ to ground, blocking diode $D$, output filter capacitor $C$, and load $R$.\n\n**2. Working Principle (CCM, duty cycle $D = T_{\\text{ON}}/T$):**\n- **Mode 1 — Switch $S$ ON ($0 \\le t \\le D T$):** $S$ closes, shorting inductor node to ground and reverse-biasing diode $D$. Source $V_d$ charges $L$, causing $i_L$ to ramp linearly up by $\\Delta I_L = \\frac{V_d}{L}D T$; meanwhile $C$ supplies load $R$.\n- **Mode 2 — Switch $S$ OFF ($D T \\le t \\le T$):** $S$ opens; inductor voltage polarity reverses ($v_L = V_d - V_o < 0$), adding to $V_d$ and forward-biasing diode $D$. Inductor discharges current into $C$ and $R$, ramping $i_L$ down by $\\Delta I_L = \\frac{V_o - V_d}{L}(1-D)T$.\n\n**3. Output Voltage Derivation:**\nEquating net volt-second / current-ripple change in $L$ over steady-state period $T$:\n$$V_d\\,D T + (V_d - V_o)(1 - D)T = 0 \\implies \\boxed{V_o = \\frac{V_d}{1 - D}}$$\nSince $0 < D < 1$, $V_o \\ge V_d$ (step-up DC-DC conversion).\n\n![Fig: Non-isolated Boost DC-DC converter circuit and continuous-mode inductor/diode waveforms.](data/assets/pe/solutions/p1_boost_chopper.png)\n*Fig: Non-isolated Boost DC-DC converter circuit and continuous-mode inductor/diode waveforms.*"
         },
         {
           "kind": "question",
@@ -129,7 +177,13 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "pe-2024s-p1-3b"
+          "questionId": "pe-2024s-p1-3b",
+          "note_ref": {
+            "pdf_file": "SR_Notes.pdf",
+            "pages": "SR_Notes p. 4",
+            "section": "PWM vs Frequency Modulation (FM / PFM) Comparison"
+          },
+          "solution": "From Prof. SR's notes (`SR_Notes.pdf` p. 4):\n\nIn a DC-DC chopper, duty cycle $D = T_{\\text{ON}} / T$ can be varied either by keeping total period $T$ constant and varying $T_{\\text{ON}}$ (**PWM**), or by keeping $T_{\\text{ON}}$ (or $T_{\\text{OFF}}$) fixed and varying switching period $T = 1/f_{\\text{sw}}$ (**FM / PFM**).\n\n**Why PWM is Preferred Over FM (PFM):**\n1. **Fixed Harmonic Spectrum & Compact $L$-$C$ Output Filter:** In FM, varying $T$ spreads harmonics across a wide frequency range (down to very low frequencies at light duty), forcing the output $L$-$C$ low-pass filter to be oversized for the worst-case lowest frequency. In PWM, $f_{\\text{sw}} = 1/T$ stays constant, so the filter can be tuned specifically to a single fixed frequency.\n2. **Low-Frequency Interference / Audible Noise:** Wide-range frequency variation in FM can drift into the audible band or excite system/EMI resonances.\n3. **Simpler Linear Control:** Average output $V_o \\propto T_{\\text{ON}}$ responds linearly to PWM control voltage $V_{\\text{er}}$.\n\n![Fig: Fixed-period PWM vs. variable-period FM/PFM duty-cycle control waveforms.](data/assets/pe/solutions/p1_duty_cycle_pwm_pfm_clc.png)\n*Fig: Fixed-period PWM vs. variable-period FM/PFM duty-cycle control waveforms.*"
         },
         {
           "kind": "question",
@@ -141,7 +195,13 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "pe-2024s-p1-3c"
+          "questionId": "pe-2024s-p1-3c",
+          "note_ref": {
+            "pdf_file": "SR_Notes.pdf; SR_Power Electronics.pdf",
+            "pages": "SR_Notes pp. 2, 5-7",
+            "section": "Buck Converter Numerical Calculation"
+          },
+          "solution": "From Prof. SR's notes (`SR_Notes.pdf` pp. 2, 5–7):\n\n**Given Data:**\n- Input DC voltage: $V_d = 120\\text{ V}$\n- Purely resistive load: $R = 5\\,\\Omega$, average load current $I_o = 10\\text{ A}$\n- Switch ON time: $T_{\\text{ON}} = 40\\,\\mu\\text{s}$\n\n**Step 1: Load Output Voltage ($V_o$):**\n$$V_o = I_o\\,R = 10\\text{ A} \\times 5\\,\\Omega = 50\\text{ V}$$\n\n**Step 2: Duty Cycle ($D$):**\nFor a step-down (Buck) DC-DC converter:\n$$V_o = D\\,V_d \\implies D = \\frac{V_o}{V_d} = \\frac{50}{120} = \\frac{5}{12} \\approx \\boxed{0.4167\\;(41.67\\%)}$$\n\n**Step 3: Switching Period ($T$) & Switching Frequency ($f_{\\text{sw}}$):**\n$$D = \\frac{T_{\\text{ON}}}{T} \\implies T = \\frac{T_{\\text{ON}}}{D} = \\frac{40\\,\\mu\\text{s}}{5/12} = 96\\,\\mu\\text{s}$$\n$$f_{\\text{sw}} = \\frac{1}{T} = \\frac{1}{96 \\times 10^{-6}\\text{ s}} \\approx \\boxed{10.417\\text{ kHz}}$$\n\n![Fig: Buck DC-DC converter circuit and switching waveforms.](data/assets/pe/solutions/p1_buck_ripple_free.png)\n*Fig: Buck DC-DC converter circuit and switching waveforms.*"
         },
         {
           "kind": "question",
@@ -153,7 +213,13 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "pe-2024s-p1-4a"
+          "questionId": "pe-2024s-p1-4a",
+          "note_ref": {
+            "pdf_file": "SR_Notes.pdf",
+            "pages": "SR_Notes pp. 10-14",
+            "section": "Full-Bridge Inverter with Inductive Load (Feedback Diodes)"
+          },
+          "solution": "From Prof. SR's notes (`SR_Notes.pdf` pp. 10–14):\n\n**1. Need for Anti-Parallel Feedback Diodes for Distortionless Voltage on Inductive Loads:**\nWith a purely resistive load, switches $(S_1, S_4)$ and $(S_2, S_3)$ alone suffice because $i_o$ reverses polarity simultaneously with $v_o$. However, with an **$R$–$L$ inductive load**, current $i_o$ lags $v_o$ by angle $\\phi$. When $(S_1, S_4)$ are turned OFF at $\\omega t = \\pi$, $i_o$ is still positive and cannot reverse instantaneously; without an alternate path, high $L(di/dt)$ spikes distort $v_o$ and damage switches.\n\n**2. Working Principle Across Four Quadrant Intervals (Anti-Parallel Diodes $D_1$–$D_4$):**\n1. **$0 < t < t_1$ ($i_o < 0$, $v_o = +V_d$):** Even after turning $(S_2, S_3)$ OFF, negative inductive current flows back to $+V_d$ through **$D_1, D_4$**, clamping $v_o = +V_d$ cleanly (energy returned to source).\n2. **$t_1 < t < T/2$ ($i_o > 0$, $v_o = +V_d$):** Once $i_o$ reaches zero at $t_1$, **$S_1, S_4$** automatically pick up positive load current while $v_o$ remains locked at $+V_d$.\n3. **$T/2 < t < T/2 + t_1$ ($i_o > 0$, $v_o = -V_d$):** When $(S_1, S_4)$ turn OFF at $T/2$, positive inductive current feeds back through **$D_2, D_3$**, immediately clamping $v_o = -V_d$.\n4. **$T/2 + t_1 < t < T$ ($i_o < 0$, $v_o = -V_d$):** **$S_2, S_3$** conduct negative current cleanly.\nThus $v_o(t)$ remains an **undistorted square wave $\\pm V_d$** independent of load power factor.\n\n![Fig: Full-bridge inverter with anti-parallel diodes D1-D4 producing distortionless +/-V_d output on R-L load.](data/assets/pe/solutions/p1_full_bridge_inverter.png)\n*Fig: Full-bridge inverter with anti-parallel diodes D1-D4 producing distortionless +/-V_d output on R-L load.*"
         },
         {
           "kind": "question",
@@ -165,7 +231,13 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "pe-2024s-p1-4b"
+          "questionId": "pe-2024s-p1-4b",
+          "note_ref": {
+            "pdf_file": "SR_Notes.pdf",
+            "pages": "SR_Notes pp. 18-19",
+            "section": "Single-Phase Push-Pull Inverter"
+          },
+          "solution": "From Prof. SR's notes (`SR_Notes.pdf` pp. 18–19):\n\n**1. Circuit & Working Principle:**\nInput DC source $+V_d$ connects to the center tap of primary winding $(N_1 : N_1 : N_2)$. Controlled switches $S_1, S_2$ (with anti-parallel diodes $D_1, D_2$ for reactive loads) connect the two outer primary ends to the negative DC bus.\n- **Half-cycle 1 ($S_1$ ON, $S_2$ OFF):** Upper half-primary sees $+V_d$, inducing $+V_d(N_2/N_1)$ on the secondary.\n- **Half-cycle 2 ($S_1$ OFF, $S_2$ ON):** Lower half-primary conducts in reverse direction, inducing $-V_d(N_2/N_1)$.\n\n**2. Average / RMS Output Voltage Control:**\nLeaving both $S_1$ and $S_2$ OFF for a symmetric zero-voltage dead-time interval $\\delta$ at each half-cycle produces a **quasi-square wave** ($\\pm V_d(N_2/N_1),\\; 0$). Adjusting $\\delta$ varies the pulse width $(\\pi - \\delta)$ and hence controls the half-cycle average and RMS AC output voltage.\n\n**3. Advantages & Disadvantages:**\n- **Advantages:** Needs only 2 switches with common-ground drive; gives galvanic isolation and turns-ratio step-up/down.\n- **Disadvantages:** Requires a center-tapped transformer; OFF switch must block **$2V_d$**; susceptible to transformer DC-flux imbalance.\n\n![Fig: Single-phase push-pull inverter schematic and quasi-square-wave dead-time control.](data/assets/pe/solutions/p1_push_pull_inverter.png)\n*Fig: Single-phase push-pull inverter schematic and quasi-square-wave dead-time control.*"
         },
         {
           "kind": "group",
@@ -181,7 +253,13 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "pe-2024s-p1-5a"
+          "questionId": "pe-2024s-p1-5a",
+          "note_ref": {
+            "pdf_file": "NM Notes.pdf; SR NOTES POWER ELECTRONICS 2nd part.pdf",
+            "pages": "NM Notes pp. 45–48; SR 2nd part p. 3",
+            "section": "IGBT (Insulated Gate Bipolar Transistor) Overview"
+          },
+          "solution": "From the official lecture notes (`NM Notes.pdf` pp. 45–48 & `SR NOTES POWER ELECTRONICS 2nd part.pdf` p. 3):\n\n**1. Concept & Construction:**\nAn **IGBT (Insulated Gate Bipolar Transistor)** combines the **insulated MOSFET gate** (voltage-controlled, negligible drive power) with a **BJT-style bipolar output stage** (low on-state conduction drop $V_{CE(\\text{sat})}$):\n- Structurally similar to a vertical $n$-channel DMOSFET, except the $n^+$ drain substrate is replaced by a **$p^+$ collector injecting layer**.\n- Terminals are **Gate ($G$)**, **Collector ($C$)**, and **Emitter ($E$)**; layers form $p^+$–$n^-$–$p$–$n^+$.\n\n**2. Working Principle:**\n- Applying $V_{GE} > V_{\\text{th}}$ creates an $n$-channel in the $p$-body (exactly like a MOSFET), injecting electrons into the $n^-$ drift layer.\n- This forward biases the $p^+$-collector/$n^-$-drift junction, causing the $p^+$ layer to inject holes into $n^-$, producing **conductivity modulation** that drastically lowers $R_{\\text{on}}$ compared to a high-voltage MOSFET.\n\n**3. Characteristics & Applications:**\n- High voltage/current ratings ($600\\text{ V}$–$6.5\\text{ kV}$, kA), low $V_{CE(\\text{sat})}$, simple gate drive, and moderate switching frequency ($1$–$50\\text{ kHz}$, slower than MOSFET due to minority-carrier **tail current** during turn-off).\n- Widely used in PWM inverters, AC motor drives, UPS, and traction.\n\n![Fig: IGBT layered construction (p+ collector, n- drift, insulated gate) and equivalent MOSFET-BJT model.](data/assets/pe/solutions/p1_igbt_structure.png)\n*Fig: IGBT layered construction (p+ collector, n- drift, insulated gate) and equivalent MOSFET-BJT model.*"
         },
         {
           "kind": "question",
@@ -193,7 +271,13 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "pe-2024s-p1-5b"
+          "questionId": "pe-2024s-p1-5b",
+          "note_ref": {
+            "pdf_file": "SR NOTES POWER ELECTRONICS 2nd part.pdf; PowElectronics Part1 Shivani.pdf",
+            "pages": "SR 2nd part p. 2",
+            "section": "Power Losses in Semiconductor Switching Devices"
+          },
+          "solution": "From Prof. SR's notes (`SR NOTES POWER ELECTRONICS 2nd part.pdf` p. 2) & `PowElectronics Part1 Shivani.pdf`:\n\nTotal power loss in a power semiconductor switch consists of four components:\n$$P_{\\text{total}} = P_{\\text{cond}} + P_{\\text{sw}} + P_{\\text{off}} + P_{\\text{gate}}$$\n\n1. **Conduction (On-State) Loss ($P_{\\text{cond}}$):** Due to finite forward threshold $V_T$ and on-resistance $r_{\\text{on}}$ while conducting $i(t)$:\n$$P_{\\text{cond}} = V_T\\,I_{\\text{av}} + r_{\\text{on}}\\,I_{\\text{rms}}^2$$\n2. **Switching Losses ($P_{\\text{sw}} = P_{\\text{on}} + P_{\\text{off,sw}}$):** Caused by simultaneous nonzero $v(t)$ and $i(t)$ during turn-on rise time $t_r$ and turn-off fall time $t_f$. Using linear overlap over supply $V_s$ and load current $I_L$ at switching frequency $f_{\\text{sw}}$:\n$$E_{\\text{on}} \\approx \\frac{1}{6}V_s I_L t_{\\text{on}}, \\qquad E_{\\text{off}} \\approx \\frac{1}{6}V_s I_L t_{\\text{off}} \\implies P_{\\text{sw}} = (E_{\\text{on}} + E_{\\text{off}})\\,f_{\\text{sw}}$$\n*(Reverse-recovery charge $Q_{rr}$ of an anti-parallel diode further adds $Q_{rr}V_s f_{\\text{sw}}$ to turn-on loss.)*\n3. **Off-State Blocking Loss ($P_{\\text{off}}$):** $P_{\\text{off}} = V_s\\,I_{\\text{leak}}(1 - D)$ (usually tiny).\n4. **Gate / Base Drive Loss ($P_{\\text{gate}}$):** $Q_g V_G f_{\\text{sw}}$ for MOSFET/IGBT or $V_{BE} I_B D$ for BJT.\n\n![Fig: Switching v(t), i(t), p(t) overlap pulses (E_on, E_off) and conduction loss intervals.](data/assets/pe/solutions/p1_power_losses_switch.png)\n*Fig: Switching v(t), i(t), p(t) overlap pulses (E_on, E_off) and conduction loss intervals.*"
         },
         {
           "kind": "question",
@@ -205,7 +289,13 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "pe-2024s-p1-5c"
+          "questionId": "pe-2024s-p1-5c",
+          "note_ref": {
+            "pdf_file": "PowElectronics Part1 Shivani.pdf",
+            "pages": "Shivani Ch. SCR Protection",
+            "section": "dV/dt and di/dt Protection in SCR"
+          },
+          "solution": "From `PowElectronics Part1 Shivani.pdf`:\n\n**1. $di/dt$ Protection (Series Reactor $L$):**\n- **Problem:** When an SCR triggers ON, conduction starts in a small filament near the gate and spreads slowly across the silicon area. Excessive initial $di/dt$ concentrates high current density in that small region, creating a **local hot spot** that destroys the SCR.\n- **Protection:** Connect a small **inductor $L$ (or saturable reactor)** directly **in series** with the anode: $L\\,\\frac{di}{dt} \\le V_s \\implies \\frac{di}{dt} \\le \\frac{V_s}{L} < \\left(\\frac{di}{dt}\\right)_{\\text{rated}}$.\n\n**2. $dv/dt$ Protection (Parallel $R_s$–$C_s$ Snubber):**\n- **Problem:** During forward blocking, reverse-biased middle junction $J_2$ acts as a depletion capacitance $C_j$. A fast step voltage across anode–cathode forces displacement current $i_c = C_j\\frac{dv}{dt}$ inside the SCR, causing **false $dv/dt$ triggering** even without gate drive.\n- **Protection:** Connect a **parallel $R_s$–$C_s$ snubber** across the SCR. Capacitor $C_s$ bypasses high-frequency transients to limit $\\frac{dv_{AK}}{dt} \\le \\left(\\frac{dv}{dt}\\right)_{\\text{rated}}$, while series resistor $R_s$ limits the capacitor discharge spike through the SCR when it turns ON.\n\n![Fig: Series di/dt inductor and parallel R-C dv/dt snubber protection network across an SCR.](data/assets/pe/solutions/p1_scr_gate_protection.png)\n*Fig: Series di/dt inductor and parallel R-C dv/dt snubber protection network across an SCR.*"
         }
       ]
     },
@@ -221,7 +311,7 @@
       "subMarksText": "(50 marks for this part)",
       "scriptNote": "Use a separate Answer-Script for each part",
       "instructions": "Answer any Three Questions<br>All symbols used have their usual significance<br>(Two marks are reserved for neatness)",
-      "sharedNote": "Some printed items or subparts are outside the supplied syllabus and are omitted.",
+      "sharedNote": null,
       "footerNote": null,
       "rows": [
         {
@@ -234,7 +324,13 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "pe-2024s-p2-1"
+          "questionId": "pe-2024s-p2-1",
+          "note_ref": {
+            "pdf_file": "Akt ch-3_4.pdf",
+            "pages": "Akt ch-3_4 pp. 8-12",
+            "section": "Single-Phase Uncontrolled Full-Wave Bridge Rectifier (R Load)"
+          },
+          "solution": "From Prof. AKT's notes (`Akt ch-3_4.pdf` pp. 8–12):\n\n**1. Circuit & Working Principle:**\nFour diodes ($D_1, D_2$ and $D_3, D_4$) form a full-wave bridge fed by AC secondary $v_s = V_m\\sin\\omega t$ driving purely resistive load $R$:\n- **$0 \\le \\omega t \\le \\pi$:** **$D_1, D_2$ forward biased (ON)**; $D_3, D_4$ reverse biased ($\\text{PIV} = V_m$). Load gets $v_o = V_m\\sin\\omega t$, input current $i_s = +i_o$.\n- **$\\pi \\le \\omega t \\le 2\\pi$:** **$D_3, D_4$ ON**; $D_1, D_2$ OFF. Load current still flows top-to-bottom through $R$, giving $v_o = -V_m\\sin\\omega t = V_m|\\sin\\omega t|$, while $i_s = -i_o$ (**pure sinusoid**!).\n\n**2. Performance Derivations ($R$ Load):**\n- **(vi) Average Output Voltage:**\n$$V_o = V_{dc} = \\frac{1}{\\pi}\\int_0^{\\pi} V_m\\sin\\omega t\\,d(\\omega t) = \\frac{2V_m}{\\pi} \\approx 0.6366\\,V_m$$\n- **(vii) Load RMS Voltage:**\n$$V_{\\text{rms}} = \\left[\\frac{1}{\\pi}\\int_0^{\\pi} V_m^2\\sin^2\\omega t\\,d(\\omega t)\\right]^{1/2} = \\frac{V_m}{\\sqrt{2}} \\approx 0.7071\\,V_m$$\n- **(viii) Form Factor (FF):**\n$$\\text{FF} = \\frac{V_{\\text{rms}}}{V_{dc}} = \\frac{V_m/\\sqrt{2}}{2V_m/\\pi} = \\frac{\\pi}{2\\sqrt{2}} \\approx 1.1107$$\n- **(ix) Rectification Efficiency ($\\eta$):**\n$$\\eta = \\frac{P_{dc}}{P_{ac}} = \\frac{(2V_m/\\pi)^2/R}{(V_m/\\sqrt{2})^2/R} = \\frac{8}{\\pi^2} \\approx 81.06\\%$$\n\n![Fig: Single-phase FW uncontrolled bridge rectifier circuit and v_o, i_o, i_D, i_s, v_D waveforms.](data/assets/pe/solutions/p2_fw_bridge_iso_rectifier.png)\n*Fig: Single-phase FW uncontrolled bridge rectifier circuit and v_o, i_o, i_D, i_s, v_D waveforms.*"
         },
         {
           "kind": "question",
@@ -246,7 +342,13 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "pe-2024s-p2-2a"
+          "questionId": "pe-2024s-p2-2a",
+          "note_ref": {
+            "pdf_file": "akt_new/LEC-2.pdf",
+            "pages": "akt_new/LEC-2 p. 14",
+            "section": "Single-Phase Half-Wave Rectifier with R-L Load & Freewheeling Diode"
+          },
+          "solution": "From Prof. AKT's notes (`akt_new/LEC-2.pdf` p. 14):\n\n**1. Circuit & Operation:**\nA half-wave diode $D_1$ feeds a series $R$–$L$ load with a **freewheeling diode $D_m$ (or $D_2$)** connected in anti-parallel across the $R$–$L$ load:\n- **Positive Half-Cycle ($0 \\le \\omega t \\le \\pi$):** $v_s = V_m\\sin\\omega t > 0$ forward-biases **$D_1$** and reverse-biases $D_m$. Supply drives $R$–$L$ ($v_o = V_m\\sin\\omega t$) and builds load current $i_o$.\n- **Negative Half-Cycle ($\\pi \\le \\omega t \\le 2\\pi$):** As $v_s$ goes negative after $\\omega t = \\pi$, inductor $L$ opposes current drop by reversing polarity ($v_L = -L\\frac{di}{dt}$). This immediately **forward-biases $D_m$** while reverse-biasing $D_1$.\n- **Freewheeling:** Current diverts completely into the closed **$R$–$L$–$D_m$ loop** (supply current $i_s = 0$), clamping **$v_o = 0$** while $i_o$ decays exponentially with time constant $\\tau = L/R$: $i_o(t) = I_o(\\pi)\\,e^{-(R/L)(t - T/2)}$.\n\n**2. Effect on Performance:**\nClamping $v_o$ at zero instead of letting $v_o < 0$ boosts average DC voltage to $V_{dc} = \\frac{V_m}{\\pi}$, prevents $D_1$ from carrying prolonged inductive current, and smooths $i_o$ (becoming continuous for large $L/R$).\n\n![Fig: Single-phase HW rectifier with R-L load and freewheeling diode Dm, showing clamped v_o and smoothed i_o.](data/assets/pe/solutions/p2_hw_rl_fwd.png)\n*Fig: Single-phase HW rectifier with R-L load and freewheeling diode Dm, showing clamped v_o and smoothed i_o.*"
         },
         {
           "kind": "question",
@@ -258,31 +360,49 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "pe-2024s-p2-2b"
+          "questionId": "pe-2024s-p2-2b",
+          "note_ref": {
+            "pdf_file": "akt_new/LEC-2.pdf",
+            "pages": "akt_new/LEC-2 pp. 8-10",
+            "section": "Single-Phase Half-Wave R-L Rectifier Formulas & Numerical"
+          },
+          "solution": "From Prof. AKT's notes (`akt_new/LEC-2.pdf` pp. 8–10):\n\n**Given Data:**\n- Supply: $V_s = 230\\text{ V (rms)}$, $f = 50\\text{ Hz} \\implies V_m = 230\\sqrt{2} = 325.27\\text{ V}$, $\\omega = 2\\pi f = 100\\pi \\approx 314.16\\text{ rad/s}$\n- Load: $R = 100\\,\\Omega$, $L = 0.1\\text{ H} \\implies \\omega L = 31.416\\,\\Omega$\n- Conduction extinction angle given as $40^\\circ$ past zero crossing: $\\beta = 180^\\circ + 40^\\circ = 220^\\circ = 3.8397\\text{ rad}$\n\n**Step 1: Load Impedance & Phase Angle (AKT LEC-2 p. 8):**\n$$Z = \\sqrt{R^2 + (\\omega L)^2} = \\sqrt{100^2 + 31.416^2} = 104.82\\,\\Omega$$\n$$\\theta = \\tan^{-1}\\left(\\frac{\\omega L}{R}\\right) = \\tan^{-1}(0.31416) = 17.44^\\circ \\;(0.3044\\text{ rad})$$\n\n**Step 2: Current Expression & Average / RMS Evaluation (AKT LEC-2 pp. 8–10):**\n$$i(\\omega t) = \\frac{V_m}{Z}\\left[\\sin(\\omega t - \\theta) + \\sin\\theta\\,e^{-\\omega t / \\tan\\theta}\\right], \\qquad 0 \\le \\omega t \\le \\beta$$\n1. **(i) Average Load Current ($I_o$):**\n   Using the DC volt-second relation over $[0, \\beta]$ (since average inductor voltage is zero over a cycle):\n$$V_{dc} = \\frac{1}{2\\pi}\\int_0^{\\beta} V_m\\sin\\omega t\\,d(\\omega t) = \\frac{V_m}{2\\pi}(1 - \\cos\\beta) = \\frac{325.27}{2\\pi}(1 - \\cos 220^\\circ) = 91.42\\text{ V}$$\n$$I_o = \\frac{V_{dc}}{R} = \\frac{91.42}{100} \\approx \\boxed{0.914\\text{ A}}$$\n   *(Note: Direct numerical integration $\\frac{1}{2\\pi}\\int_0^{220^\\circ} i(\\omega t)\\,d(\\omega t)$ using the exact $R$-$L$ values $Z=104.82\\,\\Omega, \\theta=17.44^\\circ$ gives $0.974\\text{ A}$ because self-consistent $R$-$L$ natural extinction occurs at $197.45^\\circ$ rather than the assumed $\\beta = 220^\\circ$.)*\n\n2. **(ii) RMS Load Current ($I_{\\text{rms}}$):**\n   Evaluating $I_{\\text{rms}} = \\left[\\frac{1}{2\\pi}\\int_0^{\\beta} i^2(\\omega t)\\,d(\\omega t)\\right]^{1/2}$ over $0 \\le \\omega t \\le 220^\\circ$:\n$$I_{\\text{rms}} \\approx \\boxed{1.573\\text{ A}}$$\n\n3. **(iii) Power Absorbed by the Resistor ($P_R$):**\n$$P_R = I_{\\text{rms}}^2\\,R = (1.5727)^2 \\times 100 \\approx \\boxed{247.34\\text{ W}}$$\n\n![Fig: Single-phase half-wave rectifier reference geometry for voltage/current integration up to extinction angle beta.](data/assets/pe/solutions/p2_hw_diode_r.png)\n*Fig: Single-phase half-wave rectifier reference geometry for voltage/current integration up to extinction angle beta.*"
         },
         {
           "kind": "question",
           "qNum": "3)",
-          "marks": "16 (shared)",
+          "marks": "16",
           "co": null,
           "topic": "Phase controlled rectifiers · three-phase half-wave SCR",
-          "textLatex": "Explain why it is called three pulse rectifier and also mention the sequence of conduction of SCRs.",
+          "textLatex": "Describe with drawing the relevant circuits, wave forms of input(phase) voltages and output voltage and current, the working principle of a Three-phase half-wave controlled rectifier having 3 no. of SCR supplied from a star-3-phase source voltages having a resistive load at the output for a triggering angle $\\alpha$; determine the expression for i) average dc output voltage and ii) R.M.S. output voltage. Also draw wave forms of voltage across any one of Diodes.<br>Explain why it is called three pulse rectifier and also mention the sequence of conduction of SCRs.",
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "pe-2024s-p2-3"
+          "questionId": "pe-2024s-p2-3",
+          "note_ref": {
+            "pdf_file": "Akt ch-6.pdf",
+            "pages": "Akt ch-6 pp. 53-58",
+            "section": "Three-Phase Half-Wave Controlled Rectifier (3 SCR, R Load, General alpha)"
+          },
+          "solution": "From Prof. AKT's notes (`Akt ch-6.pdf` pp. 53–58):\n\n**1. Circuit & Working Principle ($R$ Load, Delay Angle $\\alpha$):**\nA star-connected 3-phase supply ($v_{an} = V_m\\sin\\omega t$, $v_{bn} = V_m\\sin(\\omega t - 120^\\circ)$, $v_{cn} = V_m\\sin(\\omega t + 120^\\circ)$) feeds three SCRs ($T_1, T_2, T_3$) with cathodes tied to resistive load $R$ returning to neutral $n$. Delay angle $\\alpha$ is measured from natural phase crossings ($\\omega t = \\pi/6, 5\\pi/6, 3\\pi/2$).\n\n**2. Three-Pulse Naming, Conduction Sequence & $v_{T1}$:**\n- **Three-Pulse Rectifier:** The output contains **3 pulses per input cycle** ($2\\pi$), so fundamental ripple frequency is $3f_s$.\n- **Sequence of Conduction:** **$T_1$ ($\\pi/6 + \\alpha$) $\\to$ $T_2$ ($5\\pi/6 + \\alpha$) $\\to$ $T_3$ ($3\\pi/2 + \\alpha$)**.\n- For $\\alpha \\le \\pi/6$, each SCR conducts for $120^\\circ$ until the next SCR is triggered (**continuous** $v_o$); for $\\alpha > \\pi/6$, each SCR stops at $\\omega t = \\pi$ when its phase crosses zero (**discontinuous** $v_o$).\n- Voltage across $T_1$: $v_{T1} = 0$ during conduction, $v_{ab}$ when $T_2$ conducts, $v_{ac}$ when $T_3$ conducts, and $v_{an}$ during any zero-current gap.\n\n**3. Average & RMS Output Voltage ($R$ Load, AKT pp. 57–58):**\n- **Case A: $\\alpha \\le \\frac{\\pi}{6}\\;(30^\\circ)$ (Continuous $v_o$):**\n$$V_{dc} = \\frac{3}{2\\pi}\\int_{\\pi/6+\\alpha}^{5\\pi/6+\\alpha} V_m\\sin\\omega t\\,d(\\omega t) = \\frac{3\\sqrt{3}}{2\\pi}V_m\\cos\\alpha$$\n$$V_{\\text{rms}} = \\left[\\frac{3}{2\\pi}\\int_{\\pi/6+\\alpha}^{5\\pi/6+\\alpha} V_m^2\\sin^2\\omega t\\,d(\\omega t)\\right]^{1/2} = \\sqrt{3}\\,V_m\\left(\\frac{1}{6} + \\frac{\\sqrt{3}}{8\\pi}\\cos 2\\alpha\\right)^{1/2}$$\n- **Case B: $\\alpha > \\frac{\\pi}{6}\\;(30^\\circ < \\alpha < 150^\\circ)$ (Discontinuous $v_o$ over $[\\pi/6+\\alpha, \\pi]$):**\n$$V_{dc} = \\frac{3}{2\\pi}\\int_{\\pi/6+\\alpha}^{\\pi} V_m\\sin\\omega t\\,d(\\omega t) = \\frac{3V_m}{2\\pi}\\left[1 + \\cos\\!\\left(\\frac{\\pi}{6} + \\alpha\\right)\\right]$$\n$$V_{\\text{rms}} = \\sqrt{3}\\,V_m\\left[\\frac{5}{24} - \\frac{\\alpha}{4\\pi} + \\frac{1}{8\\pi}\\sin\\!\\left(\\frac{\\pi}{3} + 2\\alpha\\right)\\right]^{1/2}$$\n\n![Fig: Three-phase half-wave (3-pulse) controlled rectifier circuit and waveforms at alpha = 30 deg.](data/assets/pe/solutions/p2_three_phase_hw_scr_alpha30.png)\n*Fig: Three-phase half-wave (3-pulse) controlled rectifier circuit and waveforms at alpha = 30 deg.*"
         },
         {
           "kind": "question",
           "qNum": "4)",
-          "marks": "16 (shared)",
+          "marks": "16",
           "co": null,
           "topic": "Uncontrolled rectifiers · three-phase full-wave diode",
-          "textLatex": "Explain why it is called six pulse rectifier and also mention the sequence of conduction of diodes.",
+          "textLatex": "Describe by drawing the relevant circuits, waveforms of input voltages and output voltage and current, the working principle of a Three phase full Wave uncontrolled rectifier having 6 no. of Diodes supplied from 3-phase source voltages, feeding a \"R\" load; also determine the expression for i) average dc output voltage and ii) R.M.S. output voltage. Explain why it is called six pulse rectifier and also mention the sequence of conduction of diodes.",
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "pe-2024s-p2-4"
+          "questionId": "pe-2024s-p2-4",
+          "note_ref": {
+            "pdf_file": "Akt ch-6.pdf; Akt ch-3_4.pdf",
+            "pages": "Akt ch-6 pp. 65-72 (alpha=0 case)",
+            "section": "Three-Phase Full-Wave Uncontrolled Diode Rectifier (6-Pulse)"
+          },
+          "solution": "From Prof. AKT's notes (`Akt ch-3_4.pdf` & `Akt ch-6.pdf` with $\\alpha = 0^\\circ$):\n\n**1. Circuit & Working Principle ($R$ Load):**\nSix diodes form a 3-phase bridge: top common-cathode group ($D_1, D_3, D_5$) selects the most positive phase voltage, while bottom common-anode group ($D_4, D_6, D_2$) selects the most negative phase voltage. Thus resistive load $R$ sees the **highest positive line-to-line voltage** ($V_{mL} = \\sqrt{3}\\,V_m$) in every $60^\\circ$ interval.\n\n**2. Six-Pulse Naming & Diode Conduction Sequence:**\n- **Six-Pulse Rectifier:** Because 6 distinct line-to-line voltage crests appear across $R$ during every $360^\\circ$ cycle, the output ripple frequency is $6f_s$.\n- **Conduction Sequence ($60^\\circ$ steps, each diode conducts for $120^\\circ$):**\n$$D_6 D_1\\;(v_{ac}) \\to D_1 D_2\\;(v_{ab}) \\to D_2 D_3\\;(v_{cb}) \\to D_3 D_4\\;(v_{ca}) \\to D_4 D_5\\;(v_{ba}) \\to D_5 D_6\\;(v_{bc})$$\n*(Under numbering where top leg is $D_1, D_3, D_5$ and bottom is $D_4, D_6, D_2$: $D_1 D_6 \\to D_1 D_2 \\to D_3 D_2 \\to D_3 D_4 \\to D_5 D_4 \\to D_5 D_6$.)*\n\n**3. Average & RMS Output Voltage ($R$ Load):**\n- **(i) Average Output Voltage:**\n$$V_{dc} = \\frac{3}{\\pi}\\int_{\\pi/6}^{\\pi/2} \\sqrt{3}\\,V_m\\sin\\!\\left(\\omega t + \\frac{\\pi}{6}\\right)d(\\omega t) = \\frac{3\\sqrt{3}}{\\pi}V_m = \\frac{3V_{mL}}{\\pi} \\approx 1.654\\,V_m$$\n- **(ii) RMS Output Voltage:**\n$$V_{\\text{rms}} = \\sqrt{3}\\,V_m\\left(\\frac{1}{2} + \\frac{3\\sqrt{3}}{4\\pi}\\right)^{1/2} \\approx 1.6554\\,V_m$$\n\n![Fig: Three-phase 6-diode full-wave (6-pulse) uncontrolled rectifier and output/current waveforms.](data/assets/pe/solutions/p2_three_phase_fw_uncontrolled.png)\n*Fig: Three-phase 6-diode full-wave (6-pulse) uncontrolled rectifier and output/current waveforms.*"
         },
         {
           "kind": "group",
@@ -298,7 +418,31 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "pe-2024s-p2-5i"
+          "questionId": "pe-2024s-p2-5i",
+          "note_ref": {
+            "pdf_file": "akt_new/LEC-1.pdf; Akt ch-3_4.pdf",
+            "pages": "akt_new/LEC-1 pp. 1-5",
+            "section": "Single-Phase Half-Wave Rectifier with R Load & Parallel Filter C"
+          },
+          "solution": "From Prof. AKT's notes (`akt_new/LEC-1.pdf` & `Akt ch-3_4.pdf`):\n\n**1. Working Principle:**\nA shunt filter capacitor $C$ connected in parallel with resistive load $R$ smooths the pulsating half-wave rectifier output $v_o$:\n- Diode $D_1$ conducts only when $v_s(t) > v_o(t)$ ($\\theta_1 \\le \\omega t \\le \\omega t_2 \\approx \\pi/2$), charging $C$ up to peak $V_m$.\n- Once $v_s(t)$ falls below $v_o(t)$ past $\\omega t_2$, $D_1$ turns OFF and $C$ supplies load $R$ by decaying exponentially: $v_o(t) = V_m\\,e^{-(t-t_2)/RC}$ until the next cycle cut-in $\\theta_1$.\n\n**2. Ripple & DC Output Voltage ($\\omega RC \\gg 1$):**\n$$\\Delta V_r \\approx \\frac{V_m}{f R C}, \\qquad V_{dc} \\approx V_m - \\frac{\\Delta V_r}{2} = V_m\\left(1 - \\frac{1}{2 f R C}\\right)$$\nLarger $C$ lowers output voltage ripple, at the cost of higher peak surge charging current spikes in $D_1$.\n\n![Fig: Single-phase half-wave rectifier with shunt filter capacitor C and charging/discharging waveforms.](data/assets/pe/solutions/p2_hw_rc_filter.png)\n*Fig: Single-phase half-wave rectifier with shunt filter capacitor C and charging/discharging waveforms.*"
+        },
+        {
+          "kind": "question",
+          "qNum": "5) (ii)",
+          "marks": "8",
+          "co": null,
+          "topic": "Phase controlled rectifiers",
+          "textLatex": "Single phase semi converter feeding an R-L load.",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "questionId": "pe-2024s-p2-5ii",
+          "note_ref": {
+            "pdf_file": "Akt ch-6.pdf",
+            "pages": "Akt ch-6 pp. 45-46",
+            "section": "Single-Phase Semi-Converter Feeding an R-L Load"
+          },
+          "solution": "From Prof. AKT's notes (`Akt ch-6.pdf` pp. 45–46):\n\n**1. Circuit & Operating Modes (with Freewheeling Diode $D_m$):**\nTwo SCRs ($T_1, T_2$) in the upper half-bridge and two diodes ($D_1, D_2$) in the lower half-bridge feed an $R$–$L$ load (typically with shunt freewheeling diode $D_m$, though $(T_1, D_1)$ or $(T_2, D_2)$ also freewheel internally):\n- **Mode 1 — Power Transfer ($\\alpha \\le \\omega t \\le \\pi$):** $T_1$ is triggered at $\\alpha$; $v_s > 0$ forward-biases $D_2$. Load receives $v_o = V_m\\sin\\omega t$ and supply current is $i_s = +i_o$.\n- **Mode 2 — Freewheeling ($\\pi \\le \\omega t \\le \\pi + \\alpha$):** At $\\omega t = \\pi$, $v_s$ reverses polarity and forward-biases **$D_m$** (or leg $D_1$ commutates with $T_1$). Load inductive current $i_o$ circulates through $D_m$, clamping **$v_o = 0$** while supply current drops to $i_s = 0$.\n- **Next Half-Cycle ($\\pi+\\alpha \\le \\omega t \\le 2\\pi$):** $T_2$ triggers at $\\pi+\\alpha$, pairing with $D_1$ to supply $v_o = -V_m\\sin\\omega t$ and $i_s = -i_o$, followed by freewheeling over $[2\\pi, 2\\pi+\\alpha]$.\n\n**2. Output Voltage & Key Properties:**\n$$V_{dc} = \\frac{V_m}{\\pi}(1 + \\cos\\alpha), \\qquad V_{\\text{rms}} = V_m\\left[\\frac{1}{\\pi}\\left(\\pi - \\alpha + \\frac{\\sin 2\\alpha}{2}\\right)\\right]^{1/2}$$\nBecause freewheeling prevents $v_o \\lt 0$, it is a **one-quadrant converter** ($V_{dc} \\ge 0, I_o \\ge 0$) with improved input power factor and quasi-square supply current.\n\n![Fig: Single-phase semi-converter feeding R-L load with freewheeling diode Dm and v_o, i_o, i_s waveforms.](data/assets/pe/solutions/p2_semi_converter_rl.png)\n*Fig: Single-phase semi-converter feeding R-L load with freewheeling diode Dm and v_o, i_o, i_s waveforms.*"
         },
         {
           "kind": "question",
@@ -310,13 +454,16 @@
           "diagramSvg": null,
           "diagramCaption": null,
           "images": [],
-          "questionId": "pe-2024s-p2-5iii"
+          "questionId": "pe-2024s-p2-5iii",
+          "note_ref": {
+            "pdf_file": "Akt ch-3_4.pdf",
+            "pages": "Akt ch-3_4 pp. 13-17",
+            "section": "Single-Phase Full-Wave Uncontrolled Rectifier with R-L-E Load"
+          },
+          "solution": "From Prof. AKT's notes (`Akt ch-3_4.pdf` pp. 13–17):\n\n**1. Circuit & Load Differential Equation:**\nA 4-diode full-wave bridge ($D_1, D_2$ and $D_3, D_4$) feeds an $R$–$L$–$E$ load ($v_i = V_m\\sin\\omega t$, counter-EMF $E < V_m$):\n$$R\\,i_o + L\\frac{di_o}{dt} + E = V_m|\\sin\\omega t|$$\n\n**2. Continuous vs. Discontinuous Conduction:**\n- **Continuous Conduction (large $L$):** $i_o > 0$ at all instants; $(D_1, D_2)$ and $(D_3, D_4)$ alternate cleanly every $\\pi\\text{ rad}$. Thus $v_o = V_m|\\sin\\omega t|$ and $I_o = \\frac{(2V_m/\\pi) - E}{R}$.\n- **Discontinuous Conduction (small $L$):** Conduction starts only when $V_m\\sin\\omega t > E$ (at $\\theta_1 = \\sin^{-1}(E/V_m)$) and terminates at extinction angle $\\beta > \\pi - \\theta_1$. While $i_o = 0$, all bridge diodes stay OFF and load terminal voltage equals **$v_o = E$**.\n\n![Fig: Single-phase FW diode bridge with R-L-E load and continuous vs. discontinuous waveforms.](data/assets/pe/solutions/p2_fw_rle_rectifier.png)\n*Fig: Single-phase FW diode bridge with R-L-E load and continuous vs. discontinuous waveforms.*"
         }
       ]
     }
   ],
-  "syllabusExclusions": [
-    "Part II 3 and 4. Retained the separately stated pulse-count and conduction-sequence requests. The resistive-load portions are outside the specified three-phase load scope.",
-    "Part II 5(ii). Single-phase semi converter with an R-L load. The half-controlled syllabus specifies highly inductive loads."
-  ]
+  "syllabusExclusions": []
 }
