@@ -298,6 +298,26 @@
         },
         {
           "kind": "question",
+          "qNum": "6.(b)",
+          "marks": "2.5",
+          "co": "CO1",
+          "topic": "Synchronous generator and regulation",
+          "textLatex": "Liquid Hydrogen is used as coolant for the armature winding of an alternator.",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "sourcePage": 3,
+          "questionId": "em3-2024-p2-6b",
+          "note_ref": {
+            "pdf_file": "SKC/2.synchronous mc construction.pdf",
+            "pages": "pp. 1–15",
+            "section": "Turbo-Alternator Stator & Rotor Cooling Systems",
+            "verified_diagram": "Direct-cooled stator/rotor conductor ducts"
+          },
+          "solution": "**1. Why High-Conductivity Fluid Coolants (Pressurized Hydrogen / Direct Liquid Cooling) Are Used in Large Alternators:**\nIn high-rating turbo-alternators, large stator armature currents ($I_a$) produce heavy $I^2R$ copper heating inside deeply embedded stator slots, making ordinary air cooling inadequate:\n1. **Superior Heat Removal:** Hydrogen has roughly **$7\\times$ higher thermal conductivity** and **$1.5\\times$ higher heat-transfer coefficient** than air, while direct **liquid cooling** (conventionally demineralized water / low-viscosity oil circulated through hollow copper armature bars; note that industrial machines use *pressurized gaseous $\\text{H}_2$* or liquid water rather than cryogenic liquid $\\text{H}_2$) provides much higher specific heat capacity to carry away concentrated armature heat directly from the conductor copper without passing through thick slot insulation.\n2. **Reduced Windage Loss & Noise:** Hydrogen's density is about **$1/14$ that of air**, cutting windage loss in high-speed rotors by nearly $90\\%$ and reducing acoustic noise.\n3. **Insulation Longevity & Safety:** Pressurized hydrogen eliminates oxygen and moisture inside the sealed casing, preventing oxidation and corona degradation of stator slot insulation and suppressing internal fire risk (kept above explosive limits at $> 95\\%$ purity).\n4. **Higher Specific Output / Smaller Frame Size:** Rapid heat extraction allows higher armature electric loading ($ac$) and current density for the same temperature rise, increasing MVA rating per unit volume."
+        },
+        {
+          "kind": "question",
           "qNum": "6.(c)",
           "marks": "2.5",
           "co": "CO1",

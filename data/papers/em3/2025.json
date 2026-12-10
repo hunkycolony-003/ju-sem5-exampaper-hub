@@ -541,6 +541,31 @@
         },
         {
           "kind": "question",
+          "qNum": "10.(a)",
+          "marks": "10",
+          "co": "CO5",
+          "topic": "Synchronous generator and regulation",
+          "textLatex": "A 100 kVA, 440V, 3 phase, star connected, alternator has the following data:<br>F&amp;W Loss = 340W, Open circuit Core Loss = 480W, Field winding resistance at $75^\\circ\\text{C} = 180\\text{ ohm}$, $R_a = 0.02\\text{ ohm/phase}$.<br>The voltage applied to field winding is 220V. Calculate alternator efficiency at 0.8 pf, at half load.",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "sourcePage": 4,
+          "questionId": "em3-2025-p2-10a",
+          "repeat_tag": "2x Repeat (2024(S), 2025)",
+          "note_ref": {
+            "pdf_file": "SKC/8. Operating Characteristics of Alternator and their Ratings.pdf",
+            "pages": "p. 4",
+            "section": "Losses, VA Rating & Efficiency of a 3-Phase Alternator",
+            "verified_diagram": "Per-phase equivalent circuit for armature copper loss & terminal rating"
+          },
+          "solution": "**Given (100 kVA, 440 V, 3-phase Y-connected Alternator):**\n* Apparent power rating: $S_{\\text{rated}} = 100\\text{ kVA} = 100{,}000\\text{ VA}$\n* Rated line voltage: $V_L = 440\\text{ V}$\n* Armature resistance: $R_a = 0.02\\ \\Omega/\\text{phase}$\n* Friction & Windage loss: $P_{fw} = 340\\text{ W}$\n* Open-circuit core loss: $P_{\\text{core}} = 480\\text{ W}$\n* Field circuit ($75^\\circ\\text{C}$): $R_f = 180\\ \\Omega$, $V_f = 220\\text{ V}$\n* Operating point: **Half load** ($x = 0.5$) at $\\cos\\phi = 0.8$\n\n![Per-phase armature equivalent circuit of a synchronous alternator.](data/assets/em3/solutions/p2_cyl_equiv_circuit.jpg)\n*Per-phase equivalent circuit of a synchronous alternator.*\n\n**Step 1: Rated and Half-Load Armature Current**\n$$I_{a,\\text{FL}} = \\frac{S_{\\text{rated}}}{\\sqrt{3}\\,V_L} = \\frac{100{,}000}{\\sqrt{3} \\times 440} = 131.2160\\text{ A}$$\nAt half load ($x = 0.5$):\n$$I_a = 0.5 \\times 131.2160 = \\mathbf{65.6080\\text{ A}}$$\n\n**Step 2: Breakdown of Losses at Half Load**\n1. **3-Phase Armature Copper Loss ($P_{\\text{cu,arm}}$):**\n   $$P_{\\text{cu,arm}} = 3\\,I_a^2 R_a = 3 \\times (65.6080)^2 \\times 0.02 = \\mathbf{258.26\\text{ W}}$$\n2. **DC Field Copper Loss ($P_{\\text{cu,field}}$):**\n   $$I_f = \\frac{V_f}{R_f} = \\frac{220}{180} = 1.2222\\text{ A} \\implies P_{\\text{cu,field}} = \\frac{V_f^2}{R_f} = \\frac{220^2}{180} = \\mathbf{268.89\\text{ W}}$$\n3. **Constant Mechanical & Core Losses:**\n   $$P_{\\text{const}} = P_{fw} + P_{\\text{core}} = 340 + 480 = 820\\text{ W}$$\n4. **Total Losses at Half Load ($P_{\\text{loss}}$):**\n   $$P_{\\text{loss}} = P_{fw} + P_{\\text{core}} + P_{\\text{cu,field}} + P_{\\text{cu,arm}} = 340 + 480 + 268.89 + 258.26 = \\mathbf{1347.15\\text{ W}}$$\n\n**Step 3: Output Power, Input Power & Alternator Efficiency**\n$$P_{\\text{out}} = x\\,S_{\\text{rated}}\\cos\\phi = 0.5 \\times 100{,}000 \\times 0.8 = \\mathbf{40{,}000\\text{ W}} = 40.0\\text{ kW}$$\n$$P_{\\text{in}} = P_{\\text{out}} + P_{\\text{loss}} = 40{,}000 + 1347.15 = 41{,}347.15\\text{ W}$$\n$$\\eta = \\frac{P_{\\text{out}}}{P_{\\text{in}}} \\times 100\\% = \\frac{40{,}000}{41{,}347.15} \\times 100\\% = \\mathbf{96.74\\%}$$"
+        },
+        {
+          "kind": "or",
+          "label": "or"
+        },
+        {
+          "kind": "question",
           "qNum": "10.(b)",
           "marks": "10",
           "co": "CO5",

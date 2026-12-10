@@ -957,6 +957,10 @@
 
         if (Array.isArray(part.rows)) {
           let activeGroup = null;
+          const getLeadingQNum = (val) => {
+            const m = String(val || '').trim().match(/^Q?\s*(\d+)\b/i);
+            return m ? m[1] : null;
+          };
           part.rows.forEach(r => {
             if (!r) return;
             if (r.kind === 'group') {
@@ -965,6 +969,11 @@
             } else if (r.kind === 'or') {
               rows.push({ kind: 'or', label: r.label || 'OR' });
             } else if (r.kind === 'question') {
+              const gNum = getLeadingQNum(activeGroup);
+              const qTop = getLeadingQNum(r.qNum);
+              if (gNum && qTop && gNum !== qTop) {
+                activeGroup = null;
+              }
               qSeq += 1;
               if (r.solution || r.solutionLatex) normalized.hasSolutions = true;
               if (r.diagramSvg || (Array.isArray(r.images) && r.images.length)) normalized.hasDiagram = true;
@@ -1916,7 +1925,8 @@
       state.questionId = activeQuestion.id;
       if (updateHash && state.view === 'paper') syncHash(true);
 
-      document.getElementById('drawer-q-badge').textContent = `Q${activeQuestion.q_num}`;
+      const qBadgeText = String(activeQuestion.q_num || '');
+      document.getElementById('drawer-q-badge').textContent = /^q/i.test(qBadgeText) ? qBadgeText : `Q${qBadgeText}`;
       document.getElementById('drawer-q-title').textContent = activeQuestion.module || `Question ${activeQuestion.q_num}`;
       document.getElementById('drawer-q-meta').textContent = `${activeQuestion.marks || 'Question'} • ${activeQuestion.part_title}`;
       document.getElementById('drawer-group-badge').textContent = activeQuestion.groupLabel || 'Question Statement';

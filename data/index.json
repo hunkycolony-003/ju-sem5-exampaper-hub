@@ -3,7 +3,7 @@
   "university": "Jadavpur University",
   "program": "B.E. Electrical Engineering · 3rd Year 1st Semester",
   "assetsDir": "data/assets",
-  "updatedAt": "2026-12-09T20:28:29+00:00",
+  "updatedAt": "2026-12-10T15:16:19+00:00",
   "subjects": [
     {
       "order": 1,
@@ -222,7 +222,7 @@
           "hasDiagram": false,
           "hasSolutions": true,
           "partCount": 2,
-          "questionCount": 23,
+          "questionCount": 24,
           "path": "data/papers/em3/2025.json"
         },
         {
@@ -235,7 +235,7 @@
           "hasDiagram": false,
           "hasSolutions": true,
           "partCount": 2,
-          "questionCount": 25,
+          "questionCount": 26,
           "path": "data/papers/em3/2024.json"
         },
         {
@@ -248,7 +248,7 @@
           "hasDiagram": false,
           "hasSolutions": true,
           "partCount": 2,
-          "questionCount": 21,
+          "questionCount": 23,
           "path": "data/papers/em3/2024s.json"
         },
         {
