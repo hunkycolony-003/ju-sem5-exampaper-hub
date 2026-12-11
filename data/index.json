@@ -3,7 +3,7 @@
   "university": "Jadavpur University",
   "program": "B.E. Electrical Engineering · 3rd Year 1st Semester",
   "assetsDir": "data/assets",
-  "updatedAt": "2026-12-10T15:16:19+00:00",
+  "updatedAt": "2026-12-11T16:02:02+00:00",
   "subjects": [
     {
       "order": 1,
@@ -199,6 +199,19 @@
       "name": "Electrical Machine - III",
       "paperTitle": "ELECTRICAL MACHINE - III",
       "papers": [
+        {
+          "id": "em3-2027",
+          "year": 2027,
+          "sortKey": 2027,
+          "yearLabel": "2027",
+          "examType": "Regular",
+          "sourcePdf": "2027 - Electrical Machines III.pdf",
+          "hasDiagram": false,
+          "hasSolutions": true,
+          "partCount": 2,
+          "questionCount": 26,
+          "path": "data/papers/em3/2027.json"
+        },
         {
           "id": "em3-2026",
           "year": 2026,
