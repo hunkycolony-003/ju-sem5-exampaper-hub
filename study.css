@@ -116,3 +116,16 @@ html.night {
   .heat th:first-child { min-width:108px; }
   .heat td { min-width:42px; }
 }
+
+#whats-new {
+  margin:auto; width:min(92vw,390px); max-height:90dvh; overflow:auto;
+  padding:24px; font-size:14px; line-height:1.5; box-shadow:0 16px 60px #0003;
+}
+#whats-new::backdrop { background:#0008; }
+#whats-new h2 { font-size:22px; font-weight:700; letter-spacing:-.025em; }
+#whats-new li { display:flex; gap:12px; margin-top:16px; }
+#whats-new svg { width:19px; height:19px; flex:none; margin-top:2px; color:var(--accent); }
+#whats-new p { margin:18px 0; padding-top:14px; border-top:1px solid var(--line); font-size:13px; color:var(--hint); }
+#whats-new button { width:100%; padding:11px; background:#4338ca; color:white; border-radius:9px; font-weight:600; }
+#whats-new button:hover { background:#3730a3; }
+#whats-new button:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }

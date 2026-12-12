@@ -376,6 +376,17 @@
 </head>
 <body class="text-slate-800 min-h-screen flex flex-col antialiased">
 
+  <dialog id="whats-new" class="study-box" aria-labelledby="news-title">
+    <h2 id="news-title">What’s new</h2>
+    <ul>
+      <li><i data-lucide="layers" aria-hidden="true"></i><span>Compare papers <strong>by question or topic</strong> to spot repeats.</span></li>
+      <li><i data-lucide="chart-no-axes-column" aria-hidden="true"></i><span><strong>Analytics</strong> estimates marks using exam choice rules.</span></li>
+      <li><i data-lucide="bookmark" aria-hidden="true"></i><span>Save questions for <strong>Revision</strong> or try a <strong>Mock exam</strong>.</span></li>
+    </ul>
+    <p>Open Settings for dark mode, offline papers and backups.</p>
+    <form method="dialog"><button autofocus>Got it</button></form>
+  </dialog>
+
   <dialog id="tools" class="study-box">
     <div class="flex items-center justify-between"><h2>Study tools</h2><button class="study-btn" onclick="this.closest('dialog').close()">Close</button></div>
     <label class="flex gap-2 items-center"><input type="checkbox" id="night" onchange="document.documentElement.classList.toggle('night',this.checked); localStorage.setItem('ju_night',this.checked)"> Dark mode</label>
@@ -2201,6 +2212,15 @@
     // =========================================================================
     // BOOT & GLOBAL EVENTS
     // =========================================================================
+    function showWhatsNew() {
+      const key = 'ju_ee_seen_study_update_v1';
+      const dialog = document.getElementById('whats-new');
+      if (!dialog.showModal || localStorage.getItem(key)) return;
+      dialog.showModal();
+      // Count the first display even if the visitor reloads before dismissing.
+      try { localStorage.setItem(key, '1'); } catch { /* Storage may be full. */ }
+    }
+
     async function boot() {
       // Discard obsolete chat settings without reading the saved credential.
       localStorage.removeItem('deepseek_api_key');
@@ -2281,7 +2301,7 @@
       });
 
       window.addEventListener('keydown', e => {
-        if (document.getElementById('tools').open) return;
+        if (document.querySelector('dialog[open]')) return;
         const panel = document.getElementById('drawer-panel');
         if (!panel.inert) {
           if (e.key === 'Escape') {
@@ -2345,6 +2365,7 @@
         setupStudy(groups);
         await prefetchLatestPreviews();
         await applyRouteFromHash();
+        showWhatsNew();
       } catch (err) {
         console.error('Failed to load archive database:', err);
         document.getElementById('app-main').innerHTML = `<div class="max-w-lg mx-auto p-8 bg-white rounded-xl border border-rose-200 text-center text-sm text-rose-600">Failed to load data/index.json (${escapeHtml(err.message)}).</div>`;
