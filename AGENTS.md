@@ -15,7 +15,7 @@
 2. Update every affected section in place, including source gaps, task map, rules, workflows and links. When papers, answers, topics or figures change, run `node skills/ju-paper-update/scripts/archive-status.cjs --write` after updating the data. This regenerates only the marked block. Verify the rows against the changed sources.
 3. Before finishing, run `node --test` and review the AGENTS.md diff with the change. Include this file in the same commit or handoff. The automated check covers the snapshot. The agent is responsible for updating the prose. Report any checks that could not run.
 
-**Latest handoff · 2026-12-13** — Reviewed all six PE papers. All 112 answers now include sourced figures. Replaced the nine provisional drawings, corrected inverter switch pairs and load-specific plots, and documented the conflicting 2024 supplementary Q2(b) extinction angle. Rebuilt data and offline manifest, checked the archive, ran Node tests and checked all 122 image placements in Chrome at 375 and 1366 px plus a stale offline cache upgrade. Original paper gaps remain below.
+**Latest handoff · 2026-12-13** — F1 header and ribbon favicon/app icons. Chrome checks covered search, settings, home navigation and PE subject/paper layouts at 320, 360, 640 and 1366 px. Verified both header themes, icon dimensions, Node tests and diff hygiene.
 
 ## Repository skills
 
@@ -46,7 +46,7 @@ Solution presence does not establish answer accuracy.
 
 - `plm-2023-solved` is the same exam in legacy `data/paper_2023.json` format (14 additional entries, `parts[].questions[]`). Preserve its IDs, links and separate progress. Exclude this duplicate from frequency totals. `setupStudy` indexes it separately.
 - Known source limits live in `sharedNote`. LCS 2025 lacks printed pages 4–5. PE 2022 has only Part II, 2023 only Part I, and 2024 has a conflicting heading. PLM 2026 Part II Q2(a) is excluded by syllabus. Preserve ISPM reference tables, ambiguities and exclusions. Never invent missing content.
-- The archive starts at 2022. Preserve printed year labels including 2027. When extending the range, check the title/header strings, `boot` filters, and `MIN_YEAR` in the builder.
+- The archive starts at 2022. Preserve printed year labels including 2027. When extending the range, check the title and archive strings, `boot` filters, and `MIN_YEAR` in the builder.
 
 ## Go straight to the relevant code
 
@@ -67,8 +67,9 @@ node -e "const p=require('./data/papers/pspd/2025.json'); const q=p.parts.flatMa
 
 ## Preserve these decisions
 
+- The F1 bookmark header uses `.vault-bar` and `--vault-height` in `study.css`. Below 640px the search icon expands the same field used by keyboard shortcuts. Keep `icon.svg` and the manifest PNGs in sync. PNGs use the light ribbon centred at 75% canvas width over #f0e9de. Include new paths in `offline-files.py`.
 - Keep the mobile UI simple. Unified `.sheet--subject` header (`.switcher` custom subject dropdown without a top-left back arrow, aligned `.exam-filter`, four `.mode-tabs`: Papers, By question, By topic, Analytics; no Revision or Mock exam modes). Include 1-click paper switching (`#paper-toolbar`) inside Paper view and a compact 1-line `← All topics` + `#topic-jump` bar (`.topic-nav-bar`) inside By topic detail views, with `.sheet--syllabus` and `.part-segments` for the By topic index. Keep backup, dark mode and offline tools in Settings. DeepSeek was removed. The two legacy storage removals are intentional. No custom print feature requested.
-- White stacks, year covers and exam sheets in both themes. Charcoal dark UI (#212121 body, #171717 header, #2f2f2f panels). Question figures sit flush with the page, with no box. Preserve blend behavior on Mastered and Review tints and legibility in dark drawers.
+- White stacks, year covers and exam sheets in both themes. Charcoal dark UI (#212121 body and header, #2f2f2f panels). Question figures sit flush with the page, with no box. Preserve blend behavior on Mastered and Review tints and legibility in dark drawers.
 - Store each row’s confidence independently. Count a complete numbered answer once per part. Require all shared subparts and one valid OR branch. Never mix incomplete alternatives. Enforce compulsory questions, independent choice pairs, section quotas and nested “any N” groups. Mastered beats Review. Review counts as attempted. Readiness estimates mastered subpart marks along valid choices and excludes presentation marks. Keep the distinction between these two calculations.
 - Compare by **part and number**, showing clean `Q#` slots, exam role badges (`Compulsory`, `Choice`, `Optional`), and status pills inside "By question". Group "By topic" into Part I / Part II syllabus modules (`topicThemes` in `topic-names.js`), opening solutions in-place in both views. Topic tags count papers covering a similar topic, not exact wording. Regular and supplementary papers count separately.
 - Stable paper and question IDs protect deep links, bookmarks, history, topic groups and backups. Storage keys are `ju_sem5_confidence_<paperId>` (legacy `ju_sem5_confidence_2023`), `ju_saved`, `ju_recent`, `ju_night` and `ju_ee_seen_study_update_v1`. Keep the one-time welcome dismissed across routine releases. Backup format `ju-ee-1` merges validated marks, saved IDs and recent IDs. Test in a fresh browser context without clearing user storage.

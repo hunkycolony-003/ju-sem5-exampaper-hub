@@ -7,9 +7,10 @@
 
   <script src="progress.js"></script>
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icon-192.png">
+  <link rel="icon" href="icon-192.png" sizes="192x192">
+  <link rel="icon" type="image/svg+xml" href="icon.svg" sizes="any">
   <link rel="apple-touch-icon" href="icon-192.png">
-  <meta name="theme-color" content="#3730a3">
+  <meta name="theme-color" content="#f0e9de">
   <link rel="stylesheet" href="vendor/utilities.css">
   <link rel="stylesheet" href="vendor/katex.min.css">
   <link rel="stylesheet" href="vendor/github-dark-dimmed.min.css">
@@ -21,7 +22,13 @@
   <script src="topic-names.js"></script>
   <script src="study.js"></script>
   <script src="offline.js"></script>
-  <script>document.documentElement.classList.toggle('night',localStorage.getItem('ju_night') === 'true')</script>
+  <script>
+    function applyTheme(dark) {
+      document.documentElement.classList.toggle('night', dark);
+      document.querySelector('meta[name="theme-color"]').content = dark ? '#212121' : '#f0e9de';
+    }
+    applyTheme(localStorage.getItem('ju_night') === 'true');
+  </script>
   <style>
 
     :root {
@@ -398,7 +405,7 @@
 
   <dialog id="tools" class="study-box">
     <div class="flex items-center justify-between"><h2>Study tools</h2><button class="study-btn" onclick="this.closest('dialog').close()">Close</button></div>
-    <label class="flex gap-2 items-center"><input type="checkbox" id="night" onchange="document.documentElement.classList.toggle('night',this.checked); localStorage.setItem('ju_night',this.checked)"> Dark mode</label>
+    <label class="flex gap-2 items-center"><input type="checkbox" id="night" onchange="applyTheme(this.checked); localStorage.setItem('ju_night',this.checked)"> Dark mode</label>
     <h3>Progress backup</h3>
     <p>Move marks, bookmarks and recent questions between devices.</p>
     <div class="study-actions"><button onclick="exportStudy()">Export</button>
@@ -414,57 +421,46 @@
   </dialog>
 
   <!-- TOP HEADER -->
-  <header class="bg-white text-slate-900 sticky top-0 z-40 border-b border-slate-200">
-    <div class="max-w-6xl mx-auto px-3 sm:px-5 min-h-14 py-1.5 flex items-center justify-between gap-3">
-      <button id="nav-home-btn" class="min-w-0 flex-1 sm:flex-initial rounded text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600">
-        <span class="block text-sm sm:text-base font-semibold tracking-tight leading-tight">JU EE Question Paper Vault</span>
-        <span class="hidden sm:block text-[11px] text-slate-500 mt-0.5">Jadavpur University · B.E. Electrical Engineering · 3rd Yr Sem I · 2022–2027</span>
-      </button>
-
-      <div class="flex items-center gap-2 shrink-0">
-        <div id="home-search-wrap" class="relative">
-          <i data-lucide="search" class="w-3.5 h-3.5 text-slate-500 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-          <input
-            id="subject-search"
-            type="text"
-            autocomplete="off"
-            aria-label="Search questions, topics, or subjects"
-            placeholder="Search questions or subjects… (/)"
-            class="pl-8 pr-7 py-1.5 text-xs bg-slate-50 text-slate-900 placeholder:text-slate-500 border border-slate-200 rounded-md w-36 sm:w-64 lg:w-80 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all"
-          />
-          <button
-            id="search-clear-x"
-            type="button"
-            aria-label="Clear search"
-            class="hidden absolute right-1.5 top-1/2 -translate-y-1/2 w-5 h-5 items-center justify-center rounded text-slate-400 hover:text-slate-700 hover:bg-slate-200/70"
-          >
-            <i data-lucide="x" class="w-3 h-3"></i>
+  <header class="vault-header sticky top-0 z-40">
+    <div class="vault-bar">
+      <button id="nav-home-btn" aria-label="JU EE Vault home">JU EE Vault</button>
+      <div id="home-search-wrap">
+        <button id="search-toggle" type="button" aria-label="Toggle question search" aria-controls="subject-search" aria-expanded="false">
+          <i data-lucide="search"></i><i data-lucide="arrow-left"></i>
+        </button>
+        <div class="vault-field">
+          <i data-lucide="search"></i>
+          <input id="subject-search" type="text" autocomplete="off"
+            aria-label="Search questions, topics, or subjects" placeholder="Search questions" />
+          <kbd aria-hidden="true">/</kbd>
+          <button id="search-clear-x" type="button" aria-label="Clear search" class="hidden">
+            <i data-lucide="x"></i>
           </button>
-
-          <!-- Global Question Index Search Results Dropdown -->
-          <div
-            id="question-search-dropdown"
-            role="region"
-            aria-label="Question search results"
-            class="hidden fixed left-2 right-2 top-14 sm:left-1/2 sm:-translate-x-1/2 sm:right-auto sm:top-[3.75rem] sm:w-[min(36rem,calc(100vw-2rem))] bg-white border border-slate-200 rounded-xl shadow-2xl z-50 overflow-hidden"
-          >
-            <div class="px-3.5 py-2 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2 text-[11px]">
-              <span id="search-results-meta" class="font-medium text-slate-600 truncate">Type to search indexed questions</span>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button
-                  id="search-scope-toggle"
-                  type="button"
-                  class="hidden px-2 py-0.5 rounded border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 font-medium transition"
-                ></button>
-                <span class="hidden sm:inline text-slate-400 font-mono text-[10px]">↑↓ Enter · Esc</span>
-              </div>
-            </div>
-            <div id="question-search-results" class="max-h-[68vh] overflow-y-auto divide-y divide-slate-100"></div>
-          </div>
         </div>
 
-        <button id="tools-button" class="study-btn" onclick="openTools()" aria-label="Study tools" title="Study tools"><i data-lucide="settings" class="w-4 h-4"></i></button>
+        <!-- Global Question Index Search Results Dropdown -->
+        <div
+          id="question-search-dropdown"
+          role="region"
+          aria-label="Question search results"
+          class="hidden fixed left-2 right-2 sm:left-1/2 sm:-translate-x-1/2 sm:right-auto sm:w-[min(36rem,calc(100vw-2rem))] bg-white border border-slate-200 rounded-xl shadow-2xl z-50 overflow-hidden"
+        >
+          <div class="px-3.5 py-2 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2 text-[11px]">
+            <span id="search-results-meta" class="font-medium text-slate-600 truncate">Type to search indexed questions</span>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button
+                id="search-scope-toggle"
+                type="button"
+                class="hidden px-2 py-0.5 rounded border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 font-medium transition"
+              ></button>
+              <span class="hidden sm:inline text-slate-400 font-mono text-[10px]">↑↓ Enter · Esc</span>
+            </div>
+          </div>
+          <div id="question-search-results" class="max-h-[68vh] overflow-y-auto divide-y divide-slate-100"></div>
+        </div>
       </div>
+
+      <button id="tools-button" onclick="openTools()" aria-label="Study tools" title="Study tools"><i data-lucide="settings"></i></button>
     </div>
   </header>
 
@@ -2534,8 +2530,44 @@
       const clearX = document.getElementById('search-clear-x');
       const scopeBtn = document.getElementById('search-scope-toggle');
       const searchWrap = document.getElementById('home-search-wrap');
+      const searchToggle = document.getElementById('search-toggle');
 
-      document.getElementById('nav-home-btn').addEventListener('click', () => goHome(true));
+      function focusSearch() {
+        searchToggle.setAttribute('aria-expanded', 'true');
+        searchInput.focus();
+        searchInput.select();
+      }
+
+      function collapseSearch() {
+        clearTimeout(searchDebounceTimer);
+        closeSearchDropdown();
+        searchToggle.setAttribute('aria-expanded', 'false');
+      }
+
+      searchToggle.addEventListener('click', () => {
+        if (searchToggle.getAttribute('aria-expanded') === 'true') {
+          if (state.view === 'home' && state.searchQuery) {
+            resetSearch();
+            renderHome();
+          }
+          collapseSearch();
+        } else focusSearch();
+      });
+      searchWrap.addEventListener('focusout', e => {
+        if (e.relatedTarget && !searchWrap.contains(e.relatedTarget)) collapseSearch();
+      });
+
+      function resetSearch() {
+        state.searchQuery = '';
+        searchInput.value = '';
+        updateSearchClearBtn();
+        closeSearchDropdown();
+      }
+
+      document.getElementById('nav-home-btn').addEventListener('click', () => {
+        resetSearch();
+        goHome(true);
+      });
 
       searchInput.addEventListener('input', e => {
         state.searchQuery = e.target.value;
@@ -2563,26 +2595,22 @@
         } else if (e.key === 'Enter' && isOpen && searchActiveIdx >= 0 && searchMatches[searchActiveIdx]) {
           e.preventDefault();
           const m = searchMatches[searchActiveIdx];
+          collapseSearch();
           openPaper(m.subjectId, m.paperId, true, m.questionId);
         } else if (e.key === 'Escape') {
-          if (isOpen) {
-            e.preventDefault();
-            closeSearchDropdown();
-          } else if (state.searchQuery) {
-            state.searchQuery = '';
-            searchInput.value = '';
-            updateSearchClearBtn();
+          e.preventDefault();
+          if (!isOpen && state.searchQuery) {
+            resetSearch();
             if (state.view === 'home') renderHome();
           }
+          collapseSearch();
           searchInput.blur();
+          if (searchToggle.offsetWidth) searchToggle.focus();
         }
       });
 
       clearX.addEventListener('click', () => {
-        state.searchQuery = '';
-        searchInput.value = '';
-        updateSearchClearBtn();
-        closeSearchDropdown();
+        resetSearch();
         if (state.view === 'home') renderHome();
         searchInput.focus();
       });
@@ -2593,8 +2621,8 @@
       });
 
       document.addEventListener('click', e => {
-        if (searchWrap && !searchWrap.contains(e.target)) {
-          closeSearchDropdown();
+        if (!searchWrap.contains(e.target) || e.target.closest('.search-result-btn')) {
+          collapseSearch();
         }
       });
 
@@ -2625,9 +2653,7 @@
 
         if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !['input', 'textarea'].includes(e.target?.tagName?.toLowerCase()))) {
           e.preventDefault();
-          searchInput.focus();
-          searchInput.select();
-          if (state.searchQuery.trim()) runQuestionSearch();
+          focusSearch();
           return;
         }
 
@@ -2669,7 +2695,6 @@
           questionIndex = (qData.questions || [])
             .filter(item => Number(item.year || 2022) >= 2022)
             .map(buildQuestionIndexEntry);
-          searchInput.placeholder = window.innerWidth < 480 ? 'Search' : `Search ${questionIndex.length} questions… ( / )`;
         }
         setupStudy(groups);
         await prefetchLatestPreviews();
