@@ -15,7 +15,7 @@
 2. Update every affected section in place, including source gaps, task map, rules, workflows and links. When papers, answers, topics or figures change, run `node skills/ju-paper-update/scripts/archive-status.cjs --write` after updating the data. This regenerates only the marked block. Verify the rows against the changed sources.
 3. Before finishing, run `node --test` and review the AGENTS.md diff with the change. Include this file in the same commit or handoff. The automated check covers the snapshot. The agent is responsible for updating the prose. Report any checks that could not run.
 
-**Latest handoff · 2026-12-12** — Added shared inline confidence toggle buttons (`statusToggleBtnHtml`, `setQuestionStatus`, `bindStatusToggles`) across By year, By question, By topic, Revision, and Mock exam, synced via `ju_sem5_confidence_<paperId>`. Added marked-question progress pills (`0/N`, `M/N done`) and explicit `X/Y papers` appearance counts to the "By topic" module headers and sub-topic index rows in `study.js` and `study.css`. Verified with `node --test` (7/7) and browser checks on `pe` and `lcs` across desktop/mobile and light/dark. Known source gaps remain below.
+**Latest handoff · 2026-12-12** — Simplified subject navigation across `index.html`, `study.js`, and `study.css`: removed Revision and Mock exam modes, replaced the top-left `← All Subjects` link with a quiet `#subject-switcher` dropdown so the only in-page `←` back links go to `← All topics` or `← All (papers)`, kept the 4 persistent mode tabs (Papers, By question, By topic, Analytics — with `By topic` also returning from topic detail to the index), added a sticky paper-switcher + tracker bar (`#paper-toolbar`) inside Paper view and a matching `Paper` quick-pill bar above the Papers grid, and added a compact single-row `← All topics` + grouped `#topic-jump` bar (`.topic-nav-bar`) inside By topic detail views. Verified with `node --test` (7/7) and browser checks on `pe` and `lcs` across desktop/mobile and light/dark. Known source gaps remain below.
 
 ## Repository skills
 
@@ -44,7 +44,7 @@ Question images have **14 references across 13 paths**.
 
 Solution presence does not establish answer accuracy.
 
-- `plm-2023-solved` is the same exam in legacy `data/paper_2023.json` format (14 additional entries, `parts[].questions[]`). Preserve its IDs, links and separate progress. Exclude this duplicate from frequency totals. `setupStudy` adds it to revision separately.
+- `plm-2023-solved` is the same exam in legacy `data/paper_2023.json` format (14 additional entries, `parts[].questions[]`). Preserve its IDs, links and separate progress. Exclude this duplicate from frequency totals. `setupStudy` indexes it separately.
 - Known source limits live in `sharedNote`. LCS 2025 lacks printed pages 4–5. PE 2022 has only Part II, 2023 only Part I, and 2024 has a conflicting heading. PLM 2026 Part II Q2(a) is excluded by syllabus. Preserve ISPM reference tables, ambiguities and exclusions. Never invent missing content.
 - The archive starts at 2022. Preserve printed year labels including 2027. When extending the range, check the title/header strings, `boot` filters, and `MIN_YEAR` in the builder.
 
@@ -52,10 +52,10 @@ Solution presence does not establish answer accuracy.
 
 | Task | Entry points |
 |---|---|
-| Navigation, previews, search | `index.html` → `boot`, `computeHash`, `applyRouteFromHash`, `openSubject`, `openListDrawer`, `renderHome`, `renderSubjectView`, `slotRoleBadge`, `renderComparison`, `runQuestionSearch` |
+| Navigation, previews, search | `index.html` → `boot`, `computeHash`, `applyRouteFromHash`, `openSubject`, `openListDrawer`, `renderHome`, `renderSubjectChrome`, `renderSubjectView`, `renderPaperShellAndContent`, `renderPaperToolbar`, `slotRoleBadge`, `renderComparison`, `runQuestionSearch` |
 | Paper, drawer, math, media | `index.html` → `normalizePaper`, `renderExamPaper`, `openDrawer`, `renderRichContent`, `renderSolution`, `runKatex`, `renderMediaHtml`. Preserve sanitization, math delimiters and keyboard focus. |
 | Counting, choices, marks | `progress.js` → `numberedQuestions`, `examSections`, `answerRoutes`, `slotScore`, `examProgress`, `slotMarks`, `readiness`. UI counters and shared toggles in `index.html` → `updateSummaryCounters`, `setQuestionStatus`, `bindStatusToggles`. |
-| Topics, heatmap, mocks, revision, backup | `study.js` → `setupStudy`, `renderStudy`, `analyticsView`, `mockView`, `revisionView`, `drawerStudy`, `exportStudy`, `importStudy`. Repeat labels in `progress.js` → `topicTags`. |
+| Topics, heatmap, backup | `study.js` → `setupStudy`, `renderStudy`, `renderTopicQuestionList`, `analyticsView`, `drawerStudy`, `exportStudy`, `importStudy`. Repeat labels in `progress.js` → `topicTags`. |
 | Appearance | Base styles and markup in `index.html`, study UI and night overrides in `study.css`. Tailwind classes are precompiled in `vendor/utilities.css`. Prefer existing utilities or small scoped CSS. Rebuild if introducing missing utilities. |
 | Offline and install | `manifest.webmanifest`, `offline.js` (opt-in download), `offline-files.py` → `offline-files.json`, `sw.js` (network first, cached fallback). Preserve repository scope and successful-download-before-switch behavior. |
 
@@ -67,10 +67,10 @@ node -e "const p=require('./data/papers/pspd/2025.json'); const q=p.parts.flatMa
 
 ## Preserve these decisions
 
-- Keep the mobile UI simple. Four subject tabs (By year, By question, By topic, Analytics), Revision and Mock exam shortcuts. Keep backup, dark mode and offline tools in Settings. DeepSeek was removed. The two legacy storage removals are intentional. No custom print feature requested.
+- Keep the mobile UI simple. Unified subject chrome (`#subject-switcher` dropdown without a top-left back arrow, four persistent subject tabs: Papers, By question, By topic, Analytics; no Revision or Mock exam modes). Include 1-click paper switching (`#paper-toolbar`) inside Paper view and a compact 1-line `← All topics` + `#topic-jump` bar (`.topic-nav-bar`) inside By topic detail views. Keep backup, dark mode and offline tools in Settings. DeepSeek was removed. The two legacy storage removals are intentional. No custom print feature requested.
 - White stacks, year covers and exam sheets in both themes. Charcoal dark UI (#212121 body, #171717 header, #2f2f2f panels). Question figures sit flush with the page, with no box. Preserve blend behavior on Mastered and Review tints and legibility in dark drawers.
 - Store each row’s confidence independently. Count a complete numbered answer once per part. Require all shared subparts and one valid OR branch. Never mix incomplete alternatives. Enforce compulsory questions, independent choice pairs, section quotas and nested “any N” groups. Mastered beats Review. Review counts as attempted. Readiness estimates mastered subpart marks along valid choices and excludes presentation marks. Keep the distinction between these two calculations.
-- Compare by **part and number**, showing clean `Q#` slots, exam role badges (`Compulsory`, `Choice`, `Optional`), and status pills inside "By question". Group "By topic" into Part I / Part II syllabus modules (`topicThemes` in `topic-names.js`), opening solutions in-place in both views. Keep whole numbered questions together in seeded mocks. Match marks and choices, retain the original when necessary, and link back to the source. Topic tags count papers covering a similar topic, not exact wording. Regular and supplementary papers count separately.
+- Compare by **part and number**, showing clean `Q#` slots, exam role badges (`Compulsory`, `Choice`, `Optional`), and status pills inside "By question". Group "By topic" into Part I / Part II syllabus modules (`topicThemes` in `topic-names.js`), opening solutions in-place in both views. Topic tags count papers covering a similar topic, not exact wording. Regular and supplementary papers count separately.
 - Stable paper and question IDs protect deep links, bookmarks, history, topic groups and backups. Storage keys are `ju_sem5_confidence_<paperId>` (legacy `ju_sem5_confidence_2023`), `ju_saved`, `ju_recent`, `ju_night` and `ju_ee_seen_study_update_v1`. Keep the one-time welcome dismissed across routine releases. Backup format `ju-ee-1` merges validated marks, saved IDs and recent IDs. Test in a fresh browser context without clearing user storage.
 
 ## Content workflow

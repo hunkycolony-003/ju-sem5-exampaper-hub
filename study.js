@@ -3,7 +3,7 @@ const byQuestion = new Map();
 const byTopic = new Map();
 const savedIds = new Set(JSON.parse(localStorage.getItem('ju_saved') || '[]'));
 let recentIds = JSON.parse(localStorage.getItem('ju_recent') || '[]');
-const studyPages = ['topics','analytics','mock','revision'];
+const studyPages = ['topics','analytics'];
 
 function setupStudy(groups) {
   studyGroups = groups;
@@ -22,7 +22,6 @@ function setupStudy(groups) {
           yearLabel:p.yearLabel, part:part.title, qNum:q.q_num, topic:q.module,
           textLatex:q.text, _cleanText:formatSearchSnippet(q.text)});
       }
-      if (state.view === 'subject' && state.study === 'revision') renderSubjectView();
     }).catch(() => {});
   }
 }
@@ -71,7 +70,7 @@ function studyUrl(page, option = '', filter = state.examFilter, qId = '') {
   return qId ? base + '/' + encodeURIComponent(qId) : base;
 }
 
-function renderTopicQuestionList(host, title, items, papers) {
+function renderTopicQuestionList(host, title, items, papers, ctx = null) {
   const normQMap = new Map();
   for (const p of papers) for (const part of p.parts) for (const nq of part.questions) normQMap.set(nq.id, nq);
   const confCache = new Map();
@@ -85,7 +84,35 @@ function renderTopicQuestionList(host, title, items, papers) {
   for (const q of items) {
     if (getConf(q.paperId)[q.questionId] === 'mastered') masteredCount++;
   }
-  host.innerHTML = `<a class="accent" href="${studyUrl('topics')}">← All topics</a>
+  let navHtml = `<div class="topic-nav-bar rounded-xl border border-slate-200 bg-white p-3 mb-5">
+    <a class="inline-flex items-center gap-1.5 rounded-lg text-xs font-semibold px-3 py-1.5 bg-slate-100 text-slate-700 hover:bg-indigo-50 transition shrink-0" href="${studyUrl('topics')}">← All topics</a>`;
+  if (ctx) {
+    const { subjectThemes, topics, topicMap, themeItemsFor } = ctx;
+    let optHtml = '';
+    if (subjectThemes.length) {
+      optHtml = [1, 2].flatMap(pNum =>
+        subjectThemes.filter(th => th.part === pNum).map(th => {
+          const modTopics = th.topics.map(k => topicMap.get(k)).filter(Boolean);
+          if (!modTopics.length) return '';
+          const modCount = themeItemsFor(th).length;
+          return `<optgroup label="Part ${pNum === 1 ? 'I' : 'II'} · ${escapeHtml(th.name)}">
+            ${modTopics.length > 1 ? `<option value="theme-${escapeHtml(th.key)}" ${state.option === 'theme-' + th.key ? 'selected' : ''}>All ${escapeHtml(th.short || th.name)} (${modCount})</option>` : ''}
+            ${modTopics.map(t => `<option value="${escapeHtml(t.key)}" ${state.option === t.key ? 'selected' : ''}>${escapeHtml(t.name)} (${t.items.length})</option>`).join('')}
+          </optgroup>`;
+        })
+      ).join('');
+    } else if (topics && topics.length) {
+      optHtml = topics.map(t => `<option value="${escapeHtml(t.key)}" ${state.option === t.key ? 'selected' : ''}>${escapeHtml(t.name)} (${t.items.length})</option>`).join('');
+    }
+    if (optHtml) {
+      navHtml += `<label class="flex items-center gap-2 min-w-0 ml-auto">
+        <span class="text-xs font-medium text-slate-500 shrink-0">Jump to</span>
+        <select id="topic-jump" aria-label="Jump to module or topic" class="study-select rounded-lg border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-700 px-2.5 py-1.5 min-w-0">${optHtml}</select>
+      </label>`;
+    }
+  }
+  navHtml += `</div>`;
+  host.innerHTML = `${navHtml}
     <h2>${escapeHtml(title)}</h2>
     <p>${items.length} questions across ${paperCount} papers${masteredCount ? ` · ${masteredCount} mastered` : ''}</p>
     <div class="study-box">${items.map(q => {
@@ -109,13 +136,16 @@ function renderTopicQuestionList(host, title, items, papers) {
     e.preventDefault();
     openListDrawer(studyFlatQuestions, link.dataset.topicQid, true);
   });
+  const jumpSel = host.querySelector('#topic-jump');
+  if (jumpSel) jumpSel.onchange = () => {
+    location.hash = studyUrl('topics', jumpSel.value);
+  };
   bindStatusToggles(host);
   runKatex(host);
 }
 
 function renderStudy(subject, refs) {
   const host = document.getElementById('study');
-  if (state.study === 'revision') return revisionView(host,subject);
   const papers = refs.filter(p => p.examType !== 'Annotated')
     .map(p => normPaperCache.get(subject.id + ':' + p.id)).filter(Boolean);
   if (state.loadingPapers && papers.length < refs.filter(p => p.examType !== 'Annotated').length) {
@@ -126,7 +156,6 @@ function renderStudy(subject, refs) {
     host.textContent = 'No papers available. Try another filter or reload.';
     return;
   }
-  if (state.study === 'mock') return mockView(host,subject,papers);
   const allowed = new Set(papers.map(p => p.id));
   const topics = Object.entries(studyGroups[subject.id] || {}).map(([key,ids]) => {
     const items = ids.map(id => byQuestion.get(id)).filter(q => q && allowed.has(q.paperId))
@@ -135,6 +164,7 @@ function renderStudy(subject, refs) {
   }).filter(t => t.count).sort((a,b) => b.count-a.count || a.name.localeCompare(b.name));
   if (state.study === 'analytics') return analyticsView(host,topics,papers);
   const subjectThemes = (typeof topicThemes !== 'undefined' && topicThemes[subject.id]) || [];
+  const topicMap = new Map(topics.map(t => [t.key, t]));
   const themeItemsFor = th => {
     const seen = new Set();
     return topics
@@ -154,13 +184,13 @@ function renderStudy(subject, refs) {
   if (state.option.startsWith('theme-')) {
     const th = subjectThemes.find(t => 'theme-' + t.key === state.option);
     if (th) {
-      renderTopicQuestionList(host, `Part ${th.part === 1 ? 'I' : 'II'} · ${th.name}`, themeItemsFor(th), papers);
+      renderTopicQuestionList(host, `Part ${th.part === 1 ? 'I' : 'II'} · ${th.name}`, themeItemsFor(th), papers, { subjectThemes, topics, topicMap, themeItemsFor });
       return;
     }
   }
   const topic = topics.find(t => t.key === state.option);
   if (topic) {
-    renderTopicQuestionList(host, topic.name, topic.items, papers);
+    renderTopicQuestionList(host, topic.name, topic.items, papers, { subjectThemes, topics, topicMap, themeItemsFor });
     return;
   }
   const confCache = new Map();
@@ -181,7 +211,6 @@ function renderStudy(subject, refs) {
     return `<span class="topic-prog ${cls}" title="${mastered} mastered, ${review} review of ${items.length} questions">${text}</span>`;
   };
   const topicRowHtml = t => `<a href="${studyUrl('topics', t.key)}">${escapeHtml(t.name)}<span class="topic-meta">${progPillHtml(t.items)}<span class="topic-yrs">${t.count}/${papers.length} papers</span> ↗</span></a>`;
-  const topicMap = new Map(topics.map(t => [t.key, t]));
   const hasThemes = subjectThemes.length > 0;
   let partFilter = 'all';
   host.innerHTML = `<div class="study-actions" style="margin-top:0;margin-bottom:10px">
@@ -253,133 +282,6 @@ function analyticsView(host,topics,papers) {
         const matches = t.items.filter(q => q.paperId === p.id);
         return matches.length ? `<td><a aria-label="${t.name}, ${p.yearLabel}" class="level-${Math.min(3,matches.length)}" href="${questionUrl(matches[0])}">${matches.length}</a></td>` : '<td>–</td>';
       }).join('')}<td>${Math.round(100*t.count/papers.length)}%</td></tr>`).join('')}</tbody></table></div>`;
-}
-
-function revisionView(host,subject) {
-  const [requested,scope] = state.option.split('.');
-  const choices = {review:'Review',saved:'Saved',unsolved:'Unsolved',recent:'Recent',ready:'Readiness'};
-  const mode = Object.hasOwn(choices,requested) ? requested : 'review';
-  const all = scope === 'all';
-  const marks = new Map();
-  const items = mode === 'recent' ? recentIds.map(id => byQuestion.get(id)).filter(Boolean) : [...byQuestion.values()];
-  const matches = items.filter(q => {
-    if (!all && q.subjectId !== subject.id) return false;
-    if (!marks.has(q.paperId)) marks.set(q.paperId,confidenceFor(q.paperId));
-    const status = marks.get(q.paperId)[q.questionId] || 'unsolved';
-    return mode === 'recent' || (mode === 'saved' ? savedIds.has(q.questionId) : status === mode);
-  });
-  host.innerHTML = `<div class="study-actions"><select class="study-input" id="scope" aria-label="Revision subject">
-    <option value="all">All subjects</option>${dbIndex.subjects.map(s => `<option value="${s.id}" ${!all && s === subject ? 'selected' : ''}>${escapeHtml(s.name)}</option>`).join('')}</select></div>
-    <div class="study-actions">${Object.entries(choices).map(([k,label]) => `<a aria-pressed="${k === mode}" href="${studyUrl('revision', k + (all ? '.all' : ''))}">${label}</a>`).join('')}</div>
-    <div id="queue"></div>`;
-  host.querySelector('select').onchange = e => {
-    const id = e.target.value;
-    location.hash = id === 'all' ? studyUrl('revision',mode+'.all') : '#/'+id+'/revision/'+mode+'/all';
-  };
-  const queue = host.querySelector('#queue');
-  if (mode === 'ready') {
-    queue.textContent = 'Loading readiness…';
-    const subjects = all ? dbIndex.subjects : [subject];
-    Promise.all(subjects.map(prefetchSubjectPapers)).then(() => {
-      queue.innerHTML = subjects.map(s => `<h2>${escapeHtml(s.name)}</h2>${readinessList(s.papers.map(r => normPaperCache.get(s.id+':'+r.id)).filter(Boolean))}`).join('');
-    });
-    return;
-  }
-  if (!matches.length) {
-    queue.innerHTML = `<p>${mode === 'saved' ? 'Choose ☆ Save in any question to keep it here.' : mode === 'review' ? 'Mark a question for Review to add it here.' : 'No questions here yet.'}</p>`;
-    return;
-  }
-  queue.innerHTML = `<p>${matches.length} question${matches.length === 1 ? '' : 's'}</p><div class="study-box"></div><button class="study-btn">Show more</button>`;
-  let start = 0;
-  const more = queue.querySelector('button');
-  more.onclick = () => {
-    queue.querySelector('.study-box').insertAdjacentHTML('beforeend', matches.slice(start,start+30).map(q => {
-      const st = marks.get(q.paperId)[q.questionId] || 'unsolved';
-      return `<div class="q-list-row">
-        ${statusToggleBtnHtml(q.paperId, q.questionId, st, q.qNum)}
-        <a class="flex-1 min-w-0 block" href="${questionUrl(q)}">
-          <span class="accent">${questionLabel(q)}${all ? ' · ' + q.subjectId.toUpperCase() : ''} · <span data-rev-status>${st}</span> ↗</span>
-          <div class="mt-1">${escapeHtml(q._cleanText.slice(0,165))}${q._cleanText.length > 165 ? '…' : ''}</div>
-        </a>
-      </div>`;
-    }).join(''));
-    start += 30;
-    more.hidden = start >= matches.length;
-    bindStatusToggles(queue);
-  };
-  more.onclick();
-}
-
-// Use whole numbered questions so a diagram, its subparts and all OR
-// alternatives stay together. A seed keeps the set stable after opening a solution.
-function mockView(host,subject,papers) {
-  const templates = papers.filter(p => p.parts.length === 2 && !p.parts.some(part => part.partial));
-  if (!templates.length) {
-    host.textContent = 'Choose All Papers to use a complete exam as a template.';
-    return;
-  }
-  const [id,seed] = state.option.split('.');
-  const base = templates.find(p => p.id === id) || templates[0];
-  const version = Number.isSafeInteger(Number(seed)) && Number(seed) > 0 ? Number(seed) : 1;
-  let random = version;
-  let canShuffle = false;
-  const pick = list => {
-    if (list.length === 1) return list[0];
-    // Rotate the first replaceable question to guarantee each shuffle changes the set.
-    if (!canShuffle) {
-      canShuffle = true;
-      return list[version % list.length];
-    }
-    random = (Math.imul(random ^ (random >>> 16), 0x45d9f3b) + 1013904223) >>> 0;
-    return list[Math.floor(random / 4294967296 * list.length)];
-  };
-  const shape = slot => JSON.stringify([slot.n, slotMarks(slot),slot.branches.length,
-    answerRoutes(slot).map(r => [r.need,r.options.length])]);
-  const candidates = papers.flatMap(p => p.parts.filter(part => !part.partial).flatMap(part =>
-    numberedQuestions(part.rows).map(slot => ({paper:p,number:part.number,slot,shape:shape(slot)}))));
-  const confCache = new Map();
-  const getConf = pid => {
-    if (!confCache.has(pid)) confCache.set(pid, confidenceFor(pid));
-    return confCache.get(pid);
-  };
-  host.innerHTML = `<div class="study-actions"><label>Pattern <select class="study-input" id="template">
-    ${templates.map(p => `<option value="${p.id}" ${p === base ? 'selected' : ''}>${p.yearLabel}</option>`).join('')}</select></label>
-    <button class="study-btn" id="shuffle">Shuffle questions</button></div>
-    <p>Practice paper · Same marks and choices as ${base.yearLabel}. Original questions stay where no matching alternative exists. Open a question to check its solution.</p>
-    ${base.parts.map(part => {
-      let previous = '';
-      return `<h2>${escapeHtml(part.title)}</h2><div>${renderRichContent(part.instructions)}</div>
-      <div class="study-box">${numberedQuestions(part.rows).map(original => {
-        const key = shape(original);
-        const pool = candidates.filter(c => c.number === part.number && c.shape === key);
-        const {paper,slot} = pick(pool);
-        const label = questionNumber(original.label) === original.n ? slot.label : original.label;
-        const heading = label && previous !== label ? `<h3>${renderRichContent(label)}</h3>` : '';
-        previous = label;
-        const conf = getConf(paper.id);
-        return heading + slot.branches.map(branch => branch.map(q => {
-          const st = conf[q.id] || 'unsolved';
-          return `<div class="q-list-row">
-            ${statusToggleBtnHtml(paper.id, q.id, st, q.q_num)}
-            <a class="flex-1 min-w-0 block" href="#/${subject.id}/${paper.id}/${encodeURIComponent(q.id)}">
-              <span class="accent flex items-center gap-1.5 flex-wrap">${escapeHtml(q.q_num)} · ${q.marks} · ${paper.yearLabel} <span data-status-badge>${statusBadgeHtml(st)}</span> ↗</span>
-              <section class="q-rich-body paper-font text-base mt-1">${renderRichContent(q.text)}</section>${renderMediaHtml(q)}
-            </a>
-          </div>`;
-        }).join('')).join('<h3>OR</h3>');
-      }).join('')}</div>`;
-    }).join('')}`;
-  const select = host.querySelector('#template');
-  const shuffle = host.querySelector('#shuffle');
-  if (!canShuffle) {
-    shuffle.disabled = true;
-    shuffle.textContent = 'No matching alternatives';
-  }
-  select.onchange = shuffle.onclick = () => {
-    location.hash = studyUrl('mock',select.value+'.'+(version+1));
-  };
-  bindStatusToggles(host);
-  runKatex(host);
 }
 
 function openTools() {

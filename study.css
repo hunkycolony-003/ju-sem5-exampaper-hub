@@ -327,3 +327,39 @@ html.night {
   color: #fbc570;
   border-color: #78350f;
 }
+/* Unified Paper Toolbar & Compact Topic Nav Bar */
+#paper-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .05);
+}
+@media (min-width: 640px) {
+  #paper-toolbar {
+    position: sticky;
+    top: 3.75rem;
+  }
+}
+#paper-toolbar .ml-auto {
+  gap: 10px;
+}
+.topic-nav-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .05);
+}
+.study-select {
+  max-width: min(100%, 250px);
+  cursor: pointer;
+}
+.night #paper-toolbar, .night .topic-nav-bar {
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .35);
+}
+.night .study-select {
+  background: var(--muted);
+  color: var(--ink);
+  border-color: var(--line);
+}

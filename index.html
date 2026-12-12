@@ -383,7 +383,7 @@
     <ul>
       <li><i data-lucide="layers" aria-hidden="true"></i><span>Compare papers <strong>by question or topic</strong> to spot repeats.</span></li>
       <li><i data-lucide="chart-no-axes-column" aria-hidden="true"></i><span><strong>Analytics</strong> estimates marks using exam choice rules.</span></li>
-      <li><i data-lucide="bookmark" aria-hidden="true"></i><span>Save questions for <strong>Revision</strong> or try a <strong>Mock exam</strong>.</span></li>
+      <li><i data-lucide="bookmark" aria-hidden="true"></i><span>Track <strong>Mastered</strong> and <strong>Review</strong> status across every paper, question, and topic.</span></li>
     </ul>
     <p>Open Settings for dark mode, offline papers and backups.</p>
     <form method="dialog"><button autofocus>Got it</button></form>
@@ -460,47 +460,6 @@
       </div>
     </div>
   </header>
-
-  <!-- SUBHEADER TOOLBAR (Shown in Paper View: Breadcrumb, Year Pills, Choice Tracker) -->
-  <div id="paper-toolbar" class="hidden bg-white border-b border-slate-200 sticky top-14 z-30 shadow-xs top-toolbar">
-    <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-      <div class="flex items-center space-x-1.5 min-w-0 max-w-full flex-wrap gap-y-1">
-        <button id="toolbar-back-home" class="text-slate-500 hover:text-indigo-600 font-medium transition shrink-0">Subjects</button>
-        <span class="text-slate-300 shrink-0">/</span>
-        <button id="toolbar-back-subject" class="text-slate-700 hover:text-indigo-600 font-semibold truncate max-w-[160px] sm:max-w-[230px] transition"></button>
-        <span class="text-slate-300 hidden sm:inline shrink-0">|</span>
-        <button id="back-compare" class="text-indigo-700 font-semibold py-1">By question</button>
-        <div id="paper-year-pills" class="flex items-center gap-1 overflow-x-auto max-w-full py-0.5"></div>
-      </div>
-
-        <!-- Confidence Counter Pills (Paper View) -->
-        <div id="header-confidence-wrap" class="flex flex-wrap items-center gap-1.5 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200 text-[11px] ">
-          <strong>Exam</strong><div class="flex items-center space-x-1" title="Questions Mastered">
-            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-            <span class="text-slate-600 font-medium"><strong id="summary-mastered" class="text-emerald-700 font-mono">0</strong> Mastered</span>
-          </div>
-          <span class="text-slate-300">|</span>
-          <div class="flex items-center space-x-1" title="Questions Needing Review">
-            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-            <span class="text-slate-600 font-medium"><strong id="summary-review" class="text-amber-700 font-mono">0</strong> Review</span>
-          </div>
-          <span class="text-slate-300">|</span>
-          <div class="flex items-center space-x-1" title="Unsolved Questions">
-            <span class="w-2 h-2 rounded-full bg-slate-500"></span>
-            <span class="text-slate-600 font-medium"><strong id="summary-unsolved" class="text-slate-600 font-mono">0</strong> Unsolved</span>
-          </div>
-        </div>
-
-      <div class="flex items-center space-x-2 sm:space-x-2.5 ml-auto">
-        <div id="choice-trackers" class="flex items-center gap-2 text-xs font-medium"></div>
-        <span class="text-slate-300">|</span>
-        <button onclick="resetProgress()" class="text-slate-500 hover:text-rose-600 transition flex items-center space-x-1 shrink-0">
-          <i data-lucide="rotate-ccw" class="w-3 h-3"></i>
-          <span class="hidden sm:inline">Reset</span>
-        </button>
-      </div>
-    </div>
-  </div>
 
   <!-- MAIN VIEWPORT -->
   <main id="app-main" class="flex-1 max-w-6xl w-full mx-auto p-4 sm:p-6 lg:p-8">
@@ -1081,12 +1040,13 @@
         return;
       }
       const parts = raw.split('/').map(decodeURIComponent).filter(Boolean);
-      if (parts[0] === 'revision') return openSubject(dbIndex.subjects[0].id, false, null, 'all', 'revision', (parts[1] || 'review') + '.all');
+      if (parts[0] === 'revision') return goHome(false);
       const subj = getSubject(parts[0]);
       if (!subj) {
         await goHome(false);
         return;
       }
+      if (parts[1] === 'mock') return openSubject(subj.id, false);
       if (studyPages.includes(parts[1])) return openSubject(subj.id, false, null, parts[3], parts[1], parts[2], parts[4] || null);
       if (parts[1] === 'compare') return openSubject(subj.id, false, parts[2] || 'first', parts[3], '', '-', parts[4] || null);
       if (parts.length === 1) {
@@ -1197,14 +1157,15 @@
       state.view = 'paper';
       state.subjectId = subj.id;
       state.paperId = ref.id;
+      state.study = '';
+      state.compare = null;
       state.questionId = targetQuestionId || null;
       currentSubject = subj;
       currentPaperRef = ref;
       if (updateHash) syncHash(false);
       updateChromeVisibility();
 
-      const main = document.getElementById('app-main');
-      main.innerHTML = `<div class="py-16 text-center text-sm text-slate-500">Loading paper...</div>`;
+      renderSubjectChrome(subj, `<div class="py-16 text-center text-sm text-slate-500">Loading paper...</div>`, { showFilter: false });
 
       try {
         const loadedPaper = await fetchAndNormalizePaper(subj, ref);
@@ -1217,8 +1178,8 @@
         });
 
         document.title = `JU Archive — ${subj.name} (${paperData.yearLabel || ''})`;
-        renderPaperToolbar();
         renderPaperShellAndContent();
+        renderPaperToolbar();
         updateSummaryCounters();
         if (targetQuestionId) {
           focusAndOpenQuestion(targetQuestionId, false);
@@ -1226,7 +1187,8 @@
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
       } catch (err) {
-        main.innerHTML = `<div class="max-w-xl mx-auto p-8 bg-white rounded-xl border border-rose-200 text-center text-sm text-rose-600">Failed to load paper (${escapeHtml(err.message)}).</div>`;
+        const body = document.getElementById('subject-body');
+        if (body) body.innerHTML = `<div class="max-w-xl mx-auto p-8 bg-white rounded-xl border border-rose-200 text-center text-sm text-rose-600">Failed to load paper (${escapeHtml(err.message)}).</div>`;
       }
     }
 
@@ -1248,17 +1210,7 @@
     }
 
     function updateChromeVisibility() {
-      const toolbar = document.getElementById('paper-toolbar');
-      const main = document.getElementById('app-main');
-
-      if (state.view === 'home' || state.view === 'subject') {
-        if (state.view === 'home') document.title = 'JU EE Archive — 3rd Year Sem I (2022–2027)';
-        toolbar.classList.add('hidden');
-        main.className = 'flex-1 max-w-6xl w-full mx-auto p-4 sm:p-6 lg:p-8';
-      } else {
-        toolbar.classList.remove('hidden');
-        main.className = 'flex-1 max-w-4xl w-full mx-auto p-3 sm:p-6 lg:p-8';
-      }
+      if (state.view === 'home') document.title = 'JU EE Archive — 3rd Year Sem I (2022–2027)';
     }
 
     // =========================================================================
@@ -1344,15 +1296,12 @@
       const totalPapers = dbIndex.subjects.reduce((acc, s) => acc + (s.papers ? s.papers.length : 0), 0);
 
       main.innerHTML = `
-        <section class="mb-7 sm:mb-9 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-slate-300 text-[11px] font-medium text-slate-700 shadow-2xs mb-2">
-              <span class="w-1.5 h-1.5 rounded-full bg-indigo-600"></span>
-              <span>${dbIndex.subjects.length} Subjects · ${totalPapers} Papers</span>
-            </div>
-            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">Question Paper Vault</h1>
+        <section class="mb-7 sm:mb-9">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-slate-300 text-[11px] font-medium text-slate-700 shadow-2xs mb-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-indigo-600"></span>
+            <span>${dbIndex.subjects.length} Subjects · ${totalPapers} Papers</span>
           </div>
-          <a href="#/revision/review" class="study-btn">Revision ↗</a>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">Question Paper Vault</h1>
         </section>
 
         ${subjects.length === 0 ? `
@@ -1564,112 +1513,88 @@
       runKatex(host);
     }
 
-    function renderSubjectView() {
+    function renderSubjectChrome(subject, bodyHtml, { showFilter = true } = {}) {
       const main = document.getElementById('app-main');
-      const subject = currentSubject;
-      if (!subject) return goHome();
-
-      document.title = state.study === 'revision' ? 'JU Archive — Revision' : `JU Archive — ${subject.name}`;
-      const revision = state.study === 'revision';
-      const allRefs = (subject.papers || []).filter(p => !state.study || revision || p.examType !== 'Annotated');
+      const allRefs = (subject.papers || []).filter(p => !state.study || p.examType !== 'Annotated');
       if (state.study && state.examFilter === 'Annotated') state.examFilter = 'all';
       const availableTypes = [...new Set(allRefs.map(p => p.examType).filter(Boolean))];
-      const refs = allRefs.filter(p => state.examFilter === 'all' || p.examType === state.examFilter);
+      const activeTab = state.study === 'topics' ? 2 : state.study === 'analytics' ? 3 : state.compare ? 1 : 0;
+
+      const subOpts = (dbIndex?.subjects || []).map(s =>
+        `<option value="${escapeHtml(s.id)}" ${s.id === subject.id ? 'selected' : ''}>${s.order}. ${escapeHtml(s.name)}</option>`
+      ).join('');
 
       main.innerHTML = `
-        <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <button id="back-to-home" class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-indigo-700 transition-colors mb-2">
-              <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
-              <span>All Subjects</span>
-            </button>
-            <h1 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">${revision ? 'Revision' : subject.order + '. ' + escapeHtml(subject.name)}</h1>
+            <h1 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">${subject.order}. ${escapeHtml(subject.name)}</h1>
             <p class="text-xs sm:text-sm text-slate-500 mt-0.5 mono-font">
-              ${revision ? 'Your study queue' : escapeHtml(subject.codePrefix) + ' · ' + allRefs.length} ${revision ? '' : allRefs.length === 1 ? 'Paper' : 'Papers'}
+              ${escapeHtml(subject.codePrefix)} · ${allRefs.length} ${allRefs.length === 1 ? 'Paper' : 'Papers'}
             </p>
           </div>
 
-          ${!revision && availableTypes.length > 1 ? `
-            <div class="inline-flex rounded-lg bg-white border border-slate-200 p-0.5 text-xs shadow-2xs flex-wrap">
-              ${['all', ...availableTypes].map(f => `
-                <button
-                  data-filter="${escapeHtml(f)}"
-                  class="exam-filter-btn px-3 py-1.5 rounded-md font-medium transition-colors ${state.examFilter === f ? 'bg-slate-900 text-white' : 'text-slate-600 hover:text-slate-900'}"
-                >${f === 'all' ? 'All Papers' : escapeHtml(f)}</button>
-              `).join('')}
-            </div>
-          ` : ''}
+          <div class="flex flex-wrap items-center gap-2">
+            ${showFilter && availableTypes.length > 1 ? `
+              <div class="inline-flex rounded-lg bg-white border border-slate-200 p-0.5 text-xs shadow-2xs flex-wrap">
+                ${['all', ...availableTypes].map(f => `
+                  <button
+                    data-filter="${escapeHtml(f)}"
+                    class="exam-filter-btn px-3 py-1.5 rounded-md font-medium transition-colors ${state.examFilter === f ? 'bg-slate-900 text-white' : 'text-slate-600 hover:text-slate-900'}"
+                  >${f === 'all' ? 'All Papers' : escapeHtml(f)}</button>
+                `).join('')}
+              </div>
+            ` : ''}
+            <select id="subject-switcher" aria-label="Switch subject" class="study-select rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-700 px-2.5 py-1.5">
+              <option value="">All Subjects (Home)</option>
+              <option disabled>──────────</option>
+              ${subOpts}
+            </select>
+          </div>
         </div>
 
-        ${revision ? state.option.endsWith('.all') ? '' : `<a class="accent" href="#/${subject.id}">← ${escapeHtml(subject.name)}</a>` : `
-          <nav class="study-tabs" aria-label="Browse papers">
-            ${['By year','By question','By topic','Analytics'].map((label,i) => `<button data-view="${i}" aria-pressed="${i === (state.study === 'topics' ? 2 : state.study === 'analytics' ? 3 : state.study ? -1 : state.compare ? 1 : 0)}">${label}</button>`).join('')}
-          </nav>
-          <div class="study-actions">
-            <a href="${studyUrl('revision','review','all')}">Revision</a>
-            <a href="${studyUrl('mock','random.'+Date.now())}" aria-pressed="${state.study === 'mock'}">Mock exam</a>
-          </div>`}
-        ${state.study ? '<section id="study"></section>' : state.compare ? '<div id="comparison"></div>' : allRefs.length === 0 ? `
-          <div class="bg-white border border-slate-200 rounded-xl p-10 text-center">
-            <p class="text-sm font-medium text-slate-700">No papers yet for ${escapeHtml(subject.name)}.</p>
-          </div>
-        ` : refs.length === 0 ? `
-          <div class="bg-white border border-slate-200 rounded-xl p-10 text-center">
-            <p class="text-sm text-slate-600">No papers match this filter.</p>
-            <button class="exam-filter-btn mt-3 px-3.5 py-1.5 text-xs font-medium bg-slate-900 text-white rounded-lg hover:bg-slate-800" data-filter="all">Show All</button>
-          </div>
-        ` : `
-          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            ${refs.map((ref, idx) => {
-              const norm = normPaperCache.get(`${subject.id}:${ref.id}`);
-              const refCode = (norm && norm.refCode) || `${subject.codePrefix}/${Math.floor(ref.year || 0)}`;
-              const isLatestOverall = allRefs[0] && allRefs[0].id === ref.id;
-              return `
-                <div
-                  class="year-paper-card animate-fan bg-white border border-slate-300 rounded-lg overflow-hidden cursor-pointer flex flex-col shadow-md"
-                  style="animation-delay: ${Math.min(idx, 10) * 55}ms"
-                  tabindex="0"
-                  role="button"
-                  data-paper-id="${escapeHtml(ref.id)}"
-                >
-                  <div class="aspect-[1/1.38] w-full border-b border-slate-200 overflow-hidden relative">
-                    ${renderMiniPaperContent(subject, norm, ref)}
-                  </div>
-                  <div class="p-3 bg-white flex items-center justify-between gap-2">
-                    <div class="min-w-0">
-                      <div class="text-sm font-bold text-slate-900 flex items-center gap-1.5 flex-wrap">
-                        <span>${escapeHtml(ref.yearLabel || String(ref.year || ''))}</span>
-                        ${isLatestOverall ? `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">Latest</span>` : ''}
-                        ${ref.hasSolutions ? `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Solved</span>` : ''}
-                        ${ref.examType === 'Supplementary' ? `<span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200">Supplementary</span>` : ''}
-                      </div>
-                      <div class="text-[11px] text-slate-500 mono-font truncate">${escapeHtml(refCode)}</div>
-                      <div class="text-[10.5px] text-slate-500 mt-0.5">${ref.partCount || 2} Parts · ${ref.questionCount || 0} Qs</div>
-                    </div>
-                    <div class="w-7 h-7 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
-                      <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-                    </div>
-                  </div>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        `}
+        <nav class="study-tabs mb-4" aria-label="Browse subject">
+          ${['Papers','By question','By topic','Analytics'].map((label,i) => `<button data-view="${i}" aria-pressed="${i === activeTab}">${label}</button>`).join('')}
+        </nav>
+
+        <div id="subject-body">${bodyHtml}</div>
       `;
 
-      document.getElementById('back-to-home').addEventListener('click', () => goHome(true));
+      document.getElementById('subject-switcher').addEventListener('change', e => {
+        const val = e.target.value;
+        if (!val) goHome(true);
+        else if (val !== subject.id) openSubject(val, true, state.compare ? 'first' : null, 'all', state.study || '', '-');
+      });
       main.querySelectorAll('[data-view]').forEach(btn => btn.onclick = () => {
-        if (btn.getAttribute('aria-pressed') === 'true') return;
-        state.study = ['', '', 'topics', 'analytics'][Number(btn.dataset.view)];
+        const viewIdx = Number(btn.dataset.view);
+        if (state.view === 'paper') {
+          if (viewIdx === 0) openSubject(subject.id, true, null, state.examFilter);
+          else if (viewIdx === 1) {
+            const q = activeQuestion && flatQuestions.includes(activeQuestion) ? activeQuestion : flatQuestions[0];
+            const part = q && paperData?.parts.find(p => p.questions.includes(q));
+            openSubject(subject.id, true, (q && part) ? part.number + '-' + questionNumber(q.q_num) : 'first', state.examFilter);
+          } else if (viewIdx === 2) {
+            openSubject(subject.id, true, null, state.examFilter, 'topics', '-');
+          } else if (viewIdx === 3) {
+            openSubject(subject.id, true, null, state.examFilter, 'analytics', '-');
+          }
+          return;
+        }
+        if (btn.getAttribute('aria-pressed') === 'true') {
+          if (viewIdx === 2 && state.study === 'topics' && state.option && state.option !== '-') {
+            state.option = '-';
+            state.questionId = null;
+            syncHash(false);
+            renderSubjectView();
+          }
+          return;
+        }
+        state.study = ['', '', 'topics', 'analytics'][viewIdx];
         state.option = '-';
-        state.compare = btn.dataset.view === '1' ? 'first' : null;
+        state.compare = viewIdx === 1 ? 'first' : null;
         state.questionId = null;
         syncHash(false);
         renderSubjectView();
       });
-      subjectRefs = refs;
-      if (state.study) renderStudy(subject, refs);
-      if (state.compare) renderComparison(subject, refs);
       document.querySelectorAll('.exam-filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.examFilter = btn.dataset.filter;
@@ -1677,6 +1602,80 @@
           if (state.compare || state.study) syncHash(true);
           renderSubjectView();
         });
+      });
+    }
+
+    function renderSubjectView() {
+      const subject = currentSubject;
+      if (!subject) return goHome();
+
+      document.title = `JU Archive — ${subject.name}`;
+      const allRefs = (subject.papers || []).filter(p => !state.study || p.examType !== 'Annotated');
+      if (state.study && state.examFilter === 'Annotated') state.examFilter = 'all';
+      const refs = allRefs.filter(p => state.examFilter === 'all' || p.examType === state.examFilter);
+
+      const bodyHtml = state.study
+        ? '<section id="study"></section>'
+        : state.compare
+          ? '<div id="comparison"></div>'
+          : allRefs.length === 0 ? `
+            <div class="bg-white border border-slate-200 rounded-xl p-10 text-center">
+              <p class="text-sm font-medium text-slate-700">No papers yet for ${escapeHtml(subject.name)}.</p>
+            </div>
+          ` : refs.length === 0 ? `
+            <div class="bg-white border border-slate-200 rounded-xl p-10 text-center">
+              <p class="text-sm text-slate-600">No papers match this filter.</p>
+              <button class="exam-filter-btn mt-3 px-3.5 py-1.5 text-xs font-medium bg-slate-900 text-white rounded-lg hover:bg-slate-800" data-filter="all">Show All</button>
+            </div>
+          ` : `
+            <div class="rounded-xl border border-slate-200 bg-white p-3 mb-5 flex flex-wrap items-center gap-1.5">
+              <span class="font-bold text-xs text-slate-500 mr-1.5">Paper</span>
+              <button type="button" aria-pressed="true" class="rounded-lg text-xs font-semibold px-3 py-1.5 bg-indigo-600 text-white">All (${refs.length})</button>
+              ${refs.map(p => `<button type="button" data-open-paper="${escapeHtml(p.id)}" class="rounded-lg text-xs font-semibold px-3 py-1.5 bg-slate-100 text-slate-700 hover:bg-indigo-50">${escapeHtml(p.yearLabel || String(p.year || ''))}</button>`).join('')}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+              ${refs.map((ref, idx) => {
+                const norm = normPaperCache.get(`${subject.id}:${ref.id}`);
+                const refCode = (norm && norm.refCode) || `${subject.codePrefix}/${Math.floor(ref.year || 0)}`;
+                const isLatestOverall = allRefs[0] && allRefs[0].id === ref.id;
+                return `
+                  <div
+                    class="year-paper-card animate-fan bg-white border border-slate-300 rounded-lg overflow-hidden cursor-pointer flex flex-col shadow-md"
+                    style="animation-delay: ${Math.min(idx, 10) * 55}ms"
+                    tabindex="0"
+                    role="button"
+                    data-paper-id="${escapeHtml(ref.id)}"
+                  >
+                    <div class="aspect-[1/1.38] w-full border-b border-slate-200 overflow-hidden relative">
+                      ${renderMiniPaperContent(subject, norm, ref)}
+                    </div>
+                    <div class="p-3 bg-white flex items-center justify-between gap-2">
+                      <div class="min-w-0">
+                        <div class="text-sm font-bold text-slate-900 flex items-center gap-1.5 flex-wrap">
+                          <span>${escapeHtml(ref.yearLabel || String(ref.year || ''))}</span>
+                          ${isLatestOverall ? `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">Latest</span>` : ''}
+                          ${ref.hasSolutions ? `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Solved</span>` : ''}
+                          ${ref.examType === 'Supplementary' ? `<span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200">Supplementary</span>` : ''}
+                        </div>
+                        <div class="text-[11px] text-slate-500 mono-font truncate">${escapeHtml(refCode)}</div>
+                        <div class="text-[10.5px] text-slate-500 mt-0.5">${ref.partCount || 2} Parts · ${ref.questionCount || 0} Qs</div>
+                      </div>
+                      <div class="w-7 h-7 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `;
+
+      renderSubjectChrome(subject, bodyHtml, { showFilter: true });
+      subjectRefs = refs;
+      if (state.study) renderStudy(subject, refs);
+      if (state.compare) renderComparison(subject, refs);
+      document.querySelectorAll('[data-open-paper]').forEach(btn => {
+        btn.addEventListener('click', () => openPaper(subject.id, btn.dataset.openPaper));
       });
       document.querySelectorAll('.year-paper-card').forEach(card => {
         const go = () => openPaper(subject.id, card.dataset.paperId);
@@ -1696,31 +1695,25 @@
     // =========================================================================
     function renderPaperToolbar() {
       if (!currentSubject) return;
-      const backSubj = document.getElementById('toolbar-back-subject');
-      backSubj.textContent = `${currentSubject.order}. ${currentSubject.name}`;
-      backSubj.onclick = () => openSubject(currentSubject.id);
-      const backCompare = document.getElementById('back-compare');
-      backCompare.onclick = () => {
-        const q = activeQuestion && flatQuestions.includes(activeQuestion) ? activeQuestion : flatQuestions[0];
-        const part = q && paperData.parts.find(p => p.questions.includes(q));
-        openSubject(currentSubject.id, true, (q && part) ? part.number + '-' + questionNumber(q.q_num) : 'first');
-      };
-
-      document.getElementById('toolbar-back-home').onclick = () => goHome(true);
-
       const pillsWrap = document.getElementById('paper-year-pills');
+      if (!pillsWrap) return;
       const refs = currentSubject.papers || [];
-      pillsWrap.innerHTML = refs.map(p => {
-        const active = currentPaperRef && currentPaperRef.id === p.id;
-        return `
-          <button
-            onclick="openPaper('${escapeHtml(currentSubject.id)}', '${escapeHtml(p.id)}')"
-            class="shrink-0 px-2.5 py-1 rounded-md text-[11px] font-semibold transition ${
-              active ? 'bg-slate-900 text-white shadow-2xs' : 'bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700'
-            }"
-          >${escapeHtml(p.yearLabel || String(p.year || ''))}</button>
-        `;
-      }).join('');
+      pillsWrap.innerHTML = `
+        <button type="button" onclick="openSubject('${escapeHtml(currentSubject.id)}', true, null, '${escapeHtml(state.examFilter)}')" class="shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-indigo-50 transition">← All (${refs.length})</button>
+        ${refs.map(p => {
+          const active = currentPaperRef && currentPaperRef.id === p.id;
+          return `
+            <button
+              type="button"
+              onclick="openPaper('${escapeHtml(currentSubject.id)}', '${escapeHtml(p.id)}')"
+              aria-pressed="${active}"
+              class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+                active ? 'bg-indigo-600 text-white shadow-2xs' : 'bg-slate-100 text-slate-700 hover:bg-indigo-50'
+              }"
+            >${escapeHtml(p.yearLabel || String(p.year || ''))}</button>
+          `;
+        }).join('')}
+      `;
     }
 
     function renderWorkedPaperLinks() {
@@ -1736,17 +1729,46 @@
     }
 
     function renderPaperShellAndContent() {
-      const main = document.getElementById('app-main');
-      if (!paperData) return;
+      if (!paperData || !currentSubject) return;
 
       const solutionsLink = paperData.hasSolutions ? '' : renderWorkedPaperLinks();
-      main.innerHTML = `
-        <label class="mb-2 flex items-center gap-2 text-xs font-semibold"><input type="checkbox" id="hide-done" onchange="renderExamPaper()"> Hide mastered</label>
-        <p class="mb-3 text-xs leading-relaxed text-slate-600">Finish all required subparts for an answer to count. Review counts as attempted. For optional questions, only your best answers count.${paperData.parts.some(p => p.partial) ? ' * Incomplete scan. Totals cover available questions only.' : ''}</p>
-        ${solutionsLink ? `<aside class="mb-4 rounded-lg border border-stone-200 bg-white px-4 py-3 text-sm text-stone-700">
-          <p>Worked solutions are available for a different paper in this subject. ${solutionsLink}</p>
-        </aside>` : ''}
-        <div class="printed-paper-sheet paper-surface rounded-xl p-5 sm:p-10 lg:p-14 mb-16 relative">
+      const bodyHtml = `
+        <div id="paper-toolbar" class="sm:sticky sm:top-14 z-30 rounded-xl border border-slate-200 bg-white p-3 mb-5 shadow-xs space-y-2.5">
+          <div id="paper-year-pills" class="flex flex-wrap items-center gap-1.5"></div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs">
+            <div id="header-confidence-wrap" class="flex flex-wrap items-center gap-1.5 text-[11px]">
+              <div class="flex items-center space-x-1" title="Questions Mastered">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span class="text-slate-600 font-medium"><strong id="summary-mastered" class="text-emerald-700 font-mono">0</strong> Mastered</span>
+              </div>
+              <span class="text-slate-300">|</span>
+              <div class="flex items-center space-x-1" title="Questions Needing Review">
+                <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                <span class="text-slate-600 font-medium"><strong id="summary-review" class="text-amber-700 font-mono">0</strong> Review</span>
+              </div>
+              <span class="text-slate-300">|</span>
+              <div class="flex items-center space-x-1" title="Unsolved Questions">
+                <span class="w-2 h-2 rounded-full bg-slate-500"></span>
+                <span class="text-slate-600 font-medium"><strong id="summary-unsolved" class="text-slate-600 font-mono">0</strong> Unsolved</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2.5 ml-auto">
+              <div id="choice-trackers" class="flex items-center gap-2 text-xs font-medium"></div>
+              <span class="text-slate-300">|</span>
+              <button onclick="resetProgress()" class="text-slate-500 hover:text-rose-600 transition flex items-center space-x-1 shrink-0">
+                <i data-lucide="rotate-ccw" class="w-3 h-3"></i>
+                <span>Reset</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="max-w-4xl mx-auto">
+          <label class="mb-2 flex items-center gap-2 text-xs font-semibold"><input type="checkbox" id="hide-done" onchange="renderExamPaper()"> Hide mastered</label>
+          <p class="mb-3 text-xs leading-relaxed text-slate-600">Finish all required subparts for an answer to count. Review counts as attempted. For optional questions, only your best answers count.${paperData.parts.some(p => p.partial) ? ' * Incomplete scan. Totals cover available questions only.' : ''}</p>
+          ${solutionsLink ? `<aside class="mb-4 rounded-lg border border-stone-200 bg-white px-4 py-3 text-sm text-stone-700">
+            <p>Worked solutions are available for a different paper in this subject. ${solutionsLink}</p>
+          </aside>` : ''}
+          <div class="printed-paper-sheet paper-surface rounded-xl p-5 sm:p-10 lg:p-14 mb-16 relative">
           <div class="text-center pb-6 mb-8 border-b-2 border-slate-900 relative z-10">
             <div class="flex items-center justify-between text-xs text-slate-500 mono-font mb-2 gap-2">
               <span class="truncate">Ref No: ${escapeHtml(paperData.refCode)}</span>
@@ -1776,9 +1798,11 @@
           <div class="mt-14 pt-6 border-t border-dashed border-slate-400 text-center text-xs text-slate-500 paper-font relative z-10">
             [ END OF QUESTION PAPER • TOTAL ${flatQuestions.length} QUESTIONS ]
           </div>
+          </div>
         </div>
       `;
 
+      renderSubjectChrome(currentSubject, bodyHtml, { showFilter: false });
       renderExamPaper();
     }
 
