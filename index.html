@@ -1457,12 +1457,12 @@
       const partsPresent = [...new Set(sorted.map(g => g.part))].sort((a,b) => a - b);
 
       host.innerHTML = `
-        <div class="space-y-2 rounded-xl border border-slate-200 bg-white p-3 mb-5">
+        <div class="cmp-slot-bar">
           ${partsPresent.map(part => `
-            <div class="flex gap-2 items-start">
-              <span class="font-bold text-xs text-slate-500 w-12 shrink-0 pt-3">Part ${part === 1 ? 'I' : 'II'}</span>
+            <div class="flex gap-2 items-center">
+              <span class="font-medium text-xs text-slate-500 w-12 shrink-0">Part ${part === 1 ? 'I' : 'II'}</span>
               <div class="flex flex-wrap gap-1.5">${sorted.filter(g => g.part === part).map(g => `
-                <button data-slot="${g.key}" aria-pressed="${g === selected}" class="rounded-lg text-sm font-semibold min-w-10 h-10 px-2 ${g === selected ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-indigo-50'}">Q${g.n}</button>`).join('')}</div>
+                <button data-slot="${g.key}" aria-pressed="${g === selected}" class="pill-btn min-w-10 justify-center ${g === selected ? 'is-active' : ''}">Q${g.n}</button>`).join('')}</div>
             </div>`).join('')}
         </div>
         <h2 class="font-bold text-lg">Part ${selected.part === 1 ? 'I' : 'II'} · Question ${selected.n}</h2>
@@ -1520,50 +1520,89 @@
       const availableTypes = [...new Set(allRefs.map(p => p.examType).filter(Boolean))];
       const activeTab = state.study === 'topics' ? 2 : state.study === 'analytics' ? 3 : state.compare ? 1 : 0;
 
-      const subOpts = (dbIndex?.subjects || []).map(s =>
-        `<option value="${escapeHtml(s.id)}" ${s.id === subject.id ? 'selected' : ''}>${s.order}. ${escapeHtml(s.name)}</option>`
-      ).join('');
+      const subOpts = (dbIndex?.subjects || []).map(s => `
+        <button type="button" class="switcher-option ${s.id === subject.id ? 'is-selected' : ''}" data-sub-id="${escapeHtml(s.id)}">
+          <span class="truncate">${s.order}. ${escapeHtml(s.name)}</span>
+          ${s.id === subject.id ? '<span class="text-xs opacity-60">✓</span>' : ''}
+        </button>
+      `).join('');
 
       main.innerHTML = `
-        <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h1 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">${subject.order}. ${escapeHtml(subject.name)}</h1>
-            <p class="text-xs sm:text-sm text-slate-500 mt-0.5 mono-font">
-              ${escapeHtml(subject.codePrefix)} · ${allRefs.length} ${allRefs.length === 1 ? 'Paper' : 'Papers'}
-            </p>
-          </div>
+        <section class="sheet sheet--subject" aria-label="Subject workspace controls">
+          <div class="subject-top">
+            <div class="subject-heading-wrap">
+              <h1 class="subject-title">${subject.order}. ${escapeHtml(subject.name)}</h1>
+              <p class="subject-meta mono-font">
+                ${escapeHtml(subject.codePrefix)} · ${allRefs.length} ${allRefs.length === 1 ? 'Paper' : 'Papers'}
+              </p>
+            </div>
 
-          <div class="flex flex-wrap items-center gap-2">
-            ${showFilter && availableTypes.length > 1 ? `
-              <div class="inline-flex rounded-lg bg-white border border-slate-200 p-0.5 text-xs shadow-2xs flex-wrap">
-                ${['all', ...availableTypes].map(f => `
-                  <button
-                    data-filter="${escapeHtml(f)}"
-                    class="exam-filter-btn px-3 py-1.5 rounded-md font-medium transition-colors ${state.examFilter === f ? 'bg-slate-900 text-white' : 'text-slate-600 hover:text-slate-900'}"
-                  >${f === 'all' ? 'All Papers' : escapeHtml(f)}</button>
-                `).join('')}
+            <div class="subject-controls-right">
+              <div class="switcher" id="subject-switcher-wrap">
+                <button type="button" class="switcher-btn" id="subject-switcher-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Switch subject">
+                  <span class="switcher-label">${subject.order}. ${escapeHtml(subject.name)}</span>
+                  <svg class="w-3.5 h-3.5 shrink-0 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+                <div class="switcher-menu" role="listbox" aria-label="Choose subject">
+                  ${subOpts}
+                  <div class="switcher-divider"></div>
+                  <button type="button" class="switcher-option" data-sub-id="">All Subjects (Home)</button>
+                </div>
               </div>
-            ` : ''}
-            <select id="subject-switcher" aria-label="Switch subject" class="study-select rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-700 px-2.5 py-1.5">
-              <option value="">All Subjects (Home)</option>
-              <option disabled>──────────</option>
-              ${subOpts}
-            </select>
-          </div>
-        </div>
 
-        <nav class="study-tabs mb-4" aria-label="Browse subject">
-          ${['Papers','By question','By topic','Analytics'].map((label,i) => `<button data-view="${i}" aria-pressed="${i === activeTab}">${label}</button>`).join('')}
-        </nav>
+              ${showFilter && availableTypes.length > 1 ? `
+                <div class="exam-filter" role="group" aria-label="Exam type filter">
+                  ${['all', ...availableTypes].map(f => `
+                    <button
+                      type="button"
+                      data-filter="${escapeHtml(f)}"
+                      class="exam-filter-btn ${state.examFilter === f ? 'is-active' : ''}"
+                    >${f === 'all' ? 'All Papers' : escapeHtml(f)}</button>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+          </div>
+
+          <div class="subject-nav-row">
+            <nav class="mode-tabs" aria-label="Browse subject">
+              ${['Papers','By question','By topic','Analytics'].map((label,i) => `<button type="button" class="mode-tab ${i === activeTab ? 'is-active' : ''}" data-view="${i}" aria-pressed="${i === activeTab}">${label}</button>`).join('')}
+            </nav>
+            <div id="subject-nav-right"></div>
+          </div>
+        </section>
 
         <div id="subject-body">${bodyHtml}</div>
       `;
 
-      document.getElementById('subject-switcher').addEventListener('change', e => {
-        const val = e.target.value;
-        if (!val) goHome(true);
-        else if (val !== subject.id) openSubject(val, true, state.compare ? 'first' : null, 'all', state.study || '', '-');
+      const swWrap = document.getElementById('subject-switcher-wrap');
+      const swBtn = document.getElementById('subject-switcher-btn');
+      swBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        const isOpen = swWrap.classList.toggle('is-open');
+        swBtn.setAttribute('aria-expanded', String(isOpen));
       });
+      swWrap.querySelectorAll('.switcher-option').forEach(opt => {
+        opt.addEventListener('click', () => {
+          const val = opt.dataset.subId;
+          swWrap.classList.remove('is-open');
+          swBtn.setAttribute('aria-expanded', 'false');
+          if (!val) goHome(true);
+          else if (val !== subject.id) openSubject(val, true, state.compare ? 'first' : null, 'all', state.study || '', '-');
+        });
+      });
+      if (!window._switcherOutsideBound) {
+        window._switcherOutsideBound = true;
+        document.addEventListener('click', e => {
+          const w = document.getElementById('subject-switcher-wrap');
+          if (w && !w.contains(e.target)) {
+            w.classList.remove('is-open');
+            w.querySelector('.switcher-btn')?.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
       main.querySelectorAll('[data-view]').forEach(btn => btn.onclick = () => {
         const viewIdx = Number(btn.dataset.view);
         if (state.view === 'paper') {
@@ -1628,10 +1667,10 @@
               <button class="exam-filter-btn mt-3 px-3.5 py-1.5 text-xs font-medium bg-slate-900 text-white rounded-lg hover:bg-slate-800" data-filter="all">Show All</button>
             </div>
           ` : `
-            <div class="rounded-xl border border-slate-200 bg-white p-3 mb-5 flex flex-wrap items-center gap-1.5">
-              <span class="font-bold text-xs text-slate-500 mr-1.5">Paper</span>
-              <button type="button" aria-pressed="true" class="rounded-lg text-xs font-semibold px-3 py-1.5 bg-indigo-600 text-white">All (${refs.length})</button>
-              ${refs.map(p => `<button type="button" data-open-paper="${escapeHtml(p.id)}" class="rounded-lg text-xs font-semibold px-3 py-1.5 bg-slate-100 text-slate-700 hover:bg-indigo-50">${escapeHtml(p.yearLabel || String(p.year || ''))}</button>`).join('')}
+            <div class="paper-year-bar">
+              <span class="font-medium text-xs text-slate-500 mr-1.5">Paper</span>
+              <button type="button" aria-pressed="true" class="pill-btn is-active">All (${refs.length})</button>
+              ${refs.map(p => `<button type="button" data-open-paper="${escapeHtml(p.id)}" class="pill-btn">${escapeHtml(p.yearLabel || String(p.year || ''))}</button>`).join('')}
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
               ${refs.map((ref, idx) => {
@@ -1699,7 +1738,7 @@
       if (!pillsWrap) return;
       const refs = currentSubject.papers || [];
       pillsWrap.innerHTML = `
-        <button type="button" onclick="openSubject('${escapeHtml(currentSubject.id)}', true, null, '${escapeHtml(state.examFilter)}')" class="shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-indigo-50 transition">← All (${refs.length})</button>
+        <button type="button" onclick="openSubject('${escapeHtml(currentSubject.id)}', true, null, '${escapeHtml(state.examFilter)}')" class="pill-btn shrink-0">← All (${refs.length})</button>
         ${refs.map(p => {
           const active = currentPaperRef && currentPaperRef.id === p.id;
           return `
@@ -1707,9 +1746,7 @@
               type="button"
               onclick="openPaper('${escapeHtml(currentSubject.id)}', '${escapeHtml(p.id)}')"
               aria-pressed="${active}"
-              class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
-                active ? 'bg-indigo-600 text-white shadow-2xs' : 'bg-slate-100 text-slate-700 hover:bg-indigo-50'
-              }"
+              class="pill-btn shrink-0 ${active ? 'is-active' : ''}"
             >${escapeHtml(p.yearLabel || String(p.year || ''))}</button>
           `;
         }).join('')}
@@ -1733,7 +1770,7 @@
 
       const solutionsLink = paperData.hasSolutions ? '' : renderWorkedPaperLinks();
       const bodyHtml = `
-        <div id="paper-toolbar" class="sm:sticky sm:top-14 z-30 rounded-xl border border-slate-200 bg-white p-3 mb-5 shadow-xs space-y-2.5">
+        <div id="paper-toolbar" class="z-30">
           <div id="paper-year-pills" class="flex flex-wrap items-center gap-1.5"></div>
           <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs">
             <div id="header-confidence-wrap" class="flex flex-wrap items-center gap-1.5 text-[11px]">
@@ -2584,8 +2621,13 @@
         const tag = e.target?.tagName?.toLowerCase();
         if (tag === 'input' || tag === 'textarea') return;
         if (e.key === 'Escape') {
+          const sw = document.getElementById('subject-switcher-wrap');
           const dd = document.getElementById('question-search-dropdown');
-          if (dd && !dd.classList.contains('hidden')) {
+          if (sw && sw.classList.contains('is-open')) {
+            sw.classList.remove('is-open');
+            sw.querySelector('.switcher-btn')?.setAttribute('aria-expanded', 'false');
+            sw.querySelector('.switcher-btn')?.focus();
+          } else if (dd && !dd.classList.contains('hidden')) {
             closeSearchDropdown();
           } else if (state.view === 'paper' && state.subjectId) {
             openSubject(state.subjectId, true);

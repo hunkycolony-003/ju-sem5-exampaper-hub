@@ -84,8 +84,8 @@ function renderTopicQuestionList(host, title, items, papers, ctx = null) {
   for (const q of items) {
     if (getConf(q.paperId)[q.questionId] === 'mastered') masteredCount++;
   }
-  let navHtml = `<div class="topic-nav-bar rounded-xl border border-slate-200 bg-white p-3 mb-5">
-    <a class="inline-flex items-center gap-1.5 rounded-lg text-xs font-semibold px-3 py-1.5 bg-slate-100 text-slate-700 hover:bg-indigo-50 transition shrink-0" href="${studyUrl('topics')}">← All topics</a>`;
+  let navHtml = `<div class="topic-nav-bar">
+    <a class="pill-btn shrink-0" href="${studyUrl('topics')}">← All topics</a>`;
   if (ctx) {
     const { subjectThemes, topics, topicMap, themeItemsFor } = ctx;
     let optHtml = '';
@@ -107,7 +107,7 @@ function renderTopicQuestionList(host, title, items, papers, ctx = null) {
     if (optHtml) {
       navHtml += `<label class="flex items-center gap-2 min-w-0 ml-auto">
         <span class="text-xs font-medium text-slate-500 shrink-0">Jump to</span>
-        <select id="topic-jump" aria-label="Jump to module or topic" class="study-select rounded-lg border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-700 px-2.5 py-1.5 min-w-0">${optHtml}</select>
+        <select id="topic-jump" aria-label="Jump to module or topic" class="study-select min-w-0">${optHtml}</select>
       </label>`;
     }
   }
@@ -146,6 +146,8 @@ function renderTopicQuestionList(host, title, items, papers, ctx = null) {
 
 function renderStudy(subject, refs) {
   const host = document.getElementById('study');
+  const navRight = document.getElementById('subject-nav-right');
+  if (navRight) navRight.innerHTML = '';
   const papers = refs.filter(p => p.examType !== 'Annotated')
     .map(p => normPaperCache.get(subject.id + ':' + p.id)).filter(Boolean);
   if (state.loadingPapers && papers.length < refs.filter(p => p.examType !== 'Annotated').length) {
@@ -213,20 +215,33 @@ function renderStudy(subject, refs) {
   const topicRowHtml = t => `<a href="${studyUrl('topics', t.key)}">${escapeHtml(t.name)}<span class="topic-meta">${progPillHtml(t.items)}<span class="topic-yrs">${t.count}/${papers.length} papers</span> ↗</span></a>`;
   const hasThemes = subjectThemes.length > 0;
   let partFilter = 'all';
-  host.innerHTML = `<div class="study-actions" style="margin-top:0;margin-bottom:10px">
-      <input id="find-topic" class="study-input" type="search" placeholder="Find a topic…" aria-label="Find a topic">
-      ${hasThemes ? `<div class="flex gap-1.5" role="group" aria-label="Filter by part">
-        <button type="button" data-topic-part="all" aria-pressed="true">All</button>
-        <button type="button" data-topic-part="1" aria-pressed="false">Part I</button>
-        <button type="button" data-topic-part="2" aria-pressed="false">Part II</button>
+  if (navRight) {
+    navRight.innerHTML = `<div class="search-box">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+      </svg>
+      <input id="find-topic" class="search-input" type="search" placeholder="Find a topic…" aria-label="Find a topic">
+    </div>`;
+  }
+  host.innerHTML = `<section class="sheet sheet--syllabus" aria-label="Syllabus modules by part">
+    <div class="syllabus-header">
+      <div>
+        <h2 class="section-title">Grouped by syllabus module per part</h2>
+        <p style="margin:3px 0 0;font-size:12.5px;color:var(--ink-muted)">Shows marked questions and papers appeared</p>
+      </div>
+      ${hasThemes ? `<div class="part-segments" role="group" aria-label="Filter by part">
+        <button type="button" class="part-seg-btn is-active" data-topic-part="all" aria-pressed="true">All</button>
+        <button type="button" class="part-seg-btn" data-topic-part="1" aria-pressed="false">Part I</button>
+        <button type="button" class="part-seg-btn" data-topic-part="2" aria-pressed="false">Part II</button>
       </div>` : ''}
     </div>
-    <p>Grouped by syllabus module per part · Shows marked questions and papers appeared</p>
-    <div id="topic-modules"></div>`;
-  const input = host.querySelector('#find-topic');
+    <div id="topic-modules"></div>
+  </section>`;
+  const input = (navRight && navRight.querySelector('#find-topic')) || host.querySelector('#find-topic');
   const out = host.querySelector('#topic-modules');
   const renderList = () => {
-    const query = input.value.trim().toLowerCase();
+    const query = (input ? input.value : '').trim().toLowerCase();
     if (!hasThemes) {
       const matched = topics.filter(t => t.name.toLowerCase().includes(query) || t.items.some(q => q._topicLow.includes(query)));
       out.innerHTML = `<div class="topic-list study-box">${matched.map(topicRowHtml).join('') || '<p style="padding:14px 16px">No matching topics</p>'}</div>`;
@@ -234,6 +249,7 @@ function renderStudy(subject, refs) {
     }
     const parts = [1, 2].filter(p => partFilter === 'all' || Number(partFilter) === p);
     const html = parts.map(pNum => {
+      let partItemTotal = 0;
       const mods = subjectThemes.filter(th => th.part === pNum).map(th => {
         const modTopics = th.topics.map(k => topicMap.get(k)).filter(Boolean);
         const modNameMatch = !query || th.name.toLowerCase().includes(query);
@@ -242,25 +258,36 @@ function renderStudy(subject, refs) {
           : modTopics.filter(t => t.name.toLowerCase().includes(query) || t.items.some(q => q._topicLow.includes(query)));
         if (!visibleTopics.length) return '';
         const modItems = themeItemsFor(th);
+        partItemTotal += modItems.length;
         const modPaperCount = new Set(modItems.map(q => q.paperId)).size;
         return `<div class="study-box">
           <div class="topic-module-head">
-            <strong>${escapeHtml(th.name)}</strong>
+            <span class="flex items-center gap-2 min-w-0"><span class="part-tag">Part ${pNum === 1 ? 'I' : 'II'}</span><strong>${escapeHtml(th.name)}</strong></span>
             <span class="topic-meta">${progPillHtml(modItems)}<span class="topic-yrs">${modPaperCount}/${papers.length} papers</span><a href="${studyUrl('topics', 'theme-' + th.key)}">All ↗</a></span>
           </div>
           <div class="topic-list">${visibleTopics.map(topicRowHtml).join('')}</div>
         </div>`;
       }).filter(Boolean).join('');
-      return mods ? `<div class="topic-part-head">Part ${pNum === 1 ? 'I' : 'II'}</div>${mods}` : '';
+      return mods ? `<div class="part-group">
+        <div class="part-group-head">
+          <span class="part-group-label">Part ${pNum === 1 ? 'I' : 'II'}</span>
+          <span class="part-group-counter">${partItemTotal} questions</span>
+        </div>
+        ${mods}
+      </div>` : '';
     }).filter(Boolean).join('');
-    out.innerHTML = html || '<p>No matching topics</p>';
+    out.innerHTML = html || '<p style="padding:20px 0;text-align:center;color:var(--ink-muted)">No matching topics</p>';
   };
   host.querySelectorAll('[data-topic-part]').forEach(btn => btn.onclick = () => {
     partFilter = btn.dataset.topicPart;
-    host.querySelectorAll('[data-topic-part]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    host.querySelectorAll('[data-topic-part]').forEach(b => {
+      const on = b === btn;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
     renderList();
   });
-  input.oninput = renderList;
+  if (input) input.oninput = renderList;
   renderList();
 }
 
