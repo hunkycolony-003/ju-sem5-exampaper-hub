@@ -15,7 +15,7 @@
 2. Update every affected section in place, including source gaps, task map, rules, workflows and links. When papers, answers, topics or figures change, run `node skills/ju-paper-update/scripts/archive-status.cjs --write` after updating the data. This regenerates only the marked block. Verify the rows against the changed sources.
 3. Before finishing, run `node --test` and review the AGENTS.md diff with the change. Include this file in the same commit or handoff. The automated check covers the snapshot. The agent is responsible for updating the prose. Report any checks that could not run.
 
-**Latest handoff · 2026-12-12** — Replaced 37 of 46 PE solution figures directly with cropped/extracted diagrams from the official lecture notes (`22` Part 1 + `15` Part 2, including new `p2_fw_bridge_rectifier.png` for `pe-2024s-p2-1`), and marked the **9 remaining generated PE figures** (`12` question entries) with `**[Generated diagram — pending review]**` and `note_ref.diagram_status = "generated-pending-review"` for follow-up review (listed under Diagram workflow). Updated captions, bumped `?v=4` cache-busting for all `data/assets/pe/solutions/*.png` in `index.html` and `sw.js`, regenerated `offline-files.json`, rebuilt via `data/rebuild_db.py` + `archive-status.cjs --write`, and verified with `node --test`, `archive-status.cjs --check`, and live browser checks. Known source gaps remain below.
+**Latest handoff · 2026-12-13** — Reviewed all six PE papers. All 112 answers now include sourced figures. Replaced the nine provisional drawings, corrected inverter switch pairs and load-specific plots, and documented the conflicting 2024 supplementary Q2(b) extinction angle. Rebuilt data and offline manifest, checked the archive, ran Node tests and checked all 122 image placements in Chrome at 375 and 1366 px plus a stale offline cache upgrade. Original paper gaps remain below.
 
 ## Repository skills
 
@@ -85,17 +85,9 @@ node -e "const p=require('./data/papers/pspd/2025.json'); const q=p.parts.flatMa
 
 All current embedded question scans have been redrawn. One LCS figure serves both alternatives. Keep already-clean figures and solution artwork unless the task concerns them.
 
-- **Pending PE generated-diagram review (9 files across 12 questions, marked in-page with `[Generated diagram — pending review]`):**
-  - `data/assets/pe/solutions/p1_mosfet_soa.png` (`pe-2025-p1-4c`)
-  - `data/assets/pe/solutions/p1_power_losses_switch.png` (`pe-2022-p1-5b`, `pe-2024-p1-5b`, `pe-2024s-p1-5b`)
-  - `data/assets/pe/solutions/p2_hw_r_fwd.png` (`pe-2023-p1-1a`)
-  - `data/assets/pe/solutions/p2_fw_bridge_iso_rectifier.png` (`pe-2026-p2-1`)
-  - `data/assets/pe/solutions/p2_fw_diode_rl_fwd.png` (`pe-2023-p1-1b`)
-  - `data/assets/pe/solutions/p2_fw_controlled_rl_fwd.png` (`pe-2024-p2-5ii`)
-  - `data/assets/pe/solutions/p2_semi_converter_r.png` (`pe-2025-p2-5ii`, `pe-2026-p2-2b`)
-  - `data/assets/pe/solutions/p2_three_phase_hw_scr_alpha60.png` (`pe-2023-p1-2`)
-  - `data/assets/pe/solutions/p2_three_phase_fw_controlled_alpha45.png` (`pe-2023-p1-4`)
-
+- **Power Electronics** has 54 solution PNGs, 37 lecture extracts and 17 teaching sketches. Prefer the matching note figure. Label each caption “From notes” or “Redrawn using notes” with the actual PDF page. Match switch numbers, load type, axes and firing angle to the answer. SR p. 14 pairs S1/S2 and S3/S4 diagonally. For 2024 supplementary Q2(b) distinguish the printed 220° from the calculated 197.44°.
+- Source PDFs are under `../5. Power Electronics/notes/`. SR Power Electronics means `SR_Power Electronics.pdf`, SR part 2 means `SR NOTES POWER ELECTRONICS 2nd part.pdf`, Shivani means `PowElectronics Part1 Shivani.pdf`. Also check `NM Notes.pdf` and `AKT/Akt ch-*.pdf`. Run `sh figures/pe/extract.sh` for the five new or revised crops only. Existing extracts are stored as PNGs. Run `sh figures/pe/render.sh` for all teaching sketches. Each picture in `figures/pe/solutions.tex` has one filename comment in page order. Keep the caption and alt text in the paper JSON in sync.
+- PE answer images are versioned in `renderSolution` (currently v5). Update `offline-files.json` with `python3 offline-files.py` when paths change. Change `sw.js` on artwork updates so existing installations fetch the new PE JSON and PNGs together. Run `node --test` for caption and offline checks.
 - `data/images.json` contains older scan dimensions. Inspect the actual PNG for current size.
 - Editable TikZ in `figures/pspd/questions.tex` and `figures/lcs-plm/questions.tex`. Run the matching `sh figures/pspd/render.sh` or `sh figures/lcs-plm/render.sh` with Tectonic and Poppler. Check page-to-file mapping before reordering. Scripts overwrite the mapped PNGs.
 - Question assets live in `data/assets/<subject>/<paperId>/`. Solution illustrations live in `data/assets/<subject>/solutions/`. Preserve printed labels, signs, arrow directions, geometry, time transitions and figure numbers. Omit handwritten work. Compare the render against the scan at reading size.

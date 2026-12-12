@@ -1,0 +1,253 @@
+% Teaching sketches. Source pages and assumptions are in the adjacent answer captions.
+\documentclass[tikz,border=5pt]{standalone}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{183C75}
+\tikzset{every picture/.style={line width=.85pt,line join=round,>=Stealth,font=\large},
+ axis/.style={->,thin},guide/.style={gray,densely dashed,thin},wave/.style={ink,line width=1.2pt}}
+\begin{document}
+% p1_mosfet_soa
+\begin{tikzpicture}
+\draw[axis] (0,0)--(9,0) node[right]{$V_{DS}$};
+\draw[axis] (0,0)--(0,5) node[above]{$I_D$};
+\draw[wave,fill=ink!6] (.6,0)--(3,4)--(5,4)--(8,1)--(8,0);
+\node[above] at (4,4){$I_{D,\max}$};
+\node[rotate=59,above] at (1.8,2){$V_{DS}/R_{DS(\mathrm{on})}$};
+\node[rotate=-45,above] at (6.5,2.5){$V_{DS} I_D=P_{\max}$};
+\node at (4.4,1.5){SOA};
+\node[below] at (8,0){$BV_{DSS}$};
+\node[below right] at (0,0){log--log axes};
+\end{tikzpicture}
+% p1_power_losses_switch
+\begin{tikzpicture}
+\foreach \x in {1,3,6,8}\draw[guide](\x,0)--(\x,5.4);
+\foreach \y/\lab in {0/{p=vi},2/{i},4/{v}}\draw[axis](0,\y)node[left]{$\lab$}--(9.5,\y)node[right]{$t$};
+\draw[wave](0,5.2)--(1,5.2)--(3,4.12)--(6,4.12)--(8,5.2)--(9,5.2);
+\draw[wave](0,2)--(1,2)--(3,3.2)--(6,3.2)--(8,2)--(9,2);
+\draw[wave,fill=ink!10](0,0)--(1,0) parabola bend (2.111,1.111)(3,.4)--(6,.4) parabola bend (6.889,1.111)(8,0)--(9,0);
+\foreach \x/\lab in {2/{t_{\rm on}},4.5/{\mathrm{ON}},7/{t_{\rm off}}}\node[above] at (\x,5.45){$\lab$};
+\node[above] at (4.5,.4){$V_{\rm on} I_L$};
+\end{tikzpicture}
+% p1_modulation
+\begin{tikzpicture}
+\foreach \y/\label in {0/PFM,2/PWM}\draw[axis](0,\y)node[left]{\label}--(9.5,\y)node[right]{$t$};
+\draw[wave](0,2)--(0,3)--(.6,3)--(.6,2)--(3,2)--(3,3)--(4.5,3)--(4.5,2)--(6,2)--(6,3)--(8.4,3)--(8.4,2)--(9,2);
+\foreach \x in {0,3,6}\draw[<->](\x,3.4)--node[above]{$T$}+(3,0);
+\draw[wave](0,0)--(0,1)--(1,1)--(1,0)--(4,0)--(4,1)--(5,1)--(5,0)--(7,0)--(7,1)--(8,1)--(8,0)--(9,0);
+\foreach \x in {0,4,7}\draw[<->](\x,-.3)--node[below]{$t_{\rm on}$}+(1,0);
+\end{tikzpicture}
+% p1_latch_current
+\begin{tikzpicture}
+\draw[axis](0,0)node[left]{$i_A$}--(9,0)node[right]{$t$};
+\draw[axis](0,-2)node[left]{$i_G$}--(9,-2)node[right]{$t$};
+\foreach \y/\name in {1/H,2/L}\draw[guide](0,\y)node[left,black]{$I_\name$}--(8,\y);
+\draw[guide](2.5,-2)--(2.5,3.2) (7,-2)--(7,1);
+\draw[wave](0,0)--(.5,0)--(3.5,3)--(5,3)--(7,1)--(7,0)--(8.5,0);
+\draw[wave](0,-2)--(.5,-2)--(.5,-1)--(3,-1)--(3,-2)--(8.5,-2);
+\node[above] at (2.5,3.2){Latched};
+\node[above] at (7.4,1.15){Turn-off};
+\end{tikzpicture}
+% p1_bridge_modes
+\begin{tikzpicture}
+\foreach \y/\name in {0/{Mode 2},3/{Mode 1}}{
+\draw[axis](0,\y)node[left]{\name}--(9,\y)node[right]{$t$};
+\node[left] at (0,\y+1){$+V_d$};\node[left] at (0,\y-1){$-V_d$};}
+\foreach \x in {0,2,4,6,8}\draw[guide](\x,-1)--(\x,4);
+\foreach \x in {0,4}{
+\draw[wave](\x,3)--++(0,1)--++(2,0)--++(0,-2)--++(2,0)--++(0,1);
+\draw[wave](\x,0)--++(0,1)--++(1.3,0)--++(0,-1)--++(.7,0)--++(0,-1)--++(1.3,0)--++(0,1)--++(.7,0);}
+\draw[<->](1.3,-.45)--node[below]{$\delta/\omega$}(2,-.45);
+\end{tikzpicture}
+% Single-phase bridges, AKT convention. Device points towards the positive rail.
+\newcommand{\valve}[4]{\begin{scope}[shift={(#1,#2)}]
+\draw(0,-.88)--(0,-.19) (0,.19)--(0,.88);
+\draw[fill=white](-.21,-.19)--(.21,-.19)--(0,.19)--cycle;
+\draw(-.22,.19)--(.22,.19);
+\ifnum#4=1\draw(0,.19)--(-.24,.39)--(-.4,.39);\fi
+\node[right] at (.18,0){$#3$};\end{scope}}
+\newcommand{\loadR}[1]{
+\draw(8,4)--(8,2.9) (7.82,2.9) rectangle (8.18,1.95) (8,1.95)--(8,1.65);
+\node[right] at (8.18,2.42){$R$};
+\ifnum#1=1
+\draw(8,1.65)\foreach \j in {1,...,4}{arc(90:-90:.15)}--(8,0);
+\node[right] at (8.18,1.05){$L$};
+\else\draw(8,1.65)--(8,0);\fi
+\draw[->](7.15,4.28)--node[above]{$i_o$}(8,4.28);
+\node at (9.25,3.75){$+$};\node at (9.25,2){$v_o$};\node at (9.25,.25){$-$};}
+\newcommand{\inputname}{s}
+\newcommand{\sourceAC}{\draw(0,2)circle(.34)node{$\sim$};\node[left] at (-.34,2){$v_{\inputname}$};}
+% 0 diode, 1 SCR, 2 semi, 3 isolated
+\newcommand{\bridge}[1]{
+\sourceAC
+\ifnum#1=3
+\draw(0,2.34)|-(1,3)--(1,2.8)\foreach \j in {1,...,4}{arc(90:-90:.2)}--(1,1)-|(0,1.66);
+\draw(1.42,2.9)--(1.42,1.1)(1.55,2.9)--(1.55,1.1);
+\draw(3,2.35)-|(2,2.8)\foreach \j in {1,...,4}{arc(90:270:.2)}--(2,1.65)--(5,1.65);
+\node at (1.5,3.48){$N_1:N_2$};
+\else\draw(0,2.34)|-(3,2.35)(0,1.66)|-(5,1.65);\fi
+\draw(3,0)--(8,0) (3,4)--(8,4);
+\foreach \x in {3,5}{\draw(\x,0)--(\x,.12)(\x,1.88)--(\x,2.12)(\x,3.88)--(\x,4);}
+\fill(3,2.35) circle (1.8pt)(5,1.65) circle (1.8pt)(5,0) circle (1.8pt)(5,4) circle (1.8pt);
+\ifnum#1=1
+\valve{3}{3}{T_1}{1}\valve{5}{3}{T_3}{1}\valve{3}{1}{T_4}{1}\valve{5}{1}{T_2}{1}
+\else\ifnum#1=2
+\valve{3}{3}{T_1}{1}\valve{5}{3}{T_2}{1}\valve{3}{1}{D_1}{0}\valve{5}{1}{D_2}{0}
+\else
+\valve{3}{3}{D_1}{0}\valve{5}{3}{D_3}{0}\valve{3}{1}{D_4}{0}\valve{5}{1}{D_2}{0}
+\fi\fi
+\ifnum#1<2\freewheel\loadR{1}\else\loadR{0}\fi}
+\newcommand{\freewheel}{\valve{6.6}{2}{D_m}{0}
+\draw(6.6,0)--(6.6,1.12)(6.6,2.88)--(6.6,4);
+\foreach \y in {0,4}\fill(6.6,\y)circle(1.8pt);}
+\newcommand{\traceaxis}[2]{\draw[axis](0,#1) node[left]{$#2$}--(9.6,#1) node[right]{$\theta$};}
+\newcommand{\singlegrid}[1]{
+\foreach \x/\lab in {0/0,4.5/\pi,9/2\pi}\draw[guide](\x,-.3)--(\x,#1)node[below,black]{$\lab$};
+\traceaxis{-1.45}{v_s}
+\draw[wave]plot[domain=0:9,samples=75](\x,{-1.45+.88*sin(40*\x)});}
+\newcommand{\pulsepair}[2]{\foreach \k in {0,4.5}{
+\draw[wave](\k,#1)--++(#2,0)--plot[domain=#2:4.5,samples=42]({\k+\x},{#1+1.05*sin(40*\x)});}}
+\newcommand{\delaymarks}{
+\foreach \x/\lab in {1.5/\alpha,6/{\pi+\alpha}}\draw[guide](\x,-.35)node[above,black]{$\lab$}--(\x,-8);}
+% Normalised periodic RL solution for omega L/R = 1. At pi,
+% i = .5 + (cos(a)-sin(a)) exp(a-pi)/2 + i exp(-pi).
+\newcommand{\rlwave}[1]{
+\pgfmathsetmacro{\ip}{(.5+.5*(cos(#1*40)-sin(#1*40))*exp(rad(#1*40)-pi))/(1-exp(-pi))}
+\pgfmathsetmacro{\ic}{\ip*exp(-rad(#1*40))+.5*(cos(#1*40)-sin(#1*40))}
+\traceaxis{-5.7}{i_o}\traceaxis{-7.35}{i_s}
+\foreach \k/\sg in {0/1,4.5/-1}{
+\ifdim#1pt>0pt
+\draw[wave]plot[domain=0:#1]({\k+\x},{-5.7+1.7*\ip*exp(-rad(40*\x))});
+\draw[wave](\k,-7.35)--++(#1,0)--++(0,{\sg*1.25*\ip*exp(-rad(#1*40))});
+\fi
+\draw[wave]plot[domain=#1:4.5,samples=45]({\k+\x},{-5.7+1.7*(.5*(sin(40*\x)-cos(40*\x))+\ic*exp(rad(40*(#1-\x))))});
+\draw[wave]plot[domain=#1:4.5,samples=45]({\k+\x},{-7.35+\sg*1.25*(.5*(sin(40*\x)-cos(40*\x))+\ic*exp(rad(40*(#1-\x))))})--({\k+4.5},-7.35);}}
+% p2_fw_bridge_iso_rectifier
+\begin{tikzpicture}
+\renewcommand{\inputname}{p}\bridge{3}\singlegrid{-10.45}
+\traceaxis{-3.8}{v_o}\pulsepair{-3.8}{0}
+\traceaxis{-5.25}{i_o}\pulsepair{-5.25}{0}
+\traceaxis{-5.8}{v_{D1,2}}\traceaxis{-7.25}{v_{D3,4}}
+\draw[wave](0,-5.8)--(4.5,-5.8)--plot[domain=4.5:9](\x,{-5.8+sin(40*\x)});
+\draw[wave]plot[domain=0:4.5](\x,{-7.25-sin(40*\x)})--(9,-7.25);
+\traceaxis{-9.45}{i_p}\draw[wave]plot[domain=0:9,samples=60](\x,{-9.45+.85*sin(40*\x)});
+\end{tikzpicture}
+% p2_fw_controlled_rl_fwd
+\begin{tikzpicture}
+\bridge{1}\singlegrid{-8.4}\delaymarks
+\traceaxis{-3.9}{v_o}\pulsepair{-3.9}{1.5}\rlwave{1.5}
+\foreach \x/\lab in {.75/D_m,3/{T_1 T_2},5.25/D_m,7.5/{T_3 T_4}}\node at (\x,-8.8){$\lab$};
+\end{tikzpicture}
+% p2_fw_diode_rl_fwd
+\begin{tikzpicture}
+\bridge{0}\singlegrid{-8.4}
+\traceaxis{-3.9}{v_o}\pulsepair{-3.9}{0}\rlwave{0}
+\end{tikzpicture}
+% p2_semi_converter_r
+\begin{tikzpicture}
+\bridge{2}\singlegrid{-8.4}\delaymarks
+\traceaxis{-3.9}{v_o}\pulsepair{-3.9}{1.5}
+\traceaxis{-5.5}{i_o}\pulsepair{-5.5}{1.5}
+\traceaxis{-7.2}{i_s}
+\draw[wave](0,-7.2)--(1.5,-7.2)--plot[domain=1.5:4.5](\x,{-7.2+sin(40*\x)})--(6,-7.2)--plot[domain=6:9](\x,{-7.2+sin(40*\x)});
+\node at (3,-8.8){$T_1 D_2$};\node at (7.5,-8.8){$T_2 D_1$};
+\end{tikzpicture}
+% p2_hw_r_fwd
+\begin{tikzpicture}
+\sourceAC\draw(0,2.34)|-(3,4)(0,1.66)|-(8,0)(4.76,4)--(8,4);
+\begin{scope}[shift={(3.88,4)},rotate=-90]\valve{0}{0}{}{0}\end{scope}
+\node[above] at (3.88,4.2){$D_1$};\freewheel\loadR{0}
+\singlegrid{-6.9}\traceaxis{-3.85}{v_o}\traceaxis{-5.4}{i_o}\traceaxis{-6.4}{i_{D_m}}
+\foreach \y in {-3.85,-5.4}\draw[wave]plot[domain=0:4.5](\x,{\y+sin(40*\x)})--(9,\y);
+\draw[wave](0,-6.4)--(9,-6.4);
+\end{tikzpicture}
+% p2_hw_rl
+\begin{tikzpicture}
+\sourceAC\draw(0,2.34)|-(3,4)(0,1.66)|-(8,0)(4.76,4)--(8,4);
+\begin{scope}[shift={(3.88,4)},rotate=-90]\valve{0}{0}{}{0}\end{scope}
+\node[above] at (3.88,4.2){$D$};\loadR{1}
+\singlegrid{-6.65}\traceaxis{-3.85}{v_o}\traceaxis{-6.25}{i_o}
+\draw[guide](5.5,-.3)--(5.5,-6.65)node[below,black]{$\beta$};
+\draw[wave]plot[domain=0:5.5,samples=65](\x,{-3.85+sin(40*\x)})--(5.5,-3.85)--(9,-3.85);
+% Illustrate extinction at 220 degrees, using the corresponding phase lag.
+\draw[wave]plot[domain=0:5.5,samples=65](\x,{-6.25+1.22*(sin(40*\x-39.63)+sin(39.63)*exp(-rad(40*\x)/tan(39.63)))})--(9,-6.25);
+\end{tikzpicture}
+% Balanced phases, plotted from the first firing instant.
+\newcommand{\phases}[1]{
+\traceaxis{-1.65}{v_{an},v_{bn},v_{cn}}
+\foreach \a/\style in {0/solid,120/dashed,240/dotted}
+\draw[wave,\style]plot[domain=0:9,samples=100](\x,{-1.65+sin(40*\x+#1-\a)});}
+\newcommand{\starCircuit}{
+\foreach \y/\i in {3.6/1,2.2/2,.8/3}{
+\draw(0,\y)--(1.1,\y) (1.45,\y) circle(.35)node{$\sim$} (1.8,\y)--(3.12,\y)(4.88,\y)--(6,\y);
+\begin{scope}[shift={(4,\y)},rotate=-90]\valve{0}{0}{}{1}\end{scope}
+\node[above] at (4,\y+.2){$T_\i$};
+\fill(0,\y)circle(1.6pt)(6,\y)circle(1.6pt);}
+\draw(0,3.6)--(0,0)node[left]{$n$}--(8,0)(6,.8)--(6,4)--(8,4);\loadR{0}}
+\newcommand{\halfplot}[1]{
+\starCircuit\phases{#1}
+\traceaxis{-4.4}{v_o}\traceaxis{-6.1}{i_o}\traceaxis{-7.6}{v_{T1}}
+\pgfmathsetmacro{\w}{(180-#1)/40}
+\foreach \j in {0,1,2,3}{
+\draw[guide](3*\j,-.45)--(3*\j,-9.6)node[below,black]{$\the\numexpr#1+120*\j\relax^\circ$};}
+\foreach \k/\a/\i in {0/0/1,3/120/2,6/240/3}{
+\node at (\k+1.3,-.22){$T_\i$};
+\foreach \y in {-4.4,-6.1}{
+\draw[wave](\k,\y)--plot[domain=0:\w,samples=40]({\k+\x},{\y+1.22*sin(40*\x+#1)})--(\k+3,\y);}
+\draw[wave](\k,{-7.6+sin(#1+\a)})--plot[domain=0:\w,samples=45]({\k+\x},{-7.6+sin(40*\x+#1+\a)-sin(40*\x+#1)});
+\ifnum#1=90
+\draw[wave]plot[domain=2.25:3]({\k+\x},{-7.6+sin(40*\x+#1+\a)});
+\fi}}
+% p2_three_phase_hw_scr_alpha30
+\begin{tikzpicture}\halfplot{60}\end{tikzpicture}
+% p2_three_phase_hw_scr_alpha60
+\begin{tikzpicture}\halfplot{90}\end{tikzpicture}
+\newcommand{\fullplot}[1]{
+\foreach \x/\y/\u/\l/\a in {2/2.4/1/4/a,4/2/3/6/b,6/1.6/5/2/c}{
+\draw(0,\y)node[left]{$\a$}--(\x,\y);
+\fill(\x,\y)circle(1.8pt)(\x,0)circle(1.6pt)(\x,4)circle(1.6pt);
+\draw(\x,0)--(\x,.12)(\x,1.88)--(\x,2.12)(\x,3.88)--(\x,4);
+\ifnum#1=0
+\valve{\x}{3}{T_{\the\numexpr\x/2\relax}}{1}
+\ifnum\x=6\valve{6}{1}{D_1}{0}\else\valve{\x}{1}{D_{\the\numexpr\x/2+1\relax}}{0}\fi
+\else\valve{\x}{3}{T_\u}{1}\valve{\x}{1}{T_\l}{1}\fi}
+\draw(2,0)--(8,0)(2,4)--(8,4);\loadR{0}
+\ifnum#1=0
+\phases{60}
+\foreach \y/\delay in {-4.7/0,-7/30}{
+\traceaxis{\y}{v_o}
+\foreach \k/\u/\a/\b in {0/1/3/1,3/2/1/2,6/3/2/3}{
+\draw[guide](\k,\y+.05)--(\k,\y+1.85);
+\ifnum\delay=0
+\draw[wave](\k,\y+.7)--plot[domain=0:.75]({\k+\x},{\y+1.4*cos(40*\x)})--plot[domain=.75:3]({\k+\x},{\y+1.4*cos(40*\x-60)});
+\node at (\k+1.5,\y+1.76){$T_\u:\ D_\a\to D_\b$};
+\else
+\draw[wave]plot[domain=0:.75]({\k+\x},{\y+1.4*cos(40*\x+60)})--(\k+1.5,\y)--plot[domain=1.5:3]({\k+\x},{\y+1.4*cos(40*\x-60)});
+\node at (\k+1.7,\y+1.76){$T_\u D_\b$};
+\fi}}
+\node[left] at (0,-3.8){$30^\circ$};\node[left] at (0,-6.1){$90^\circ$};
+\foreach \j in {0,...,3}\node[below] at (3*\j,-7){$\the\numexpr60+120*\j\relax^\circ$};
+\else
+\phases{#1}
+\traceaxis{-4.9}{v_o}\traceaxis{-7}{i_o}
+\foreach \j in {0,...,6}\draw[guide](1.5*\j,-2.8)--(1.5*\j,-7.1)node[below,black]{$\the\numexpr#1+60*\j\relax^\circ$};
+\foreach \j/\u/\l in {0/1/6,1/1/2,2/3/2,3/3/4,4/5/4,5/5/6}{
+\node at (1.5*\j+.75,-3.08){$T_\u T_\l$};
+\foreach \y in {-4.9,-7}
+\draw[wave](1.5*\j,{\y+1.4*sin(#1+90)})--plot[domain=0:1.5]({1.5*\j+\x},{\y+1.4*sin(40*\x+#1+30)});}\fi}
+% p2_three_phase_fw_controlled
+\begin{tikzpicture}\fullplot{60}\end{tikzpicture}
+% p2_three_phase_fw_controlled_alpha45
+\begin{tikzpicture}\fullplot{75}\end{tikzpicture}
+% p2_three_phase_semi_converter
+\begin{tikzpicture}\fullplot{0}\end{tikzpicture}
+% p1_bridge_feedback
+\begin{tikzpicture}
+\foreach \x in {0,1.27,4,5.27,8}\draw[guide](\x,-.3)--(\x,5.2);
+\draw[axis](0,4)node[left]{$v_o$}--(8.8,4)node[right]{$t$};
+\draw[wave](0,3)--(0,5)--(4,5)--(4,3)--(8,3)--(8,5);
+\draw[axis](0,1)node[left]{$i_o$}--(8.8,1)node[right]{$t$};
+\draw[wave]plot[domain=0:4](\x,{1+1.5*(1-1.664*exp(-.4*\x))})--plot[domain=4:8](\x,{1-1.5*(1-1.664*exp(-.4*(\x-4)))});
+\foreach \x/\lab in {.63/{D_1 D_2},2.65/{S_1 S_2},4.63/{D_3 D_4},6.65/{S_3 S_4}}\node[above] at (\x,5.2){$\lab$};
+\foreach \x/\lab in {0/0,1.27/t_1,4/{T/2},8/T}\node[below] at (\x,-.3){$\lab$};
+\node[below] at (5.27,-.77){$T/2+t_1$};
+\end{tikzpicture}
+\end{document}

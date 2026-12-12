@@ -8,11 +8,12 @@ async function refreshPaperFigures() {
   const active = await meta.match(pointer);
   if (!active) return;
   const library = await caches.open(await active.text());
-  const figures = (await library.keys()).filter(req =>
-    req.url.startsWith(root) && /^data\/assets\/(?:(pspd|lcs|plm)\/\1-|pe\/solutions\/[^/]+\.png)/.test(req.url.slice(root.length)));
-  if (figures.length) {
-    await library.addAll(figures.map(req => new Request(req, {cache:'reload'})));
-  }
+  // Update PE answers and their figures together, including newly added paths.
+  const manifest = await fetch(new URL('offline-files.json', root), {cache:'reload'});
+  if (!manifest.ok) throw Error('Cannot refresh offline figures');
+  const paths = (await manifest.json()).filter(path =>
+    /^data\/(?:papers\/pe\/.*\.json$|assets\/(?:(pspd|lcs|plm)\/\1-|pe\/solutions\/.*\.png$))/.test(path));
+  await library.addAll(paths.map(path => new Request(new URL(path, root), {cache:'reload'})));
 }
 
 self.addEventListener('install',event => event.waitUntil(
