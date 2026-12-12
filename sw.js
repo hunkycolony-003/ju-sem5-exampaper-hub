@@ -9,7 +9,7 @@ async function refreshPaperFigures() {
   if (!active) return;
   const library = await caches.open(await active.text());
   const figures = (await library.keys()).filter(req =>
-    req.url.startsWith(root + 'data/assets/pspd/pspd-'));
+    req.url.startsWith(root) && /^data\/assets\/(pspd|lcs|plm)\/\1-/.test(req.url.slice(root.length)));
   if (figures.length) {
     await library.addAll(figures.map(req => new Request(req, {cache:'reload'})));
   }

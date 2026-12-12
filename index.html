@@ -848,7 +848,7 @@
         const path = typeof item === 'string' ? item : item && item.src;
         if (!path) return;
         // The original scan URLs may still be in the browser's HTTP cache.
-        const src = path.startsWith('data/assets/pspd/pspd-') ? path + '?v=8665c47' : path;
+        const src = /^data\/assets\/(pspd|lcs|plm)\/\1-/.test(path) ? path + '?v=tikz-2' : path;
         const caption = typeof item === 'object' ? (item.caption || item.alt || '') : '';
         const alt = typeof item === 'object' ? (item.alt || caption || 'Question figure') : 'Question figure';
         blocks.push(`

@@ -1,0 +1,162 @@
+% Standalone question drawings. The archive supplies the surrounding captions.
+\documentclass[tikz,border=5pt]{standalone}
+\usetikzlibrary{arrows.meta,calc}
+\tikzset{
+  paper/.style={x=.5pt,y=.5pt,line width=.85pt,>=Latex,
+    font=\fontsize{11}{13}\selectfont,inner sep=1pt},
+  block/.style={draw,minimum width=28pt,minimum height=25pt,inner sep=1pt},
+  sum/.style={draw,circle,minimum size=#1,inner sep=0pt},
+  sum/.default=22pt
+}
+\newcommand{\crosssum}[4]{%
+  \node[sum=#4] (#1) at (#2,#3) {};
+  \draw (#1.45)--(#1.225) (#1.135)--(#1.315);
+}
+
+\begin{document}
+% 1. LCS 2023 P-3 and 2026 P-2. H1 adds at the first junction and
+% subtracts at the second. G4 bypasses all three forward blocks.
+\begin{tikzpicture}[paper,line width=1.15pt,font=\fontsize{13}{15}\selectfont]
+  \crosssum{first}{120}{0}{28pt}
+  \crosssum{middle}{355}{0}{28pt}
+  \crosssum{last}{725}{0}{28pt}
+  \node[block] (g1) at (240,0) {$G_1$};
+  \node[block] (g2) at (470,0) {$G_2$};
+  \node[block] (g3) at (610,0) {$G_3$};
+  \node[block] (g4) at (240,-140) {$G_4$};
+  \node[block] (h1) at (470,-80) {$H_1$};
+  \node[block] (h2) at (470,105) {$H_2$};
+  \draw[->] (0,0) node[above=4pt] {$R$} -- coordinate[pos=.6] (r) (first);
+  \draw[->] (first)--(g1);
+  \draw[->] (g1)--(middle);
+  \draw[->] (middle)--(g2);
+  \draw[->] (g2)--coordinate (y) (g3);
+  \draw[->] (g3)--coordinate (z) (last);
+  \draw[->] (last)--(830,0) node[above=4pt] {$C$};
+  \draw[->] (r) |- (g4);
+  \draw[->] (g4) -| (last);
+  \draw (z) |- (h2);
+  \draw[->] (h2) -| (middle);
+  \draw[->] (y) |- (h1);
+  \draw[->] (h1) -| (first);
+  \draw[->] (middle |- h1)--(middle);
+  \foreach \s in {first,middle,last} \node at ($(\s)+(-42,19)$) {$+$};
+  \node at (99,-46) {$+$};
+  \node at (376,44) {$-$};
+  \node at (376,-44) {$-$};
+  \node at (746,-46) {$+$};
+\end{tikzpicture}
+
+% 2. LCS 2024 regular and supplementary, Fig. 1.
+\begin{tikzpicture}[paper]
+  \crosssum{sum}{150}{0}{34pt}
+  \node at (150,-19) {$-$};
+  \node[block,minimum width=50pt,minimum height=37pt] (g) at (300,0)
+    {$\displaystyle\frac{K}{s(s+1)}$};
+  \node[block,minimum width=58pt,minimum height=23pt] (h) at (290,-119)
+    {$1+K_h s$};
+  \draw[->] (0,0)--node[pos=.42,above] {$R(s)$} (sum);
+  \draw[->] (sum)--(g);
+  \draw[->] (g)--(430,0) coordinate (tap)--node[above] {$C(s)$} (516,0);
+  \draw[->] (tap) |- (h);
+  \draw[->] (h) -| (sum);
+  \node at (276,-170) {Fig.1};
+\end{tikzpicture}
+
+% 3. LCS 2024 P-2. G4 feeds forward from G1; H2 and H3 are
+% separate local returns, with a unity return to the first summer.
+\begin{tikzpicture}[paper,font=\fontsize{12}{14}\selectfont]
+  \crosssum{outer}{55}{0}{21pt}
+  \crosssum{inner}{122}{0}{21pt}
+  \crosssum{third}{475}{0}{21pt}
+  \node[block] (g1) at (218,0) {$G_1$};
+  \node[block] (g2) at (352,0) {$G_2$};
+  \node[block] (g3) at (572,0) {$G_3$};
+  \node[block,minimum width=32pt] (g4) at (382,89) {$G_4$};
+  \node[block,minimum width=32pt] (h2) at (285,-78) {$H_2$};
+  \node[block] (h3) at (572,-78) {$H_3$};
+  \draw[->] (0,0) node[above=4pt] {$R$}--(outer);
+  \draw[->] (outer)--(inner);
+  \draw[->] (inner)--(g1);
+  \draw[->] (g1)--coordinate (x) (g2);
+  \draw[->] (g2)--coordinate (y) (third);
+  \draw[->] (third)--(g3);
+  \draw[->] (g3)--(657,0) coordinate (c)--(701,0) coordinate (out)--(737,0) node[above=4pt] {$C$};
+  \draw[->] (x) |- (g4);
+  \draw[->] (g4) -| (third);
+  \draw[->] (y) |- (h2);
+  \draw[->] (h2) -| (inner);
+  \draw[->] (c) |- (h3);
+  \draw[->] (h3) -| (third);
+  \draw[->] (out)--(701,-151) -| (outer);
+  \foreach \s in {outer,inner,third} \node at ($(\s)+(-33,19)$) {$+$};
+  \node at (36,-36) {$-$};
+  \node at (103,-36) {$-$};
+  \node at (495,-28) {$-$};
+\end{tikzpicture}
+
+% 4. LCS 2024 supplementary, Fig. 2.
+\begin{tikzpicture}[paper]
+  \node[block,minimum width=33pt] (k) at (111,0) {$K_1$};
+  \node[sum=16pt] (sum) at (194,0) {};
+  \node[block,minimum width=65pt,minimum height=49pt] (g) at (340,0)
+    {$\displaystyle\frac{K}{s(\tau s+1)}$};
+  \node[block,minimum width=57pt,minimum height=41pt] (h) at (364,-121)
+    {$\displaystyle\frac{(\alpha\tau s+1)}{(\tau s+1)}$};
+  \draw[->] (0,0)--node[pos=.4,above=5pt] {$R(s)$} (k);
+  \draw[->] (k)--(sum);
+  \node at (162,17) {$+$};
+  \node at (178,-37) {$-$};
+  \draw[->] (sum)--node[above=5pt] {$E_a(s)$} (g);
+  \draw[->] (g)--(453,0) coordinate (tap)--(502,0);
+  \node at (485,30) {$C(s)$};
+  \draw[->] (tap) |- (h);
+  \draw[->] (h) -| (sum);
+  \node at (252,-208) {Fig.2};
+\end{tikzpicture}
+
+% 5. LCS 2026 Fig. 3. Preserve the printed inline transfer function.
+\begin{tikzpicture}[paper,line width=1pt,font=\fontsize{10}{12}\selectfont]
+  \crosssum{outer}{96}{0}{19pt}
+  \crosssum{inner}{164}{0}{19pt}
+  \node[block,minimum width=57pt,minimum height=24pt] (g) at (320,0) {$8/(s(s+2))$};
+  \node[block,minimum width=25pt,minimum height=17pt] (h) at (320,-50) {$as$};
+  \draw[->] (0,0)--node[pos=.55,above] {$R(s)$} (outer);
+  \draw[->] (outer)--(inner);
+  \draw[->] (inner)--(g);
+  \draw[->] (g)--(455,0) coordinate (tap)--node[above] {$C(s)$} (525,0);
+  \draw[->] (tap) |- (h);
+  \draw[->] (h) -| (inner);
+  \draw[->] (tap)--(455,-100) -| (outer);
+  \foreach \s in {outer,inner}{
+    \node at ($(\s)+(-30,-16)$) {$+$};
+    \node at ($(\s)+(-14,-39)$) {$-$};
+  }
+\end{tikzpicture}
+
+% 6. PLM 2027 Fig-A. The original has schematic (non-proportional) time spacing.
+\begin{tikzpicture}[paper,line width=1.9pt,line join=round,
+  font=\sffamily\bfseries\fontsize{16}{18}\selectfont]
+  \foreach \x/\time/\offset in {84/50/-18,162/100/0,272/220/9,369/280/18,454/340/35}{
+    \coordinate (t\time) at (\x,0);
+    \draw[line width=.75pt] (\x,535)--(\x,-20);
+    \node[font=\sffamily\bfseries\fontsize{14}{16}\selectfont] at (\x+\offset,-49) {\time ns};
+  }
+  \draw[-{Stealth[length=10pt,width=9pt]}] (0,-30)--(0,562);
+  \foreach \y/\name in {394/A,197/B,0/C}{
+    \draw[-{Stealth[length=10pt,width=9pt]}] (-49,\y)--(570,\y) node[right] {$t$};
+    \node at (-39,\y+143) {\name};
+    \node at (-21,\y+84) {1};
+    \node at (-21,\y-23) {0};
+    \coordinate (\name-low) at (0,\y);
+    \coordinate (\name-high) at (0,\y+84);
+  }
+  \draw (A-high)--(t100 |- A-high)--(t100 |- A-low)--(t220 |- A-low)
+     --(t220 |- A-high)--(t280 |- A-high)--(t280 |- A-low);
+  \draw (B-high)--(t50 |- B-high)--(t50 |- B-low)--(t100 |- B-low)
+     --(t100 |- B-high)--(t340 |- B-high)--(t340 |- B-low);
+  \draw (C-high)--(t50 |- C-high)--(t50 |- C-low)--(t220 |- C-low)
+     --(t220 |- C-high)--(t340 |- C-high)--(t340 |- C-low);
+  \node[font=\bfseries\fontsize{20}{22}\selectfont] at (260,-163) {Fig-A};
+\end{tikzpicture}
+\end{document}
