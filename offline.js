@@ -27,7 +27,7 @@ async function offlineStatus() {
   const settings = await caches.open(offlineRoot + 'settings');
   const active = await settings.match(offlinePointer);
   status.textContent = active ? 'Saved on this device. Refresh the download after new papers are added.' :
-    'Save all subjects, solutions and diagrams on this device (about 15 MB). AI chat requires internet.';
+    'Save all subjects, solutions and diagrams on this device (about 15 MB).';
   button.textContent = active ? 'Update download' : 'Download papers';
 }
 
