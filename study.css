@@ -207,3 +207,35 @@ html.night {
 .cmp-q-link:hover {
   background: var(--soft);
 }
+.topic-part-head {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--hint);
+  margin: 18px 0 8px;
+}
+.topic-module-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 11px 16px;
+  background: var(--soft);
+  border-bottom: 1px solid var(--line);
+}
+.topic-module-head strong {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.topic-module-head a {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.topic-module-head a:hover {
+  text-decoration: underline;
+}

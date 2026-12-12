@@ -63,9 +63,54 @@ function drawerStudy(q) {
     `<details><summary>Similar questions (${similar.length})</summary>${similar.map(item => studyLink(item)).join('')}</details>` : '';
 }
 
-function studyUrl(page, option = '', filter = state.examFilter) {
+let studyFlatQuestions = [];
+
+function studyUrl(page, option = '', filter = state.examFilter, qId = '') {
   if (page === 'revision' && option.endsWith('.all')) return '#/revision/' + encodeURIComponent(option.split('.')[0]);
-  return '#/' + [currentSubject.id,page,option || '-',filter].map(encodeURIComponent).join('/');
+  const base = '#/' + [currentSubject.id,page,option || '-',filter].map(encodeURIComponent).join('/');
+  return qId ? base + '/' + encodeURIComponent(qId) : base;
+}
+
+function renderTopicQuestionList(host, title, items, papers) {
+  const normQMap = new Map();
+  for (const p of papers) for (const part of p.parts) for (const nq of part.questions) normQMap.set(nq.id, nq);
+  const confCache = new Map();
+  const getConf = pid => {
+    if (!confCache.has(pid)) confCache.set(pid, confidenceFor(pid));
+    return confCache.get(pid);
+  };
+  studyFlatQuestions = items.map(q => normQMap.get(q.questionId)).filter(Boolean);
+  const paperCount = new Set(items.map(q => q.paperId)).size;
+  let masteredCount = 0;
+  for (const q of items) {
+    if (getConf(q.paperId)[q.questionId] === 'mastered') masteredCount++;
+  }
+  host.innerHTML = `<a class="accent" href="${studyUrl('topics')}">← All topics</a>
+    <h2>${escapeHtml(title)}</h2>
+    <p>${items.length} questions across ${paperCount} papers${masteredCount ? ` · ${masteredCount} mastered` : ''}</p>
+    <div class="study-box">${items.map(q => {
+      const st = getConf(q.paperId)[q.questionId] || 'unsolved';
+      const stBadge = st === 'mastered'
+        ? '<span class="cmp-role-badge bg-emerald-100 text-emerald-800 border border-emerald-200">Mastered</span>'
+        : st === 'review'
+          ? '<span class="cmp-role-badge bg-amber-100 text-amber-800 border border-amber-200">Review</span>'
+          : '';
+      const hasNorm = normQMap.has(q.questionId);
+      const href = hasNorm ? studyUrl('topics', state.option, state.examFilter, q.questionId) : questionUrl(q);
+      return `<a id="topic-q-${escapeHtml(q.questionId)}" ${hasNorm ? `data-topic-qid="${escapeHtml(q.questionId)}"` : ''} class="study-link" href="${href}">
+        <span class="flex items-center justify-between gap-2 flex-wrap">
+          <span class="flex items-center gap-1.5 flex-wrap">${questionLabel(q)} ${stBadge}</span>
+          <span>↗</span>
+        </span>
+        <section class="q-rich-body paper-font text-base">${renderRichContent(q.textLatex)}</section>
+        ${renderMediaHtml(q)}</a>`;
+    }).join('')}</div>`;
+  host.querySelectorAll('[data-topic-qid]').forEach(link => link.onclick = e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    openListDrawer(studyFlatQuestions, link.dataset.topicQid, true);
+  });
+  runKatex(host);
 }
 
 function renderStudy(subject, refs) {
@@ -89,26 +134,86 @@ function renderStudy(subject, refs) {
     return {key,items,name:topicNames[subject.id]?.[key] || key, count:new Set(items.map(q => q.paperId)).size};
   }).filter(t => t.count).sort((a,b) => b.count-a.count || a.name.localeCompare(b.name));
   if (state.study === 'analytics') return analyticsView(host,topics,papers);
+  const subjectThemes = (typeof topicThemes !== 'undefined' && topicThemes[subject.id]) || [];
+  if (state.option.startsWith('theme-')) {
+    const th = subjectThemes.find(t => 'theme-' + t.key === state.option);
+    if (th) {
+      const seen = new Set();
+      const items = topics
+        .filter(t => th.topics.includes(t.key))
+        .flatMap(t => t.items)
+        .filter(q => {
+          if (seen.has(q.questionId)) return false;
+          if (!th.ignorePart) {
+            const pNum = /part\s*-?\s*II\b/i.test(q.part || '') ? 2 : 1;
+            if (pNum !== th.part) return false;
+          }
+          seen.add(q.questionId);
+          return true;
+        })
+        .sort((a,b) => b.year - a.year || String(a.qNum).localeCompare(String(b.qNum)));
+      renderTopicQuestionList(host, `Part ${th.part === 1 ? 'I' : 'II'} · ${th.name}`, items, papers);
+      return;
+    }
+  }
   const topic = topics.find(t => t.key === state.option);
   if (topic) {
-    host.innerHTML = `<a class="accent" href="${studyUrl('topics')}">← All topics</a>
-      <h2>${topic.name}</h2><p>${topic.items.length} questions across ${topic.count} papers</p>
-      <div class="study-box">${topic.items.map(q => `<a class="study-link" href="${questionUrl(q)}">
-        <span>${questionLabel(q)} ↗</span><section class="q-rich-body paper-font text-base">${renderRichContent(q.textLatex)}</section>
-        ${renderMediaHtml(q)}</a>`).join('')}</div>`;
-    runKatex(host);
+    renderTopicQuestionList(host, topic.name, topic.items, papers);
     return;
   }
-  host.innerHTML = `<input id="find-topic" class="study-input" type="search" placeholder="Find a topic…" aria-label="Find a topic">
-    <p>Most frequent first · Counted once per paper</p><div class="topic-list study-box"></div>`;
-  const input = host.querySelector('input');
-  input.oninput = () => {
+  const topicMap = new Map(topics.map(t => [t.key, t]));
+  const hasThemes = subjectThemes.length > 0;
+  let partFilter = 'all';
+  host.innerHTML = `<div class="study-actions" style="margin-top:0;margin-bottom:10px">
+      <input id="find-topic" class="study-input" type="search" placeholder="Find a topic…" aria-label="Find a topic">
+      ${hasThemes ? `<div class="flex gap-1.5" role="group" aria-label="Filter by part">
+        <button type="button" data-topic-part="all" aria-pressed="true">All</button>
+        <button type="button" data-topic-part="1" aria-pressed="false">Part I</button>
+        <button type="button" data-topic-part="2" aria-pressed="false">Part II</button>
+      </div>` : ''}
+    </div>
+    <p>Grouped by syllabus module per part · Select a module for all its questions or pick a specific sub-topic</p>
+    <div id="topic-modules"></div>`;
+  const input = host.querySelector('#find-topic');
+  const out = host.querySelector('#topic-modules');
+  const renderList = () => {
     const query = input.value.trim().toLowerCase();
-    host.querySelector('.topic-list').innerHTML = topics.filter(t => t.name.toLowerCase().includes(query) ||
-      t.items.some(q => q._topicLow.includes(query))).map(t => `
-      <a href="${studyUrl('topics',t.key)}">${t.name}<span>${t.count}/${papers.length} ↗</span></a>`).join('') || '<p>No matching topics</p>';
+    if (!hasThemes) {
+      const matched = topics.filter(t => t.name.toLowerCase().includes(query) || t.items.some(q => q._topicLow.includes(query)));
+      out.innerHTML = `<div class="topic-list study-box">${matched.map(t =>
+        `<a href="${studyUrl('topics',t.key)}">${t.name}<span>${t.count}/${papers.length} ↗</span></a>`).join('') || '<p style="padding:14px 16px">No matching topics</p>'}</div>`;
+      return;
+    }
+    const parts = [1, 2].filter(p => partFilter === 'all' || Number(partFilter) === p);
+    const html = parts.map(pNum => {
+      const mods = subjectThemes.filter(th => th.part === pNum).map(th => {
+        const modTopics = th.topics.map(k => topicMap.get(k)).filter(Boolean);
+        const modNameMatch = !query || th.name.toLowerCase().includes(query);
+        const visibleTopics = modNameMatch
+          ? modTopics
+          : modTopics.filter(t => t.name.toLowerCase().includes(query) || t.items.some(q => q._topicLow.includes(query)));
+        if (!visibleTopics.length) return '';
+        const modPaperCount = new Set(modTopics.flatMap(t => t.items.map(q => q.paperId))).size;
+        return `<div class="study-box">
+          <div class="topic-module-head">
+            <strong>${escapeHtml(th.name)}</strong>
+            <a href="${studyUrl('topics', 'theme-' + th.key)}">${modPaperCount}/${papers.length} papers · All ↗</a>
+          </div>
+          <div class="topic-list">${visibleTopics.map(t =>
+            `<a href="${studyUrl('topics', t.key)}">${t.name}<span>${t.count}/${papers.length} ↗</span></a>`).join('')}</div>
+        </div>`;
+      }).filter(Boolean).join('');
+      return mods ? `<div class="topic-part-head">Part ${pNum === 1 ? 'I' : 'II'}</div>${mods}` : '';
+    }).filter(Boolean).join('');
+    out.innerHTML = html || '<p>No matching topics</p>';
   };
-  input.oninput();
+  host.querySelectorAll('[data-topic-part]').forEach(btn => btn.onclick = () => {
+    partFilter = btn.dataset.topicPart;
+    host.querySelectorAll('[data-topic-part]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    renderList();
+  });
+  input.oninput = renderList;
+  renderList();
 }
 
 function readinessList(papers) {

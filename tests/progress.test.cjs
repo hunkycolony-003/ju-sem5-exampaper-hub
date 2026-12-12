@@ -89,10 +89,21 @@ test('readiness respects marks, OR, nested quotas, required questions and missin
   assert.equal(app.readiness(stats,nested).earned,16);
 });
 
-test('all topics have names and offline files exist', () => {
-  const names = vm.runInContext(fs.readFileSync('topic-names.js','utf8')+';topicNames',app);
+test('all topics have names, broad themes, and offline files exist', () => {
+  const {topicNames: names, topicThemes: themes} = vm.runInContext(fs.readFileSync('topic-names.js','utf8')+';({topicNames,topicThemes})',app);
   for (const [s,topics] of Object.entries(require('../data/topic-groups.json'))) {
-    for (const key of Object.keys(topics)) assert.ok(names[s][key], key);
+    const mapped = new Set();
+    for (const th of themes[s]) {
+      assert.ok(th.key && (th.part === 1 || th.part === 2) && th.name, s);
+      for (const k of th.topics) {
+        assert.ok(topics[k], `${s}/${k}`);
+        mapped.add(k);
+      }
+    }
+    for (const key of Object.keys(topics)) {
+      assert.ok(names[s][key], key);
+      assert.ok(mapped.has(key), `missing theme for ${s}/${key}`);
+    }
   }
   for (const path of require('../offline-files.json')) assert.ok(fs.existsSync(path),path);
 });
