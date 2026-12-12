@@ -161,6 +161,24 @@ function renderStudy(subject, refs) {
     renderTopicQuestionList(host, topic.name, topic.items, papers);
     return;
   }
+  const confCache = new Map();
+  const getConf = pid => {
+    if (!confCache.has(pid)) confCache.set(pid, confidenceFor(pid));
+    return confCache.get(pid);
+  };
+  const progPillHtml = items => {
+    let mastered = 0, review = 0;
+    for (const q of items) {
+      const st = getConf(q.paperId)[q.questionId];
+      if (st === 'mastered') mastered++;
+      else if (st === 'review') review++;
+    }
+    const done = mastered + review;
+    const cls = review > 0 ? 'is-review' : mastered > 0 ? 'is-mastered' : '';
+    const text = done ? `${done}/${items.length} done${mastered === items.length ? ' ✓' : ''}` : `0/${items.length}`;
+    return `<span class="topic-prog ${cls}" title="${mastered} mastered, ${review} review of ${items.length} questions">${text}</span>`;
+  };
+  const topicRowHtml = t => `<a href="${studyUrl('topics', t.key)}">${escapeHtml(t.name)}<span class="topic-meta">${progPillHtml(t.items)}<span class="topic-yrs">${t.count}/${papers.length} papers</span> ↗</span></a>`;
   const topicMap = new Map(topics.map(t => [t.key, t]));
   const hasThemes = subjectThemes.length > 0;
   let partFilter = 'all';
@@ -172,7 +190,7 @@ function renderStudy(subject, refs) {
         <button type="button" data-topic-part="2" aria-pressed="false">Part II</button>
       </div>` : ''}
     </div>
-    <p>Grouped by syllabus module per part · Select a module for all its questions or pick a specific sub-topic</p>
+    <p>Grouped by syllabus module per part · Shows marked questions and papers appeared</p>
     <div id="topic-modules"></div>`;
   const input = host.querySelector('#find-topic');
   const out = host.querySelector('#topic-modules');
@@ -180,8 +198,7 @@ function renderStudy(subject, refs) {
     const query = input.value.trim().toLowerCase();
     if (!hasThemes) {
       const matched = topics.filter(t => t.name.toLowerCase().includes(query) || t.items.some(q => q._topicLow.includes(query)));
-      out.innerHTML = `<div class="topic-list study-box">${matched.map(t =>
-        `<a href="${studyUrl('topics',t.key)}">${t.name}<span>${t.count}/${papers.length} ↗</span></a>`).join('') || '<p style="padding:14px 16px">No matching topics</p>'}</div>`;
+      out.innerHTML = `<div class="topic-list study-box">${matched.map(topicRowHtml).join('') || '<p style="padding:14px 16px">No matching topics</p>'}</div>`;
       return;
     }
     const parts = [1, 2].filter(p => partFilter === 'all' || Number(partFilter) === p);
@@ -193,14 +210,14 @@ function renderStudy(subject, refs) {
           ? modTopics
           : modTopics.filter(t => t.name.toLowerCase().includes(query) || t.items.some(q => q._topicLow.includes(query)));
         if (!visibleTopics.length) return '';
-        const modPaperCount = new Set(modTopics.flatMap(t => t.items.map(q => q.paperId))).size;
+        const modItems = themeItemsFor(th);
+        const modPaperCount = new Set(modItems.map(q => q.paperId)).size;
         return `<div class="study-box">
           <div class="topic-module-head">
             <strong>${escapeHtml(th.name)}</strong>
-            <a href="${studyUrl('topics', 'theme-' + th.key)}">${modPaperCount}/${papers.length} papers · All ↗</a>
+            <span class="topic-meta">${progPillHtml(modItems)}<span class="topic-yrs">${modPaperCount}/${papers.length} papers</span><a href="${studyUrl('topics', 'theme-' + th.key)}">All ↗</a></span>
           </div>
-          <div class="topic-list">${visibleTopics.map(t =>
-            `<a href="${studyUrl('topics', t.key)}">${t.name}<span>${t.count}/${papers.length} ↗</span></a>`).join('')}</div>
+          <div class="topic-list">${visibleTopics.map(topicRowHtml).join('')}</div>
         </div>`;
       }).filter(Boolean).join('');
       return mods ? `<div class="topic-part-head">Part ${pNum === 1 ? 'I' : 'II'}</div>${mods}` : '';
@@ -274,10 +291,19 @@ function revisionView(host,subject) {
   let start = 0;
   const more = queue.querySelector('button');
   more.onclick = () => {
-    queue.querySelector('.study-box').insertAdjacentHTML('beforeend', matches.slice(start,start+30).map(q =>
-      studyLink(q, (all ? ' · ' + q.subjectId.toUpperCase() : '') + ' · ' + (marks.get(q.paperId)[q.questionId] || 'unsolved'))).join(''));
+    queue.querySelector('.study-box').insertAdjacentHTML('beforeend', matches.slice(start,start+30).map(q => {
+      const st = marks.get(q.paperId)[q.questionId] || 'unsolved';
+      return `<div class="q-list-row">
+        ${statusToggleBtnHtml(q.paperId, q.questionId, st, q.qNum)}
+        <a class="flex-1 min-w-0 block" href="${questionUrl(q)}">
+          <span class="accent">${questionLabel(q)}${all ? ' · ' + q.subjectId.toUpperCase() : ''} · <span data-rev-status>${st}</span> ↗</span>
+          <div class="mt-1">${escapeHtml(q._cleanText.slice(0,165))}${q._cleanText.length > 165 ? '…' : ''}</div>
+        </a>
+      </div>`;
+    }).join(''));
     start += 30;
     more.hidden = start >= matches.length;
+    bindStatusToggles(queue);
   };
   more.onclick();
 }
@@ -309,6 +335,11 @@ function mockView(host,subject,papers) {
     answerRoutes(slot).map(r => [r.need,r.options.length])]);
   const candidates = papers.flatMap(p => p.parts.filter(part => !part.partial).flatMap(part =>
     numberedQuestions(part.rows).map(slot => ({paper:p,number:part.number,slot,shape:shape(slot)}))));
+  const confCache = new Map();
+  const getConf = pid => {
+    if (!confCache.has(pid)) confCache.set(pid, confidenceFor(pid));
+    return confCache.get(pid);
+  };
   host.innerHTML = `<div class="study-actions"><label>Pattern <select class="study-input" id="template">
     ${templates.map(p => `<option value="${p.id}" ${p === base ? 'selected' : ''}>${p.yearLabel}</option>`).join('')}</select></label>
     <button class="study-btn" id="shuffle">Shuffle questions</button></div>
@@ -323,11 +354,17 @@ function mockView(host,subject,papers) {
         const label = questionNumber(original.label) === original.n ? slot.label : original.label;
         const heading = label && previous !== label ? `<h3>${renderRichContent(label)}</h3>` : '';
         previous = label;
-        return heading + slot.branches.map(branch => branch.map(q => `
-          <a class="study-link" href="#/${subject.id}/${paper.id}/${encodeURIComponent(q.id)}">
-            <span>${escapeHtml(q.q_num)} · ${q.marks} · ${paper.yearLabel} ↗</span>
-            <section class="q-rich-body paper-font text-base">${renderRichContent(q.text)}</section>${renderMediaHtml(q)}
-          </a>`).join('')).join('<h3>OR</h3>');
+        const conf = getConf(paper.id);
+        return heading + slot.branches.map(branch => branch.map(q => {
+          const st = conf[q.id] || 'unsolved';
+          return `<div class="q-list-row">
+            ${statusToggleBtnHtml(paper.id, q.id, st, q.q_num)}
+            <a class="flex-1 min-w-0 block" href="#/${subject.id}/${paper.id}/${encodeURIComponent(q.id)}">
+              <span class="accent flex items-center gap-1.5 flex-wrap">${escapeHtml(q.q_num)} · ${q.marks} · ${paper.yearLabel} <span data-status-badge>${statusBadgeHtml(st)}</span> ↗</span>
+              <section class="q-rich-body paper-font text-base mt-1">${renderRichContent(q.text)}</section>${renderMediaHtml(q)}
+            </a>
+          </div>`;
+        }).join('')).join('<h3>OR</h3>');
       }).join('')}</div>`;
     }).join('')}`;
   const select = host.querySelector('#template');

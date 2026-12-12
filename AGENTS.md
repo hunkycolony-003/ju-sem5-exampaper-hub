@@ -15,7 +15,7 @@
 2. Update every affected section in place, including source gaps, task map, rules, workflows and links. When papers, answers, topics or figures change, run `node skills/ju-paper-update/scripts/archive-status.cjs --write` after updating the data. This regenerates only the marked block. Verify the rows against the changed sources.
 3. Before finishing, run `node --test` and review the AGENTS.md diff with the change. Include this file in the same commit or handoff. The automated check covers the snapshot. The agent is responsible for updating the prose. Report any checks that could not run.
 
-**Latest handoff · 2026-12-12** — Grouped "By topic" (`renderStudy`, `renderTopicQuestionList`) under Part I / Part II syllabus modules (`topicThemes` in `topic-names.js`) with Part filters, module-wide `All ↗` views, status pills, and in-place solution drawer (`#/<subject>/topics/<option>/<filter>/<questionId>`). Added `topicThemes` coverage check in `tests/progress.test.cjs`. Verified with `node --test` (7/7) and browser checks on `pe` and `lcs`. Known source gaps remain below.
+**Latest handoff · 2026-12-12** — Added marked-question progress pills (`0/N`, `M/N done`) and explicit `X/Y papers` appearance counts to "By topic" module headers and sub-topic index rows in `study.js` and `study.css`. Verified with `node --test` (7/7) and browser checks on `pe` and `lcs` across desktop/mobile and light/dark. Known source gaps remain below.
 
 ## Repository skills
 
