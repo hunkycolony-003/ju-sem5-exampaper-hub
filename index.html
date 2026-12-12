@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>JU EE Archive — 3rd Year Sem I (2022–2026)</title>
+  <title>JU EE Archive — 3rd Year Sem I (2022–2027)</title>
 
+  <script src="progress.js"></script>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
   <!-- KaTeX for rendering equations -->
@@ -353,6 +354,22 @@
       header, .top-toolbar, #drawer-container { display: none !important; }
       .printed-paper-sheet { box-shadow: none !important; border: none !important; }
     }
+    @media (max-width: 639px) {
+      .question-row > div > div:first-child {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: .4rem;
+        align-items: center;
+      }
+      .question-row > div > div:first-child > div:last-child {
+        grid-column: 1 / -1;
+        margin: 0;
+        width: 100%;
+        overflow-wrap: anywhere;
+      }
+      .question-row .q-rich-body { overflow-x: auto; }
+      #paper-year-pills { margin-left: 0; }
+    }
   </style>
 </head>
 <body class="text-slate-800 min-h-screen flex flex-col antialiased">
@@ -362,7 +379,7 @@
     <div class="max-w-6xl mx-auto px-3 sm:px-5 min-h-14 py-1.5 flex items-center justify-between gap-3">
       <button id="nav-home-btn" class="min-w-0 flex-1 sm:flex-initial rounded text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600">
         <span class="block text-sm sm:text-base font-semibold tracking-tight leading-tight">JU EE Question Paper Vault</span>
-        <span class="hidden sm:block text-[11px] text-slate-500 mt-0.5">Jadavpur University · B.E. Electrical Engineering · 3rd Yr Sem I · 2022–2026</span>
+        <span class="hidden sm:block text-[11px] text-slate-500 mt-0.5">Jadavpur University · B.E. Electrical Engineering · 3rd Yr Sem I · 2022–2027</span>
       </button>
 
       <div class="flex items-center gap-2 shrink-0">
@@ -407,24 +424,6 @@
           </div>
         </div>
 
-        <!-- Confidence Counter Pills (Paper View) -->
-        <div id="header-confidence-wrap" class="hidden md:flex items-center space-x-1.5 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200 text-[11px] shrink-0">
-          <div class="flex items-center space-x-1" title="Questions Mastered">
-            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-            <span class="text-slate-600 font-medium"><strong id="summary-mastered" class="text-emerald-700 font-mono">0</strong> Mastered</span>
-          </div>
-          <span class="text-slate-300">|</span>
-          <div class="flex items-center space-x-1" title="Questions Needing Review">
-            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-            <span class="text-slate-600 font-medium"><strong id="summary-review" class="text-amber-700 font-mono">0</strong> Review</span>
-          </div>
-          <span class="text-slate-300">|</span>
-          <div class="flex items-center space-x-1" title="Unsolved Questions">
-            <span class="w-2 h-2 rounded-full bg-slate-500"></span>
-            <span class="text-slate-600 font-medium"><strong id="summary-unsolved" class="text-slate-600 font-mono">0</strong> Unsolved</span>
-          </div>
-        </div>
-
         <!-- DeepSeek Config (Paper View) -->
         <button id="header-deepseek-btn" onclick="openApiModal()" class="hidden items-center space-x-1.5 px-2.5 py-1.5 bg-white hover:bg-slate-50 border border-slate-200 rounded-lg text-xs font-medium text-slate-700 transition shrink-0">
           <i data-lucide="bot" class="w-3.5 h-3.5 text-indigo-600"></i>
@@ -442,11 +441,30 @@
         <span class="text-slate-300 shrink-0">/</span>
         <button id="toolbar-back-subject" class="text-slate-700 hover:text-indigo-600 font-semibold truncate max-w-[160px] sm:max-w-[230px] transition"></button>
         <span class="text-slate-300 hidden sm:inline shrink-0">|</span>
+        <button id="back-compare" class="text-indigo-700 font-semibold py-1">By question</button>
         <div id="paper-year-pills" class="flex items-center gap-1 overflow-x-auto max-w-full py-0.5"></div>
       </div>
 
-      <div class="flex items-center space-x-2 sm:space-x-2.5 shrink-0 ml-auto">
-        <div id="choice-trackers" class="flex items-center space-x-2 text-xs font-medium"></div>
+        <!-- Confidence Counter Pills (Paper View) -->
+        <div id="header-confidence-wrap" class="flex flex-wrap items-center gap-1.5 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200 text-[11px] ">
+          <strong>Exam</strong><div class="flex items-center space-x-1" title="Questions Mastered">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span class="text-slate-600 font-medium"><strong id="summary-mastered" class="text-emerald-700 font-mono">0</strong> Mastered</span>
+          </div>
+          <span class="text-slate-300">|</span>
+          <div class="flex items-center space-x-1" title="Questions Needing Review">
+            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+            <span class="text-slate-600 font-medium"><strong id="summary-review" class="text-amber-700 font-mono">0</strong> Review</span>
+          </div>
+          <span class="text-slate-300">|</span>
+          <div class="flex items-center space-x-1" title="Unsolved Questions">
+            <span class="w-2 h-2 rounded-full bg-slate-500"></span>
+            <span class="text-slate-600 font-medium"><strong id="summary-unsolved" class="text-slate-600 font-mono">0</strong> Unsolved</span>
+          </div>
+        </div>
+
+      <div class="flex items-center space-x-2 sm:space-x-2.5 ml-auto">
+        <div id="choice-trackers" class="flex items-center gap-2 text-xs font-medium"></div>
         <span class="text-slate-300">|</span>
         <button onclick="resetProgress()" class="text-slate-500 hover:text-rose-600 transition flex items-center space-x-1 shrink-0">
           <i data-lucide="rotate-ccw" class="w-3 h-3"></i>
@@ -517,6 +535,7 @@
         <div id="tab-sol-content" class="max-w-3xl mx-auto space-y-5">
           <!-- Question Statement Card -->
           <div class="pb-4 border-b border-stone-200 text-slate-800 text-sm font-medium">
+            <p id="drawer-repeat" class="mb-2 text-xs font-medium text-amber-800"></p>
             <p id="drawer-group-badge" class="mb-2 font-mono text-xs font-bold uppercase text-slate-600">Question Statement</p>
             <div id="drawer-statement-text" class="q-rich-body leading-relaxed paper-font text-base text-slate-900"></div>
           </div>
@@ -666,6 +685,7 @@
 
     let dbIndex = null;
     let questionIndex = [];
+    let repeatTags = new Map();
     let searchMatches = [];
     let searchActiveIdx = -1;
     let searchScopeSubjectOnly = false;
@@ -987,7 +1007,7 @@
                 module: r.topic || `Question ${r.qNum || qSeq}`,
                 groupLabel: activeGroup,
                 co: r.co || null,
-                repeat_tag: r.repeat_tag || null,
+                repeat_tag: repeatTags.get(r.questionId) || r.repeat_tag || null,
                 note_ref: r.note_ref || null,
                 note_refs: Array.isArray(r.note_refs) ? r.note_refs : [],
                 solution: r.solution || r.solutionLatex || null,
@@ -1029,16 +1049,6 @@
           });
         }
 
-        let ruleRequired = null;
-        const instr = String(part.instructions || '');
-        if (/answer\s+question\s+no\.\s*6.*any\s+three/i.test(instr) || (part.part_id === 'part_2' && rawParts.length === 2 && rows.filter(r => r.kind === 'question').length <= 8)) {
-          ruleRequired = 4;
-        } else {
-          const matchAny = instr.match(/any\s+(one|two|three|four|five|six|1|2|3|4|5|6)/i);
-          const wordToNum = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6 };
-          if (matchAny) ruleRequired = wordToNum[matchAny[1].toLowerCase()] || Number(matchAny[1]) || null;
-        }
-
         return {
           part_id: partId,
           title: partTitle,
@@ -1046,7 +1056,8 @@
           instructions: part.instructions || '',
           sharedNote: part.sharedNote || null,
           footerNote: part.footerNote || '',
-          ruleRequired,
+          number: /part\s*-?\s*II\b/i.test(partTitle) ? 2 : pIdx + 1,
+          partial: /pages.*missing/i.test(part.sharedNote || ''),
           rows,
           questions: rows.filter(r => r.kind === 'question')
         };
@@ -1095,6 +1106,7 @@
 
     function computeHash() {
       if (state.view === 'home' || !state.subjectId) return '#/';
+      if (state.view === 'subject' && state.compare) return `#/${state.subjectId}/compare/${state.compare}/${encodeURIComponent(state.examFilter)}`;
       if (state.view === 'subject' || !state.paperId) return `#/${encodeURIComponent(state.subjectId)}`;
       if (state.questionId) {
         return `#/${encodeURIComponent(state.subjectId)}/${encodeURIComponent(state.paperId)}/${encodeURIComponent(state.questionId)}`;
@@ -1122,6 +1134,7 @@
         await goHome(false);
         return;
       }
+      if (parts[1] === 'compare') return openSubject(subj.id, false, parts[2] || 'first', parts[3]);
       if (parts.length === 1) {
         await openSubject(subj.id, false);
         return;
@@ -1152,7 +1165,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    async function openSubject(subjectId, updateHash = true) {
+    async function openSubject(subjectId, updateHash = true, compare = null, filter = 'all') {
       const subj = getSubject(subjectId);
       if (!subj) return goHome(updateHash);
       closeDrawer(false);
@@ -1161,7 +1174,9 @@
       state.subjectId = subj.id;
       state.paperId = null;
       state.questionId = null;
-      state.examFilter = 'all';
+      state.compare = compare;
+      state.loadingPapers = true;
+      state.examFilter = subj.papers.some(p => p.examType === filter) ? filter : 'all';
       currentSubject = subj;
       currentPaperRef = null;
       paperData = null;
@@ -1173,6 +1188,7 @@
       // Preload all papers in this subject so mini card previews fill smoothly
       if (subj.papers && subj.papers.length) {
         await prefetchSubjectPapers(subj);
+        if (state.subjectId === subj.id) state.loadingPapers = false;
         if (state.view === 'subject' && state.subjectId === subj.id) {
           renderSubjectView();
         }
@@ -1211,7 +1227,9 @@
       main.innerHTML = `<div class="py-16 text-center text-sm text-slate-500">Loading paper...</div>`;
 
       try {
-        paperData = await fetchAndNormalizePaper(subj, ref);
+        const loadedPaper = await fetchAndNormalizePaper(subj, ref);
+        if (state.view !== 'paper' || state.paperId !== ref.id) return;
+        paperData = loadedPaper;
         userConfidence = JSON.parse(localStorage.getItem(getStorageKey(paperData.id)) || '{}');
         flatQuestions = [];
         paperData.parts.forEach(part => {
@@ -1250,29 +1268,22 @@
     }
 
     function updateChromeVisibility() {
-      const confWrap = document.getElementById('header-confidence-wrap');
       const aiBtn = document.getElementById('header-deepseek-btn');
       const toolbar = document.getElementById('paper-toolbar');
       const main = document.getElementById('app-main');
 
       if (state.view === 'home') {
-        document.title = 'JU EE Archive — 3rd Year Sem I (2022–2026)';
-        confWrap.classList.add('hidden');
-        confWrap.classList.remove('md:flex');
+        document.title = 'JU EE Archive — 3rd Year Sem I (2022–2027)';
         aiBtn.classList.add('hidden');
         aiBtn.classList.remove('flex');
         toolbar.classList.add('hidden');
         main.className = 'flex-1 max-w-6xl w-full mx-auto p-4 sm:p-6 lg:p-8';
       } else if (state.view === 'subject') {
-        confWrap.classList.add('hidden');
-        confWrap.classList.remove('md:flex');
         aiBtn.classList.add('hidden');
         aiBtn.classList.remove('flex');
         toolbar.classList.add('hidden');
         main.className = 'flex-1 max-w-6xl w-full mx-auto p-4 sm:p-6 lg:p-8';
       } else {
-        confWrap.classList.remove('hidden');
-        confWrap.classList.add('md:flex');
         aiBtn.classList.remove('hidden');
         aiBtn.classList.add('flex');
         toolbar.classList.remove('hidden');
@@ -1456,6 +1467,67 @@
     // =========================================================================
     // VIEW 2: EXPANDED SUBJECT PAPER SELECTION PAGE (DESCENDING YEARS)
     // =========================================================================
+    function renderComparison(subject, refs) {
+      const host = document.getElementById('comparison');
+      const groups = new Map();
+      let missing = 0;
+      for (const ref of refs) {
+        // The annotated edition is another copy of the same exam.
+        if (ref.examType === 'Annotated' && refs.some(p => p.year === ref.year && p.examType === 'Regular')) continue;
+        const paper = normPaperCache.get(subject.id + ':' + ref.id);
+        if (!paper) { missing++; continue; }
+        for (const part of paper.parts) {
+          for (const slot of numberedQuestions(part.rows)) {
+            const key = part.number + '-' + slot.n;
+            if (!groups.has(key)) groups.set(key, {key, part:part.number, n:slot.n, entries:[]});
+            groups.get(key).entries.push({paper, slot});
+          }
+        }
+      }
+      const sorted = [...groups.values()].sort((a,b) => a.part - b.part || a.n - b.n);
+      const selected = groups.get(state.compare) || sorted[0];
+      if (!selected) {
+        host.textContent = state.loadingPapers ? 'Loading questions…' : 'No questions available. Reload to try again.';
+        return;
+      }
+      if (!missing) {
+        state.compare = selected.key;
+        syncHash(true);
+      }
+      host.innerHTML = `
+        <div class="space-y-2 rounded-xl border border-slate-200 bg-white p-3 mb-5">
+          ${[...new Set(sorted.map(g => g.part))].map(part => `
+            <div class="flex gap-2 items-start">
+              <span class="font-bold text-xs text-slate-500 w-12 shrink-0 pt-3">Part ${part === 1 ? 'I' : 'II'}</span>
+              <div class="flex flex-wrap gap-1.5">${sorted.filter(g => g.part === part).map(g => `
+                <button data-slot="${g.key}" aria-pressed="${g === selected}" class="rounded-lg text-sm font-semibold min-w-10 h-10 px-2 ${g === selected ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-indigo-50'}">Q${g.n}</button>`).join('')}</div>
+            </div>`).join('')}
+        </div>
+        <h2 class="font-bold text-lg">Part ${selected.part === 1 ? 'I' : 'II'} · Question ${selected.n}</h2>
+        <p class="text-xs text-slate-600 mt-1 mb-4">${selected.entries.length} papers · Open a question for details. Topic counts cover all years, including supplementary papers.${missing ? (state.loadingPapers ? ' Loading more…' : ' Some papers failed to load.') : ''}</p>
+        <div class="grid md:grid-cols-2 items-start gap-4">
+          ${selected.entries.map(({paper,slot}) => `
+            <article class="min-w-0 bg-white border border-slate-200 rounded-xl overflow-hidden">
+              <h3 class="bg-indigo-50 text-indigo-900 px-4 py-3 font-bold">${escapeHtml(paper.yearLabel)} <span class="font-normal text-xs">${escapeHtml(paper.examType)}</span></h3>
+              ${slot.label ? `<div class="px-4 pt-3 text-sm font-semibold">${renderRichContent(slot.label)}</div>` : ''}
+              ${slot.branches.map(branch => branch.map(q => `
+                <a href="#/${subject.id}/${paper.id}/${encodeURIComponent(q.id)}" class="block p-4 border-b border-slate-100 hover:bg-slate-50">
+                  <div class="flex justify-between text-xs font-bold text-indigo-700 mb-2">${escapeHtml(q.q_num)} <span>${escapeHtml(q.marks)} ↗</span></div>
+                  <div class="q-rich-body paper-font text-base overflow-x-auto">${renderRichContent(q.text)}</div>
+                  ${renderMediaHtml(q)}
+                  <div class="mt-2 text-xs text-amber-800">${escapeHtml(q.repeat_tag || '')}</div>
+                </a>`).join('')).join('<div class="text-center text-xs font-bold text-slate-500">OR</div>')}
+            </article>`).join('')}
+        </div>`;
+      host.querySelectorAll('[data-slot]').forEach(btn => btn.onclick = () => {
+        state.compare = btn.dataset.slot;
+        syncHash(true);
+        renderComparison(subject, refs);
+        host.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+      });
+      runKatex(host);
+    }
+
     function renderSubjectView() {
       const main = document.getElementById('app-main');
       const subject = currentSubject;
@@ -1491,7 +1563,10 @@
           ` : ''}
         </div>
 
-        ${allRefs.length === 0 ? `
+        <div class="flex mb-5 bg-slate-200/70 rounded-xl p-1 max-w-md text-sm font-semibold">
+          ${['By year','By question'].map((label,i) => `<button data-view="${i}" aria-pressed="${Boolean(state.compare) === Boolean(i)}" class="flex-1 rounded-lg px-2 py-2.5 ${Boolean(state.compare) === Boolean(i) ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-600'}">${label}</button>`).join('')}
+        </div>
+        ${state.compare ? '<div id="comparison"></div>' : allRefs.length === 0 ? `
           <div class="bg-white border border-slate-200 rounded-xl p-10 text-center">
             <p class="text-sm font-medium text-slate-700">No papers yet for ${escapeHtml(subject.name)}.</p>
           </div>
@@ -1540,9 +1615,17 @@
       `;
 
       document.getElementById('back-to-home').addEventListener('click', () => goHome(true));
+      main.querySelectorAll('[data-view]').forEach(btn => btn.onclick = () => {
+        if (btn.getAttribute('aria-pressed') === 'true') return;
+        state.compare = btn.dataset.view === '1' ? 'first' : null;
+        syncHash(false);
+        renderSubjectView();
+      });
+      if (state.compare) renderComparison(subject, refs);
       document.querySelectorAll('.exam-filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.examFilter = btn.dataset.filter;
+          if (state.compare) syncHash(true);
           renderSubjectView();
         });
       });
@@ -1567,6 +1650,12 @@
       const backSubj = document.getElementById('toolbar-back-subject');
       backSubj.textContent = `${currentSubject.order}. ${currentSubject.name}`;
       backSubj.onclick = () => openSubject(currentSubject.id);
+      const backCompare = document.getElementById('back-compare');
+      backCompare.onclick = () => {
+        const q = activeQuestion && flatQuestions.includes(activeQuestion) ? activeQuestion : flatQuestions[0];
+        const part = paperData.parts.find(p => p.questions.includes(q));
+        openSubject(currentSubject.id, true, part.number + '-' + questionNumber(q.q_num));
+      };
 
       document.getElementById('toolbar-back-home').onclick = () => goHome(true);
 
@@ -1602,6 +1691,7 @@
 
       const solutionsLink = paperData.hasSolutions ? '' : renderWorkedPaperLinks();
       main.innerHTML = `
+        <p class="mb-3 text-xs leading-relaxed text-slate-600">Finish all required subparts for an answer to count. Review counts as attempted. For optional questions, only your best answers count.${paperData.parts.some(p => p.partial) ? ' * Incomplete scan. Totals cover available questions only.' : ''}</p>
         ${solutionsLink ? `<aside class="mb-4 rounded-lg border border-stone-200 bg-white px-4 py-3 text-sm text-stone-700">
           <p>Worked solutions are available for a different paper in this subject. ${solutionsLink}</p>
         </aside>` : ''}
@@ -1650,9 +1740,8 @@
         const partSection = document.createElement('div');
         partSection.className = 'border-b border-slate-300 pb-10 last:border-b-0 last:pb-0';
 
-        const attemptedCount = getPartAttemptCount(part.part_id);
-        const ruleRequired = part.ruleRequired;
-        const ruleMet = ruleRequired && attemptedCount === ruleRequired;
+        const progress = examProgress(part, userConfidence);
+        const ruleMet = progress.done === progress.count && !part.partial;
 
         const headerDiv = document.createElement('div');
         headerDiv.className = 'mb-6 pb-3 border-b-2 border-slate-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
@@ -1676,20 +1765,13 @@
             ` : ''}
           </div>
 
-          ${part.instructions ? `
-            <div class="bg-amber-50/80 border border-amber-300/80 rounded-lg p-2.5 sm:text-right shrink-0">
-              <div class="text-xs font-bold text-amber-950 paper-font uppercase tracking-wide flex sm:justify-end items-center space-x-1.5">
-                <i data-lucide="alert-circle" class="w-3.5 h-3.5 text-amber-600"></i>
-                <span>Exam Instruction:</span>
-              </div>
-              <div class="text-xs text-amber-900 paper-font font-semibold mt-0.5">
-                ${renderRichContent(part.instructions)}
-              </div>
-              <div class="text-[11px] mono-font mt-1 ${ruleMet ? 'text-emerald-700 font-bold' : (ruleRequired && attemptedCount > ruleRequired) ? 'text-rose-600 font-bold' : 'text-slate-600'}">
-                Tracked: <strong>${attemptedCount}</strong>${ruleRequired ? ` / ${ruleRequired}` : ''} ${ruleMet ? '✓' : (ruleRequired && attemptedCount > ruleRequired) ? '⚠️' : ''}
-              </div>
+          <div class="min-w-0 bg-amber-50/80 border border-amber-300/80 rounded-lg p-2.5 sm:text-right">
+            <div class="text-xs text-amber-900 paper-font font-semibold">${renderRichContent(part.instructions)}</div>
+            <div class="text-xs mono-font mt-1 ${ruleMet ? 'text-emerald-700 font-bold' : 'text-slate-600'}">
+              ${part.partial ? 'Available questions' : 'Complete answers'} · ${progress.done}/${progress.count} ${ruleMet ? '✓' : ''}
+              ${progress.sections.length > 1 ? '<br>' + progress.sections.map(s => escapeHtml(s.label) + ' ' + s.done + '/' + s.count).join(' · ') : ''}
             </div>
-          ` : ''}
+          </div>
         `;
         partSection.appendChild(headerDiv);
 
@@ -1715,11 +1797,11 @@
 
           const q = r;
           const status = userConfidence[q.id] || 'unsolved';
-          const isCompulsory = String(q.text || '').toLowerCase().includes('(compulsory)') || q.id === '2023-P2-Q6';
+          const isCompulsory = questionNumber(q.q_num) === Number(part.instructions.match(/answer question no\.\s*(\d+)/i)?.[1]) || String(q.text || '').toLowerCase().includes('(compulsory)') || q.id === '2023-P2-Q6';
 
           const row = document.createElement('div');
           row.id = `q-row-${q.id}`;
-          row.className = `question-row group p-4 sm:p-5 rounded-lg border cursor-pointer max-w-full overflow-hidden status-${status}`;
+          row.className = `question-row group p-2.5 sm:p-5 rounded-lg border cursor-pointer max-w-full overflow-hidden status-${status}`;
           row.onclick = () => openDrawer(q.id);
           row.tabIndex = 0;
           row.setAttribute('role', 'button');
@@ -1745,7 +1827,7 @@
             <div class="flex items-start justify-between gap-3 sm:gap-4">
               <div class="flex items-start space-x-3 sm:space-x-3.5 flex-1 min-w-0">
                 <div class="mt-1 flex items-center shrink-0" onclick="event.stopPropagation();" title="Confidence Toggle">
-                  <button onclick="cycleStatus('${escapeHtml(q.id)}')" class="w-6 h-6 rounded border flex items-center justify-center transition shadow-2xs ${
+                  <button onclick="cycleStatus('${escapeHtml(q.id)}')" aria-label="Change status for ${escapeHtml(q.q_num)} (${status})" class="w-8 h-8 rounded border flex items-center justify-center transition shadow-2xs ${
                     status === 'mastered' ? 'bg-emerald-600 border-emerald-600 text-white' :
                     status === 'review' ? 'bg-amber-500 border-amber-500 text-white' :
                     'bg-white border-slate-300 text-slate-300 hover:border-slate-400 hover:text-slate-400'
@@ -1771,14 +1853,13 @@
                     ${statusBadge}
                     ${q.solution ? '<span class="font-sans font-semibold text-indigo-700 group-hover:underline">View solution</span>' : ''}
                     ${q.repeat_tag ? `
-                      <span class="text-slate-400">•</span>
-                      <span class="text-amber-700">${escapeHtml(q.repeat_tag)}</span>
+                      <span class="w-full text-amber-800">${escapeHtml(q.repeat_tag)}</span>
                     ` : ''}
                   </div>
                 </div>
               </div>
 
-              <div class="shrink-0 pt-1 text-slate-400 group-hover:text-indigo-600 transition">
+              <div class="hidden sm:block shrink-0 pt-1 text-slate-400 group-hover:text-indigo-600 transition">
                 <i data-lucide="chevron-right" class="w-5 h-5"></i>
               </div>
             </div>
@@ -1856,51 +1937,20 @@
       }`;
     }
 
-    function getPartAttemptCount(partId) {
-      if (!paperData) return 0;
-      const part = paperData.parts.find(p => p.part_id === partId);
-      if (!part) return 0;
-      return part.questions.reduce((acc, q) => {
-        const st = userConfidence[q.id];
-        return acc + ((st === 'mastered' || st === 'review') ? 1 : 0);
-      }, 0);
-    }
-
     function updateSummaryCounters() {
-      let mastered = 0;
-      let review = 0;
-      const total = flatQuestions.length;
-
-      flatQuestions.forEach(q => {
-        const st = userConfidence[q.id];
-        if (st === 'mastered') mastered++;
-        else if (st === 'review') review++;
-      });
-      const unsolved = Math.max(0, total - (mastered + review));
-
-      document.getElementById('summary-mastered').textContent = mastered;
-      document.getElementById('summary-review').textContent = review;
-      document.getElementById('summary-unsolved').textContent = unsolved;
-
-      const trackerWrap = document.getElementById('choice-trackers');
-      if (!paperData || !paperData.parts.length) {
-        trackerWrap.innerHTML = '';
-        return;
+      if (!paperData) return;
+      const totals = {mastered: 0, review: 0, unsolved: 0};
+      document.getElementById('choice-trackers').innerHTML = paperData.parts.map(part => {
+        const p = examProgress(part, userConfidence);
+        totals.mastered += p.mastered;
+        totals.review += p.review;
+        totals.unsolved += p.count - p.done;
+        const complete = !part.partial && p.done === p.count;
+        return `<span>Part ${part.number === 2 ? 'II' : 'I'}${part.partial ? '*' : ''} <strong class="${complete ? 'text-emerald-700' : 'text-amber-700'}">${p.done}/${p.count}</strong></span>`;
+      }).join(' · ');
+      for (const [key,value] of Object.entries(totals)) {
+        document.getElementById('summary-' + key).textContent = value;
       }
-
-      trackerWrap.innerHTML = paperData.parts.map((part, idx) => {
-        const count = getPartAttemptCount(part.part_id);
-        const req = part.ruleRequired;
-        const colorCls = !req
-          ? 'text-slate-700'
-          : count === req
-            ? 'text-emerald-600'
-            : count > req
-              ? 'text-rose-600'
-              : 'text-amber-600';
-        const sep = idx > 0 ? '<span class="text-slate-300">|</span>' : '';
-        return `${sep}<span class="text-slate-600">Part ${idx === 0 ? 'I' : idx === 1 ? 'II' : idx + 1}: <strong class="mono-font font-bold ${colorCls}">${count}${req ? '/' + req : ''}</strong></span>`;
-      }).join(' ');
     }
 
     function resetProgress() {
@@ -1929,6 +1979,7 @@
       document.getElementById('drawer-q-badge').textContent = /^q/i.test(qBadgeText) ? qBadgeText : `Q${qBadgeText}`;
       document.getElementById('drawer-q-title').textContent = activeQuestion.module || `Question ${activeQuestion.q_num}`;
       document.getElementById('drawer-q-meta').textContent = `${activeQuestion.marks || 'Question'} • ${activeQuestion.part_title}`;
+      document.getElementById('drawer-repeat').textContent = activeQuestion.repeat_tag || '';
       document.getElementById('drawer-group-badge').textContent = activeQuestion.groupLabel || 'Question Statement';
       document.getElementById('drawer-statement-text').innerHTML = renderRichContent(activeQuestion.text);
       document.getElementById('drawer-footer-id').textContent = `${activeQuestionIndex + 1} of ${flatQuestions.length}`;
@@ -1961,7 +2012,8 @@
       } else {
         const solutionsLink = renderWorkedPaperLinks();
         solContainer.innerHTML = `<p>No worked solution is available for this question.</p>
-          ${solutionsLink ? `<p>${solutionsLink}</p>` : ''}`;
+          <p class="mb-3 text-xs leading-relaxed text-slate-600">Finish all required subparts for an answer to count. Review counts as attempted. For optional questions, only your best answers count.${paperData.parts.some(p => p.partial) ? ' * Incomplete scan. Totals cover available questions only.' : ''}</p>
+        ${solutionsLink ? `<p>${solutionsLink}</p>` : ''}`;
       }
 
       const codeSection = document.getElementById('drawer-code-section');
@@ -2485,9 +2537,10 @@ Provide precise, mathematically rigorous, exam-focused responses in clean Markdo
       });
 
       try {
-        const [idxRes, qsRes] = await Promise.all([
+        const [idxRes, qsRes, groups] = await Promise.all([
           fetch('data/index.json', { cache: 'no-store' }),
-          fetch('data/questions.json', { cache: 'no-store' }).catch(() => null)
+          fetch('data/questions.json', { cache: 'no-store' }).catch(() => null),
+          fetch('data/topic-groups.json', { cache: 'no-store' }).then(r => r.json()).catch(() => ({}))
         ]);
         if (!idxRes.ok) throw new Error(`HTTP ${idxRes.status}`);
         dbIndex = await idxRes.json();
@@ -2498,6 +2551,7 @@ Provide precise, mathematically rigorous, exam-focused responses in clean Markdo
         }
         if (qsRes && qsRes.ok) {
           const qData = await qsRes.json();
+          repeatTags = topicTags(groups, qData.questions || []);
           questionIndex = (qData.questions || [])
             .filter(item => Number(item.year || 2022) >= 2022)
             .map(buildQuestionIndexEntry);
