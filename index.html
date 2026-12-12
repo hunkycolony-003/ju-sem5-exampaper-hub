@@ -264,7 +264,9 @@
       margin-left: auto;
       margin-right: auto;
     }
-    .diagram-frame img { border-radius: 4px; }
+    /* Let white diagram backgrounds pick up the paper and confidence tints. */
+    html:not(.night) .diagram-frame :is(img, svg),
+    .printed-paper-sheet .diagram-frame :is(img, svg) { mix-blend-mode: multiply; }
 
     /* Search Highlight & Deep-Link Target Pulse */
     .search-mark {
@@ -848,7 +850,7 @@
         const caption = typeof item === 'object' ? (item.caption || item.alt || '') : '';
         const alt = typeof item === 'object' ? (item.alt || caption || 'Question figure') : 'Question figure';
         blocks.push(`
-          <figure class="diagram-frame my-3 p-2.5 bg-slate-50/80 border border-slate-200 rounded-lg overflow-x-auto">
+          <figure class="diagram-frame my-3 overflow-x-auto">
             <img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" loading="lazy" class="${inDrawer ? 'max-h-[460px]' : 'max-h-[300px]'} object-contain mx-auto" />
             ${caption ? `<figcaption class="mt-1.5 text-center text-[11px] italic text-slate-600 font-sans">${renderRichContent(caption)}</figcaption>` : ''}
           </figure>
@@ -858,7 +860,7 @@
       const svgClean = q.diagramSvg ? sanitizeSvg(q.diagramSvg) : '';
       if (svgClean) {
         blocks.push(`
-          <figure class="diagram-frame my-3 p-2.5 bg-slate-50/80 border border-slate-200 rounded-lg overflow-x-auto">
+          <figure class="diagram-frame my-3 overflow-x-auto">
             ${svgClean}
             ${q.diagramCaption ? `<figcaption class="mt-1.5 text-center text-[11px] italic text-slate-600 font-sans">${renderRichContent(q.diagramCaption)}</figcaption>` : ''}
           </figure>
