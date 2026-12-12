@@ -66,10 +66,14 @@
       max-width: 245px;
       margin: 0 auto;
     }
+    .paper-surface {
+      color-scheme: light;
+      color: #0f172a;
+    }
+    .stack-sheet, .paper-font.paper-surface { background: white; }
     .stack-sheet {
       position: absolute;
       inset: 0;
-      background: #fdfdfc;
       border: 1px solid #cbd5e1;
       border-radius: 6px;
       transition: transform 0.45s var(--spring), box-shadow 0.45s var(--spring), border-color 0.3s ease;
@@ -77,25 +81,21 @@
     }
     .stack-sheet.back-3 {
       transform: translate(9px, -8px) rotate(3.2deg);
-      background: #f1f5f9;
       box-shadow: 0 2px 6px rgba(0,0,0,0.06);
       z-index: 1;
     }
     .stack-sheet.back-2 {
       transform: translate(-7px, -5px) rotate(-2.4deg);
-      background: #f8fafc;
       box-shadow: 0 3px 8px rgba(0,0,0,0.07);
       z-index: 2;
     }
     .stack-sheet.back-1 {
       transform: translate(4px, -3px) rotate(1.1deg);
-      background: #fcfcfd;
       box-shadow: 0 4px 10px rgba(0,0,0,0.08);
       z-index: 3;
     }
     .stack-sheet.front {
       transform: translate(0, 0) rotate(0deg);
-      background: #fdfdfc;
       box-shadow: 0 8px 22px -6px rgba(15, 23, 42, 0.16), 0 2px 5px rgba(15, 23, 42, 0.08);
       z-index: 4;
       overflow: hidden;
@@ -145,10 +145,10 @@
 
     /* Print Paper Simulation */
     .printed-paper-sheet {
-      background-color: #fdfdfc;
+      background-color: #fff;
       background-image:
         radial-gradient(#e5e7eb 0.75px, transparent 0.75px),
-        radial-gradient(#f3f4f6 0.75px, #fdfdfc 0.75px);
+        radial-gradient(#f3f4f6 0.75px, #fff 0.75px);
       background-size: 30px 30px;
       background-position: 0 0, 15px 15px;
       box-shadow:
@@ -1330,7 +1330,7 @@
 
       if (!metaRef && !normPaper) {
         return `
-          <div class="h-full w-full p-4 flex flex-col justify-between select-none text-slate-900 paper-font bg-[#fdfdfc]">
+          <div class="h-full w-full p-4 flex flex-col justify-between select-none text-slate-900 paper-font paper-surface">
             <div class="flex items-center justify-between text-[7px] mono-font text-slate-400">
               <span>${escapeHtml(subject.codePrefix)}</span>
               <span>—</span>
@@ -1354,7 +1354,7 @@
       const typeText = examType === 'Annotated' ? 'Solved' : examType;
 
       return `
-        <div class="h-full w-full p-4 flex flex-col justify-between select-none text-slate-900 paper-font bg-[#fdfdfc]">
+        <div class="h-full w-full p-4 flex flex-col justify-between select-none text-slate-900 paper-font paper-surface">
           <!-- Top Ref Code & Badge -->
           <div class="flex items-center justify-between gap-1.5">
             <span class="px-1.5 py-0.5 rounded border text-[7px] font-sans font-semibold uppercase tracking-wider shrink-0 ${pillTone}">
@@ -1435,7 +1435,7 @@
                   aria-label="Open ${escapeHtml(subject.name)}"
                   data-subject-id="${escapeHtml(subject.id)}"
                 >
-                  <div class="paper-stack">
+                  <div class="paper-stack paper-surface">
                     <div class="stack-sheet back-3 flex items-start justify-end p-2">
                       <span class="text-[7px] mono-font text-slate-400">${escapeHtml(older2 ? older2.yearLabel : '')}</span>
                     </div>
@@ -1618,7 +1618,7 @@
               const isLatestOverall = allRefs[0] && allRefs[0].id === ref.id;
               return `
                 <div
-                  class="year-paper-card animate-fan bg-[#fdfdfc] border border-slate-300 rounded-lg overflow-hidden cursor-pointer flex flex-col shadow-md"
+                  class="year-paper-card animate-fan bg-white border border-slate-300 rounded-lg overflow-hidden cursor-pointer flex flex-col shadow-md"
                   style="animation-delay: ${Math.min(idx, 10) * 55}ms"
                   tabindex="0"
                   role="button"
@@ -1734,7 +1734,7 @@
         ${solutionsLink ? `<aside class="mb-4 rounded-lg border border-stone-200 bg-white px-4 py-3 text-sm text-stone-700">
           <p>Worked solutions are available for a different paper in this subject. ${solutionsLink}</p>
         </aside>` : ''}
-        <div class="printed-paper-sheet rounded-xl p-5 sm:p-10 lg:p-14 mb-16 relative">
+        <div class="printed-paper-sheet paper-surface rounded-xl p-5 sm:p-10 lg:p-14 mb-16 relative">
           <div class="text-center pb-6 mb-8 border-b-2 border-slate-900 relative z-10">
             <div class="flex items-center justify-between text-xs text-slate-500 mono-font mb-2 gap-2">
               <span class="truncate">Ref No: ${escapeHtml(paperData.refCode)}</span>
