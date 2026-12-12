@@ -6,22 +6,23 @@
   <title>JU EE Archive — 3rd Year Sem I (2022–2027)</title>
 
   <script src="progress.js"></script>
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
-  <!-- KaTeX for rendering equations -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="window.__onKatexLoaded && window.__onKatexLoaded()"></script>
-  <!-- Marked for Markdown rendering -->
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-  <!-- Highlight.js for code blocks -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark-dimmed.min.css" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="theme-color" content="#3730a3">
+  <link rel="stylesheet" href="vendor/utilities.css">
+  <link rel="stylesheet" href="vendor/katex.min.css">
+  <link rel="stylesheet" href="vendor/github-dark-dimmed.min.css">
+  <script src="vendor/katex.min.js"></script>
+  <script src="vendor/auto-render.min.js"></script>
+  <script src="vendor/marked.umd.js"></script>
+  <script src="vendor/highlight.min.js"></script>
+  <script src="vendor/lucide.min.js"></script>
+  <script src="topic-names.js"></script>
+  <script src="study.js"></script>
+  <script src="offline.js"></script>
+  <script>document.documentElement.classList.toggle('night',localStorage.getItem('ju_night') === 'true')</script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
     :root {
       --spring: cubic-bezier(0.22, 1, 0.36, 1);
@@ -371,8 +372,26 @@
       #paper-year-pills { margin-left: 0; }
     }
   </style>
+  <link rel="stylesheet" href="study.css">
 </head>
 <body class="text-slate-800 min-h-screen flex flex-col antialiased">
+
+  <dialog id="tools" class="study-box">
+    <div class="flex items-center justify-between"><h2>Study tools</h2><button class="study-btn" onclick="this.closest('dialog').close()">Close</button></div>
+    <label class="flex gap-2 items-center"><input type="checkbox" id="night" onchange="document.documentElement.classList.toggle('night',this.checked); localStorage.setItem('ju_night',this.checked)"> Dark mode</label>
+    <h3>Progress backup</h3>
+    <p>Move marks, bookmarks and recent questions between devices. API keys stay on this device.</p>
+    <div class="study-actions"><button onclick="exportStudy()">Export</button>
+      <button onclick="document.getElementById('restore').click()">Import</button>
+      <input hidden type="file" id="restore" accept=".json,application/json" onchange="importStudy(this)">
+    </div><p id="backup-status" role="status"></p>
+    <h3>Offline library</h3>
+    <p id="offline-status" role="status"></p>
+    <button class="study-btn" id="download" onclick="downloadLibrary()">Download papers</button>
+    <h3>Install the vault</h3>
+    <button id="install" class="study-btn" hidden>Install app</button>
+    <p>Use your browser’s Install app or Add to Home Screen option. On iPhone, open Share in Safari.</p>
+  </dialog>
 
   <!-- TOP HEADER -->
   <header class="bg-white text-slate-900 sticky top-0 z-40 border-b border-slate-200">
@@ -424,6 +443,7 @@
           </div>
         </div>
 
+        <button id="tools-button" class="study-btn" onclick="openTools()" aria-label="Study tools" title="Study tools"><i data-lucide="settings" class="w-4 h-4"></i></button>
         <!-- DeepSeek Config (Paper View) -->
         <button id="header-deepseek-btn" onclick="openApiModal()" class="hidden items-center space-x-1.5 px-2.5 py-1.5 bg-white hover:bg-slate-50 border border-slate-200 rounded-lg text-xs font-medium text-slate-700 transition shrink-0">
           <i data-lucide="bot" class="w-3.5 h-3.5 text-indigo-600"></i>
@@ -533,9 +553,10 @@
       <div id="drawer-scroll" class="solution-reading flex-1 min-h-0 overflow-y-auto p-4 sm:p-6">
         <!-- TAB 1: QUESTION / SOLUTION VIEW -->
         <div id="tab-sol-content" class="max-w-3xl mx-auto space-y-5">
+          <div class="flex items-center justify-between gap-2"><div id="drawer-repeat" class="text-xs font-medium text-amber-800"></div><button id="save-question" class="study-btn shrink-0"></button></div>
           <!-- Question Statement Card -->
           <div class="pb-4 border-b border-stone-200 text-slate-800 text-sm font-medium">
-            <p id="drawer-repeat" class="mb-2 text-xs font-medium text-amber-800"></p>
+
             <p id="drawer-group-badge" class="mb-2 font-mono text-xs font-bold uppercase text-slate-600">Question Statement</p>
             <div id="drawer-statement-text" class="q-rich-body leading-relaxed paper-font text-base text-slate-900"></div>
           </div>
@@ -543,6 +564,7 @@
           <!-- Question Images & SVG Diagrams (when present in JSON) -->
           <div id="drawer-media-section" class="hidden space-y-3"></div>
 
+          <div id="related"></div>
           <!-- Model Exam Solution Body (when solution exists) -->
           <div id="drawer-solution-card" class="min-w-0">
             <div class="mb-3 flex items-center justify-between gap-2">
@@ -1106,6 +1128,7 @@
 
     function computeHash() {
       if (state.view === 'home' || !state.subjectId) return '#/';
+      if (state.view === 'subject' && state.study) return studyUrl(state.study,state.option);
       if (state.view === 'subject' && state.compare) return `#/${state.subjectId}/compare/${state.compare}/${encodeURIComponent(state.examFilter)}`;
       if (state.view === 'subject' || !state.paperId) return `#/${encodeURIComponent(state.subjectId)}`;
       if (state.questionId) {
@@ -1129,11 +1152,13 @@
         return;
       }
       const parts = raw.split('/').map(decodeURIComponent).filter(Boolean);
+      if (parts[0] === 'revision') return openSubject(dbIndex.subjects[0].id, false, null, 'all', 'revision', (parts[1] || 'review') + '.all');
       const subj = getSubject(parts[0]);
       if (!subj) {
         await goHome(false);
         return;
       }
+      if (studyPages.includes(parts[1])) return openSubject(subj.id, false, null, parts[3], parts[1], parts[2]);
       if (parts[1] === 'compare') return openSubject(subj.id, false, parts[2] || 'first', parts[3]);
       if (parts.length === 1) {
         await openSubject(subj.id, false);
@@ -1165,7 +1190,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    async function openSubject(subjectId, updateHash = true, compare = null, filter = 'all') {
+    async function openSubject(subjectId, updateHash = true, compare = null, filter = 'all', study = '', option = '-') {
       const subj = getSubject(subjectId);
       if (!subj) return goHome(updateHash);
       closeDrawer(false);
@@ -1174,6 +1199,8 @@
       state.subjectId = subj.id;
       state.paperId = null;
       state.questionId = null;
+      state.study = study;
+      state.option = option || '-';
       state.compare = compare;
       state.loadingPapers = true;
       state.examFilter = subj.papers.some(p => p.examType === filter) ? filter : 'all';
@@ -1186,7 +1213,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
 
       // Preload all papers in this subject so mini card previews fill smoothly
-      if (subj.papers && subj.papers.length) {
+      if (study !== 'revision' && subj.papers && subj.papers.length) {
         await prefetchSubjectPapers(subj);
         if (state.subjectId === subj.id) state.loadingPapers = false;
         if (state.view === 'subject' && state.subjectId === subj.id) {
@@ -1382,6 +1409,7 @@
             </div>
             <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">Question Paper Vault</h1>
           </div>
+          <a href="#/revision/review" class="study-btn">Revision ↗</a>
         </section>
 
         ${subjects.length === 0 ? `
@@ -1533,8 +1561,10 @@
       const subject = currentSubject;
       if (!subject) return goHome();
 
-      document.title = `JU Archive — ${subject.name}`;
-      const allRefs = subject.papers || [];
+      document.title = state.study === 'revision' ? 'JU Archive — Revision' : `JU Archive — ${subject.name}`;
+      const revision = state.study === 'revision';
+      const allRefs = (subject.papers || []).filter(p => !state.study || revision || p.examType !== 'Annotated');
+      if (state.study && state.examFilter === 'Annotated') state.examFilter = 'all';
       const availableTypes = [...new Set(allRefs.map(p => p.examType).filter(Boolean))];
       const refs = allRefs.filter(p => state.examFilter === 'all' || p.examType === state.examFilter);
 
@@ -1545,13 +1575,13 @@
               <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
               <span>All Subjects</span>
             </button>
-            <h1 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">${subject.order}. ${escapeHtml(subject.name)}</h1>
+            <h1 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">${revision ? 'Revision' : subject.order + '. ' + escapeHtml(subject.name)}</h1>
             <p class="text-xs sm:text-sm text-slate-500 mt-0.5 mono-font">
-              ${escapeHtml(subject.codePrefix)} · ${allRefs.length} ${allRefs.length === 1 ? 'Paper' : 'Papers'}
+              ${revision ? 'Your study queue' : escapeHtml(subject.codePrefix) + ' · ' + allRefs.length} ${revision ? '' : allRefs.length === 1 ? 'Paper' : 'Papers'}
             </p>
           </div>
 
-          ${availableTypes.length > 1 ? `
+          ${!revision && availableTypes.length > 1 ? `
             <div class="inline-flex rounded-lg bg-white border border-slate-200 p-0.5 text-xs shadow-2xs flex-wrap">
               ${['all', ...availableTypes].map(f => `
                 <button
@@ -1563,10 +1593,15 @@
           ` : ''}
         </div>
 
-        <div class="flex mb-5 bg-slate-200/70 rounded-xl p-1 max-w-md text-sm font-semibold">
-          ${['By year','By question'].map((label,i) => `<button data-view="${i}" aria-pressed="${Boolean(state.compare) === Boolean(i)}" class="flex-1 rounded-lg px-2 py-2.5 ${Boolean(state.compare) === Boolean(i) ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-600'}">${label}</button>`).join('')}
-        </div>
-        ${state.compare ? '<div id="comparison"></div>' : allRefs.length === 0 ? `
+        ${revision ? state.option.endsWith('.all') ? '' : `<a class="accent" href="#/${subject.id}">← ${escapeHtml(subject.name)}</a>` : `
+          <nav class="study-tabs" aria-label="Browse papers">
+            ${['By year','By question','By topic','Analytics'].map((label,i) => `<button data-view="${i}" aria-pressed="${i === (state.study === 'topics' ? 2 : state.study === 'analytics' ? 3 : state.study ? -1 : state.compare ? 1 : 0)}">${label}</button>`).join('')}
+          </nav>
+          <div class="study-actions">
+            <a href="${studyUrl('revision','review','all')}">Revision</a>
+            <a href="${studyUrl('mock','random.'+Date.now())}" aria-pressed="${state.study === 'mock'}">Mock exam</a>
+          </div>`}
+        ${state.study ? '<section id="study"></section>' : state.compare ? '<div id="comparison"></div>' : allRefs.length === 0 ? `
           <div class="bg-white border border-slate-200 rounded-xl p-10 text-center">
             <p class="text-sm font-medium text-slate-700">No papers yet for ${escapeHtml(subject.name)}.</p>
           </div>
@@ -1617,15 +1652,18 @@
       document.getElementById('back-to-home').addEventListener('click', () => goHome(true));
       main.querySelectorAll('[data-view]').forEach(btn => btn.onclick = () => {
         if (btn.getAttribute('aria-pressed') === 'true') return;
+        state.study = ['', '', 'topics', 'analytics'][Number(btn.dataset.view)];
+        state.option = '-';
         state.compare = btn.dataset.view === '1' ? 'first' : null;
         syncHash(false);
         renderSubjectView();
       });
+      if (state.study) renderStudy(subject, refs);
       if (state.compare) renderComparison(subject, refs);
       document.querySelectorAll('.exam-filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.examFilter = btn.dataset.filter;
-          if (state.compare) syncHash(true);
+          if (state.compare || state.study) syncHash(true);
           renderSubjectView();
         });
       });
@@ -1691,6 +1729,7 @@
 
       const solutionsLink = paperData.hasSolutions ? '' : renderWorkedPaperLinks();
       main.innerHTML = `
+        <label class="mb-2 flex items-center gap-2 text-xs font-semibold"><input type="checkbox" id="hide-done" onchange="renderExamPaper()"> Hide mastered</label>
         <p class="mb-3 text-xs leading-relaxed text-slate-600">Finish all required subparts for an answer to count. Review counts as attempted. For optional questions, only your best answers count.${paperData.parts.some(p => p.partial) ? ' * Incomplete scan. Totals cover available questions only.' : ''}</p>
         ${solutionsLink ? `<aside class="mb-4 rounded-lg border border-stone-200 bg-white px-4 py-3 text-sm text-stone-700">
           <p>Worked solutions are available for a different paper in this subject. ${solutionsLink}</p>
@@ -1778,7 +1817,16 @@
         const listDiv = document.createElement('div');
         listDiv.className = 'space-y-4';
 
-        part.rows.forEach(r => {
+        const hideDone = document.getElementById('hide-done')?.checked;
+        const visible = q => !hideDone || userConfidence[q.id] !== 'mastered';
+        part.rows.forEach((r, index) => {
+          if (hideDone && r.kind === 'group' && !part.questions.some(q => q.groupLabel === r.label && visible(q))) return;
+          if (hideDone && r.kind === 'or') {
+            const next = part.rows.slice(index+1).find(q => q.kind === 'question');
+            const slot = numberedQuestions(part.rows).find(s => s.n === questionNumber(next?.q_num));
+            if (!slot || slot.branches.some(b => !b.some(visible))) return;
+          }
+          if (r.kind === 'question' && !visible(r)) return;
           if (r.kind === 'group') {
             const gEl = document.createElement('div');
             gEl.className = 'px-3 py-2 rounded-lg bg-slate-100/90 border border-slate-200 text-xs sm:text-sm font-bold text-slate-800 paper-font';
@@ -1868,6 +1916,7 @@
           listDiv.appendChild(row);
         });
 
+        if (!listDiv.querySelector('.question-row')) listDiv.textContent = 'All questions in this part are mastered.';
         partSection.appendChild(listDiv);
 
         if (part.sharedNote) {
@@ -1973,6 +2022,7 @@
       if (!activeQuestion) return;
 
       state.questionId = activeQuestion.id;
+      drawerStudy(activeQuestion);
       if (updateHash && state.view === 'paper') syncHash(true);
 
       const qBadgeText = String(activeQuestion.q_num || '');
@@ -2012,7 +2062,6 @@
       } else {
         const solutionsLink = renderWorkedPaperLinks();
         solContainer.innerHTML = `<p>No worked solution is available for this question.</p>
-          <p class="mb-3 text-xs leading-relaxed text-slate-600">Finish all required subparts for an answer to count. Review counts as attempted. For optional questions, only your best answers count.${paperData.parts.some(p => p.partial) ? ' * Incomplete scan. Totals cover available questions only.' : ''}</p>
         ${solutionsLink ? `<p>${solutionsLink}</p>` : ''}`;
       }
 
@@ -2493,6 +2542,7 @@ Provide precise, mathematically rigorous, exam-focused responses in clean Markdo
       });
 
       window.addEventListener('keydown', e => {
+        if (document.getElementById('tools').open) return;
         const panel = document.getElementById('drawer-panel');
         if (!panel.inert && document.getElementById('api-modal').classList.contains('hidden')) {
           if (e.key === 'Escape') {
@@ -2555,8 +2605,9 @@ Provide precise, mathematically rigorous, exam-focused responses in clean Markdo
           questionIndex = (qData.questions || [])
             .filter(item => Number(item.year || 2022) >= 2022)
             .map(buildQuestionIndexEntry);
-          searchInput.placeholder = `Search ${questionIndex.length} questions… ( / )`;
+          searchInput.placeholder = window.innerWidth < 480 ? 'Search' : `Search ${questionIndex.length} questions… ( / )`;
         }
+        setupStudy(groups);
         await prefetchLatestPreviews();
         await applyRouteFromHash();
       } catch (err) {

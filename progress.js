@@ -49,33 +49,56 @@ function examSections(part) {
   return [section(slots, anyCount(text) || slots.length)];
 }
 
-function slotScore(slot, confidence) {
-  // 0 incomplete, 1 complete with review, 2 fully mastered
-  const score = q => confidence[q.id] === 'mastered' ? 2 : confidence[q.id] === 'review' ? 1 : 0;
-  const all = rows => Math.min(...rows.map(score));
+// Each route contains groups of inseparable subparts and a quota.
+function answerRoutes(slot) {
+  const whole = rows => ({options: [rows], need: 1});
   const [left, right] = slot.branches;
   if (right) {
-    // In "a, b OR b", a is shared. In "a,b OR a,b" the whole branch changes.
     const key = q => q.q_num.replace(/\s*\(OR\)$/i, '').trim();
+    // a, b OR b shares a. In a OR a, b the final b is shared.
     if (right.length === 1 && key(left.at(-1)) === key(right[0])) {
-      return Math.min(all(left.slice(0,-1)), Math.max(score(left.at(-1)), score(right[0])));
+      return [whole(left), whole([...left.slice(0,-1), ...right])];
     }
-    // ISPM also has "a OR a, b".
     if (left.length === 1 && key(left[0]) === key(right[0])) {
-      return Math.min(Math.max(score(left[0]), score(right[0])), all(right.slice(1)));
+      return [whole([...left, ...right.slice(1)]), whole(right)];
     }
-    return Math.max(...slot.branches.map(all));
+    return slot.branches.map(whole);
   }
   const need = questionNumber(slot.label) === slot.n && anyCount(slot.label);
-  if (!need) return all(left);
-  // Nested choices such as (a)(i) and (a)(ii) form a single option.
+  if (!need) return [whole(left)];
   const options = new Map();
   for (const q of left) {
     const key = q.q_num.match(/\(([a-z]+)\)/i)?.[1] || q.id;
     if (!options.has(key)) options.set(key, []);
     options.get(key).push(q);
   }
-  return [...options.values()].map(all).sort((a,b) => b-a)[need-1] || 0;
+  return [{options: [...options.values()], need}];
+}
+
+function slotScore(slot, confidence) {
+  const score = q => confidence[q.id] === 'mastered' ? 2 : confidence[q.id] === 'review' ? 1 : 0;
+  return Math.max(...answerRoutes(slot).map(({options,need}) =>
+    options.map(rows => Math.min(...rows.map(score))).sort((a,b) => b-a)[need-1] || 0));
+}
+
+function markValue(q) {
+  const raw = String(q.rawMarks).split(/marks/i)[0].split('=').at(-1).replace(/[() ]/g,'');
+  return raw.split('+').reduce((sum,v) => sum + v.split(/[×x]/).reduce((n,x) => n * Number(x),1),0);
+}
+
+function slotMarks(slot, confidence) {
+  return Math.max(...answerRoutes(slot).map(({options,need}) => {
+    const values = options.map(rows => rows.reduce((sum,q) =>
+      sum + (!confidence || confidence[q.id] === 'mastered' ? markValue(q) : 0), 0));
+    return values.sort((a,b) => b-a).slice(0,need).reduce((a,b) => a+b,0);
+  }));
+}
+
+function readiness(paper, confidence) {
+  const total = marks => paper.parts.reduce((sum,part) => sum + Math.min(50,
+    examSections(part).reduce((subtotal,{items,count}) => subtotal +
+      items.map(s => slotMarks(s,marks)).sort((a,b) => b-a).slice(0,count).reduce((a,b) => a+b,0),0)),0);
+  return {earned:total(confidence), available:total(null)};
 }
 
 function examProgress(part, confidence) {

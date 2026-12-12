@@ -68,3 +68,31 @@ test('compulsory slots, separate quotas and independent pairs', () => {
   assert.equal(progress('lcs-2025', 1, [6,7,8,9]).done, 2);
   assert.equal(progress('plm-2023-solved', 2, [0,1,2,3,4]).done, 3);
 });
+
+test('readiness respects marks, OR, nested quotas, required questions and missing pages', () => {
+  for (const p of Object.values(papers)) {
+    const all = Object.fromEntries(p.parts.flatMap(part => part.questions.map(q => [q.id,'mastered'])));
+    const {earned,available} = app.readiness(p,all);
+    assert.equal(earned,available,p.id);
+    assert.ok(available > 0 && available <= 100,p.id);
+    assert.equal(app.readiness(p,{}).earned,0);
+  }
+  const p = papers['em3-2027'];
+  const both = Object.fromEntries(p.parts[0].questions.slice(0,2).map(q => [q.id,'mastered']));
+  assert.equal(app.readiness(p,both).earned,10);
+  assert.equal(app.readiness(papers['lcs-2025'],{}).available,62);
+  const pe = papers['pe-2026'];
+  const optional = Object.fromEntries(pe.parts[0].questions.filter(q => !q.q_num.startsWith('3')).map(q => [q.id,'mastered']));
+  assert.equal(app.readiness(pe,optional).earned,32);
+  const stats = papers['ispm-2027'];
+  const nested = Object.fromEntries(stats.parts[0].questions.slice(3,9).map(q => [q.id,'mastered']));
+  assert.equal(app.readiness(stats,nested).earned,16);
+});
+
+test('all topics have names and offline files exist', () => {
+  const names = vm.runInContext(fs.readFileSync('topic-names.js','utf8')+';topicNames',app);
+  for (const [s,topics] of Object.entries(require('../data/topic-groups.json'))) {
+    for (const key of Object.keys(topics)) assert.ok(names[s][key], key);
+  }
+  for (const path of require('../offline-files.json')) assert.ok(fs.existsSync(path),path);
+});

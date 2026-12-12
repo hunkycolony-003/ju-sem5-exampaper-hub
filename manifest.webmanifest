@@ -1,0 +1,13 @@
+{
+  "name": "JU EE Question Paper Vault",
+  "short_name": "JU EE Vault",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f0e9de",
+  "theme_color": "#3730a3",
+  "icons": [
+    {"src":"icon-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"icon-512.png","sizes":"512x512","type":"image/png"}
+  ]
+}
