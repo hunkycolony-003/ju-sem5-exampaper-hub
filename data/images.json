@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "updatedAt": "2026-12-11T16:02:02+00:00",
+  "updatedAt": "2026-12-12T14:00:03+00:00",
   "totalImages": 14,
   "images": [
     {
@@ -19,8 +19,8 @@
       "src": "data/assets/pspd/pspd-2023/fig_p2_1b_single_phase_line.png",
       "alt": "Fig.-1: Single-phase composite line conductor spacing (Side A and Side B)",
       "caption": "Fig.-1: Single-phase composite line conductor spacing (Side A and Side B)",
-      "width": 606,
-      "height": 489
+      "width": 1386,
+      "height": 1184
     },
     {
       "imageId": "pspd-2024-p2-2b-img1",
@@ -38,8 +38,8 @@
       "src": "data/assets/pspd/pspd-2024/fig_p2_2b_double_circuit.png",
       "alt": "Fig. 1: Single-phase double-circuit overhead transmission line conductor arrangement",
       "caption": "Fig. 1: Single-phase double-circuit overhead transmission line conductor arrangement",
-      "width": 659,
-      "height": 232
+      "width": 1437,
+      "height": 555
     },
     {
       "imageId": "pspd-2025-p2-2b-img1",
@@ -57,8 +57,8 @@
       "src": "data/assets/pspd/pspd-2025/fig_p2_2b_conductor_x_y.png",
       "alt": "Fig. 1: Single-phase transmission line composite conductor arrangement (Conductor X and Conductor Y)",
       "caption": "Fig. 1: Single-phase transmission line composite conductor arrangement (Conductor X and Conductor Y)",
-      "width": 794,
-      "height": 175
+      "width": 1884,
+      "height": 373
     },
     {
       "imageId": "pspd-2026-p2-2b-img1",
@@ -76,8 +76,8 @@
       "src": "data/assets/pspd/pspd-2026/fig_p2_2b_double_circuit.png",
       "alt": "Fig. 1: Double-circuit three-phase transmission line conductor arrangement",
       "caption": "Fig. 1: Double-circuit three-phase transmission line conductor arrangement",
-      "width": 562,
-      "height": 363
+      "width": 1202,
+      "height": 898
     },
     {
       "imageId": "pspd-2026-p2-3b-img1",
@@ -95,8 +95,8 @@
       "src": "data/assets/pspd/pspd-2026/fig_p2_3b_telephone_interference.png",
       "alt": "Fig. 2: Power line and telephone line conductor spacing",
       "caption": "Fig. 2: Power line and telephone line conductor spacing",
-      "width": 562,
-      "height": 398
+      "width": 1141,
+      "height": 887
     },
     {
       "imageId": "lcs-2023-p2-q3b-img1",
@@ -114,8 +114,8 @@
       "src": "data/assets/lcs/lcs-2023/fig_p3.png",
       "alt": "Fig. P-3",
       "caption": "Fig. P-3",
-      "width": 871,
-      "height": 335
+      "width": 2173,
+      "height": 791
     },
     {
       "imageId": "lcs-2023-p2-q3b-2-img1",
@@ -133,8 +133,8 @@
       "src": "data/assets/lcs/lcs-2023/fig_p3.png",
       "alt": "Fig. P-3",
       "caption": "Fig. P-3",
-      "width": 871,
-      "height": 335
+      "width": 2173,
+      "height": 791
     },
     {
       "imageId": "lcs-2024-p1-2b-img1",
@@ -152,8 +152,8 @@
       "src": "data/assets/lcs/lcs-2024/fig_1.png",
       "alt": "Fig. 1",
       "caption": "Fig. 1",
-      "width": 537,
-      "height": 235
+      "width": 1340,
+      "height": 597
     },
     {
       "imageId": "lcs-2024-p2-q2b-img1",
@@ -171,8 +171,8 @@
       "src": "data/assets/lcs/lcs-2024/fig_p2.png",
       "alt": "Fig. P-2",
       "caption": "Fig. P-2",
-      "width": 840,
-      "height": 299
+      "width": 1941,
+      "height": 715
     },
     {
       "imageId": "lcs-2024s-p1-2-img1",
@@ -190,8 +190,8 @@
       "src": "data/assets/lcs/lcs-2024s/fig_1.png",
       "alt": "Fig. 1",
       "caption": "Fig. 1",
-      "width": 523,
-      "height": 229
+      "width": 1340,
+      "height": 597
     },
     {
       "imageId": "lcs-2024s-p1-3b-img1",
@@ -209,8 +209,8 @@
       "src": "data/assets/lcs/lcs-2024s/fig_2.png",
       "alt": "Fig. 2",
       "caption": "Fig. 2",
-      "width": 523,
-      "height": 288
+      "width": 1321,
+      "height": 722
     },
     {
       "imageId": "lcs-2026-p1-3c-img1",
@@ -228,8 +228,8 @@
       "src": "data/assets/lcs/lcs-2026/fig_3.png",
       "alt": "Fig. 3",
       "caption": "Fig. 3",
-      "width": 537,
-      "height": 161
+      "width": 1363,
+      "height": 364
     },
     {
       "imageId": "lcs-2026-p2-q2-2-img1",
@@ -247,8 +247,8 @@
       "src": "data/assets/lcs/lcs-2026/fig_p2.png",
       "alt": "Fig. P-2",
       "caption": "Fig. P-2",
-      "width": 797,
-      "height": 281
+      "width": 2173,
+      "height": 791
     },
     {
       "imageId": "plm-2027-p1-4b-img1",
@@ -266,8 +266,8 @@
       "src": "data/assets/plm/plm-2027/p1-4b-figA.png",
       "alt": "Input timing waveforms A, B, and C for Fig-A",
       "caption": "Fig-A: Input signal waveforms A, B, and C at 0, 50 ns, 100 ns, 220 ns, 280 ns, and 340 ns",
-      "width": 710,
-      "height": 790
+      "width": 1646,
+      "height": 1911
     }
   ]
 }

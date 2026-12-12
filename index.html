@@ -753,6 +753,9 @@
 
     function renderSolution(container, markdown) {
       container.innerHTML = solutionMarkdown.parse(markdown);
+      container.querySelectorAll('img[src$="p1_scr_gate_protection.png"]').forEach(img => {
+        img.src = img.getAttribute('src') + '?v=2';
+      });
       container.querySelectorAll('table').forEach(table => {
         const wrapper = document.createElement('div');
         wrapper.className = 'solution-table-scroll';
