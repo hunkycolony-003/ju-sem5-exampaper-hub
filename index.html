@@ -634,6 +634,8 @@
     let activeQuestion = null;
     let flatQuestions = [];
     let activeQuestionIndex = 0;
+    let compareFlatQuestions = [];
+    let subjectRefs = [];
     const rawPaperCache = new Map();
     const normPaperCache = new Map();
     let userConfidence = {};
@@ -940,6 +942,8 @@
               rows.push({
                 kind: 'question',
                 id: r.questionId || `${normalized.id}-p${pIdx + 1}-q${qSeq}`,
+                paperId: normalized.id,
+                yearLabel: normalized.yearLabel,
                 q_num: r.qNum || String(qSeq),
                 marks: r.marks ? (String(r.marks).includes('Mark') ? String(r.marks) : `${r.marks} Marks`) : '',
                 rawMarks: r.marks || '',
@@ -968,6 +972,8 @@
             rows.push({
               kind: 'question',
               id: q.id || `${normalized.id}-p${pIdx + 1}-q${qIdx + 1}`,
+              paperId: normalized.id,
+              yearLabel: normalized.yearLabel,
               q_num: q.q_num || String(qIdx + 1),
               marks: q.marks || '',
               rawMarks: q.marks || '',
@@ -1047,7 +1053,10 @@
     function computeHash() {
       if (state.view === 'home' || !state.subjectId) return '#/';
       if (state.view === 'subject' && state.study) return studyUrl(state.study,state.option);
-      if (state.view === 'subject' && state.compare) return `#/${state.subjectId}/compare/${state.compare}/${encodeURIComponent(state.examFilter)}`;
+      if (state.view === 'subject' && state.compare) {
+        const base = `#/${encodeURIComponent(state.subjectId)}/compare/${encodeURIComponent(state.compare)}/${encodeURIComponent(state.examFilter)}`;
+        return state.questionId ? `${base}/${encodeURIComponent(state.questionId)}` : base;
+      }
       if (state.view === 'subject' || !state.paperId) return `#/${encodeURIComponent(state.subjectId)}`;
       if (state.questionId) {
         return `#/${encodeURIComponent(state.subjectId)}/${encodeURIComponent(state.paperId)}/${encodeURIComponent(state.questionId)}`;
@@ -1077,7 +1086,7 @@
         return;
       }
       if (studyPages.includes(parts[1])) return openSubject(subj.id, false, null, parts[3], parts[1], parts[2]);
-      if (parts[1] === 'compare') return openSubject(subj.id, false, parts[2] || 'first', parts[3]);
+      if (parts[1] === 'compare') return openSubject(subj.id, false, parts[2] || 'first', parts[3], '', '-', parts[4] || null);
       if (parts.length === 1) {
         await openSubject(subj.id, false);
         return;
@@ -1108,20 +1117,32 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    async function openSubject(subjectId, updateHash = true, compare = null, filter = 'all', study = '', option = '-') {
+    async function openSubject(subjectId, updateHash = true, compare = null, filter = 'all', study = '', option = '-', targetQuestionId = null) {
       const subj = getSubject(subjectId);
       if (!subj) return goHome(updateHash);
+      const resolvedFilter = subj.papers.some(p => p.examType === filter) ? filter : 'all';
+      if (
+        state.view === 'subject' && state.subjectId === subj.id &&
+        state.compare === (compare || null) && state.examFilter === resolvedFilter &&
+        !study && !state.study && !state.loadingPapers
+      ) {
+        if (targetQuestionId) openListDrawer(compareFlatQuestions, targetQuestionId, updateHash);
+        else closeDrawer(updateHash);
+        return;
+      }
+
       closeDrawer(false);
       closeSearchDropdown();
       state.view = 'subject';
       state.subjectId = subj.id;
       state.paperId = null;
-      state.questionId = null;
+      state.questionId = compare ? (targetQuestionId || null) : null;
       state.study = study;
       state.option = option || '-';
       state.compare = compare;
-      state.loadingPapers = true;
-      state.examFilter = subj.papers.some(p => p.examType === filter) ? filter : 'all';
+      const allCached = study === 'revision' || (subj.papers || []).every(p => normPaperCache.has(`${subj.id}:${p.id}`));
+      state.loadingPapers = !allCached;
+      state.examFilter = resolvedFilter;
       currentSubject = subj;
       currentPaperRef = null;
       paperData = null;
@@ -1129,13 +1150,19 @@
       updateChromeVisibility();
       renderSubjectView();
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (state.compare && targetQuestionId && !state.loadingPapers) {
+        openListDrawer(compareFlatQuestions, targetQuestionId, false);
+      }
 
       // Preload all papers in this subject so mini card previews fill smoothly
-      if (study !== 'revision' && subj.papers && subj.papers.length) {
+      if (study !== 'revision' && subj.papers && subj.papers.length && !allCached) {
         await prefetchSubjectPapers(subj);
         if (state.subjectId === subj.id) state.loadingPapers = false;
         if (state.view === 'subject' && state.subjectId === subj.id) {
           renderSubjectView();
+          if (state.compare && state.questionId && document.getElementById('drawer-panel').inert) {
+            openListDrawer(compareFlatQuestions, state.questionId, false);
+          }
         }
       }
     }
@@ -1403,8 +1430,31 @@
     // =========================================================================
     // VIEW 2: EXPANDED SUBJECT PAPER SELECTION PAGE (DESCENDING YEARS)
     // =========================================================================
+    function slotRoleBadge(part, slot) {
+      const secs = examSections(part);
+      const sec = secs.find(s => s.items.some(i => i.n === slot.n));
+      if (!sec) return { compulsory: false, strict: false, label: '', tone: '' };
+      const routes = answerRoutes(slot);
+      const need = routes[0]?.need || 1;
+      const optCount = routes[0]?.options?.length || 1;
+      const subHint = slot.branches.length > 1 ? ' · OR' : (need < optCount ? ` · Any ${need}` : '');
+      if (sec.count >= sec.items.length) {
+        if (secs.length > 1) {
+          return { compulsory: true, strict: true, label: `Compulsory${subHint}`, tone: 'bg-rose-100 text-rose-800 border border-rose-200' };
+        }
+        const base = part.partial ? 'Available' : 'All required';
+        return { compulsory: true, strict: false, label: `${base}${subHint}`, tone: 'bg-rose-100 text-rose-800 border border-rose-200' };
+      }
+      if (sec.items.length === 2 && sec.count === 1) {
+        return { compulsory: false, strict: false, label: `Choice: ${sec.label || '1 of 2'}${subHint}`, tone: 'bg-amber-100 text-amber-800 border border-amber-200' };
+      }
+      const prefix = /^group/i.test(sec.label || '') ? `${sec.label} · ` : 'Optional · ';
+      return { compulsory: false, strict: false, label: `${prefix}Any ${sec.count} of ${sec.items.length}${subHint}`, tone: 'bg-slate-100 text-slate-700 border border-slate-200' };
+    }
+
     function renderComparison(subject, refs) {
       const host = document.getElementById('comparison');
+      subjectRefs = refs;
       const groups = new Map();
       let missing = 0;
       for (const ref of refs) {
@@ -1415,8 +1465,9 @@
         for (const part of paper.parts) {
           for (const slot of numberedQuestions(part.rows)) {
             const key = part.number + '-' + slot.n;
+            const role = slotRoleBadge(part, slot);
             if (!groups.has(key)) groups.set(key, {key, part:part.number, n:slot.n, entries:[]});
-            groups.get(key).entries.push({paper, slot});
+            groups.get(key).entries.push({paper, part, slot, role});
           }
         }
       }
@@ -1426,10 +1477,23 @@
         host.textContent = state.loadingPapers ? 'Loading questions…' : 'No questions available. Reload to try again.';
         return;
       }
-      if (!missing) {
+      if (!missing && !state.questionId) {
         state.compare = selected.key;
         syncHash(true);
       }
+
+      const paperConfCache = new Map();
+      const getConf = pid => {
+        if (!paperConfCache.has(pid)) paperConfCache.set(pid, confidenceFor(pid));
+        return paperConfCache.get(pid);
+      };
+      compareFlatQuestions = [];
+      for (const entry of selected.entries) {
+        for (const br of entry.slot.branches) {
+          for (const q of br) compareFlatQuestions.push(q);
+        }
+      }
+
       host.innerHTML = `
         <div class="space-y-2 rounded-xl border border-slate-200 bg-white p-3 mb-5">
           ${[...new Set(sorted.map(g => g.part))].map(part => `
@@ -1440,26 +1504,49 @@
             </div>`).join('')}
         </div>
         <h2 class="font-bold text-lg">Part ${selected.part === 1 ? 'I' : 'II'} · Question ${selected.n}</h2>
-        <p class="text-xs text-slate-600 mt-1 mb-4">${selected.entries.length} papers · Open a question for details. Topic counts cover all years, including supplementary papers.${missing ? (state.loadingPapers ? ' Loading more…' : ' Some papers failed to load.') : ''}</p>
+        <p class="text-xs text-slate-600 mt-1 mb-4">${selected.entries.length} papers · Open a question for its solution. Topic counts cover all years, including supplementary papers.${missing ? (state.loadingPapers ? ' Loading more…' : ' Some papers failed to load.') : ''}</p>
         <div class="grid md:grid-cols-2 items-start gap-4">
-          ${selected.entries.map(({paper,slot}) => `
+          ${selected.entries.map(({paper, slot, role}) => {
+            const conf = getConf(paper.id);
+            return `
             <article class="min-w-0 bg-white border border-slate-200 rounded-xl overflow-hidden">
-              <h3 class="bg-indigo-50 text-indigo-900 px-4 py-3 font-bold">${escapeHtml(paper.yearLabel)} <span class="font-normal text-xs">${escapeHtml(paper.examType)}</span></h3>
+              <h3 class="bg-indigo-50 text-indigo-900 px-4 py-3 font-bold flex flex-wrap items-center justify-between gap-2">
+                <span>${escapeHtml(paper.yearLabel)} <span class="font-normal text-xs">${escapeHtml(paper.examType)}</span></span>
+                ${role.label ? `<span class="cmp-role-badge ${role.tone}">${escapeHtml(role.label)}</span>` : ''}
+              </h3>
               ${slot.label ? `<div class="px-4 pt-3 text-sm font-semibold">${renderRichContent(slot.label)}</div>` : ''}
-              ${slot.branches.map(branch => branch.map(q => `
-                <a href="#/${subject.id}/${paper.id}/${encodeURIComponent(q.id)}" class="block p-4 border-b border-slate-100 hover:bg-slate-50">
-                  <div class="flex justify-between text-xs font-bold text-indigo-700 mb-2">${escapeHtml(q.q_num)} <span>${escapeHtml(q.marks)} ↗</span></div>
+              ${slot.branches.map(branch => branch.map(q => {
+                const st = conf[q.id] || 'unsolved';
+                const stBadge = st === 'mastered'
+                  ? '<span class="cmp-role-badge bg-emerald-100 text-emerald-800 border border-emerald-200">Mastered</span>'
+                  : st === 'review'
+                    ? '<span class="cmp-role-badge bg-amber-100 text-amber-800 border border-amber-200">Review</span>'
+                    : '';
+                return `
+                <a id="cmp-q-${escapeHtml(q.id)}" data-compare-qid="${escapeHtml(q.id)}" href="#/${encodeURIComponent(subject.id)}/compare/${encodeURIComponent(selected.key)}/${encodeURIComponent(state.examFilter)}/${encodeURIComponent(q.id)}" class="cmp-q-link block p-4 border-b border-slate-100">
+                  <div class="flex items-center justify-between gap-2 text-xs font-bold text-indigo-700 mb-2">
+                    <span class="flex items-center gap-1.5 flex-wrap">${escapeHtml(q.q_num)} ${stBadge}</span>
+                    <span class="shrink-0">${escapeHtml(q.marks)} ↗</span>
+                  </div>
                   <div class="q-rich-body paper-font text-base overflow-x-auto">${renderRichContent(q.text)}</div>
                   ${renderMediaHtml(q)}
-                  <div class="mt-2 text-xs text-amber-800">${escapeHtml(q.repeat_tag || '')}</div>
-                </a>`).join('')).join('<div class="text-center text-xs font-bold text-slate-500">OR</div>')}
-            </article>`).join('')}
+                  ${q.repeat_tag ? `<div class="mt-2 text-xs text-amber-800">${escapeHtml(q.repeat_tag)}</div>` : ''}
+                </a>`;
+              }).join('')).join('<div class="text-center text-xs font-bold text-slate-500 py-1.5 bg-slate-50/70 border-b border-slate-100">OR</div>')}
+            </article>`;
+          }).join('')}
         </div>`;
       host.querySelectorAll('[data-slot]').forEach(btn => btn.onclick = () => {
+        state.questionId = null;
         state.compare = btn.dataset.slot;
         syncHash(true);
         renderComparison(subject, refs);
-        host.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+        host.querySelector(`[data-slot="${CSS.escape(state.compare)}"]`)?.focus({preventScroll:true});
+      });
+      host.querySelectorAll('[data-compare-qid]').forEach(link => link.onclick = e => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        openListDrawer(compareFlatQuestions, link.dataset.compareQid, true);
       });
       runKatex(host);
     }
@@ -1563,14 +1650,17 @@
         state.study = ['', '', 'topics', 'analytics'][Number(btn.dataset.view)];
         state.option = '-';
         state.compare = btn.dataset.view === '1' ? 'first' : null;
+        state.questionId = null;
         syncHash(false);
         renderSubjectView();
       });
+      subjectRefs = refs;
       if (state.study) renderStudy(subject, refs);
       if (state.compare) renderComparison(subject, refs);
       document.querySelectorAll('.exam-filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.examFilter = btn.dataset.filter;
+          state.questionId = null;
           if (state.compare || state.study) syncHash(true);
           renderSubjectView();
         });
@@ -1599,8 +1689,8 @@
       const backCompare = document.getElementById('back-compare');
       backCompare.onclick = () => {
         const q = activeQuestion && flatQuestions.includes(activeQuestion) ? activeQuestion : flatQuestions[0];
-        const part = paperData.parts.find(p => p.questions.includes(q));
-        openSubject(currentSubject.id, true, part.number + '-' + questionNumber(q.q_num));
+        const part = q && paperData.parts.find(p => p.questions.includes(q));
+        openSubject(currentSubject.id, true, (q && part) ? part.number + '-' + questionNumber(q.q_num) : 'first');
       };
 
       document.getElementById('toolbar-back-home').onclick = () => goHome(true);
@@ -1621,8 +1711,9 @@
     }
 
     function renderWorkedPaperLinks() {
+      const activePid = activeQuestion?.paperId || currentPaperRef?.id;
       const solvedPapers = (currentSubject?.papers || []).filter(
-        paper => paper.hasSolutions && paper.id !== currentPaperRef?.id
+        paper => paper.hasSolutions && paper.id !== activePid
       );
       return solvedPapers.map(paper => {
         const path = `#/${encodeURIComponent(currentSubject.id)}/${encodeURIComponent(paper.id)}`;
@@ -1908,20 +1999,39 @@
       if (activeQuestion && activeQuestion.id === qId) updateDrawerStatusBtns();
     }
 
+    function activeConfidenceMap() {
+      if (state.view === 'paper') return userConfidence;
+      return activeQuestion?.paperId ? confidenceFor(activeQuestion.paperId) : {};
+    }
+
     function setDrawerStatus(status) {
       if (!activeQuestion) return;
-      if (status === 'unsolved') delete userConfidence[activeQuestion.id];
-      else userConfidence[activeQuestion.id] = status;
+      if (state.view === 'paper') {
+        if (status === 'unsolved') delete userConfidence[activeQuestion.id];
+        else userConfidence[activeQuestion.id] = status;
 
-      saveConfidence();
-      updateSummaryCounters();
+        saveConfidence();
+        updateSummaryCounters();
+        updateDrawerStatusBtns();
+        renderExamPaper();
+        return;
+      }
+
+      if (activeQuestion.paperId) {
+        const conf = confidenceFor(activeQuestion.paperId);
+        if (status === 'unsolved') delete conf[activeQuestion.id];
+        else conf[activeQuestion.id] = status;
+        localStorage.setItem(getStorageKey(activeQuestion.paperId), JSON.stringify(conf));
+      }
       updateDrawerStatusBtns();
-      renderExamPaper();
+      if (state.view === 'subject' && state.compare && currentSubject) {
+        renderComparison(currentSubject, subjectRefs);
+      }
     }
 
     function updateDrawerStatusBtns() {
       if (!activeQuestion) return;
-      const status = userConfidence[activeQuestion.id] || 'unsolved';
+      const status = activeConfidenceMap()[activeQuestion.id] || 'unsolved';
       const btnM = document.getElementById('drawer-btn-mastered');
       const btnR = document.getElementById('drawer-btn-review');
       const btnU = document.getElementById('drawer-btn-unsolved');
@@ -1967,19 +2077,27 @@
     // =========================================================================
     // DRAWER OPEN / CLOSE / NAVIGATION
     // =========================================================================
+    function openListDrawer(list, qId, updateHash = true) {
+      if (!list || !list.length) return;
+      flatQuestions = list;
+      openDrawer(qId, updateHash);
+    }
+
     function openDrawer(qId, updateHash = true) {
       activeQuestion = flatQuestions.find(q => q.id === qId);
       activeQuestionIndex = flatQuestions.findIndex(q => q.id === qId);
       if (!activeQuestion) return;
 
+      const inCompare = state.view === 'subject' && Boolean(state.compare);
       state.questionId = activeQuestion.id;
       drawerStudy(activeQuestion);
-      if (updateHash && state.view === 'paper') syncHash(true);
+      if (updateHash && (state.view === 'paper' || inCompare)) syncHash(true);
 
       const qBadgeText = String(activeQuestion.q_num || '');
       document.getElementById('drawer-q-badge').textContent = /^q/i.test(qBadgeText) ? qBadgeText : `Q${qBadgeText}`;
       document.getElementById('drawer-q-title').textContent = activeQuestion.module || `Question ${activeQuestion.q_num}`;
-      document.getElementById('drawer-q-meta').textContent = `${activeQuestion.marks || 'Question'} • ${activeQuestion.part_title}`;
+      const yearPrefix = (inCompare && activeQuestion.yearLabel) ? `${activeQuestion.yearLabel} · ` : '';
+      document.getElementById('drawer-q-meta').textContent = `${yearPrefix}${activeQuestion.marks || 'Question'} • ${activeQuestion.part_title}`;
       document.getElementById('drawer-repeat').textContent = activeQuestion.repeat_tag || '';
       document.getElementById('drawer-group-badge').textContent = activeQuestion.groupLabel || 'Question Statement';
       document.getElementById('drawer-statement-text').innerHTML = renderRichContent(activeQuestion.text);
@@ -2053,9 +2171,12 @@
       panel.inert = true;
       setDrawerBackgroundInert(false);
       const prevQId = activeQuestion?.id;
+      const inCompare = state.view === 'subject' && Boolean(state.compare);
       state.questionId = null;
-      if (updateHash && state.view === 'paper') syncHash(true);
-      if (prevQId) document.getElementById(`q-row-${prevQId}`)?.focus({ preventScroll: true });
+      if (updateHash && (state.view === 'paper' || inCompare)) syncHash(true);
+      if (prevQId) {
+        (document.getElementById(`q-row-${prevQId}`) || document.getElementById(`cmp-q-${prevQId}`))?.focus({ preventScroll: true });
+      }
     }
 
     function setDrawerBackgroundInert(inert) {

@@ -15,7 +15,7 @@
 2. Update every affected section in place, including source gaps, task map, rules, workflows and links. When papers, answers, topics or figures change, run `node skills/ju-paper-update/scripts/archive-status.cjs --write` after updating the data. This regenerates only the marked block. Verify the rows against the changed sources.
 3. Before finishing, run `node --test` and review the AGENTS.md diff with the change. Include this file in the same commit or handoff. The automated check covers the snapshot. The agent is responsible for updating the prose. Report any checks that could not run.
 
-**Latest handoff · 2026-12-12** — Grouped numbered question subparts in `renderExamPaper` into a unified flat matte paper-stipple `.question-group-box` block while keeping section banners and between-question OR dividers outside. Checked `node --test` (7/7) and browser rendering on `lcs-2026`, `pe-2026`, and `em3-2027`. Known source gaps remain below.
+**Latest handoff · 2026-12-12** — Updated "By question" (`renderComparison`) to open the solution drawer in-place via `#/<subject>/compare/<slot>/<filter>/<questionId>` (`openListDrawer`) without redirecting to "By year", and added exam role badges (`slotRoleBadge`) plus `Mastered`/`Review` status badges on cards. Verified with `node --test` (7/7) and browser checks on `pe` and `lcs`. Known source gaps remain below.
 
 ## Repository skills
 
@@ -52,7 +52,7 @@ Solution presence does not establish answer accuracy.
 
 | Task | Entry points |
 |---|---|
-| Navigation, previews, search | `index.html` → `boot`, `computeHash`, `applyRouteFromHash`, `openSubject`, `renderHome`, `renderSubjectView`, `renderComparison`, `runQuestionSearch` |
+| Navigation, previews, search | `index.html` → `boot`, `computeHash`, `applyRouteFromHash`, `openSubject`, `openListDrawer`, `renderHome`, `renderSubjectView`, `slotRoleBadge`, `renderComparison`, `runQuestionSearch` |
 | Paper, drawer, math, media | `index.html` → `normalizePaper`, `renderExamPaper`, `openDrawer`, `renderRichContent`, `renderSolution`, `runKatex`, `renderMediaHtml`. Preserve sanitization, math delimiters and keyboard focus. |
 | Counting, choices, marks | `progress.js` → `numberedQuestions`, `examSections`, `answerRoutes`, `slotScore`, `examProgress`, `slotMarks`, `readiness`. UI counters in `index.html` → `updateSummaryCounters`. |
 | Topics, heatmap, mocks, revision, backup | `study.js` → `setupStudy`, `renderStudy`, `analyticsView`, `mockView`, `revisionView`, `drawerStudy`, `exportStudy`, `importStudy`. Repeat labels in `progress.js` → `topicTags`. |
@@ -70,7 +70,7 @@ node -e "const p=require('./data/papers/pspd/2025.json'); const q=p.parts.flatMa
 - Keep the mobile UI simple. Four subject tabs (By year, By question, By topic, Analytics), Revision and Mock exam shortcuts. Keep backup, dark mode and offline tools in Settings. DeepSeek was removed. The two legacy storage removals are intentional. No custom print feature requested.
 - White stacks, year covers and exam sheets in both themes. Charcoal dark UI (#212121 body, #171717 header, #2f2f2f panels). Question figures sit flush with the page, with no box. Preserve blend behavior on Mastered and Review tints and legibility in dark drawers.
 - Store each row’s confidence independently. Count a complete numbered answer once per part. Require all shared subparts and one valid OR branch. Never mix incomplete alternatives. Enforce compulsory questions, independent choice pairs, section quotas and nested “any N” groups. Mastered beats Review. Review counts as attempted. Readiness estimates mastered subpart marks along valid choices and excludes presentation marks. Keep the distinction between these two calculations.
-- Compare by **part and number**. Keep whole numbered questions together in seeded mocks. Match marks and choices, retain the original when necessary, and link back to the source. Topic tags count papers covering a similar topic, not exact wording. Regular and supplementary papers count separately.
+- Compare by **part and number**, showing exam role badges (`Compulsory`, `Choice`, `Optional`), status pills, and in-place solutions inside "By question". Keep whole numbered questions together in seeded mocks. Match marks and choices, retain the original when necessary, and link back to the source. Topic tags count papers covering a similar topic, not exact wording. Regular and supplementary papers count separately.
 - Stable paper and question IDs protect deep links, bookmarks, history, topic groups and backups. Storage keys are `ju_sem5_confidence_<paperId>` (legacy `ju_sem5_confidence_2023`), `ju_saved`, `ju_recent`, `ju_night` and `ju_ee_seen_study_update_v1`. Keep the one-time welcome dismissed across routine releases. Backup format `ju-ee-1` merges validated marks, saved IDs and recent IDs. Test in a fresh browser context without clearing user storage.
 
 ## Content workflow

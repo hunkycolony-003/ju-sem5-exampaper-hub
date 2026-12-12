@@ -56,8 +56,9 @@ function drawerStudy(q) {
     update();
   };
   update();
+  const activePid = q.paperId || paperData?.id;
   const similar = (byTopic.get(q.id) || []).map(id => byQuestion.get(id))
-    .filter(item => item && item.paperId !== paperData.id).reverse();
+    .filter(item => item && item.paperId !== activePid).reverse();
   document.getElementById('related').innerHTML = similar.length ?
     `<details><summary>Similar questions (${similar.length})</summary>${similar.map(item => studyLink(item)).join('')}</details>` : '';
 }
