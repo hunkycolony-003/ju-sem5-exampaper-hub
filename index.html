@@ -1727,29 +1727,71 @@
 
         const hideDone = document.getElementById('hide-done')?.checked;
         const visible = q => !hideDone || userConfidence[q.id] !== 'mastered';
+        let activeGroupBox = null;
+        let activeGroupNum = null;
+        const flushGroup = () => {
+          if (activeGroupBox && activeGroupBox.querySelector('.question-row')) {
+            listDiv.appendChild(activeGroupBox);
+          }
+          activeGroupBox = null;
+          activeGroupNum = null;
+        };
+        const ensureGroup = qNum => {
+          if (!activeGroupBox || activeGroupNum !== qNum) {
+            flushGroup();
+            activeGroupNum = qNum;
+            activeGroupBox = document.createElement('div');
+            activeGroupBox.className = 'question-group-box';
+          }
+          return activeGroupBox;
+        };
+
         part.rows.forEach((r, index) => {
           if (hideDone && r.kind === 'group' && !part.questions.some(q => q.groupLabel === r.label && visible(q))) return;
-          if (hideDone && r.kind === 'or') {
-            const next = part.rows.slice(index+1).find(q => q.kind === 'question');
-            const slot = numberedQuestions(part.rows).find(s => s.n === questionNumber(next?.q_num));
-            if (!slot || slot.branches.some(b => !b.some(visible))) return;
-          }
-          if (r.kind === 'question' && !visible(r)) return;
           if (r.kind === 'group') {
-            const gEl = document.createElement('div');
-            gEl.className = 'px-3 py-2 rounded-lg bg-slate-100/90 border border-slate-200 text-xs sm:text-sm font-bold text-slate-800 paper-font';
-            gEl.innerHTML = renderRichContent(r.label || '');
-            listDiv.appendChild(gEl);
+            const leadingMatch = String(r.label || '').trim().match(/^Q?\s*(\d+)\b/i);
+            if (leadingMatch) {
+              const box = ensureGroup(Number(leadingMatch[1]));
+              const ghEl = document.createElement('div');
+              ghEl.className = 'question-group-heading paper-font';
+              ghEl.innerHTML = renderRichContent(r.label || '');
+              box.appendChild(ghEl);
+            } else {
+              flushGroup();
+              const gEl = document.createElement('div');
+              gEl.className = 'px-3 py-2 rounded-lg bg-slate-100/90 border border-slate-200 text-xs sm:text-sm font-bold text-slate-800 paper-font';
+              gEl.innerHTML = renderRichContent(r.label || '');
+              listDiv.appendChild(gEl);
+            }
             return;
           }
           if (r.kind === 'or') {
+            const prev = part.rows.slice(0, index).reverse().find(q => q.kind === 'question');
+            const next = part.rows.slice(index+1).find(q => q.kind === 'question');
+            const prevN = prev ? questionNumber(prev.q_num) : null;
+            const nextN = next ? questionNumber(next.q_num) : null;
+            if (hideDone) {
+              if (prevN !== null && prevN === nextN) {
+                const slot = numberedQuestions(part.rows).find(s => s.n === nextN);
+                if (!slot || slot.branches.some(b => !b.some(visible))) return;
+              } else {
+                const hasPrev = prevN !== null && part.questions.some(q => questionNumber(q.q_num) === prevN && visible(q));
+                const hasNext = nextN !== null && part.questions.some(q => questionNumber(q.q_num) === nextN && visible(q));
+                if (!hasPrev || !hasNext) return;
+              }
+            }
             const orEl = document.createElement('div');
             orEl.className = 'flex items-center justify-center py-1 text-xs font-bold tracking-widest italic text-slate-500 paper-font';
             orEl.innerHTML = `<span class="px-4 py-0.5 border-y border-dashed border-slate-300">${escapeHtml(r.label || 'OR')}</span>`;
-            listDiv.appendChild(orEl);
+            if (prevN !== null && nextN === prevN) {
+              ensureGroup(prevN).appendChild(orEl);
+            } else {
+              flushGroup();
+              listDiv.appendChild(orEl);
+            }
             return;
           }
-          if (r.kind !== 'question') return;
+          if (r.kind !== 'question' || !visible(r)) return;
 
           const q = r;
           const status = userConfidence[q.id] || 'unsolved';
@@ -1821,8 +1863,9 @@
             </div>
           `;
 
-          listDiv.appendChild(row);
+          ensureGroup(questionNumber(q.q_num)).appendChild(row);
         });
+        flushGroup();
 
         if (!listDiv.querySelector('.question-row')) listDiv.textContent = 'All questions in this part are mastered.';
         partSection.appendChild(listDiv);

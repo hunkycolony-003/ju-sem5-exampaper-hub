@@ -129,3 +129,60 @@ html.night {
 #whats-new button { width:100%; padding:11px; background:#4338ca; color:white; border-radius:9px; font-weight:600; }
 #whats-new button:hover { background:#3730a3; }
 #whats-new button:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+
+/* Minimal unified exam-paper block for sub-questions of a single numbered question */
+.question-group-box {
+  background-color: #fafbfc;
+  background-image:
+    radial-gradient(#dce3ec 0.75px, transparent 0.75px),
+    radial-gradient(#eaedf3 0.75px, transparent 0.75px);
+  background-size: 14px 14px;
+  background-position: 0 0, 7px 7px;
+  border: 1px solid #d5dde7;
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.question-group-box .question-group-heading {
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1e293b;
+  background: #f3f5f8;
+  border-bottom: 1px solid #e2e8f0;
+}
+.question-group-box .question-row {
+  border: 0;
+  border-left: 3px solid transparent;
+  border-radius: 0;
+}
+.question-group-box .question-row + .question-row {
+  border-top: 1px solid #e2e8f0;
+}
+.question-group-box .question-row.status-unsolved {
+  background-color: transparent;
+  border-left-color: transparent;
+}
+.question-group-box .question-row.status-unsolved:hover {
+  background-color: rgba(255, 255, 255, 0.72);
+  border-left-color: #6366f1;
+}
+.question-group-box .question-row.status-mastered {
+  border-left-color: #16a34a;
+}
+.question-group-box .question-row.status-review {
+  border-left-color: #d97706;
+}
+.question-group-box > div:not(.question-row):not(.question-group-heading) {
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  background: rgba(241, 245, 249, 0.45);
+  padding: 5px 0;
+}
+@media (min-width: 640px) {
+  .question-group-box .question-group-heading {
+    padding: 9px 20px;
+    font-size: 14px;
+  }
+}

@@ -15,7 +15,7 @@
 2. Update every affected section in place, including source gaps, task map, rules, workflows and links. When papers, answers, topics or figures change, run `node skills/ju-paper-update/scripts/archive-status.cjs --write` after updating the data. This regenerates only the marked block. Verify the rows against the changed sources.
 3. Before finishing, run `node --test` and review the AGENTS.md diff with the change. Include this file in the same commit or handoff. The automated check covers the snapshot. The agent is responsible for updating the prose. Report any checks that could not run.
 
-**Latest handoff · 2026-12-12** — Added the required update rule, archive snapshot check and three installable skills. Checked the archive, skill packages and LaTeX examples. Known source gaps remain below.
+**Latest handoff · 2026-12-12** — Grouped numbered question subparts in `renderExamPaper` into a unified flat matte paper-stipple `.question-group-box` block while keeping section banners and between-question OR dividers outside. Checked `node --test` (7/7) and browser rendering on `lcs-2026`, `pe-2026`, and `em3-2027`. Known source gaps remain below.
 
 ## Repository skills
 
