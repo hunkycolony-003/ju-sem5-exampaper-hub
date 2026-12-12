@@ -1,0 +1,4 @@
+interface:
+  display_name: "JU Paper Update"
+  short_description: "Add JU EE papers, tag topics and refresh archive counts"
+  default_prompt: "Use $ju-paper-update to add the supplied paper to the JU EE archive and update the handoff."

@@ -1,0 +1,20 @@
+\documentclass[border=5pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\definecolor{JuNavy}{RGB}{12,35,75}
+\begin{document}
+\begin{tikzpicture}[JuNavy,thick,>=Stealth,
+ block/.style={draw,minimum width=15mm,minimum height=8mm}]
+\node[circle,draw,inner sep=2pt] (sum) {$\Sigma$};
+\node[block,right=15mm of sum] (g) {$G(s)$};
+\coordinate (tap) at ($(g.east)+(1,0)$);
+\node[block,below=10mm of g] (h) {$H(s)$};
+\draw[->] (-1.6,0) node[left] {$R(s)$} -- node[pos=.8,above] {$+$} (sum);
+\draw[->] (sum)-- node[above] {$E(s)$} (g);
+\draw[->] (g)-- (tap)-- ++(1,0) node[right] {$Y(s)$};
+\fill (tap) circle (1.6pt);
+\draw[->] (tap) |- (h.east);
+\draw[->] (h.west) -| (sum.south);
+\node[below left=0mm and 0mm of sum.south] {$-$};
+\end{tikzpicture}
+\end{document}

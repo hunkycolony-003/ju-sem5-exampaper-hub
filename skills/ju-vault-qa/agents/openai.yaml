@@ -1,0 +1,4 @@
+interface:
+  display_name: "JU Vault QA"
+  short_description: "Check exam choices, study views and offline figures"
+  default_prompt: "Use $ju-vault-qa to verify the changed JU EE study features on mobile and desktop."

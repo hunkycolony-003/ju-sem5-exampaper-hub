@@ -1,0 +1,26 @@
+\documentclass[border=5pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{JuNavy}{RGB}{12,35,75}
+\definecolor{ExampleGreen}{RGB}{20,95,50}
+\definecolor{PyqRed}{RGB}{140,20,25}
+\begin{document}
+\begin{tikzpicture}[v/.style={very thick,-{Stealth[length=2.5mm]}}]
+% Series RL, exp(+jwt). Voltage scale 1 cm per 20 V. Current direction only.
+\def\resV{80}\def\indV{60}
+\pgfmathsetmacro{\VR}{\resV/20}
+\pgfmathsetmacro{\VL}{\indV/20}
+\pgfmathsetmacro{\totalV}{sqrt(\resV^2+\indV^2)}
+\pgfmathsetmacro{\ang}{atan2(\VL,\VR)}
+\coordinate (O) at (0,0);
+\coordinate (A) at (\VR,0);
+\coordinate (B) at ($(A)+(0,\VL)$);
+\draw[gray,dashed,->] (O)--({\VR+1.4},0) node[right] {$I$ reference};
+\draw[v,JuNavy] (O)--(A) node[midway,below] {$V_R=\resV\,\mathrm{V}$};
+\draw[v,ExampleGreen] (A)--(B) node[midway,right] {$V_L=\indV\,\mathrm{V}$};
+\draw[v,PyqRed] (O)--(B) node[midway,above,sloped] {$V=\pgfmathprintnumber{\totalV}\,\mathrm{V}$};
+\draw (1,0) arc (0:\ang:1);
+\node at ({\ang/2}:1.35) {$\phi$};
+\draw ($(A)+(-.23,0)$)--++(0,.23)--++(.23,0);
+\end{tikzpicture}
+\end{document}

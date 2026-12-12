@@ -1,0 +1,4 @@
+interface:
+  display_name: "LaTeX Diagrams"
+  short_description: "Draw and verify circuits, phasors and TikZ figures"
+  default_prompt: "Use $latex-diagrams to draw an editable engineering figure and check the rendered result."

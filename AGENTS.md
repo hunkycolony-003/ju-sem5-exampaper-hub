@@ -7,18 +7,42 @@
 - **Use the task map below first.** Search for a function or question ID and read just that section. Avoid dumping minified vendor files, large one-line solutions, the flat JSON database or whole PDF collections.
 - `qbank_progress.md` is historical. Its pending lists, absolute paths, scripts and delegation instructions are obsolete. [STUDY.md](STUDY.md) has dependency versions and CSS build notes. In the original workspace, sibling `db/`, `Question Bank/`, ZIPs and the standalone HTML vault are separate copies. Edit this repository for the live site.
 
-## Verified baseline · 2026-12-12 · ee8c66d
+## Required for every change
 
-36 regular/supplementary papers plus one annotated edition = **37 entries**. All **816 indexed question rows** have solution content and exactly one curated topic assignment across **318 groups**. Content presence does not establish answer accuracy.
+**Update this file as part of every repository change, without waiting for a reminder.** This includes new or corrected papers, figures, features, fixes, scripts, skills and documentation. Read-only questions and checks need no edit.
 
-| ID | Subject | Papers in archive (S = supplementary) | Indexed rows |
-|---|---|---|---:|
-| pspd | Power System Planning & Design | 2023, 2024, 2024S, 2025, 2026 | 140 |
-| ispm | Intro to Statistical & Probabilistic Methods | 2022, 2023, 2023S, 2024, 2024S, 2025–27 | 181 |
-| em3 | Electrical Machine III | 2023, 2024, 2024S, 2025–27 | 146 |
-| lcs | Linear Control System | 2023, 2024, 2024S, 2025, 2026 | 98 |
-| pe | Power Electronics | 2022, 2023, 2024, 2024S, 2025, 2026 | 112 |
-| plm | Programmable Logic & Microcontroller | 2023, 2023 solved, 2024, 2024S, 2025–27 | 139 |
+1. Replace the **Latest handoff** below with the date, what changed, checks actually run and any unresolved work. Keep it short. Preserve still-open issues in the relevant section. Use Git history for past releases.
+2. Update every affected section in place, including source gaps, task map, rules, workflows and links. When papers, answers, topics or figures change, run `node skills/ju-paper-update/scripts/archive-status.cjs --write` after updating the data. This regenerates only the marked block. Verify the rows against the changed sources.
+3. Before finishing, run `node --test` and review the AGENTS.md diff with the change. Include this file in the same commit or handoff. The automated check covers the snapshot. The agent is responsible for updating the prose. Report any checks that could not run.
+
+**Latest handoff · 2026-12-12** — Added the required update rule, archive snapshot check and three installable skills. Checked the archive, skill packages and LaTeX examples. Known source gaps remain below.
+
+## Repository skills
+
+Read just the matching `SKILL.md` in this checkout, even if a local installation is older. [Installation instructions](skills/README.md) cover individual or combined installs.
+
+- [latex-diagrams](skills/latex-diagrams/SKILL.md) — editable TikZ drawings, circuits, phasors and preview helper.
+- [ju-paper-update](skills/ju-paper-update/SKILL.md) — paper transcription, solutions, topic membership and archive status.
+- [ju-vault-qa](skills/ju-vault-qa/SKILL.md) — targeted browser, progress, cache and offline checks.
+
+## Archive snapshot
+
+<!-- archive:start -->
+**37 paper entries** (36 exams, 1 annotated).
+**816/816 indexed rows** have solution content. Each belongs to one of **318 topic groups**.
+Question images have **14 references across 13 paths**.
+
+| ID | Subject | Papers (S = supplementary) | Indexed rows | Figure paths |
+|---|---|---|---:|---:|
+| pspd | Power System Planning & Design | 2023, 2024, 2024S, 2025, 2026 | 140 | 5 |
+| ispm | Introduction to Statistical and Probabilistic Methods | 2022, 2023, 2023S, 2024, 2024S, 2025, 2026, 2027 | 181 | 0 |
+| em3 | Electrical Machine - III | 2023, 2024, 2024S, 2025, 2026, 2027 | 146 | 0 |
+| lcs | Linear Control System | 2023, 2024, 2024S, 2025, 2026 | 98 | 7 |
+| pe | Power Electronics | 2022, 2023, 2024, 2024S, 2025, 2026 | 112 | 0 |
+| plm | Prog. Logic & Microcontroller | 2023, 2023 (Solved), 2024, 2024S, 2025, 2026, 2027 | 139 | 1 |
+<!-- archive:end -->
+
+Solution presence does not establish answer accuracy.
 
 - `plm-2023-solved` is the same exam in legacy `data/paper_2023.json` format (14 additional entries, `parts[].questions[]`). Preserve its IDs, links and separate progress. Exclude this duplicate from frequency totals. `setupStudy` adds it to revision separately.
 - Known source limits live in `sharedNote`. LCS 2025 lacks printed pages 4–5. PE 2022 has only Part II, 2023 only Part I, and 2024 has a conflicting heading. PLM 2026 Part II Q2(a) is excluded by syllabus. Preserve ISPM reference tables, ambiguities and exclusions. Never invent missing content.
@@ -59,9 +83,9 @@ node -e "const p=require('./data/papers/pspd/2025.json'); const q=p.parts.flatMa
 
 ## Diagram workflow
 
-All current embedded question scans have been redrawn. **14 references, 13 paths** (one LCS figure serves both alternatives). Keep already-clean figures and solution artwork unless the task concerns them.
+All current embedded question scans have been redrawn. One LCS figure serves both alternatives. Keep already-clean figures and solution artwork unless the task concerns them.
 
-- PSPD has five paths. LCS has seven and PLM has one. EM-III, ISPM and PE have no embedded question scans at this snapshot. `data/images.json` contains older scan dimensions. Inspect the actual PNG for current size.
+- `data/images.json` contains older scan dimensions. Inspect the actual PNG for current size.
 - Editable TikZ in `figures/pspd/questions.tex` and `figures/lcs-plm/questions.tex`. Run the matching `sh figures/pspd/render.sh` or `sh figures/lcs-plm/render.sh` with Tectonic and Poppler. Check page-to-file mapping before reordering. Scripts overwrite the mapped PNGs.
 - Question assets live in `data/assets/<subject>/<paperId>/`. Solution illustrations live in `data/assets/<subject>/solutions/`. Preserve printed labels, signs, arrow directions, geometry, time transitions and figure numbers. Omit handwritten work. Compare the render against the scan at reading size.
 - Replacing a PNG at an existing path can leave stale copies. Bump the figure query version in `renderMediaHtml` and update the worker’s figure refresh logic in `sw.js` so installed workers upgrade. Extend both path matchers for new subjects. Test a stale offline library as well as a fresh load.
@@ -80,4 +104,3 @@ python3 -m http.server 8141 --bind 127.0.0.1
 - Use HTTP at `http://127.0.0.1:8141/`. `tests/progress.test.cjs` exercises real papers, choices, marks and asset paths. It extracts `normalizePaper` from the HTML, so update that harness if moving the function. Browser checks are separate.
 - Smoke routes as needed: `#/em3/compare/2-9/all` for choices, `#/ispm/analytics/-/all` for heatmaps, `#/revision/review` for saved work, `#/pspd/pspd-2025/pspd-2025-p2-2b` for a diagram. Check mobile (~360 px) and laptop (~1366 px), light/dark, no page overflow, Back/Escape and reload persistence. For offline changes, download in Settings, disconnect, reload and open a solution with math and figures.
 - When publishing is in scope, review staged files, push the intended commit to `origin/main` and verify the deployed page and changed assets after Pages updates. Distinguish local tests from live verification. Avoid committing scratch renders, PDFs, OCR caches or personal data.
-- Keep this guide short. When the baseline or workflows change, update the affected section with verified facts and remaining gaps. Use Git history for individual releases.

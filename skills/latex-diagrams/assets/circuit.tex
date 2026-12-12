@@ -1,0 +1,19 @@
+\documentclass[border=5pt]{standalone}
+\usepackage[european,straightvoltages]{circuitikz}
+\definecolor{JuNavy}{RGB}{12,35,75}
+\begin{document}
+\begin{circuitikz}[color=JuNavy]
+% RC low-pass. Both port voltages use the bottom rail as reference.
+\coordinate (in) at (0,2);
+\coordinate (tap) at (3,2);
+\coordinate (out) at (4.6,2);
+\draw (in) to[R,l=$R$,o-*] (tap) to[short,-o] (out);
+\draw (0,0) to[short,o-*] (3,0) to[short,-o] (4.6,0);
+\draw (tap) to[C,l=$C$] (3,0);
+\foreach \x/\port in {0/in,4.6/out}{
+  \node at (\x,1.6) {$+$};
+  \node at (\x,1) {$v_{\mathrm{\port}}$};
+  \node at (\x,.4) {$-$};
+}
+\end{circuitikz}
+\end{document}
