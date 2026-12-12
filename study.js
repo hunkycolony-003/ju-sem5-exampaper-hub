@@ -90,26 +90,26 @@ function renderTopicQuestionList(host, title, items, papers) {
     <p>${items.length} questions across ${paperCount} papers${masteredCount ? ` · ${masteredCount} mastered` : ''}</p>
     <div class="study-box">${items.map(q => {
       const st = getConf(q.paperId)[q.questionId] || 'unsolved';
-      const stBadge = st === 'mastered'
-        ? '<span class="cmp-role-badge bg-emerald-100 text-emerald-800 border border-emerald-200">Mastered</span>'
-        : st === 'review'
-          ? '<span class="cmp-role-badge bg-amber-100 text-amber-800 border border-amber-200">Review</span>'
-          : '';
       const hasNorm = normQMap.has(q.questionId);
       const href = hasNorm ? studyUrl('topics', state.option, state.examFilter, q.questionId) : questionUrl(q);
-      return `<a id="topic-q-${escapeHtml(q.questionId)}" ${hasNorm ? `data-topic-qid="${escapeHtml(q.questionId)}"` : ''} class="study-link" href="${href}">
-        <span class="flex items-center justify-between gap-2 flex-wrap">
-          <span class="flex items-center gap-1.5 flex-wrap">${questionLabel(q)} ${stBadge}</span>
-          <span>↗</span>
-        </span>
-        <section class="q-rich-body paper-font text-base">${renderRichContent(q.textLatex)}</section>
-        ${renderMediaHtml(q)}</a>`;
+      return `<div class="q-list-row">
+        ${statusToggleBtnHtml(q.paperId, q.questionId, st, q.qNum)}
+        <a id="topic-q-${escapeHtml(q.questionId)}" ${hasNorm ? `data-topic-qid="${escapeHtml(q.questionId)}"` : ''} class="flex-1 min-w-0 block" href="${href}">
+          <span class="flex items-center justify-between gap-2 flex-wrap accent">
+            <span class="flex items-center gap-1.5 flex-wrap">${questionLabel(q)} <span data-status-badge>${statusBadgeHtml(st)}</span></span>
+            <span>↗</span>
+          </span>
+          <section class="q-rich-body paper-font text-base mt-1">${renderRichContent(q.textLatex)}</section>
+          ${renderMediaHtml(q)}
+        </a>
+      </div>`;
     }).join('')}</div>`;
   host.querySelectorAll('[data-topic-qid]').forEach(link => link.onclick = e => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     openListDrawer(studyFlatQuestions, link.dataset.topicQid, true);
   });
+  bindStatusToggles(host);
   runKatex(host);
 }
 
@@ -135,24 +135,26 @@ function renderStudy(subject, refs) {
   }).filter(t => t.count).sort((a,b) => b.count-a.count || a.name.localeCompare(b.name));
   if (state.study === 'analytics') return analyticsView(host,topics,papers);
   const subjectThemes = (typeof topicThemes !== 'undefined' && topicThemes[subject.id]) || [];
+  const themeItemsFor = th => {
+    const seen = new Set();
+    return topics
+      .filter(t => th.topics.includes(t.key))
+      .flatMap(t => t.items)
+      .filter(q => {
+        if (seen.has(q.questionId)) return false;
+        if (!th.ignorePart) {
+          const pNum = /part\s*-?\s*II\b/i.test(q.part || '') ? 2 : 1;
+          if (pNum !== th.part) return false;
+        }
+        seen.add(q.questionId);
+        return true;
+      })
+      .sort((a,b) => b.year - a.year || String(a.qNum).localeCompare(String(b.qNum)));
+  };
   if (state.option.startsWith('theme-')) {
     const th = subjectThemes.find(t => 'theme-' + t.key === state.option);
     if (th) {
-      const seen = new Set();
-      const items = topics
-        .filter(t => th.topics.includes(t.key))
-        .flatMap(t => t.items)
-        .filter(q => {
-          if (seen.has(q.questionId)) return false;
-          if (!th.ignorePart) {
-            const pNum = /part\s*-?\s*II\b/i.test(q.part || '') ? 2 : 1;
-            if (pNum !== th.part) return false;
-          }
-          seen.add(q.questionId);
-          return true;
-        })
-        .sort((a,b) => b.year - a.year || String(a.qNum).localeCompare(String(b.qNum)));
-      renderTopicQuestionList(host, `Part ${th.part === 1 ? 'I' : 'II'} · ${th.name}`, items, papers);
+      renderTopicQuestionList(host, `Part ${th.part === 1 ? 'I' : 'II'} · ${th.name}`, themeItemsFor(th), papers);
       return;
     }
   }
@@ -376,6 +378,7 @@ function mockView(host,subject,papers) {
   select.onchange = shuffle.onclick = () => {
     location.hash = studyUrl('mock',select.value+'.'+(version+1));
   };
+  bindStatusToggles(host);
   runKatex(host);
 }
 

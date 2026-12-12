@@ -190,7 +190,7 @@ html.night {
   }
 }
 
-/* By-question role badges */
+/* By-question role badges & By-topic module cards */
 .cmp-role-badge {
   display: inline-flex;
   align-items: center;
@@ -207,6 +207,50 @@ html.night {
 .cmp-q-link:hover {
   background: var(--soft);
 }
+.q-list-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  transition: background-color .15s ease;
+}
+.q-list-row:last-child {
+  border-bottom: 0;
+}
+.q-list-row:hover {
+  background: var(--soft);
+}
+.q-status-toggle {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  margin-top: 2px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--hint);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color .15s, border-color .15s, color .15s;
+}
+.q-status-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.q-status-toggle[data-status="mastered"] {
+  background: #059669;
+  border-color: #059669;
+  color: #fff;
+}
+.q-status-toggle[data-status="review"] {
+  background: #d97706;
+  border-color: #d97706;
+  color: #fff;
+}
+.night .q-status-toggle[data-status="mastered"]:hover { background: #047857; color: #fff; }
+.night .q-status-toggle[data-status="review"]:hover { background: #b45309; color: #fff; }
 .topic-part-head {
   font-size: 12px;
   font-weight: 700;
