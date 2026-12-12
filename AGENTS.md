@@ -15,7 +15,7 @@
 2. Update every affected section in place, including source gaps, task map, rules, workflows and links. When papers, answers, topics or figures change, run `node skills/ju-paper-update/scripts/archive-status.cjs --write` after updating the data. This regenerates only the marked block. Verify the rows against the changed sources.
 3. Before finishing, run `node --test` and review the AGENTS.md diff with the change. Include this file in the same commit or handoff. The automated check covers the snapshot. The agent is responsible for updating the prose. Report any checks that could not run.
 
-**Latest handoff · 2026-12-12** — Aligned Power Electronics (`pe`) Part I & Part II references, Part II topic divisions, and solution diagrams with the official Drive notes (`SR_Notes.pdf`, `SR_Power Electronics.pdf`, `SR NOTES POWER ELECTRONICS 2nd part.pdf`, `PowElectronics Part1 Shivani.pdf`, `NM Notes.pdf`) and `akt_new/` (`LEC-1`–`LEC-5`, `SEMI-CONVERTERS.pdf`, with `AKT/Akt ch-6.pdf` retained only for 3-phase SCR rectifiers): split PE Part II in `topic-names.js` into 4 `akt_new`-aligned modules (`p2-1ph-diode`, `p2-3ph-diode`, `p2-controlled`, `p2-semi`), moved `pe-2026-p2-2a` from `half-diode` to `half-rle` in `data/topic-groups.json`, standardized Part II `q.topic` labels, fixed wrong/placeholder page refs and removed redundant opening citation lines across all 112 solutions in `data/papers/pe/2022–2026.json`, fixed `pe-2024-p2-3` rounding (`1.456 V_m`), pointed `pe-2024s-p1-5c` to `p1_scr_dvdt_didt_snubber.png`, fixed Zener orientation and top rail in `data/assets/pe/solutions/p1_scr_gate_protection.png` (with `?v=2` in `index.html` and refresh matcher in `sw.js`), and ran `data/rebuild_db.py` + `archive-status.cjs --write`. Verified with `node --test` (7/7), `archive-status.cjs --check`, and browser checks on `http://127.0.0.1:8141/`. Known source gaps remain below.
+**Latest handoff · 2026-12-12** — Replaced 37 of 46 PE solution figures directly with cropped/extracted diagrams from the official lecture notes (`22` Part 1 + `15` Part 2, including new `p2_fw_bridge_rectifier.png` for `pe-2024s-p2-1`), and marked the **9 remaining generated PE figures** (`12` question entries) with `**[Generated diagram — pending review]**` and `note_ref.diagram_status = "generated-pending-review"` for follow-up review (listed under Diagram workflow). Updated captions, bumped `?v=4` cache-busting for all `data/assets/pe/solutions/*.png` in `index.html` and `sw.js`, regenerated `offline-files.json`, rebuilt via `data/rebuild_db.py` + `archive-status.cjs --write`, and verified with `node --test`, `archive-status.cjs --check`, and live browser checks. Known source gaps remain below.
 
 ## Repository skills
 
@@ -84,6 +84,17 @@ node -e "const p=require('./data/papers/pspd/2025.json'); const q=p.parts.flatMa
 ## Diagram workflow
 
 All current embedded question scans have been redrawn. One LCS figure serves both alternatives. Keep already-clean figures and solution artwork unless the task concerns them.
+
+- **Pending PE generated-diagram review (9 files across 12 questions, marked in-page with `[Generated diagram — pending review]`):**
+  - `data/assets/pe/solutions/p1_mosfet_soa.png` (`pe-2025-p1-4c`)
+  - `data/assets/pe/solutions/p1_power_losses_switch.png` (`pe-2022-p1-5b`, `pe-2024-p1-5b`, `pe-2024s-p1-5b`)
+  - `data/assets/pe/solutions/p2_hw_r_fwd.png` (`pe-2023-p1-1a`)
+  - `data/assets/pe/solutions/p2_fw_bridge_iso_rectifier.png` (`pe-2026-p2-1`)
+  - `data/assets/pe/solutions/p2_fw_diode_rl_fwd.png` (`pe-2023-p1-1b`)
+  - `data/assets/pe/solutions/p2_fw_controlled_rl_fwd.png` (`pe-2024-p2-5ii`)
+  - `data/assets/pe/solutions/p2_semi_converter_r.png` (`pe-2025-p2-5ii`, `pe-2026-p2-2b`)
+  - `data/assets/pe/solutions/p2_three_phase_hw_scr_alpha60.png` (`pe-2023-p1-2`)
+  - `data/assets/pe/solutions/p2_three_phase_fw_controlled_alpha45.png` (`pe-2023-p1-4`)
 
 - `data/images.json` contains older scan dimensions. Inspect the actual PNG for current size.
 - Editable TikZ in `figures/pspd/questions.tex` and `figures/lcs-plm/questions.tex`. Run the matching `sh figures/pspd/render.sh` or `sh figures/lcs-plm/render.sh` with Tectonic and Poppler. Check page-to-file mapping before reordering. Scripts overwrite the mapped PNGs.

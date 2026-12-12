@@ -753,8 +753,11 @@
 
     function renderSolution(container, markdown) {
       container.innerHTML = solutionMarkdown.parse(markdown);
-      container.querySelectorAll('img[src$="p1_scr_gate_protection.png"]').forEach(img => {
-        img.src = img.getAttribute('src') + '?v=2';
+      container.querySelectorAll('img[src]').forEach(img => {
+        const src = img.getAttribute('src');
+        if (/data\/assets\/pe\/solutions\/[^?]+\.png$/.test(src)) {
+          img.src = src + '?v=4';
+        }
       });
       container.querySelectorAll('table').forEach(table => {
         const wrapper = document.createElement('div');
