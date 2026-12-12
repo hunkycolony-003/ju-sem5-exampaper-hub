@@ -1,0 +1,109 @@
+% PSPD Part II: printed question figures, in chronological order.
+% Coordinates reproduce the paper layout, not a uniform scale in metres.
+\documentclass[tikz,border=6pt]{standalone}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\tikzset{
+  paper/.style={x=.5pt,y=-.5pt,line width=1.05pt,line cap=round,line join=round,
+                font=\fontsize{12}{14}\selectfont, inner sep=1.5pt},
+  dim/.style={<->,>={Stealth[length=7pt,width=6pt]}},
+  open/.style={<->,>={Straight Barb[length=8pt,width=9pt]}},
+  axis/.style={dash pattern=on 2.7pt off 3pt,line width=.8pt},
+  space/.style={fill=white,inner sep=2pt},
+  under/.style={decorate,decoration={brace,mirror,amplitude=5pt}}
+}
+\begin{document}
+% 2023 Q1(b). The printed caption under the left group is just "Side".
+\begin{tikzpicture}[paper,font=\sffamily\bfseries\fontsize{12}{14}\selectfont]
+  \foreach \x/\y in {0/0,0/122,0/244,336/0,336/122}{
+    \draw (\x,\y) circle[radius=12pt];
+    \draw[axis] (\x-47,\y)--(\x+47,\y);
+  }
+  \foreach \x in {0,336}{
+    \draw[axis] (\x,-52)--(\x,44);
+    \draw (\x,-80)--(\x,-50);
+    \draw[under] (\x-42,284)--(\x+42,284);
+  }
+  \draw[dim] (0,-66)--node[space]{6m}(336,-66);
+  \foreach \y in {0,122,244} \draw (-97,\y)--(-50,\y);
+  \foreach \y in {0,122} \draw (386,\y)--(433,\y);
+  \foreach \x/\y in {-72/0,-72/122,408/0}
+    \draw[dim] (\x,\y)--node[space]{4m}(\x,\y+122);
+  \foreach \x/\y/\name in {28/29/a,28/151/b,31/269/c,308/29/d,308/151/e}
+    \node at (\x,\y){\name};
+  \node at (0,319){Side};
+  \node at (336,319){Side B};
+  \node at (168,356){Fig.-1};
+\end{tikzpicture}
+
+% 2024 Q2(b)
+\begin{tikzpicture}[paper,font=\fontsize{13}{15}\selectfont]
+  \foreach \x in {0,392}{
+    \foreach \y in {0,110}{
+      \draw (\x,\y) circle[radius=11pt];
+      \draw[axis] (\x-48,\y)--(\x+48,\y);
+      \draw[axis] (\x,\y-40)--(\x,\y+40);
+    }
+  }
+  \draw[open] (4,-35)--node[space]{1.6m}(388,-35);
+  \draw[open] (-51,3)--node[left]{0.8m}(-51,107);
+  \node at (-34,-23){a};
+  \node at (428,-23){b};
+  \node at (-31,77){a$^{\prime}$};
+  \node at (426,77){b$^{\prime}$};
+  \node at (174,132){Fig.1};
+\end{tikzpicture}
+
+% 2025 Q2(b)
+\begin{tikzpicture}[paper,font=\bfseries\fontsize{12}{14}\selectfont]
+  \foreach \x in {0,125,250,540,665}{
+    \draw (\x,0) circle[radius=12pt];
+    \draw (\x,-12)--(\x,12);
+  }
+  \foreach \a/\b/\d in {0/125/5,125/250/5,250/540/10,540/665/5}
+    \draw[open] (\a+2,0)--node[above]{\d m}(\b-2,0);
+  \draw[under] (-14,39)--(274,39);
+  \draw[under] (510,39)--(706,39);
+  \node at (130,76){Conductor\quad X};
+  \node at (608,76){Conductor\quad Y};
+  \node at (350,87){Fig.1};
+\end{tikzpicture}
+
+% 2026 Q2(b): transposed double circuit. No student construction lines.
+\begin{tikzpicture}[paper,font=\bfseries\fontsize{10}{12}\selectfont,
+  dim/.style={<->,>={Stealth[length=5pt,width=5pt]}}]
+  \foreach \w/\y/\d/\leftname/\rightname in
+    {120/0/6/a/c,154/118/8/b/b,120/236/6/c/a}{
+    \foreach \x in {-\w,\w}{
+      \draw (\x,\y) circle[radius=8.5pt];
+      \draw (\x,\y-17)--(\x,\y-33);
+    }
+    \draw[dim] (-\w,\y-26)--node[space]{\d m}(\w,\y-26);
+    \node at (-\w,\y+32){\leftname};
+    \node at (\w,\y+32){\rightname$^{\prime}$};
+  }
+  \foreach \y in {0,118,236} \draw (242,\y)--(274,\y);
+  \foreach \y in {0,118} \draw[dim] (258,\y)--node[space]{3.5m}(258,\y+118);
+  \node at (0,288){Fig.1};
+\end{tikzpicture}
+
+% 2026 Q3(b)
+\begin{tikzpicture}[paper,font=\bfseries\fontsize{10}{12}\selectfont]
+  \foreach \x in {0,312}{
+    \draw (\x,0) circle[radius=15pt];
+    \draw (\x,-73)--(\x,-39);
+  }
+  \draw[open] (0,-56)--node[space]{1.2m}(312,-56);
+  \node at (42,2){a};
+  \node at (270,2){b};
+  \foreach \x in {104,208}{
+    \draw (\x,184) circle[radius=9.5pt];
+    \draw (\x,128)--(\x,156);
+  }
+  \draw[open] (104,142)--node[below]{0.4m}(208,142);
+  \node at (77,204){1};
+  \node at (237,201){2};
+  \foreach \y in {0,184} \draw (353,\y)--(385,\y);
+  \draw[open] (369,0)--node[space]{0.85m}(369,184);
+  \node at (156,246){Fig.2};
+\end{tikzpicture}
+\end{document}
