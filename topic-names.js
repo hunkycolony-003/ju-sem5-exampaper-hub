@@ -72,19 +72,19 @@ const topicThemes = {
       topics: ['state-model','state-transfer','phase','eigen','diagonal','similarity'] }
   ],
   pe: [
-    { key: 'p1-devices', part: 1, ignorePart: true, short: 'Devices', name: 'Power semiconductor devices',
+    { key: 'p1-devices', part: 1, short: 'Devices', name: 'Power semiconductor devices',
       topics: ['ideal-switch','diode-construction','diode-types','diode-loss','equivalent','recovery','schottky','bjt','base-drive','quasi','quasi-drive','mosfet','mosfet-parameters','igbt','thyristor','latching','gate-drive','gate-protection','protection','losses','soa','speed','temperature'] },
-    { key: 'p1-choppers', part: 1, ignorePart: true, short: 'Choppers', name: 'Choppers (DC–DC converters)',
+    { key: 'p1-choppers', part: 1, short: 'Choppers', name: 'Choppers (DC–DC converters)',
       topics: ['buck','boost','buck-boost','duty','current-limit','frequency','pwm'] },
-    { key: 'p1-inverters', part: 1, ignorePart: true, short: 'Inverters', name: 'Inverters',
+    { key: 'p1-inverters', part: 1, short: 'Inverters', name: 'Inverters',
       topics: ['bridge','push-pull'] },
-    { key: 'p2-1ph-diode', part: 2, ignorePart: true, short: '1-Ph diode', name: 'Single-phase uncontrolled diode rectifiers',
+    { key: 'p2-1ph-diode', part: 2, short: '1-Ph diode', name: 'Single-phase uncontrolled diode rectifiers',
       topics: ['half-diode','freewheel','half-rle','half-filter','full-diode','full-freewheel','full-rle','full-filter'] },
-    { key: 'p2-3ph-diode', part: 2, ignorePart: true, short: '3-Ph diode', name: 'Three-phase uncontrolled diode rectifiers',
+    { key: 'p2-3ph-diode', part: 2, short: '3-Ph diode', name: 'Three-phase uncontrolled diode rectifiers',
       topics: ['three-half-diode','three-full-diode'] },
-    { key: 'p2-controlled', part: 2, ignorePart: true, short: 'SCR rectifiers', name: 'Phase-controlled SCR rectifiers',
+    { key: 'p2-controlled', part: 2, short: 'SCR rectifiers', name: 'Phase-controlled SCR rectifiers',
       topics: ['controlled-bridge','three-half-scr','three-full-scr'] },
-    { key: 'p2-semi', part: 2, ignorePart: true, short: 'Semi-converters', name: 'Single- & three-phase semi-converters',
+    { key: 'p2-semi', part: 2, short: 'Semi-converters', name: 'Single- & three-phase semi-converters',
       topics: ['semi','three-semi'] }
   ],
   plm: [

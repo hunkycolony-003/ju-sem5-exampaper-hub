@@ -13,3 +13,4 @@ extract 'SR_Power Electronics' 14 70 62 190 134 p1_full_bridge_inverter
 extract 'PowElectronics Part1 Shivani' 3 68 677 165 56 p1_core
 extract 'PowElectronics Part1 Shivani' 3 76 26 281 74 p1_controller
 extract 'PowElectronics Part1 Shivani' 9 17 356 524 443 p1_blocking_n_minus_layer
+extract 'SR_Power Electronics' 11 0 148 487 520 p1_push_pull_inverter
