@@ -133,7 +133,7 @@
 html.night {
   color-scheme:dark; --card:#2f2f2f; --ink:#ececec; --hint:#b4b4b4; --line:#424242;
   --soft:#3a3a3a; --accent:#d6d6ff; --muted:#252525;
-  --bg-page:#212121; --bg-sheet:#2f2f2f;
+  --bg-page:#16161D; --bg-sheet:#2f2f2f;
   --ink-primary:#ececec; --ink-muted:#a3a3a3; --ink-subtle:#9ca3af;
   --rule-control:#424242; --rule-switcher:#424242; --rule-card:#424242;
   --rule-toolbar:#3c3c3c; --rule-edge:#3d3d3d;
@@ -142,13 +142,13 @@ html.night {
   --purple-focus:rgba(129, 140, 248, 0.35);
   --purple-counter:#a5b4fc; --purple-tag:#5b57d6;
 }
-.night body { background:#212121; color:var(--ink); }
+.night body { background:var(--bg-page); color:var(--ink); }
 .night .vault-header {
   --vault-accent:#e4a39b; --vault-rule:var(--line); --vault-muted:var(--hint);
   color:var(--ink);
 }
 .night .vault-field { background:var(--card); border-color:var(--line); }
-.night ::-webkit-scrollbar-track { background:#212121; }
+.night ::-webkit-scrollbar-track { background:var(--bg-page); }
 .night ::-webkit-scrollbar-thumb { background:#555; }
 .night .stack-card .inline-flex.rounded-full { background:var(--card); color:var(--ink); }
 /* Leave paper contents in their original light palette, including confidence badges. */
