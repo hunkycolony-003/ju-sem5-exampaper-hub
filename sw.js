@@ -1,17 +1,17 @@
 // Scope all offline lookups to this repository, even on shared github.io origins.
 const root = self.registration.scope;
 const pointer = new URL('offline-version',root).href;
-// Older offline snapshots (including their HTML) use the original image URLs.
-// Refresh just those entries as a batch before taking over from the old worker.
+// The HTML selects the versioned figure URL. Refresh both entry points with the papers.
 async function refreshPaperFigures() {
   const meta = await caches.open(root + 'settings');
   const active = await meta.match(pointer);
   if (!active) return;
   const library = await caches.open(await active.text());
-  // Update PE answers and their figures together, including newly added paths.
+  // Refresh PE answers including the revised inverter equations, along with their figures.
   const manifest = await fetch(new URL('offline-files.json', root), {cache:'reload'});
   if (!manifest.ok) throw Error('Cannot refresh offline figures');
   const paths = (await manifest.json()).filter(path =>
+    path === './' || path === 'index.html' ||
     /^data\/(?:papers\/pe\/.*\.json$|assets\/(?:(pspd|lcs|plm)\/\1-|pe\/solutions\/.*\.png$))/.test(path));
   await library.addAll(paths.map(path => new Request(new URL(path, root), {cache:'reload'})));
 }
