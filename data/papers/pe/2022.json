@@ -9,7 +9,7 @@
   "hasDiagram": false,
   "parts": [
     {
-      "partLabel": "PART - II",
+      "partLabel": "PART - I",
       "refCode": "Ex/EE/PC/B/T/314",
       "headerLines": [
         "Bachelor of Electrical Engineering, 3rd Year 1st Sem. Exam, 2022",
@@ -20,7 +20,8 @@
       "subMarksText": null,
       "scriptNote": "Use a separate Answer-Script for each part",
       "instructions": "Answer question no. 3 and any two from the rest",
-      "sharedNote": "The scan contains two pages, both headed PART - II. The other part is absent.",
+      "headerNote": "Actually appears as Part II in the paper; Part II is absent.",
+      "sharedNote": null,
       "footerNote": null,
       "rows": [
         {
@@ -301,7 +302,7 @@
     }
   ],
   "sourceNotes": [
-    "The scan contains two pages, both headed PART - II. The other part is absent."
+    "Actually appears as Part II in the paper; Part II is absent."
   ],
   "syllabusExclusions": []
 }

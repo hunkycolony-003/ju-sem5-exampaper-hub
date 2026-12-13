@@ -968,6 +968,7 @@
           title: partTitle,
           marks: part.marks || 50,
           instructions: part.instructions || '',
+          headerNote: part.headerNote || null,
           sharedNote: part.sharedNote || null,
           footerNote: part.footerNote || '',
           number: /part\s*-?\s*II\b/i.test(partTitle) ? 2 : pIdx + 1,
@@ -1883,6 +1884,9 @@
               <h3 class="text-lg font-bold text-slate-900 mt-1 uppercase paper-font font-serif tracking-wide">
                 ${escapeHtml(subTitle)}
               </h3>
+            ` : ''}
+            ${part.headerNote ? `
+              <p class="text-xs text-slate-500 mt-1 italic">${escapeHtml(part.headerNote)}</p>
             ` : ''}
           </div>
 

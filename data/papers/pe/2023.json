@@ -9,7 +9,7 @@
   "hasDiagram": false,
   "parts": [
     {
-      "partLabel": "PART - I",
+      "partLabel": "PART - II",
       "refCode": "Ex/EE/PC/B/T/314/2023",
       "headerLines": [
         "B.E. ELECTRICAL ENGINEERING THIRD YEAR FIRST SEMESTER EXAM 2023",
@@ -20,7 +20,8 @@
       "subMarksText": "(50 marks for this part)",
       "scriptNote": "Use a separate Answer-Script for each part",
       "instructions": "Answer any Three Questions<br>All symbols used have their usual significance<br>(Two marks are reserved for neatness)",
-      "sharedNote": "The scan contains one page, headed PART - I. The other part is absent.",
+      "headerNote": "Actually appears as Part I in the paper; Part I is absent.",
+      "sharedNote": null,
       "footerNote": null,
       "rows": [
         {
@@ -175,7 +176,7 @@
     }
   ],
   "sourceNotes": [
-    "The scan contains one page, headed PART - I. The other part is absent."
+    "Actually appears as Part I in the paper; Part I is absent."
   ],
   "syllabusExclusions": []
 }

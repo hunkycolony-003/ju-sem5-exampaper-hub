@@ -15,7 +15,7 @@
 2. Update every affected section in place, including source gaps, task map, rules, workflows and links. When papers, answers, topics or figures change, run `node skills/ju-paper-update/scripts/archive-status.cjs --write` after updating the data. This regenerates only the marked block. Verify the rows against the changed sources.
 3. Before finishing, run `node --test` and review the AGENTS.md diff with the change. Include this file in the same commit or handoff. The automated check covers the snapshot. The agent is responsible for updating the prose. Report any checks that could not run.
 
-**Latest handoff · 2026-12-13** — F1 header and ribbon favicon/app icons. Chrome checks covered search, settings, home navigation and PE subject/paper layouts at 320, 360, 640 and 1366 px. Verified both header themes, icon dimensions, Node tests and diff hygiene.
+**Latest handoff · 2026-12-13** — Switched PE `2022` (`PART - II` -> `PART - I`) and `2023` (`PART - I` -> `PART - II`) so part headings, `By question` / `By topic` groupings, and search index match syllabus Parts I and II; added subtle `part.headerNote` rendering directly below the Part badge (`Actually appears as Part II in the paper; Part II is absent.` / `Actually appears as Part I in the paper; Part I is absent.`) and removed `ignorePart` from `pe` themes in `topic-names.js`. Rebuilt data via `data/rebuild_db.py`, checked archive status, ran `node --test` (`8/8`), verified locally on `http://127.0.0.1:8141/`, and verified live GitHub Pages deployment. Original paper gaps remain below.
 
 ## Repository skills
 
@@ -45,7 +45,7 @@ Question images have **14 references across 13 paths**.
 Solution presence does not establish answer accuracy.
 
 - `plm-2023-solved` is the same exam in legacy `data/paper_2023.json` format (14 additional entries, `parts[].questions[]`). Preserve its IDs, links and separate progress. Exclude this duplicate from frequency totals. `setupStudy` indexes it separately.
-- Known source limits live in `sharedNote`. LCS 2025 lacks printed pages 4–5. PE 2022 has only Part II, 2023 only Part I, and 2024 has a conflicting heading. PLM 2026 Part II Q2(a) is excluded by syllabus. Preserve ISPM reference tables, ambiguities and exclusions. Never invent missing content.
+- Known source limits live in `sharedNote` and `headerNote`. LCS 2025 lacks printed pages 4–5. PE 2022 covers only Part I (scan headed Part II), 2023 only Part II (scan headed Part I), and 2024 has a conflicting heading. PLM 2026 Part II Q2(a) is excluded by syllabus. Preserve ISPM reference tables, ambiguities and exclusions. Never invent missing content.
 - The archive starts at 2022. Preserve printed year labels including 2027. When extending the range, check the title and archive strings, `boot` filters, and `MIN_YEAR` in the builder.
 
 ## Go straight to the relevant code
