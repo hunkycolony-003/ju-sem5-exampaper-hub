@@ -11,7 +11,11 @@
 
 **Update this file as part of every repository change, without waiting for a reminder.** This includes new or corrected papers, figures, features, fixes, scripts, skills and documentation. Read-only questions and checks need no edit.
 
-1. Replace the **Latest handoff · 2026-12-13** — Corrected eight PE inverter solutions across five papers. Restored the push-pull equations and added four time-linked class board crops. Rebuilt indexes and offline manifest. Nine Node tests passed. Checked all eight drawers in Chrome at 360 px dark and 1366 px light, plus the push-pull topic offline and an upgrade from the previous download. Source gaps remain below.
+1. Replace the **Latest handoff** below with the date, what changed, checks actually run and any unresolved work. Keep it short. Preserve still-open issues in the relevant section. Use Git history for past releases.
+2. Update every affected section in place, including source gaps, task map, rules, workflows and links. When papers, answers, topics or figures change, run `node skills/ju-paper-update/scripts/archive-status.cjs --write` after updating the data. This regenerates only the marked block. Verify the rows against the changed sources.
+3. Before finishing, run `node --test` and review the AGENTS.md diff with the change. Include this file in the same commit or handoff. The automated check covers the snapshot. The agent is responsible for updating the prose. Report any checks that could not run.
+
+**Latest handoff · 2026-12-13** — Corrected eight PE inverter solutions across five papers. Restored the push-pull equations and added four time-linked class board crops. Rebuilt indexes and offline manifest. Nine Node tests passed. Checked all eight drawers in Chrome at 360 px dark and 1366 px light, plus the push-pull topic offline and an upgrade from the previous download. Retained repository update instructions and the source gaps below.
 
 ## Repository skills
 
