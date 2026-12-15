@@ -80,7 +80,7 @@ test('readiness respects marks, OR, nested quotas, required questions and missin
   const p = papers['em3-2027'];
   const both = Object.fromEntries(p.parts[0].questions.slice(0,2).map(q => [q.id,'mastered']));
   assert.equal(app.readiness(p,both).earned,10);
-  assert.equal(app.readiness(papers['lcs-2025'],{}).available,62);
+  assert.equal(app.readiness(papers['lcs-2025'],{}).available,100);
   const pe = papers['pe-2026'];
   const optional = Object.fromEntries(pe.parts[0].questions.filter(q => !q.q_num.startsWith('3')).map(q => [q.id,'mastered']));
   assert.equal(app.readiness(pe,optional).earned,32);
@@ -106,4 +106,21 @@ test('all topics have names, broad themes, and offline files exist', () => {
     }
   }
   for (const path of require('../offline-files.json')) assert.ok(fs.existsSync(path),path);
+});
+
+test('LCS 2025 Part II requires Q1a, either Q1b, both Q2 parts and one each of Q3 and Q4', () => {
+  const paper = papers['lcs-2025'];
+  const part = paper.parts[1];
+  const marks = {};
+  const master = (...keys) => {
+    for (const key of keys) marks['lcs-2025-p2-' + key] = 'mastered';
+  };
+  master('q1b', 'q1b-2', 'q2a', 'q3', 'q3-2', 'q4', 'q4-transfer');
+  assert.equal(app.examProgress(part, marks).done, 2);
+  assert.equal(app.readiness(paper, marks).earned, 39);
+  master('q1a', 'q2b');
+  assert.equal(app.examProgress(part, marks).done, 4);
+  assert.equal(app.readiness(paper, marks).earned, 50);
+  delete marks['lcs-2025-p2-q4-transfer'];
+  assert.equal(app.readiness(paper, marks).earned, 50);
 });

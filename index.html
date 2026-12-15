@@ -331,6 +331,7 @@
       border-radius: 0.5rem;
       box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
     }
+    .solution-prose img[src*="data/assets/lcs/solutions/"],
     .solution-prose img[src*="data/assets/pe/solutions/"] {
       padding: 0;
       border: 0;
@@ -760,6 +761,8 @@
         const src = img.getAttribute('src');
         if (/data\/assets\/pe\/solutions\/[^?]+\.png$/.test(src)) {
           img.src = src + '?v=6';
+        } else if (src.endsWith('data/assets/lcs/solutions/p1_bode_2025_q6.png')) {
+          img.src = src + '?v=2';
         }
       });
       container.querySelectorAll('table').forEach(table => {

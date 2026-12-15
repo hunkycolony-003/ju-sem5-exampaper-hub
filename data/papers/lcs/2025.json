@@ -21,7 +21,7 @@
       "subMarksText": "(50 marks for each part)",
       "scriptNote": "Use Separate Answer script for each part",
       "instructions": "Question nos. 1 and 2 are Compulsory (10+10=20 marks)\nAnswer any one question from Question nos. 3 and 4 (15 marks)\nAnswer any one question from Question nos. 5 and 6 (15 marks)",
-      "sharedNote": "Source note: The scan is faded on printed page 3. The transfer functions in Questions 5 and 6 have been traced over in ink and are transcribed as visible.",
+      "sharedNote": null,
       "footerNote": null,
       "rows": [
         {
@@ -100,7 +100,7 @@
           "diagramCaption": null,
           "images": [],
           "questionId": "lcs-2025-p1-2b",
-          "solution": "**Steady-State Errors for $G(s) = \\dfrac{20}{s^2(s+4)(s+5)}$:**\n*(Ref: `notes/SS/LinearControlSystem_LectureNotes_2024_PartA.pdf`, pp. 35–42, Slides 70–84)*\n\nSince $G(s)$ has $N = 2$ poles at the origin, it is a **Type 2** unity feedback system. Its static error constants are:\n- $K_p = \\lim_{s\\to 0} G(s) = \\infty$\n- $K_v = \\lim_{s\\to 0} sG(s) = \\lim_{s\\to 0} \\dfrac{20}{s(s+4)(s+5)} = \\infty$\n- $K_a = \\lim_{s\\to 0} s^2 G(s) = \\lim_{s\\to 0} \\dfrac{20}{(s+4)(s+5)} = \\dfrac{20}{4 \\times 5} = \\mathbf{1\\;\\text{sec}^{-2}}$\n\nNow compute steady-state error $e_{ss} = \\lim_{s\\to 0} \\dfrac{sR(s)}{1 + G(s)}$ for each input:\n\n**(i) Input $r_1(t) = 20\\,u(t) \\implies R_1(s) = \\dfrac{20}{s}$:**\n$$e_{ss,1} = \\frac{20}{1 + K_p} = \\frac{20}{1 + \\infty} = \\mathbf{0}$$\n\n**(ii) Input $r_2(t) = 20t\\,u(t) \\implies R_2(s) = \\dfrac{20}{s^2}$:**\n$$e_{ss,2} = \\frac{20}{K_v} = \\frac{20}{\\infty} = \\mathbf{0}$$\n\n**(iii) Input $r_3(t) = 20t^2\\,u(t) = 40\\!\\left(\\dfrac{t^2}{2}u(t)\\right) \\implies R_3(s) = 20\\cdot\\dfrac{2!}{s^3} = \\dfrac{40}{s^3}$:**\n$$e_{ss,3} = \\lim_{s\\to 0} \\frac{s(40/s^3)}{1 + G(s)} = \\lim_{s\\to 0} \\frac{40}{s^2 + s^2 G(s)} = \\frac{40}{K_a} = \\frac{40}{1} = \\mathbf{40}$$\n\n$$\\boxed{e_{ss,1} = 0, \\qquad e_{ss,2} = 0, \\qquad e_{ss,3} = 40}$$"
+          "solution": "**Check stability first.** For unity negative feedback the closed-loop characteristic polynomial is\n$$p(s)=s^2(s+4)(s+5)+20=s^4+9s^3+20s^2+20.$$\nIts Routh array is\n$$\\begin{array}{c|rrr}\ns^4&1&20&20\\\\\ns^3&9&0&0\\\\\ns^2&20&20&0\\\\\ns^1&-9&0&0\\\\\ns^0&20&0&0\n\\end{array}$$\nThe first column changes sign twice. There are two right-half-plane poles.\n\n**What the error constants predict.** This is a type 2 loop, so $K_p=K_v=\\infty$ and $K_a=\\lim_{s\\to0}s^2G(s)=1$. For a stable closed loop the usual calculation would give\n\n- Step $20u(t)$ gives $20/(1+K_p)=0$.\n- Ramp $20tu(t)$ gives $20/K_v=0$.\n- Parabola $20t^2u(t)$ gives $40/K_a=40$, since its Laplace transform is $40/s^3$.\n\n**Conclusion for the printed plant.** Here\n$$E(s)=R(s)\\frac{s^2(s+4)(s+5)}{p(s)}.$$\nNone of the three inputs cancels the unstable poles. The final-value theorem therefore does not apply. The values $0,0,40$ are formal limits only. **None of the three errors settles to a finite value.**"
         },
         {
           "kind": "question",
@@ -158,7 +158,7 @@
           "diagramCaption": null,
           "images": [],
           "questionId": "lcs-2025-p1-6",
-          "solution": "**Compensator Design via Bode Plot ($G(s) = \\dfrac{K}{s(s+5)(s+10)}$):**\n*(Ref: `notes/SS/LinearControlSystem_LectureNotes_2024_PartA.pdf`, pp. 127–135, Slides 264–270)*\n\n**1. Solution for Printed/Transcribed Specification ($K_v = 1\\;\\text{sec}^{-1}$, $\\phi_m \\ge 45^\\circ$):**\n$$K_v = \\lim_{s\\to 0} sG(s) = \\frac{K}{5 \\times 10} = \\frac{K}{50} = 1 \\implies \\mathbf{K = 50}$$\nSo $G(s) = \\dfrac{50}{s(s+5)(s+10)}$. Checking uncompensated gain crossover frequency $|G(j\\omega_{gc})| = 1$:\n- At $\\omega_{gc} = \\mathbf{0.977\\;\\text{rad/s}}$: $|G(j0.977)| = 1.000$ ($0\\;\\text{dB}$),\n- $\\angle G(j0.977) = -90^\\circ - \\tan^{-1}\\!\\left(\\frac{0.977}{5}\\right) - \\tan^{-1}\\!\\left(\\frac{0.977}{10}\\right) = -90^\\circ - 11.06^\\circ - 5.58^\\circ = -106.63^\\circ$,\n- **Uncompensated Phase Margin:** $\\phi_m = 180^\\circ - 106.63^\\circ = \\mathbf{73.37^\\circ \\ge 45^\\circ}$.\nBecause the uncompensated system with $K=50$ already meets both $K_v = 1\\;\\text{sec}^{-1}$ and $\\phi_m \\ge 45^\\circ$ with ample margin ($73.4^\\circ$), **pure proportional gain $G_c(s) = 1$ suffices** (or if faster response is desired, a unity-DC-gain lead network preserves $K_v = 1$ while raising crossover frequency).\n\n---\n\n**2. Official Lecture Notes Exact Worked Problem ($K_v = 10\\;\\text{sec}^{-1}$, `PartA` pp. 126–135, Slides 252–270):**\n*(Note: Since scan page 3 is faded near $K_v$, the exact plant appears in Prof. SS's lecture notes with $K_v = 10\\;\\text{sec}^{-1}$):*\n- $K_v = \\frac{K}{50} = 10 \\implies \\mathbf{K = 500}$, giving uncompensated $\\omega_{gc} = 5.72\\;\\text{rad/s}$ and $\\phi_m = 11.4^\\circ \\lt 45^\\circ$.\n- **Uncompensated Frequency Response (`PartA` p. 133, Slide 266):**\n\n| $\\omega\\;(\\text{rad/s})$ | $M\\;(\\text{dB})$ | $\\phi\\;(\\text{deg})$ |\n| :---: | :---: | :---: |\n| $1$ | $+19.79$ | $-107.02^\\circ$ |\n| $2$ | $+13.16$ | $-123.11^\\circ$ |\n| $4$ | $+5.17$ | $-150.46^\\circ$ |\n| $6$ | $-0.77$ | $-171.16^\\circ$ |\n| $8$ | $-5.725$ | $-186.65^\\circ$ |\n| $10$ | $-10.00$ | $-198.43^\\circ$ |\n\n- **Option A — Lead Compensator (`PartA` pp. 126–128, 134, Slide 268):** Choose $\\omega_c = 8\\;\\text{rad/s}$ (where $M = -5.725\\;\\text{dB}$, so required compensator gain $M_c = +5.725\\;\\text{dB}$, giving $c = |G_c(j8)|^2 = 10^{5.725/10} = 3.737$, $\\phi_c = 186.65^\\circ - (180^\\circ - 45^\\circ) = 51.65^\\circ$, $q = \\tan 51.65^\\circ = 1.264$). Solving $(q^2 - c + 1)\\alpha^2 + 2q^2 c\\,\\alpha + c(q^2 c + c - 1) = 0$ gives $\\alpha = 12.725$ and $\\omega_z = 4.78\\;\\text{rad/s}$, $\\omega_p = \\alpha\\omega_z = 60.82\\;\\text{rad/s}$:\n  $$G_c(s) = \\frac{12.725\\,(s + 4.78)}{s + 60.82} \\qquad (\\omega_c = 8.0\\;\\text{rad/s},\\; \\phi_m = 45.0^\\circ,\\; K_v = 10)$$\n- **Option B — Lag Compensator (`PartA` pp. 129–130, 135, Slide 270):** Choose $\\omega_c = 2\\;\\text{rad/s}$ (where $M = +13.164\\;\\text{dB}$, so lag attenuation needed is $-13.164\\;\\text{dB}$ and $\\phi_c = 135^\\circ - 123.11^\\circ = 11.89^\\circ$ lag):\n  $$G_c(s) = \\frac{0.2124\\,(s + 0.543)}{s + 0.1153} \\qquad (\\omega_c = 2.0\\;\\text{rad/s},\\; \\phi_m = 45.0^\\circ,\\; K_v = 10)$$\n\n![Bode plot comparison for G(s)=K/(s(s+5)(s+10)) for K=50 and K=500 with lead compensation](data/assets/lcs/solutions/p1_bode_2025_q6.png)"
+          "solution": "**Compensator Design via Bode Plot ($G(s) = \\dfrac{K}{s(s+5)(s+10)}$):**\n*(Ref: `notes/SS/LinearControlSystem_LectureNotes_2024_PartA.pdf`, pp. 127–135, Slides 264–270)*\n\n**1. Solution for Printed Specification ($K_v = 1\\;\\text{sec}^{-1}$, $\\phi_m \\ge 45^\\circ$):**\n$$K_v = \\lim_{s\\to 0} sG(s) = \\frac{K}{5 \\times 10} = \\frac{K}{50} = 1 \\implies \\mathbf{K = 50}$$\nSo $G(s) = \\dfrac{50}{s(s+5)(s+10)}$. Checking uncompensated gain crossover frequency $|G(j\\omega_{gc})| = 1$:\n- At $\\omega_{gc} = \\mathbf{0.977\\;\\text{rad/s}}$: $|G(j0.977)| = 1.000$ ($0\\;\\text{dB}$),\n- $\\angle G(j0.977) = -90^\\circ - \\tan^{-1}\\!\\left(\\frac{0.977}{5}\\right) - \\tan^{-1}\\!\\left(\\frac{0.977}{10}\\right) = -90^\\circ - 11.06^\\circ - 5.58^\\circ = -106.63^\\circ$,\n- **Uncompensated Phase Margin:** $\\phi_m = 180^\\circ - 106.63^\\circ = \\mathbf{73.37^\\circ \\ge 45^\\circ}$.\nBecause the uncompensated system with $K=50$ already meets both $K_v = 1\\;\\text{sec}^{-1}$ and $\\phi_m \\ge 45^\\circ$ with ample margin ($73.4^\\circ$), **pure proportional gain $G_c(s) = 1$ suffices** (or if faster response is desired, a unity-DC-gain lead network preserves $K_v = 1$ while raising crossover frequency).\n\nThe crossover follows from $\\omega^2(\\omega^2+25)(\\omega^2+100)=2500$. The phase margin is measured from the phase curve at this same frequency to $-180^\\circ$.\n\n![Bode magnitude and phase for K = 50](data/assets/lcs/solutions/p1_bode_2025_q6.png)\n*The printed velocity constant gives K = 50. The dashed line marks the 0 dB crossover.*"
         }
       ]
     },
@@ -166,18 +166,128 @@
       "partLabel": "PART - II",
       "refCode": "Ex/EE/PC/B/T/313/2025",
       "headerLines": [
-        "B.E. ELECTRICAL ENGINEERING",
-        "THIRD YEAR FIRST SEMESTER EXAMINATION 2025",
-        "LINEAR CONTROL SYSTEM"
+        "B.E. ELECTRICAL ENGINEERING THIRD YEAR FIRST SEMESTER",
+        "EXAMINATION, 2025",
+        "Linear Control System"
       ],
-      "timeText": "Time: Three hours",
+      "timeText": "Time: Three Hours",
       "marksText": "Full Marks: 100",
-      "subMarksText": "(50 marks for each part)",
-      "scriptNote": "Use Separate Answer script for each part",
-      "instructions": null,
-      "sharedNote": "Source note: Printed pages 4 and 5 are missing from the supplied scan. Printed page 6 contains the alternative Question 4 only.",
+      "subMarksText": "(50 Marks)",
+      "scriptNote": "Use a separate Answer-script for each part",
+      "instructions": "Answer all the Questions.",
+      "sharedNote": null,
       "footerNote": null,
       "rows": [
+        {
+          "kind": "question",
+          "qNum": "Q1a",
+          "marks": "05",
+          "co": "CO1",
+          "topic": "Stability of linear systems",
+          "textLatex": "For an LTI system prove the following proposition:\n\nThe positiveness of all the coefficients of the characteristic equation is necessary and sufficient for the stability of the systems of first and second order.",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "questionId": "lcs-2025-p2-q1a",
+          "solution": "Take real coefficients and normalize the leading coefficient to be positive. Asymptotic stability requires every root to have a strictly negative real part.\n\n**First order.** For $a_1s+a_0=0$, the pole $-a_0/a_1$ is negative exactly when $a_0>0$, since $a_1>0$.\n\n**Second order.** Write $p(s)=a_2s^2+a_1s+a_0$ with $a_2>0$. If the roots are $r_1,r_2$, then\n$$r_1+r_2=-\\frac{a_1}{a_2},\\qquad r_1r_2=\\frac{a_0}{a_2}.$$\n\n- **Necessity.** Two negative real roots have negative sum and positive product. For a stable conjugate pair $-\\sigma\\pm j\\omega$ with $\\sigma>0$, the sum is $-2\\sigma$ and the product is $\\sigma^2+\\omega^2$. Either way, $a_1,a_0>0$.\n- **Sufficiency.** Positive coefficients give a negative sum and positive product. Real roots must then both be negative. Complex roots have common real part $-a_1/(2a_2)<0$.\n\nThus strict positivity is both necessary and sufficient in these two orders. For higher orders the remaining Routh conditions must also be checked."
+        },
+        {
+          "kind": "question",
+          "qNum": "Q1b",
+          "marks": "07",
+          "co": "CO2",
+          "topic": "Stability of linear systems",
+          "textLatex": "The state space representation of a third order system is given below.\n$$\\begin{bmatrix}\\dot x_1\\\\\\dot x_2\\\\\\dot x_3\\end{bmatrix}=\\begin{bmatrix}0&1&0\\\\0&0&1\\\\-6&-11&-6\\end{bmatrix}\\begin{bmatrix}x_1\\\\x_2\\\\x_3\\end{bmatrix}+\\begin{bmatrix}0\\\\0\\\\1\\end{bmatrix}u$$\n$$y=\\begin{bmatrix}1&0&0\\end{bmatrix}\\begin{bmatrix}x_1\\\\x_2\\\\x_3\\end{bmatrix}$$\nDetermine the stability of the system using Routh’s criterion.",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "questionId": "lcs-2025-p2-q1b",
+          "solution": "**Characteristic polynomial.** For the free response set $u=0$. Expanding along the first row,\n$$p(s)=\\det(sI-A)=\\begin{vmatrix}s&-1&0\\\\0&s&-1\\\\6&11&s+6\\end{vmatrix}$$\n$$=s[s(s+6)+11]+6=s^3+6s^2+11s+6.$$\n\n**Routh test.** The first entry of the $s^1$ row is $(6\\cdot11-1\\cdot6)/6=10$.\n$$\\begin{array}{c|rr}\ns^3&1&11\\\\s^2&6&6\\\\s^1&10&0\\\\s^0&6&0\n\\end{array}$$\nThe first column $1,6,10,6$ is strictly positive. There are no right-half-plane or imaginary-axis roots, so the system is **asymptotically stable**. As a check, $p(s)=(s+1)(s+2)(s+3)$.\n\n*Course notes · MM, Concept of Stability, pp. 32–33.*"
+        },
+        {
+          "kind": "or"
+        },
+        {
+          "kind": "question",
+          "qNum": "Q1b",
+          "marks": "07",
+          "co": "CO2",
+          "topic": "Stability of linear systems",
+          "textLatex": "The characteristic equation for a certain feedback control system is given below. Ascertain the stability of the system.\n$$q(s)=s^4+20s^3+224s^2+1240s+2400+K=0$$",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "questionId": "lcs-2025-p2-q1b-2",
+          "solution": "**Routh array.** The $s^2$ row starts with $(20\\cdot224-1240)/20=162$. The next leading entry is\n$$\\frac{162\\cdot1240-20(2400+K)}{162}=\\frac{20(7644-K)}{162}.$$\nHence\n$$\\begin{array}{c|rrr}\ns^4&1&224&2400+K\\\\\ns^3&20&1240&0\\\\\ns^2&162&2400+K&0\\\\\ns^1&20(7644-K)/162&0&0\\\\\ns^0&2400+K&0&0\n\\end{array}$$\nStrict positivity requires $2400+K>0$ and $7644-K>0$. Thus the system is **asymptotically stable** for\n$$\\boxed{-2400<K<7644}.$$\nFor positive gain take $0<K<7644$. Zero gain also gives a stable polynomial.\n\n**Boundaries.** At $K=-2400$ a root is at the origin. At $K=7644$ the $s^1$ row vanishes. The auxiliary polynomial $162s^2+10044=162(s^2+62)$ gives poles $\\pm j\\sqrt{62}$, and the other factor is $s^2+20s+162$. Both endpoints are marginal. Below the lower bound there is one right-half-plane root, and above the upper bound there are two.\n\n*Course notes · MM, Concept of Stability, pp. 32–33.*"
+        },
+        {
+          "kind": "question",
+          "qNum": "Q2a",
+          "marks": "06",
+          "co": "CO3",
+          "topic": "Block diagrams and signal flow graphs",
+          "textLatex": "State and explain Mason’s Gain Formula.",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "questionId": "lcs-2025-p2-q2a",
+          "solution": "For a signal flow graph with source $R$ and output $C$, Mason’s formula gives\n$$\\boxed{\\frac{C}{R}=\\frac{\\sum_{k=1}^{m}P_k\\Delta_k}{\\Delta}}.$$\n\n1. A **forward path** runs from source to output without repeating a node. Its gain $P_k$ is the product of its signed branch gains.\n2. A **loop** returns to its starting node without repeating another node. Its gain $L_i$ includes all feedback signs. Two loops are non-touching if they have no common node.\n3. The **graph determinant** is\n$$\\Delta=1-\\sum_i L_i+\\sum_{i<j}L_iL_j-\\sum_{i<j<k}L_iL_jL_k+\\cdots.$$\nInclude only mutually non-touching loops in each product, counting each combination once.\n4. For the **path cofactor** $\\Delta_k$, recompute the determinant after excluding every loop touching path $k$. If no loops remain, $\\Delta_k=1$.\n\nFor example, two non-touching loops give $\\Delta=(1-L_1)(1-L_2)$. If only the first touches the path, $\\Delta_k=1-L_2$.\n\n*Course notes · MM, Block Diagram Algebra, p. 13, equation (11).*"
+        },
+        {
+          "kind": "question",
+          "qNum": "Q2b",
+          "marks": "06",
+          "co": "CO3",
+          "topic": "Block diagrams and signal flow graphs",
+          "textLatex": "Construct a Signal Flow Graph for the for the following set of linear equations. Find the gain $y_2/y_1$.\n$$\\begin{aligned}\ny_2&=ay_1-gy_3\\\\\ny_3&=ey_2+cy_4\\\\\ny_4&=by_2-dy_4\n\\end{aligned}$$",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "questionId": "lcs-2025-p2-q2b",
+          "solution": "Draw each term as a branch from the variable on the right to the node on the left. In particular, $-dy_4$ gives a self-loop.\n\n![Signal flow graph with branches a, e, b, c, feedback −g and self-loop −d](data/assets/lcs/solutions/p2_graph_2025.png)\n*The output node is y₂. The branch marked −g runs from y₃ back to y₂.*\n\n**Loops and determinant.** The loop gains are\n$$L_1=-eg,\\qquad L_2=-bcg,\\qquad L_3=-d.$$\nOnly $L_1$ and $L_3$ are non-touching. The loop through $b,c,-g$ shares nodes with both others.\n$$\\Delta=1+eg+bcg+d+deg.$$\n\n**Forward path.** The only simple path from $y_1$ to $y_2$ has gain $a$. Removing loops that touch this path leaves the self-loop at $y_4$, so $\\Delta_1=1+d$. Mason’s formula gives\n$$\\boxed{\\frac{y_2}{y_1}=\\frac{a(1+d)}{(1+d)(1+eg)+bcg}}.$$\n\n**Check.** Multiply the first equation by $1+d$, substitute $y_3=ey_2+cy_4$ and use $(1+d)y_4=by_2$. Collecting $y_2$ gives the same denominator.\n\n*Course notes · MM, Block Diagram Algebra, pp. 12–13.*"
+        },
+        {
+          "kind": "question",
+          "qNum": "Q3",
+          "marks": "14",
+          "co": "CO4",
+          "topic": "Stability of linear systems",
+          "textLatex": "Sketch the Nyquist plot for a system with the following open-loop transfer function. By use of Nyquist criterion only, determine the range of values of K for which the system is stable.\n$$G(s)H(s)=\\frac{K(1+0.5s)(s+1)}{(1+10s)(s-1)}$$",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "questionId": "lcs-2025-p2-q3",
+          "solution": "**1. Count open-loop poles.** Let $L=GH$ and use negative feedback. The poles are $-0.1$ and $+1$, so $P=1$. Traverse the right-half-plane contour clockwise, with $\\omega$ increasing from $-\\infty$ to $+\\infty$. Counting counterclockwise encirclements as positive, $N=P-Z$. Stability requires **one counterclockwise encirclement of $-1$**.\n\n**2. Locate the real-axis crossings.** For $s=j\\omega$, multiply by the conjugate of the denominator. Write $D=(1+100\\omega^2)(1+\\omega^2)$.\n$$\\operatorname{Re}L=K\\frac{5\\omega^4-23\\omega^2-1}{D},$$\n$$\\operatorname{Im}L=K\\frac{3\\omega(5-13\\omega^2)}{2D}.$$\nThe positive-frequency branch has these landmarks.\n\n| Frequency (rad/s) | Real-axis point |\n| --- | --- |\n| $0$ | $-K$ |\n| $\\sqrt{5/13}$ | $-K/6$ |\n| $\\infty$ | $K/20$ |\n\nFor positive $K$ it starts above the real axis, crosses downward at $-K/6$ and approaches $K/20$ from below. Reflect in the real axis and reverse the arrows for negative frequencies. Equal numerator and denominator degrees make the large semicircle map to the point $K/20$.\n\n![Nyquist diagram at K = 10 with the two lobes and critical point](data/assets/lcs/solutions/p2_nyquist_2025.png)\n*Example with K = 10. Blue traces positive frequencies and rust traces negative frequencies. The small right lobe surrounds −1 counterclockwise.*\n\n**3. Apply the encirclement test.** For $0<K<1$, the critical point is outside both lobes. For $1<K<6$, it lies inside the clockwise left lobe. For $K>6$, it lies in the counterclockwise right lobe because\n$$-K/6<-1<K/20.$$\nHence the **positive-gain stability range** is $\\boxed{K>6}$. At $K=1$ the curve passes through $-1$ at zero frequency. At $K=6$ it passes through $-1$ at $\\omega=\\pm\\sqrt{5/13}$. Neither gives asymptotic stability.\n\n**If signed gains are allowed**, a negative gain rotates the curve through $180^\\circ$ without reversing the traversal. The counterclockwise lobe then contains $-1$ if $K/20<-1<-K/6$, adding $\\boxed{K<-20}$. At $K=-20$ the high-frequency endpoint is $-1$, so the feedback interconnection is singular. Zero gain leaves the unstable plant mode uncontrolled.\n\n*Course notes · MM, Nyquist Stability Part I, p. 7, symmetry and the infinite arc.*"
+        },
+        {
+          "kind": "or"
+        },
+        {
+          "kind": "question",
+          "qNum": "Q3",
+          "marks": "14",
+          "co": "CO4",
+          "topic": "Root locus",
+          "textLatex": "Plot the Root-Locus for a unity feedback system whose open-loop transfer function is as follows\n$$G(s)H(s)=\\frac{K}{s(s+2)(s+5)}$$\nAlso determine and indicate on the sketch i) number and angles of asymptotes, ii) the centroid, iii) the breakaway point/ points, if any, iv) intersection of the root locus and the asymptotes with the imaginary axis, if any v) the range of gain $K$ for which the closed loop system remains stable, vi) line for damping ratio, $\\zeta=0.5$ and the value of $K$ for this damping ratio.",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "questionId": "lcs-2025-p2-q3-2",
+          "solution": "The closed-loop equation is $s^3+7s^2+10s+K=0$. For $K\\ge 0$, the three branches start at $0,-2,-5$. There are no finite zeros. The odd-count rule selects $(-\\infty,-5)$ and $(-2,0)$ on the real axis.\n\n![Root locus with poles, asymptotes, breakaway, imaginary-axis crossings and damping lines](data/assets/lcs/solutions/p2_locus_2025.png)\n*Blue shows the locus as gain increases. Grey dashed lines show the oblique asymptotes. The third points left along the real axis. Rust dots mark the damping-ratio intersections.*\n\n**(i)–(ii) Asymptotes and centroid.** With three more poles than zeros, there are three asymptotes.\n$$\\theta_q=\\frac{(2q+1)180^\\circ}{3},\\quad q=0,1,2.$$\nThus the angles are $60^\\circ,180^\\circ,300^\\circ$ and the centroid is $\\sigma_a=(0-2-5)/3=-7/3$.\n\n**(iii) Breakaway.** On the real axis $K=-s(s+2)(s+5)$. Therefore\n$$\\frac{dK}{ds}=0\\Rightarrow 3s^2+14s+10=0,$$\n$$s=\\frac{-7\\pm\\sqrt{19}}3.$$\nOnly $s_b=(-7+\\sqrt{19})/3\\approx-0.8804$ lies on a positive-gain segment. The other root lies between $-5$ and $-2$. The poles at $0$ and $-2$ meet at $s_b$ and leave as a conjugate pair.\n\n**(iv) Imaginary-axis intersections.** Substitute $s=j\\omega$. Equating real and imaginary parts gives\n$$K=7\\omega^2,\\qquad \\omega(10-\\omega^2)=0.$$\nThe locus starts at the origin for $K=0$ and crosses at $\\boxed{s=\\pm j\\sqrt{10}}$ for $K=70$. The oblique asymptotes cross separately at $s=\\pm j(7/3)\\tan60^\\circ=\\pm j7/\\sqrt3$. The leftward ray never reaches the imaginary axis.\n\n**(v) Stability.** The Routh first column is $1,7,(70-K)/7,K$. All four are positive exactly for $\\boxed{0<K<70}$.\n\n**(vi) Damping ratio.** Draw rays at $\\pm60^\\circ$ to the negative real axis. With $\\zeta=1/2$, write the conjugate-pair factor as $s^2+\\omega_n s+\\omega_n^2$ and the remaining factor as $s+p$. Matching coefficients gives\n$$p+\\omega_n=7,\\qquad \\omega_n(p+\\omega_n)=10.$$\nThus $\\omega_n=10/7$ and $p=39/7$. The marked poles are\n$$s=-\\frac57\\pm j\\frac{5\\sqrt3}{7},\\qquad\n\\boxed{K=p\\omega_n^2=\\frac{3900}{343}\\approx11.37}.$$"
+        },
+        {
+          "kind": "question",
+          "qNum": "Q4",
+          "marks": "12",
+          "co": "CO5",
+          "topic": "State variable analysis",
+          "textLatex": "A system is described by\n$$\\begin{bmatrix}\\dot x_1\\\\\\dot x_2\\\\\\dot x_3\\end{bmatrix}=\\begin{bmatrix}-1&-4&-1\\\\-1&-6&-2\\\\-1&-2&-3\\end{bmatrix}\\begin{bmatrix}x_1\\\\x_2\\\\x_3\\end{bmatrix}+\\begin{bmatrix}0\\\\1\\\\1\\end{bmatrix}u$$\nand\n$$y=\\begin{bmatrix}1&1&1\\end{bmatrix}\\begin{bmatrix}x_1\\\\x_2\\\\x_3\\end{bmatrix}.$$\nFind the transfer function of the system.",
+          "diagramSvg": null,
+          "diagramCaption": null,
+          "images": [],
+          "questionId": "lcs-2025-p2-q4-transfer",
+          "solution": "**1. Form the resolvent.** For zero initial conditions and no direct feedthrough,\n$$(sI-A)X=BU,\\qquad Y=CX.$$\nHence $G(s)=C(sI-A)^{-1}B$, where\n$$M=sI-A=\\begin{bmatrix}s+1&4&1\\\\1&s+6&2\\\\1&2&s+3\\end{bmatrix}.$$\n\n**2. Denominator.** Expand along row one.\n$$\\begin{aligned}\n\\det M&=(s+1)[(s+6)(s+3)-4]\\\\\n&\\quad-4[(s+3)-2]+[2-(s+6)]\\\\\n&=s^3+10s^2+18s+6.\n\\end{aligned}$$\n\n**3. Numerator.** Because $B=[0,1,1]^T$, add columns two and three of the adjugate. For example, the first entry is $-[4(s+3)-2]+[8-(s+6)]=-5s-8$.\n$$\\operatorname{adj}(M)B=\n\\begin{bmatrix}-5s-8\\\\s^2+2s+1\\\\s^2+5s+4\\end{bmatrix}.$$\nMultiplication by $C=[1,1,1]$ adds the three components, giving $2s^2+2s-3$. Thus\n$$\\boxed{\\frac{Y(s)}{U(s)}=\\frac{2s^2+2s-3}{s^3+10s^2+18s+6}}.$$\nAs a check, $\\lim_{s\\to\\infty}sG(s)=2=CB$.\n\n*Course notes · MM, State Variable Modeling Techniques, Part I, p. 13, equation (32).*"
+        },
         {
           "kind": "or"
         },
