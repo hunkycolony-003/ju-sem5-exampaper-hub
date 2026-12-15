@@ -7,11 +7,13 @@ async function refreshPaperFigures() {
   const active = await meta.match(pointer);
   if (!active) return;
   const library = await caches.open(await active.text());
-  // Refresh PE answers including the revised inverter equations, along with their figures.
+  // Refresh the restored LCS paper, search and topic indexes with their new figures.
   const manifest = await fetch(new URL('offline-files.json', root), {cache:'reload'});
   if (!manifest.ok) throw Error('Cannot refresh offline figures');
   const paths = (await manifest.json()).filter(path =>
-    path === './' || path === 'index.html' ||
+    ['./', 'index.html', 'data/index.json', 'data/questions.json', 'data/topic-groups.json',
+     'data/papers/lcs/2025.json'].includes(path) ||
+    path.startsWith('data/assets/lcs/solutions/') ||
     /^data\/(?:papers\/pe\/.*\.json$|assets\/(?:(pspd|lcs|plm)\/\1-|pe\/solutions\/.*\.png$))/.test(path));
   await library.addAll(paths.map(path => new Request(new URL(path, root), {cache:'reload'})));
 }

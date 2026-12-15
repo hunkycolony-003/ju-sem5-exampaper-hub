@@ -15,7 +15,7 @@
 2. Update every affected section in place, including source gaps, task map, rules, workflows and links. When papers, answers, topics or figures change, run `node skills/ju-paper-update/scripts/archive-status.cjs --write` after updating the data. This regenerates only the marked block. Verify the rows against the changed sources.
 3. Before finishing, run `node --test` and review the AGENTS.md diff with the change. Include this file in the same commit or handoff. The automated check covers the snapshot. The agent is responsible for updating the prose. Report any checks that could not run.
 
-**Latest handoff · 2026-12-13** — Corrected eight PE inverter solutions across five papers. Restored the push-pull equations and added four time-linked class board crops. Rebuilt indexes and offline manifest. Nine Node tests passed. Checked all eight drawers in Chrome at 360 px dark and 1366 px light, plus the push-pull topic offline and an upgrade from the previous download. Retained repository update instructions and the source gaps below.
+**Latest handoff · 2026-12-15** — Restored LCS 2025 Part II from the complete scan, added eight worked answers and updated four plots and diagrams. Corrected Part I Q2(b) stability and Q6 gain. Rebuilt search, topics and offline files. Ten Node tests passed, including choice credit and 100 available marks. Checked 11 drawers in Chrome at 360 and 1366 px and a stale offline cache upgrade.
 
 ## Repository skills
 
@@ -29,7 +29,7 @@ Read just the matching `SKILL.md` in this checkout, even if a local installation
 
 <!-- archive:start -->
 **37 paper entries** (36 exams, 1 annotated).
-**816/816 indexed rows** have solution content. Each belongs to one of **318 topic groups**.
+**824/824 indexed rows** have solution content. Each belongs to one of **318 topic groups**.
 Question images have **14 references across 13 paths**.
 
 | ID | Subject | Papers (S = supplementary) | Indexed rows | Figure paths |
@@ -37,7 +37,7 @@ Question images have **14 references across 13 paths**.
 | pspd | Power System Planning & Design | 2023, 2024, 2024S, 2025, 2026 | 140 | 5 |
 | ispm | Introduction to Statistical and Probabilistic Methods | 2022, 2023, 2023S, 2024, 2024S, 2025, 2026, 2027 | 181 | 0 |
 | em3 | Electrical Machine - III | 2023, 2024, 2024S, 2025, 2026, 2027 | 146 | 0 |
-| lcs | Linear Control System | 2023, 2024, 2024S, 2025, 2026 | 98 | 7 |
+| lcs | Linear Control System | 2023, 2024, 2024S, 2025, 2026 | 106 | 7 |
 | pe | Power Electronics | 2022, 2023, 2024, 2024S, 2025, 2026 | 112 | 0 |
 | plm | Prog. Logic & Microcontroller | 2023, 2023 (Solved), 2024, 2024S, 2025, 2026, 2027 | 139 | 1 |
 <!-- archive:end -->
@@ -45,7 +45,7 @@ Question images have **14 references across 13 paths**.
 Solution presence does not establish answer accuracy.
 
 - `plm-2023-solved` is the same exam in legacy `data/paper_2023.json` format (14 additional entries, `parts[].questions[]`). Preserve its IDs, links and separate progress. Exclude this duplicate from frequency totals. `setupStudy` indexes it separately.
-- Known source limits live in `sharedNote` and `headerNote`. LCS 2025 lacks printed pages 4–5. PE 2022 covers only Part I (scan headed Part II), 2023 only Part II (scan headed Part I), and 2024 has a conflicting heading. PLM 2026 Part II Q2(a) is excluded by syllabus. Preserve ISPM reference tables, ambiguities and exclusions. Never invent missing content.
+- Known source limits live in `sharedNote` and `headerNote`. PE 2022 covers only Part I (scan headed Part II), 2023 only Part II (scan headed Part I), and 2024 has a conflicting heading. PLM 2026 Part II Q2(a) is excluded by syllabus. Preserve ISPM reference tables, ambiguities and exclusions. Never invent missing content.
 - The archive starts at 2022. Preserve printed year labels including 2027. When extending the range, check the title and archive strings, `boot` filters, and `MIN_YEAR` in the builder.
 
 ## Go straight to the relevant code
@@ -82,10 +82,13 @@ node -e "const p=require('./data/papers/pspd/2025.json'); const q=p.parts.flatMa
 4. Maintain `data/topic-groups.json` by stable question ID and `topic-names.js` by matching subject/group key. The builder does not curate topics. Check each indexed ID occurs exactly once under its own subject. Verify old and new repeat counts and the heatmap.
 5. Run `python3 offline-files.py` when paths change. Add new app dependencies to its explicit list as needed. Check the generated diff and commit it with the assets.
 
+- LCS 2025 is complete. The original subject PDF skips pages 4–5. Use the first six pages of the supplied `5 th sem 2025.pdf` for verification. The existing modal-matrix alternative retains `lcs-2025-p2-q4`. The preceding transfer question uses `lcs-2025-p2-q4-transfer`. Q1a is common to both Q1b options.
+
 ## Diagram workflow
 
 All current embedded question scans have been redrawn. One LCS figure serves both alternatives. Keep already-clean figures and solution artwork unless the task concerns them.
 
+- LCS 2025 solution diagrams are in `figures/lcs/2025.tex`. Run `sh figures/lcs/render.sh` for the signal flow graph, Nyquist, root locus and Bode plots. The printed Part I Q6 has Kv = 1.
 - **Power Electronics** has 58 solution PNGs, 37 note extracts, four class board frames and 17 teaching sketches. Prefer the matching note figure. Label each PDF caption “From notes” or “Redrawn using notes” with the actual PDF page. Match switch numbers, load type, axes and firing angle to the answer. SR p. 14 pairs S1/S2 and S3/S4 diagonally. For 2024 supplementary Q2(b) distinguish the printed 220° from the calculated 197.44°.
 - Source PDFs are under `../5. Power Electronics/notes/`. SR Power Electronics means `SR_Power Electronics.pdf`, SR part 2 means `SR NOTES POWER ELECTRONICS 2nd part.pdf`, Shivani means `PowElectronics Part1 Shivani.pdf`. Also check `NM Notes.pdf` and `AKT/Akt ch-*.pdf`. Run `sh figures/pe/extract.sh` for the six PDF crops. Existing extracts are stored as PNGs. Run `sh figures/pe/render.sh` for all teaching sketches. Each picture in `figures/pe/solutions.tex` has one filename comment in page order. Keep the caption and alt text in the paper JSON in sync.
 - For YouTube frames, use “Class board” and link the lecture and timestamp. Run `sh figures/pe/lecture-frames.sh <recording-directory>` with the three named 1280×682 recordings. Keep the A–D switching transient equations separate from the ideal load equations on SR p. 11. Preserve the source links in all repeated answers.

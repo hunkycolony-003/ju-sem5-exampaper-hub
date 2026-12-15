@@ -1,0 +1,85 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\definecolor{ink}{HTML}{173E74}
+\definecolor{rust}{HTML}{A63D19}
+\tikzset{every picture/.style={>=Latex,font=\large,line width=.85pt},
+  flow/.style={ink,->,line width=1.1pt},
+  point/.style={circle,draw,fill=white,inner sep=3pt},
+  direction/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=3mm]}}}},
+  pole/.pic={\draw[line width=1.3pt](-.105,-.105)--(.105,.105) (-.105,.105)--(.105,-.105);}}
+\begin{document}
+% Q2b
+\begin{tikzpicture}
+\foreach \i/\x/\y in {1/0/0,2/2.5/0,3/6/0,4/4.25/-2.4}
+  \node[point] (y\i) at (\x,\y) {$y_\i$};
+\draw[flow](y1)--node[above]{$a$}(y2);
+\draw[flow](y2)--node[above]{$e$}(y3);
+\draw[flow](y3) to[bend right=55]node[above]{$-g$}(y2);
+\draw[flow](y2)--node[left]{$b$}(y4);
+\draw[flow](y4)--node[right]{$c$}(y3);
+\draw[flow](y4) to[out=-145,in=-35,looseness=6]node[below]{$-d$}(y4);
+\end{tikzpicture}
+% Q3 Nyquist, K=10. Parameter t = arctan(omega). Plot both frequency directions.
+\begin{tikzpicture}[scale=1.08]
+\draw[->,gray](-10.9,0)--(1.8,0) node[right,black]{$\mathrm{Re}$};
+\draw[->,gray](0,-4)--(0,4)node[above,black]{$\mathrm{Im}$};
+\foreach \dir/\col/\start/\finish in {1/ink/0/90,-1/rust/90/0}{
+\draw[\col,line width=1.25pt,direction=.27,direction=.88]
+ plot[domain=\start:\finish,samples=320,variable=\t]
+ ({10*(-cos(\t)^4-23*(cos(\t)*sin(\t))^2+5*sin(\t)^4)/(1+99*sin(\t)^2)},
+ {\dir*10*cos(\t)*sin(\t)*(7.5-27*sin(\t)^2)/(1+99*sin(\t)^2)});}
+\foreach \x in {-10,-1.66667,.5}\fill(\x,0)circle(1.8pt);
+\pic at (-1,0){pole};
+\node[below left] at (-10,0){$-10$};
+\draw (-1.667,0)--(-3,-.65)node[left]{$-5/3$};
+\draw (.5,0)--(1,1.05)node[above]{$1/2$};
+\node at (-1.02,1.19){$-1$};
+\draw (-1,.15)--(-1,.94);
+\node[ink] at (-6,2.15){$0\to+\infty$};
+\node[rust] at (-6,-2.15){$-\infty\to0$};
+\end{tikzpicture}
+% Q3 root locus. Parameter y = Im(s), solve 3x^2+14x+10=y^2.
+\begin{tikzpicture}[scale=1.1]
+\draw[->,gray](-6.3,0)--(2.5,0)node[right,black]{$\sigma$};
+\draw[->,gray](0,-5.9)--(0,5.9)node[above,black]{$j\omega$};
+\foreach \sign in {-1,1}{
+\draw[dashed,gray](-2.333,0)--(.9,\sign*5.6);
+\draw[rust,densely dashed](0,0)--(-3.2,\sign*5.543);
+\draw[ink,line width=1.3pt,direction=.87]plot[domain=0:5.65,samples=90]({(-7+sqrt(19+3*\x*\x))/3},{\sign*\x});
+\fill[ink](0,\sign*3.1623)circle(2pt);
+\fill[rust](-.7143,\sign*1.2372)circle(2pt);
+\draw (0,\sign*4.0415)circle(2pt);}
+\foreach \x/\end in {-5/-6.2,-2/-.88,0/-.88}\draw[flow](\x,0)--(\end,0);
+\foreach \x in {-5,-2,0}\pic at (\x,0){pole};
+\node[below] at (-5,-.05){$-5$};
+\node[above right] at (-2,.05){$-2$};
+\node[below right] at (0,0){$0$};
+\fill(-.8804,0)circle(1.7pt);
+\draw(-.88,0)--(-1.3,1.4)--(-2.9,1.4)node[left]{$-0.880$};
+\fill(-2.333,0)circle(1.7pt);
+\draw(-2.333,0)--(-3.55,-.81)node[left]{$-7/3$};
+\node[rust] at (-3.6,2.5){$\zeta=0.5$};
+\node[ink,right] at (.18,3.16){$j\sqrt{10}$};
+\node[right] at (.9,4.04){$j7/\sqrt3$};
+\node[ink,right] at (.18,-3.16){$-j\sqrt{10}$};
+\node[right] at (.9,-4.04){$-j7/\sqrt3$};
+\node[gray] at (-1.25,5.35){$60^\circ$};
+\node[gray] at (-1.25,-5.35){$-60^\circ$};
+\end{tikzpicture}
+% Part I Q6, K=50. x is 4 times log10(omega).
+\begin{tikzpicture}
+\foreach \x/\w in {-4/0.1,0/1,4/10,8/100}{
+\draw[gray!40] (\x,2.4)--(\x,-12.5)node[below,black]{$\w$};}
+\foreach \y/\v in {2/20,0/0,-2/-20,-4/-40,-6/-60,-8/-80,-10.5/-90,-11.5/-180,-12.5/-270}{
+\draw[gray!45](-4,\y)node[left,black]{$\v$}--(8,\y);}
+\draw[gray](-4,0)--(8,0);
+\draw[ink,thick] plot[domain=-4:8,samples=110] (\x,{-\x/2-ln(1+10^(\x/2)/25)/ln(10)-ln(1+10^(\x/2)/100)/ln(10)});
+\draw[ink,thick] plot[domain=-4:8,samples=110] (\x,{-10.5-(atan(10^(\x/4)/5)+atan(10^(\x/4)/10))/90});
+\draw[rust,dashed](-.04,0)--(-.04,-11.5);
+\fill[rust](-.04,0)circle(2pt) node[above right]{$\omega_{gc}=0.977$};
+\draw[rust,<->](-.04,-10.685)--(-.04,-11.5)node[midway,right]{$73.4^\circ$};
+\node[above right] at (-4,2.4){Magnitude (dB)};
+\node[above right] at (-4,-10.35){Phase (degrees)};
+\node[below] at (2,-13.15){$\omega$ (rad/s)};
+\end{tikzpicture}
+\end{document}
