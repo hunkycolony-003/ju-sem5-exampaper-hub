@@ -4,6 +4,16 @@ const byTopic = new Map();
 const savedIds = new Set(JSON.parse(localStorage.getItem('ju_saved') || '[]'));
 let recentIds = JSON.parse(localStorage.getItem('ju_recent') || '[]');
 const studyPages = ['topics','analytics'];
+const topicPartBySubject = new Map();
+const topicScrollBySubject = new Map();
+
+function restoreTopicIndexScroll(subjectId) {
+  const y = topicScrollBySubject.get(subjectId);
+  if (y == null) return false;
+  window.scrollTo(0, y);
+  requestAnimationFrame(() => window.scrollTo(0, y));
+  return true;
+}
 
 function setupStudy(groups) {
   studyGroups = groups;
@@ -117,14 +127,16 @@ function renderTopicQuestionList(host, title, items, papers, ctx = null) {
     <p>${items.length} questions across ${paperCount} papers${masteredCount ? ` · ${masteredCount} mastered` : ''}</p>
     <div class="study-box">${items.map(q => {
       const st = getConf(q.paperId)[q.questionId] || 'unsolved';
-      const hasNorm = normQMap.has(q.questionId);
+      const nq = normQMap.get(q.questionId);
+      const hasNorm = Boolean(nq);
+      const marksText = nq?.marks || '';
       const href = hasNorm ? studyUrl('topics', state.option, state.examFilter, q.questionId) : questionUrl(q);
       return `<div class="q-list-row">
         ${statusToggleBtnHtml(q.paperId, q.questionId, st, q.qNum)}
         <a id="topic-q-${escapeHtml(q.questionId)}" ${hasNorm ? `data-topic-qid="${escapeHtml(q.questionId)}"` : ''} class="flex-1 min-w-0 block" href="${href}">
           <span class="flex items-center justify-between gap-2 flex-wrap accent">
             <span class="flex items-center gap-1.5 flex-wrap">${questionLabel(q)} <span data-status-badge>${statusBadgeHtml(st)}</span></span>
-            <span>↗</span>
+            <span class="shrink-0">${marksText ? `${escapeHtml(marksText)} ` : ''}↗</span>
           </span>
           <section class="q-rich-body paper-font text-base mt-1">${renderRichContent(q.textLatex)}</section>
           ${renderMediaHtml(q)}
@@ -214,7 +226,7 @@ function renderStudy(subject, refs) {
   };
   const topicRowHtml = t => `<a href="${studyUrl('topics', t.key)}">${escapeHtml(t.name)}<span class="topic-meta">${progPillHtml(t.items)}<span class="topic-yrs">${t.count}/${papers.length} papers</span> ↗</span></a>`;
   const hasThemes = subjectThemes.length > 0;
-  let partFilter = 'all';
+  let partFilter = topicPartBySubject.get(subject.id) || 'all';
   if (navRight) {
     navRight.innerHTML = `<div class="search-box">
       <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -231,9 +243,9 @@ function renderStudy(subject, refs) {
         <p style="margin:3px 0 0;font-size:12.5px;color:var(--ink-muted)">Shows marked questions and papers appeared</p>
       </div>
       ${hasThemes ? `<div class="part-segments" role="group" aria-label="Filter by part">
-        <button type="button" class="part-seg-btn is-active" data-topic-part="all" aria-pressed="true">All</button>
-        <button type="button" class="part-seg-btn" data-topic-part="1" aria-pressed="false">Part I</button>
-        <button type="button" class="part-seg-btn" data-topic-part="2" aria-pressed="false">Part II</button>
+        ${[['all', 'All'], ['1', 'Part I'], ['2', 'Part II']].map(([val, label]) =>
+          `<button type="button" class="part-seg-btn${partFilter === val ? ' is-active' : ''}" data-topic-part="${val}" aria-pressed="${partFilter === val}">${label}</button>`
+        ).join('')}
       </div>` : ''}
     </div>
     <div id="topic-modules"></div>
@@ -278,8 +290,16 @@ function renderStudy(subject, refs) {
     }).filter(Boolean).join('');
     out.innerHTML = html || '<p style="padding:20px 0;text-align:center;color:var(--ink-muted)">No matching topics</p>';
   };
+  out.onclick = e => {
+    const a = e.target.closest('a[href]');
+    if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+      topicScrollBySubject.set(subject.id, window.scrollY);
+    }
+  };
   host.querySelectorAll('[data-topic-part]').forEach(btn => btn.onclick = () => {
     partFilter = btn.dataset.topicPart;
+    topicPartBySubject.set(subject.id, partFilter);
+    topicScrollBySubject.delete(subject.id);
     host.querySelectorAll('[data-topic-part]').forEach(b => {
       const on = b === btn;
       b.classList.toggle('is-active', on);

@@ -1110,6 +1110,14 @@
         return;
       }
 
+      if (
+        state.view === 'subject' && state.study === 'topics' &&
+        (!state.option || state.option === '-') &&
+        (study !== 'topics' || resolvedOption !== '-')
+      ) {
+        topicScrollBySubject.set(state.subjectId, window.scrollY);
+      }
+
       closeDrawer(false);
       closeSearchDropdown();
       state.view = 'subject';
@@ -1128,7 +1136,9 @@
       if (updateHash) syncHash(false);
       updateChromeVisibility();
       renderSubjectView();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (!(state.study === 'topics' && state.option === '-' && restoreTopicIndexScroll(subj.id))) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
       const activeList = state.compare ? compareFlatQuestions : (state.study === 'topics' ? studyFlatQuestions : null);
       if (activeList && targetQuestionId && !state.loadingPapers) {
         openListDrawer(activeList, targetQuestionId, false);
@@ -1633,12 +1643,12 @@
         }
         if (btn.getAttribute('aria-pressed') === 'true') {
           if (viewIdx === 2 && state.study === 'topics' && state.option && state.option !== '-') {
-            state.option = '-';
-            state.questionId = null;
-            syncHash(false);
-            renderSubjectView();
+            openSubject(subject.id, true, null, state.examFilter, 'topics', '-');
           }
           return;
+        }
+        if (state.view === 'subject' && state.study === 'topics' && (!state.option || state.option === '-')) {
+          topicScrollBySubject.set(subject.id, window.scrollY);
         }
         state.study = ['', '', 'topics', 'analytics'][viewIdx];
         state.option = '-';
@@ -1646,9 +1656,11 @@
         state.questionId = null;
         syncHash(false);
         renderSubjectView();
+        if (viewIdx === 2) restoreTopicIndexScroll(subject.id);
       });
       document.querySelectorAll('.exam-filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
+          topicScrollBySubject.delete(subject.id);
           state.examFilter = btn.dataset.filter;
           state.questionId = null;
           if (state.compare || state.study) syncHash(true);

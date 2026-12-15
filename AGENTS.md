@@ -15,7 +15,7 @@
 2. Update every affected section in place, including source gaps, task map, rules, workflows and links. When papers, answers, topics or figures change, run `node skills/ju-paper-update/scripts/archive-status.cjs --write` after updating the data. This regenerates only the marked block. Verify the rows against the changed sources.
 3. Before finishing, run `node --test` and review the AGENTS.md diff with the change. Include this file in the same commit or handoff. The automated check covers the snapshot. The agent is responsible for updating the prose. Report any checks that could not run.
 
-**Latest handoff · 2026-12-15** — Replaced the topic heatmap with recurring question positions and a chart of potential readiness gains. Included Eigengrau (#16161D). Twelve Node tests passed. Checked all six subjects at 360 and 1366 px, filtered links, Back, fully mastered and single-paper views, and an offline cache upgrade.
+**Latest handoff · 2026-12-15** — Persisted the selected Part filter (`topicPartBySubject`) and scroll offset (`topicScrollBySubject`, `restoreTopicIndexScroll`) per subject when navigating into and returning from topics in `By topic` (`study.js`, `index.html`), and displayed per-question marks (`nq.marks`, e.g. `4 Marks ↗`) on every question card in `renderTopicQuestionList` (`study.js`). Rebased cleanly on `origin/main` (recurring position analytics + LCS 2025 Part II). Verified with `node --test` and browser checks on `pe` and `lcs`. Known source gaps remain below.
 
 ## Repository skills
 
