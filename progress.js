@@ -127,3 +127,59 @@ function topicTags(groups, questions) {
   }
   return result;
 }
+
+// Match the same part and number as the comparison view. A paper gets one
+// vote per topic at that position, even when both OR branches mention it.
+function examPatterns(papers, topics, confidenceByPaper) {
+  const positions = new Map();
+  const topicById = new Map();
+  for (const topic of topics) {
+    for (const q of topic.items) topicById.set(q.questionId, topic);
+  }
+  const gains = new Map();
+  for (const paper of papers) {
+    const baseline = confidenceByPaper.get(paper.id);
+    const earned = readiness(paper, baseline).earned;
+    const remaining = new Map();
+    for (const part of paper.parts) {
+      for (const q of part.questions) {
+        const n = questionNumber(q.q_num);
+        const key = part.number + '-' + n;
+        if (!positions.has(key)) positions.set(key, {
+          key, part:part.number, n, papers:new Set(), matches:new Map()
+        });
+        const pos = positions.get(key);
+        pos.papers.add(paper.id);
+        const topic = topicById.get(q.id);
+        if (!topic) continue;
+        if (!pos.matches.has(topic)) pos.matches.set(topic, new Map());
+        pos.matches.get(topic).set(paper.id, paper.yearLabel);
+        if (baseline[q.id] === 'mastered') continue;
+        if (!remaining.has(topic)) remaining.set(topic, {});
+        remaining.get(topic)[q.id] = 'mastered';
+      }
+    }
+    // Each topic is a separate what-if against the same saved progress.
+    for (const [topic, extra] of remaining) {
+      const delta = readiness(paper, {...baseline, ...extra}).earned - earned;
+      if (delta <= 0) continue;
+      if (!gains.has(topic)) gains.set(topic, {topic, marks:0, count:0});
+      const gain = gains.get(topic);
+      gain.marks += delta;
+      gain.count++;
+    }
+  }
+  const repeats = [];
+  for (const pos of positions.values()) {
+    for (const [topic, hits] of pos.matches) {
+      if (hits.size < 2) continue;
+      repeats.push({key:pos.key, part:pos.part, n:pos.n, topic,
+        years:[...hits.values()], total:pos.papers.size});
+    }
+  }
+  repeats.sort((a,b) => b.years.length-a.years.length || a.total-b.total ||
+    a.part-b.part || a.n-b.n || a.topic.name.localeCompare(b.topic.name));
+  const opportunities = [...gains.values()].sort((a,b) =>
+    b.marks-a.marks || b.count-a.count || a.topic.name.localeCompare(b.topic.name));
+  return {repeats, opportunities};
+}

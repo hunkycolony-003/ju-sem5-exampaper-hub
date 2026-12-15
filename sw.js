@@ -7,11 +7,11 @@ async function refreshPaperFigures() {
   const active = await meta.match(pointer);
   if (!active) return;
   const library = await caches.open(await active.text());
-  // Refresh the restored LCS paper, search and topic indexes with their new figures.
+  // Upgrade the analysis scripts and styles together with cached papers and figures.
   const manifest = await fetch(new URL('offline-files.json', root), {cache:'reload'});
   if (!manifest.ok) throw Error('Cannot refresh offline figures');
   const paths = (await manifest.json()).filter(path =>
-    ['./', 'index.html', 'data/index.json', 'data/questions.json', 'data/topic-groups.json',
+    ['./', 'index.html', 'study.js', 'progress.js', 'study.css', 'data/index.json', 'data/questions.json', 'data/topic-groups.json',
      'data/papers/lcs/2025.json'].includes(path) ||
     path.startsWith('data/assets/lcs/solutions/') ||
     /^data\/(?:papers\/pe\/.*\.json$|assets\/(?:(pspd|lcs|plm)\/\1-|pe\/solutions\/.*\.png$))/.test(path));

@@ -124,3 +124,28 @@ test('LCS 2025 Part II requires Q1a, either Q1b, both Q2 parts and one each of Q
   delete marks['lcs-2025-p2-q4-transfer'];
   assert.equal(app.readiness(paper, marks).earned, 50);
 });
+
+test('patterns count a position once per sitting and ignore missing parts', () => {
+  const exams = [papers['pe-2022'], papers['pe-2023'], papers['pe-2024'], papers['pe-2024s']];
+  const confidence = new Map(exams.map(p => [p.id,{}]));
+  const items = exams.flatMap(p => p.parts.filter(part => part.number === 1)
+    .flatMap(part => part.questions.filter(q => app.questionNumber(q.q_num) === 1)
+      .map(q => ({questionId:q.id}))));
+  const {repeats} = app.examPatterns(exams,[{name:'Test',items}],confidence);
+  assert.equal(repeats.length,1);
+  assert.equal(repeats[0].key,'1-1');
+  assert.equal(repeats[0].total,3);
+  assert.deepEqual([...repeats[0].years],['2022','2024','2024 (S)']);
+});
+
+test('topic gains respect OR credit, preserve progress and disappear when covered', () => {
+  const paper = papers['lcs-2025'];
+  const saved = {'lcs-2025-p2-q1b':'review'};
+  const topics = [{name:'Alternatives', items:['q1b','q1b-2'].map(key => ({questionId:'lcs-2025-p2-'+key}))}];
+  const run = () => app.examPatterns([paper], topics, new Map([[paper.id,saved]]));
+  assert.equal(run().repeats.length,0);
+  assert.equal(run().opportunities[0].marks,7);
+  assert.deepEqual(saved,{'lcs-2025-p2-q1b':'review'});
+  saved['lcs-2025-p2-q1b']='mastered';
+  assert.equal(run().opportunities.length,0);
+});

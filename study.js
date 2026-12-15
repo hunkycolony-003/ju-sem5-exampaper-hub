@@ -291,24 +291,53 @@ function renderStudy(subject, refs) {
   renderList();
 }
 
-function readinessList(papers) {
+function readinessList(papers, confidence) {
   return `<div class="study-box readiness">${papers.map(p => {
-    const {earned,available} = readiness(p,confidenceFor(p.id));
+    const {earned,available} = readiness(p,confidence.get(p.id));
     return `<a href="#/${p.subjectId}/${p.id}"><b>${escapeHtml(p.yearLabel)}${p.parts.length < 2 || p.parts.some(part => part.partial) ? ' *' : ''}</b>
       <progress value="${earned}" max="${available}" aria-label="${p.yearLabel} mastered marks"></progress>
       <span>${earned} / ${available}</span></a>`;
   }).join('')}</div><p>Estimated marks from mastered subparts, respecting exam choices. Excludes presentation marks. * Partial paper.</p>`;
 }
 
-function analyticsView(host,topics,papers) {
-  host.innerHTML = `<h2>Exam readiness</h2>${readinessList(papers)}
-    <h2>Topic frequency</h2><p>Pick a year cell to open a question. Darker cells indicate more subparts. Select a topic to see them all.</p>
-    <div class="study-box heat"><table><thead><tr><th>Topic</th>${papers.map(p => `<th>${p.yearLabel.replace(' (S)','S')}</th>`).join('')}<th>Rate</th></tr></thead>
-    <tbody>${topics.map(t => `<tr><th><a href="${studyUrl('topics',t.key)}">${t.name}</a></th>
-      ${papers.map(p => {
-        const matches = t.items.filter(q => q.paperId === p.id);
-        return matches.length ? `<td><a aria-label="${t.name}, ${p.yearLabel}" class="level-${Math.min(3,matches.length)}" href="${questionUrl(matches[0])}">${matches.length}</a></td>` : '<td>–</td>';
-      }).join('')}<td>${Math.round(100*t.count/papers.length)}%</td></tr>`).join('')}</tbody></table></div>`;
+function analyticsView(host, topics, papers) {
+  const confidence = new Map(papers.map(p => [p.id, confidenceFor(p.id)]));
+  const {repeats, opportunities} = examPatterns(papers, topics, confidence);
+  const paperCount = n => n === 1 ? '1 paper' : n + ' papers';
+  const repeatRow = r => `<a class="pattern-row" href="${studyUrl('compare',r.key)}">
+    <span class="pattern-slot">Part ${r.part === 1 ? 'I' : 'II'} · Q${r.n}</span>
+    <span><strong>${escapeHtml(r.topic.name)}</strong>
+      <small>${r.years.map(y => escapeHtml(y.replace(' (S)','S'))).join(' · ')}</small></span>
+    <b aria-label="${r.years.length} of ${r.total} papers">${r.years.length}/${r.total}</b>
+  </a>`;
+  const gainRow = g => {
+    const average = Number((g.marks / papers.length).toFixed(1));
+    return `<a class="gain-row" href="${studyUrl('topics',g.topic.key)}">
+      <span><strong>${escapeHtml(g.topic.name)}</strong><small>Helps in ${paperCount(g.count)}</small></span>
+      <b>+${average} ${average === 1 ? 'mark' : 'marks'}</b>
+      <span class="gain-track" aria-hidden="true"><span style="width:${100*g.marks/opportunities[0].marks}%"></span></span>
+    </a>`;
+  };
+  const ranked = (rows, render, empty) => {
+    if (!rows.length) return `<p class="analysis-empty">${empty}</p>`;
+    return rows.slice(0,5).map(render).join('') + (rows.length > 5 ?
+      `<details><summary><span>Show ${rows.length-5} more</span><span>Show less</span></summary>${rows.slice(5).map(render).join('')}</details>` : '');
+  };
+  host.innerHTML = `<div class="analysis-grid">
+    <section class="study-box">
+      <h2>Repeats by question number</h2>
+      <p>How often a topic appeared in papers with that part and number. Select a row to compare.</p>
+      ${ranked(repeats, repeatRow, papers.length === 1 ?
+        'Only one paper matches this filter. Choose All Papers to compare.' :
+        'No topic appeared twice at the same question number in these papers.')}
+    </section>
+    <section class="study-box">
+      <h2>Average gain per paper</h2>
+      <p>Extra marks if you master a topic, averaged over ${paperCount(papers.length)} including zero gains. Gains can overlap.</p>
+      ${ranked(opportunities, gainRow, 'No single topic adds more marks under the current exam choices.')}
+    </section>
+  </div>
+  <h2>Exam readiness</h2>${readinessList(papers, confidence)}`;
 }
 
 function openTools() {
