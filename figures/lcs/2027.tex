@@ -1,0 +1,472 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,calc,decorations.markings}
+
+\definecolor{ink}{HTML}{122B4A}
+\definecolor{rust}{HTML}{9E2A2B}
+\definecolor{forest}{HTML}{1B5E3A}
+\definecolor{teal}{HTML}{0E6B74}
+
+\tikzset{
+  >=Latex,
+  paper/.style={x=.5pt,y=.5pt,line width=.85pt,>=Latex,
+    font=\fontsize{11}{13}\selectfont,inner sep=1pt},
+  qblock/.style={draw,minimum width=28pt,minimum height=25pt,inner sep=2pt},
+  qsum/.style={draw,circle,minimum size=#1,inner sep=0pt},
+  qsum/.default=22pt,
+  sblock/.style={draw=ink,fill=ink!5,line width=1pt,minimum width=36pt,minimum height=24pt,inner sep=4pt},
+  fblock/.style={draw=rust,fill=rust!6,line width=1pt,minimum width=36pt,minimum height=24pt,inner sep=4pt},
+  pblock/.style={draw=forest,fill=forest!7,line width=1pt,minimum width=36pt,minimum height=24pt,inner sep=4pt},
+  ssum/.style={draw=ink,line width=1pt,circle,minimum size=18pt,inner sep=0pt},
+  direction/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=2.6mm]}}}},
+  pole/.pic={\draw[rust,line width=1.4pt](-.12,-.12)--(.12,.12) (-.12,.12)--(.12,-.12);},
+}
+
+\newcommand{\crosssum}[4]{%
+  \node[qsum=#4] (#1) at (#2,#3) {};
+  \draw (#1.45)--(#1.225) (#1.135)--(#1.315);
+}
+\newcommand{\scrosssum}[3]{%
+  \node[ssum] (#1) at (#2,#3) {};
+  \draw[ink,line width=.85pt] (#1.45)--(#1.225) (#1.135)--(#1.315);
+}
+
+\begin{document}
+
+% 1. Question Fig: Part I Q1(c) Fig. 1
+\begin{tikzpicture}[paper]
+  \crosssum{sum}{145}{0}{32pt}
+  \node at (104,13) {$+$};
+  \node at (129,-27) {$-$};
+  \node[qblock,minimum width=34pt,minimum height=30pt] (k) at (255,0) {$K$};
+  \node[qblock,minimum width=46pt,minimum height=40pt] (g) at (365,0) {$\dfrac{1}{s^2}$};
+  \node[qblock,minimum width=64pt,minimum height=24pt] (h) at (300,-112) {$1+K_h s$};
+  \draw[->] (0,0)--node[pos=.44,above=4pt] {$R(s)$} (sum);
+  \draw[->] (sum)--(k);
+  \draw[->] (k)--(g);
+  \draw[->] (g)--(470,0) coordinate (tap)--node[pos=.45,above=4pt] {$C(s)$} (550,0);
+  \draw[->] (tap) |- (h);
+  \draw[->] (h) -| (sum);
+  \node at (290,-165) {Fig. 1};
+\end{tikzpicture}
+
+% 2. Question Fig: Part I Q4 Fig. 2
+\begin{tikzpicture}[paper,font=\fontsize{10}{12}\selectfont]
+  \crosssum{sum}{100}{0}{26pt}
+  \node at (70,-16) {$+$};
+  \node at (84,-34) {$-$};
+  \node[qblock,minimum width=32pt,minimum height=28pt] (ks) at (200,0) {$K_S$};
+  \node[qblock,minimum width=32pt,minimum height=28pt] (ka) at (295,0) {$K_A$};
+  \node[qblock,minimum width=32pt,minimum height=28pt] (km) at (390,0) {$K_M$};
+  \node[qblock,minimum width=56pt,minimum height=34pt] (jm) at (505,0) {$\dfrac{1}{Js+F}$};
+  \node[qblock,minimum width=26pt,minimum height=30pt] (int) at (625,0) {$\dfrac{1}{s}$};
+  \node[qblock,minimum width=24pt,minimum height=26pt] (gear) at (740,0) {$a$};
+  \node[qblock,minimum width=44pt,minimum height=28pt] (load) at (845,0) {Load};
+  \node[qblock,minimum width=32pt,minimum height=24pt] (h) at (420,-105) {$h$};
+  \draw[->] (0,0)--node[pos=.45,above=5pt] {$R(s)$} (sum);
+  \draw[->] (sum)--node[pos=.45,above=5pt] {$E(s)$} (ks);
+  \draw[->] (ks)--(ka);
+  \draw[->] (ka)--(km);
+  \draw[->] (km)--(jm);
+  \draw[->] (jm)--node[pos=.48,above=5pt] {$\dot{\theta}_M$} (int);
+  \draw[->] (int)--(692,0) coordinate (tap)--node[pos=.45,above=5pt] {$\theta_M$} (gear);
+  \draw[->] (gear)--node[pos=.45,above=5pt] {$\theta_L$} (load);
+  \draw[->] (tap) |- (h);
+  \draw[->] (h) -| (sum);
+  \node at (430,-162) {Fig. 2};
+\end{tikzpicture}
+
+% 3. Question Fig: Part II Q2
+\begin{tikzpicture}[paper,font=\fontsize{12}{14}\selectfont]
+  \crosssum{outer}{55}{0}{21pt}
+  \crosssum{inner}{122}{0}{21pt}
+  \crosssum{third}{475}{0}{21pt}
+  \node[qblock] (g1) at (218,0) {$G_1$};
+  \node[qblock] (g2) at (352,0) {$G_2$};
+  \node[qblock] (g3) at (572,0) {$G_3$};
+  \node[qblock,minimum width=32pt] (g4) at (382,89) {$G_4$};
+  \node[qblock,minimum width=32pt] (h2) at (285,-78) {$H_2$};
+  \node[qblock] (h3) at (572,-78) {$H_3$};
+  \draw[->] (0,0) node[above=4pt] {$R$}--(outer);
+  \draw[->] (outer)--(inner);
+  \draw[->] (inner)--(g1);
+  \draw[->] (g1)--coordinate (x) (g2);
+  \draw[->] (g2)--coordinate (y) (third);
+  \draw[->] (third)--(g3);
+  \draw[->] (g3)--(657,0) coordinate (c)--(701,0) coordinate (out)--(737,0) node[above=4pt] {$C$};
+  \draw[->] (x) |- (g4);
+  \draw[->] (g4) -| (third);
+  \draw[->] (y) |- (h2);
+  \draw[->] (h2) -| (inner);
+  \draw[->] (c) |- (h3);
+  \draw[->] (h3) -| (third);
+  \draw[->] (out)--(701,-151) -| (outer);
+  \foreach \s in {outer,inner,third} \node at ($(\s)+(-33,19)$) {$+$};
+  \node at (497,36) {$+$};
+  \node at (36,-36) {$-$};
+  \node at (103,-36) {$-$};
+  \node at (495,-28) {$-$};
+\end{tikzpicture}
+
+% 4. Solution Fig: Part I Q3 step responses (two clean panels)
+\begin{tikzpicture}[font=\small]
+  \node[anchor=west,ink,font=\bfseries\normalsize] at (-0.4,3.85) {Unit-Step Responses for $G(s)=\dfrac{100}{s(s+20)}$ and Added Pole / RHP Zero};
+
+  % Left panel: Fast scale t in [0, 1.0] showing NMP kick
+  \begin{scope}[shift={(0,0)}]
+    \node[anchor=west,ink,font=\bfseries\small] at (-0.3,2.95) {(a) Short-time ($t\in[0,1]\text{ s}$): NMP Zero Kick};
+    \draw[gray!25] (0,-2.8) grid[xstep=1,ystep=0.7] (5.0,2.1);
+    \draw[gray,dashed] (0,0.7)--(5.0,0.7);
+    \draw[->,ink,line width=.9pt] (0,0)--(5.3,0) node[right]{$t$ (s)};
+    \draw[->,ink,line width=.9pt] (0,-2.85)--(0,2.25) node[above]{$c(t)$};
+    \foreach \x/\lbl in {0/0,1/0.2,2/0.4,3/0.6,4/0.8,5/1.0}
+      \node[below,font=\scriptsize] at (\x,-2.8) {\lbl};
+    \foreach \y/\lbl in {-2.8/-4,-2.1/-3,-1.4/-2,-0.7/-1,0/0,0.7/1,1.4/2}
+      \node[left,font=\scriptsize] at (0,\y) {\lbl};
+
+    % Original c0 (scaled x=5t, y=0.7c)
+    \draw[ink,line width=1.4pt] plot[smooth] coordinates {
+      (0.000,0.000) (0.050,0.003) (0.100,0.012) (0.150,0.026) (0.200,0.043) (0.250,0.063)
+      (0.300,0.085) (0.350,0.109) (0.400,0.134) (0.450,0.159) (0.500,0.185) (0.550,0.211)
+      (0.600,0.236) (0.700,0.286) (0.800,0.333) (0.900,0.376) (1.000,0.416) (1.200,0.484)
+      (1.400,0.538) (1.600,0.580) (1.800,0.612) (2.000,0.636) (2.500,0.672) (3.000,0.688)
+      (3.500,0.695) (4.000,0.698) (4.500,0.699) (5.000,0.700)
+    };
+    % OLTF pole at -1
+    \draw[forest,dashed,line width=1.3pt] plot[smooth] coordinates {
+      (0.000,0.000) (0.200,0.001) (0.400,0.004) (0.600,0.012) (0.800,0.024) (1.000,0.041)
+      (1.200,0.062) (1.400,0.088) (1.600,0.118) (1.800,0.151) (2.000,0.188) (2.400,0.270)
+      (2.800,0.360) (3.200,0.455) (3.600,0.553) (4.000,0.649) (4.400,0.741) (4.800,0.827) (5.000,0.866)
+    };
+    % NMP zero at s=1
+    \draw[rust,line width=1.4pt] plot[smooth] coordinates {
+      (0.000,0.000) (0.050,-0.630) (0.100,-1.134) (0.150,-1.530) (0.200,-1.834) (0.250,-2.060)
+      (0.300,-2.220) (0.350,-2.324) (0.400,-2.382) (0.450,-2.402) (0.500,-2.390) (0.600,-2.294)
+      (0.700,-2.131) (0.800,-1.929) (0.900,-1.707) (1.000,-1.479) (1.200,-1.040) (1.400,-0.654)
+      (1.600,-0.333) (1.800,-0.077) (1.900,0.030) (2.100,0.205) (2.400,0.390) (2.800,0.538)
+      (3.200,0.617) (3.600,0.658) (4.000,0.679) (4.500,0.691) (5.000,0.696)
+    };
+    \fill[rust] (0.455,-2.402) circle (2pt);
+    \node[rust,right,font=\scriptsize,fill=white,inner sep=1.5pt] at (0.65,-2.40) {NMP zero ($s=+1$): $c_{\min}=-3.43$};
+    \node[ink,above,font=\scriptsize,fill=white,inner sep=1pt] at (2.8,0.82) {Original ($\zeta=1$)};
+    \node[forest,above left,font=\scriptsize,fill=white,inner sep=1pt] at (4.9,1.12) {OLTF pole at $-1$};
+  \end{scope}
+
+  % Right panel: Slow scale t in [0, 10] showing oscillatory overshoot for OLTF pole at -1
+  \begin{scope}[shift={(7.6,-1.6)}]
+    \node[anchor=west,ink,font=\bfseries\small] at (-0.2,4.55) {(b) Long-time ($t\in[0,10]\text{ s}$): OLTF Pole at $s=-1$};
+    \draw[gray!25] (0,0) grid[xstep=1.1,ystep=1.0] (5.5,3.5);
+    \draw[gray,dashed] (0,2.0)--(5.5,2.0);
+    \draw[->,ink,line width=.9pt] (0,0)--(5.8,0) node[right]{$t$ (s)};
+    \draw[->,ink,line width=.9pt] (0,0)--(0,3.8) node[above]{$c(t)$};
+    \foreach \x/\lbl in {0/0,1.1/2,2.2/4,3.3/6,4.4/8,5.5/10}
+      \node[below,font=\scriptsize] at (\x,0) {\lbl};
+    \foreach \y/\lbl in {0/0,1/0.5,2/1.0,3/1.5}
+      \node[left,font=\scriptsize] at (0,\y) {\lbl};
+
+    % Original c0 (sx=0.55, sy=2.0)
+    \draw[ink,line width=1.4pt] plot[smooth] coordinates {
+      (0.000,0.000) (0.046,0.406) (0.092,0.993) (0.138,1.425) (0.183,1.691) (0.229,1.840)
+      (0.275,1.919) (0.367,1.980) (0.458,1.996) (0.642,2.000) (5.500,2.000)
+    };
+    % OLTF pole at -1
+    \draw[forest,dashed,line width=1.4pt] plot[smooth] coordinates {
+      (0.000,0.000) (0.092,0.076) (0.183,0.368) (0.275,0.833) (0.367,1.393) (0.458,1.965)
+      (0.550,2.475) (0.642,2.865) (0.733,3.099) (0.825,3.166) (0.917,3.076) (1.008,2.859)
+      (1.100,2.559) (1.192,2.222) (1.283,1.896) (1.375,1.621) (1.467,1.427) (1.604,1.316)
+      (1.742,1.411) (1.879,1.652) (2.017,1.948) (2.154,2.207) (2.292,2.366) (2.383,2.401)
+      (2.521,2.353) (2.704,2.159) (2.888,1.934) (3.071,1.789) (3.208,1.766) (3.392,1.837)
+      (3.621,2.001) (3.850,2.121) (3.988,2.138) (4.217,2.082) (4.446,1.985) (4.675,1.924)
+      (4.904,1.931) (5.133,1.984) (5.363,2.034) (5.500,2.047)
+    };
+    \fill[forest] (0.816,3.166) circle (2pt);
+    \node[forest,right,font=\scriptsize] at (0.98,3.25) {$M_p \approx 58.3\%$ ($s_{1,2}=-0.37\pm j2.19$)};
+    \node[ink,below right,font=\scriptsize] at (0.45,1.80) {Original: $c(t)=1-e^{-10t}(1+10t)$};
+  \end{scope}
+\end{tikzpicture}
+
+% 5. Solution Fig: Part I Q5 Bode plots
+\begin{tikzpicture}[font=\small]
+  \node[anchor=west,ink,font=\bfseries\normalsize] at (-1.5,2.6) {Bode Plots: Uncompensated $G(s)=\dfrac{100}{s(s+2)(s+10)}$ vs. Lead Compensated $G_c(s)G(s)$};
+
+  % Magnitude panel: x = 4*log10(w), w in [0.5, 40] -> x in [-1.204, 6.408]; y = mag/20
+  \foreach \w/\x in {0.5/-1.204, 1/0, 2/1.204, 4/2.408, 10/4.000, 20/5.204, 40/6.408}{
+    \draw[gray!25] (\x,-2.85)--(\x,1.25);
+    \draw[gray!25] (\x,-6.35)--(\x,-3.35);
+    \node[below,font=\scriptsize] at (\x,-6.42) {$\w$};
+  }
+  \foreach \y/\lbl in {1/+20, 0/0\text{ dB}, -1/-20, -2/-40}{
+    \draw[gray!35,dotted] (-1.35,\y)--(6.5,\y);
+    \node[left,font=\scriptsize] at (-1.35,\y) {$\lbl$};
+  }
+  \draw[->,ink,line width=.9pt] (-1.35,0)--(6.8,0) node[right]{$\omega$ (rad/s)};
+  \draw[->,ink,line width=.9pt] (-1.35,-2.85)--(-1.35,1.45) node[above]{Mag (dB)};
+
+  % Phase panel: y = -3.5 + (ph+90)/60 -> -90 at -3.5, -135 at -4.25, -180 at -5.0, -225 at -5.75
+  \foreach \y/\lbl in {-3.5/-90^\circ, -4.25/-135^\circ, -5.0/-180^\circ, -5.75/-225^\circ}{
+    \draw[gray!35,dotted] (-1.35,\y)--(6.5,\y);
+    \node[left,font=\scriptsize] at (-1.35,\y) {$\lbl$};
+  }
+  \draw[ink!60,dashed] (-1.35,-5.0)--(6.5,-5.0);
+  \draw[->,ink,line width=.9pt] (-1.35,-3.5)--(6.8,-3.5) node[right]{$\omega$ (rad/s)};
+  \draw[->,ink,line width=.9pt] (-1.35,-6.35)--(-1.35,-3.25) node[above]{Phase (deg)};
+  \node[below,font=\scriptsize] at (2.6,-6.85) {Frequency $\omega$ (rad/s, log scale)};
+
+  % Magnitude curves
+  \draw[rust,dashed,line width=1.4pt] plot[smooth] coordinates {
+    (-1.204,0.986) (-0.897,0.904) (-0.589,0.819) (-0.281,0.732) (0.026,0.640) (0.334,0.544)
+    (0.641,0.443) (0.949,0.334) (1.256,0.219) (1.564,0.095) (1.795,-0.003) (2.102,-0.140)
+    (2.410,-0.286) (2.717,-0.438) (3.025,-0.599) (3.333,-0.767) (3.640,-0.943) (3.948,-1.127)
+    (4.255,-1.319) (4.563,-1.518) (4.870,-1.724) (5.178,-1.935) (5.486,-2.152) (5.793,-2.372)
+    (6.101,-2.595) (6.408,-2.820)
+  };
+  \draw[forest,line width=1.5pt] plot[smooth] coordinates {
+    (-1.204,0.996) (-0.897,0.917) (-0.589,0.838) (-0.281,0.758) (0.026,0.677) (0.334,0.595)
+    (0.641,0.512) (0.949,0.427) (1.256,0.341) (1.564,0.253) (1.872,0.163) (2.179,0.071)
+    (2.410,-0.000) (2.717,-0.099) (3.025,-0.203) (3.333,-0.315) (3.640,-0.436) (3.948,-0.567)
+    (4.255,-0.710) (4.563,-0.866) (4.870,-1.035) (5.178,-1.216) (5.486,-1.407) (5.793,-1.607)
+    (6.101,-1.815) (6.408,-2.029)
+  };
+
+  % Phase curves
+  \draw[rust,dashed,line width=1.4pt] plot[smooth] coordinates {
+    (-1.204,-3.782) (-0.897,-3.834) (-0.589,-3.895) (-0.281,-3.965) (0.026,-4.045) (0.334,-4.135)
+    (0.641,-4.235) (0.949,-4.343) (1.256,-4.458) (1.564,-4.579) (1.872,-4.702) (2.179,-4.827)
+    (2.410,-4.921) (2.717,-5.047) (3.025,-5.173) (3.333,-5.298) (3.640,-5.421) (3.948,-5.542)
+    (4.255,-5.657) (4.563,-5.765) (4.870,-5.865) (5.178,-5.955) (5.486,-6.035) (5.793,-6.105)
+    (6.101,-6.166) (6.408,-6.218)
+  };
+  \draw[forest,line width=1.5pt] plot[smooth] coordinates {
+    (-1.204,-3.610) (-0.897,-3.631) (-0.589,-3.655) (-0.281,-3.683) (0.026,-3.715) (0.334,-3.752)
+    (0.641,-3.793) (0.949,-3.840) (1.256,-3.893) (1.564,-3.953) (1.872,-4.022) (2.179,-4.100)
+    (2.410,-4.167) (2.717,-4.268) (3.025,-4.382) (3.333,-4.511) (3.640,-4.653) (3.948,-4.805)
+    (4.255,-4.963) (4.563,-5.124) (4.870,-5.283) (5.178,-5.435) (5.486,-5.577) (5.793,-5.707)
+    (6.101,-5.822) (6.408,-5.924)
+  };
+
+  % Crossover markers
+  \draw[rust,dotted,line width=.9pt] (1.788,0)--(1.788,-5.0);
+  \fill[rust] (1.788,0) circle (2.2pt);
+  \draw[rust,<->,line width=1pt] (1.788,-4.668)--(1.788,-5.0);
+  \node[rust,left,font=\scriptsize,fill=white,inner sep=1pt] at (1.68,-4.85) {$19.9^\circ$};
+
+  \draw[forest,dotted,line width=.9pt] (2.408,0)--(2.408,-5.0);
+  \fill[forest] (2.408,0) circle (2.2pt);
+  \draw[forest,<->,line width=1pt] (2.408,-4.167)--(2.408,-5.0);
+  \node[forest,right,font=\scriptsize,fill=white,inner sep=1.5pt] at (2.52,-4.50) {$\phi_m = 50.0^\circ \ge 45^\circ$};
+
+  \node[rust,above right,font=\scriptsize] at (-0.6,0.92) {$G(j\omega)\;(\omega_{gc}=2.80)$};
+  \node[forest,above right,font=\scriptsize] at (2.45,0.22) {$G_c(j\omega)G(j\omega)\;(\omega_c=4.0)$};
+\end{tikzpicture}
+
+% 6. Solution Fig: Part II Q2 Block Diagram Reduction Steps
+\begin{tikzpicture}[>=Latex,font=\small]
+  % Step 1
+  \node[anchor=west,ink,font=\bfseries\small] at (-0.3,1.82) {Step 1: Shift take-off point of $H_2$ left past $G_2$ (becomes $G_2 H_2$)};
+  \scrosssum{s1a}{0.8}{0}
+  \scrosssum{s2a}{2.0}{0}
+  \node[sblock] (g1a) at (3.4,0) {$G_1$};
+  \node[pblock] (g2a) at (5.3,0) {$G_2$};
+  \node[pblock] (g4a) at (5.3,1.0) {$G_4$};
+  \scrosssum{s3a}{6.8}{0}
+  \node[sblock] (g3a) at (8.1,0) {$G_3$};
+  \node[fblock] (h2a) at (2.7,-1.05) {$G_2 H_2$};
+  \node[fblock] (h3a) at (8.1,-1.05) {$H_3$};
+  \draw[->,ink,line width=1pt] (-0.2,0) node[above=2pt]{$R$} -- (s1a);
+  \draw[->,ink,line width=1pt] (s1a) -- (s2a);
+  \draw[->,ink,line width=1pt] (s2a) -- (g1a);
+  \draw[->,ink,line width=1pt] (g1a) -- coordinate (xa) (g2a);
+  \draw[->,ink,line width=1pt] (g2a) -- (s3a);
+  \draw[->,ink,line width=1pt] (s3a) -- (g3a);
+  \draw[->,ink,line width=1pt] (g3a) -- (9.2,0) coordinate (ca) -- (9.7,0) coordinate (outa) -- (10.3,0) node[above=2pt]{$C$};
+  \draw[->,forest,line width=1pt] (xa) |- (g4a);
+  \draw[->,forest,line width=1pt] (g4a) -| (s3a);
+  \draw[->,rust,line width=1pt] (xa) |- (h2a);
+  \draw[->,rust,line width=1pt] (h2a) -| (s2a);
+  \draw[->,rust,line width=1pt] (ca) |- (h3a);
+  \draw[->,rust,line width=1pt] (h3a) -| (s3a);
+  \draw[->,ink,line width=1pt] (outa) -- (9.7,-1.75) -| (s1a);
+  \node[ink,font=\scriptsize] at (0.45,0.22){$+$};
+  \node[ink,font=\scriptsize] at (0.60,-0.36){$-$};
+  \node[ink,font=\scriptsize] at (1.65,0.22){$+$};
+  \node[rust,font=\scriptsize] at (1.80,-0.36){$-$};
+  \node[ink,font=\scriptsize] at (6.45,0.22){$+$};
+  \node[forest,font=\scriptsize] at (7.02,0.36){$+$};
+  \node[rust,font=\scriptsize] at (7.02,-0.36){$-$};
+
+  % Step 2
+  \begin{scope}[shift={(0,-3.5)}]
+    \node[anchor=west,ink,font=\bfseries\small] at (-0.3,1.25) {Step 2: Reduce inner loops ($G_1$, $G_3$) and parallel sum ($G_2+G_4$)};
+    \scrosssum{s1b}{0.8}{0}
+    \node[sblock,minimum width=68pt] (b1) at (2.8,0) {$\dfrac{G_1}{1+G_1 G_2 H_2}$};
+    \node[pblock,minimum width=52pt] (b2) at (5.4,0) {$G_2 + G_4$};
+    \node[sblock,minimum width=64pt] (b3) at (8.0,0) {$\dfrac{G_3}{1+G_3 H_3}$};
+    \draw[->,ink,line width=1pt] (-0.2,0) node[above=2pt]{$R$} -- (s1b);
+    \draw[->,ink,line width=1pt] (s1b) -- (b1);
+    \draw[->,ink,line width=1pt] (b1) -- (b2);
+    \draw[->,ink,line width=1pt] (b2) -- (b3);
+    \draw[->,ink,line width=1pt] (b3) -- (9.7,0) coordinate (outb) -- (10.3,0) node[above=2pt]{$C$};
+    \draw[->,ink,line width=1pt] (outb) -- (9.7,-0.95) -| (s1b);
+    \node[ink,font=\scriptsize] at (0.45,0.22){$+$};
+    \node[ink,font=\scriptsize] at (0.60,-0.36){$-$};
+  \end{scope}
+
+  % Step 3
+  \begin{scope}[shift={(0,-5.7)}]
+    \node[anchor=west,ink,font=\bfseries\small] at (-0.3,0.95) {Step 3: Cascade blocks and close outer unity negative feedback loop};
+    \node[sblock,minimum width=215pt,minimum height=32pt,inner sep=6pt] (fin) at (5.1,0) {$\dfrac{G_1 G_3 (G_2 + G_4)}{1 + G_1 G_2 H_2 + G_3 H_3 + G_1 G_2 G_3 H_2 H_3 + G_1 G_2 G_3 + G_1 G_4 G_3}$};
+    \draw[->,ink,line width=1pt] (-0.5,0) -- node[above=2pt]{$R(s)$} (fin);
+    \draw[->,ink,line width=1pt] (fin) -- node[above=2pt]{$C(s)$} (10.7,0);
+  \end{scope}
+\end{tikzpicture}
+
+% 7. Solution Fig: Part II Q3 Nyquist Contour and Plot (shown for K=2, stable 0 < K < 4)
+\begin{tikzpicture}[font=\small]
+  % Left: s-plane contour
+  \begin{scope}[shift={(0,0)}]
+    \node[anchor=west,ink,font=\bfseries\small] at (-2.2,3.55) {$s$-Plane Nyquist Contour ($P=0$)};
+    \draw[->,gray,line width=.8pt](-1.9,0)--(2.3,0) node[right,black]{$\sigma$};
+    \draw[->,gray,line width=.8pt](0,-2.7)--(0,2.85) node[above,black]{$j\omega$};
+    % Open-loop poles: 0, -0.5 +/- j*sqrt(15)/2 = -0.5 +/- j1.936
+    \pic at (0,0){pole};
+    \pic at (-0.45,1.55){pole};
+    \pic at (-0.45,-1.55){pole};
+    \node[rust,left,font=\scriptsize] at (-0.52,1.55){$-\frac{1}{2}+j\frac{\sqrt{15}}{2}$};
+    \node[rust,left,font=\scriptsize] at (-0.52,-1.55){$-\frac{1}{2}-j\frac{\sqrt{15}}{2}$};
+    \draw[ink,line width=1.4pt,direction=.55] (0,0.28)--(0,2.3);
+    \draw[ink,line width=1.4pt,direction=.55] (0,-2.3)--(0,-0.28);
+    \draw[rust,line width=1.4pt,direction=.55] (0,-0.28) arc (-90:90:0.28);
+    \draw[forest,line width=1.3pt,direction=.50] (0,2.3) arc (90:-90:2.3);
+    \node[ink,left,font=\scriptsize] at (-0.05,1.2) {$C_1$};
+    \node[ink,left,font=\scriptsize] at (-0.05,-1.2) {$C_3$};
+    \node[rust,right,font=\scriptsize] at (0.30,0.35) {$C_4\;(\epsilon\to 0)$};
+    \node[forest,right,font=\scriptsize] at (1.75,-1.5) {$C_2\;(R\to\infty)$};
+  \end{scope}
+
+  % Right: GH-plane Nyquist plot (drawn for K=2; scale 3.5 -> -1 at -3.5, -K/4=-1.75, -K/16=-0.4375)
+  \begin{scope}[shift={(8.8,0)}]
+    \node[anchor=west,ink,font=\bfseries\small] at (-5.2,3.55) {$G(s)H(s)$-Plane Nyquist Plot (illustrated for $K=2$, $0<K<4$)};
+    \draw[->,gray,line width=.8pt](-5.2,0)--(2.5,0) node[right,black]{$\mathrm{Re}$};
+    \draw[->,gray,line width=.8pt](0,-2.7)--(0,2.85) node[above,black]{$\mathrm{Im}$};
+
+    % Asymptote Re = -K/16 (at x = -0.438)
+    \draw[gray,dashed,line width=.8pt] (-0.438,-2.6)--(-0.438,2.6);
+    \node[gray,left,font=\scriptsize,fill=white,inner sep=1pt] at (-0.68,-2.42) {$\text{Re}=-\frac{K}{16}$};
+
+    % C1 (omega: 0+ -> inf, clipped cleanly inside y in [-2.6, 2.6])
+    \draw[ink,line width=1.4pt,direction=.35,direction=.82] plot coordinates {
+      (-0.542,-2.594) (-0.578,-2.512) (-0.640,-2.248) (-0.722,-2.058) (-0.862,-1.881)
+      (-1.013,-1.758) (-1.153,-1.659) (-1.318,-1.537) (-1.560,-1.304) (-1.700,-1.106)
+      (-1.809,-0.861) (-1.864,-0.575) (-1.844,-0.274) (-1.750,0.000) (-1.584,0.242)
+      (-1.388,0.411) (-1.186,0.515) (-0.997,0.566) (-0.831,0.580) (-0.575,0.546)
+      (-0.340,0.445) (-0.184,0.322) (-0.086,0.203) (-0.029,0.100) (-0.005,0.027) (0.000,0.000)
+    };
+    % C3 (omega: -inf -> 0-)
+    \draw[ink,dashed,line width=1.3pt,direction=.22,direction=.72] plot coordinates {
+      (0.000,0.000) (-0.005,-0.027) (-0.029,-0.100) (-0.086,-0.203) (-0.184,-0.322)
+      (-0.340,-0.445) (-0.575,-0.546) (-0.831,-0.580) (-0.997,-0.566) (-1.186,-0.515)
+      (-1.388,-0.411) (-1.584,-0.242) (-1.750,0.000) (-1.844,0.274) (-1.864,0.575)
+      (-1.809,0.861) (-1.700,1.106) (-1.560,1.304) (-1.318,1.537) (-1.153,1.659)
+      (-1.013,1.758) (-0.862,1.881) (-0.722,2.058) (-0.640,2.248) (-0.578,2.512) (-0.542,2.594)
+    };
+    % C4 large CW RHP arc (from +j inf to -j inf)
+    \draw[rust,dotted,line width=1.4pt,direction=.50] (-0.438,2.55) .. controls (2.5,2.2) and (2.5,-2.2) .. (-0.438,-2.55);
+    \node[rust,right,font=\scriptsize] at (1.55,1.25) {$C_4$ ($180^\circ$ CW)};
+    \node[rust,right,font=\scriptsize] at (1.55,0.90) {at $R\to\infty$};
+
+    % Key points
+    \fill[rust] (-3.5,0) circle (2.4pt);
+    \node[rust,below,font=\scriptsize] at (-3.5,-0.08) {$(-1,0)$};
+    \fill[ink] (-1.75,0) circle (2pt);
+    \node[ink,above left,font=\scriptsize] at (-1.82,0.06) {$-\frac{K}{4}\;(\omega=2)$};
+    \node[ink,left,font=\scriptsize] at (-1.82,-1.35) {$C_1\;(\omega:0^+\!\to\!\infty)$};
+    \node[ink,left,font=\scriptsize] at (-1.82,1.35) {$C_3\;(\omega:-\infty\!\to\!0^-)$};
+    \node[ink,font=\scriptsize,align=left] at (-3.7,2.15) {For $0<K<4$:\\$-\frac{K}{4}>-1 \implies N=0$\\$Z=P-N=0$ (Stable)};
+  \end{scope}
+\end{tikzpicture}
+
+% 8. Solution Fig: Part II Q3 OR Root Locus
+\begin{tikzpicture}[scale=1.05,font=\small]
+  \node[anchor=west,ink,font=\bfseries\normalsize] at (-5.4,5.45) {Root Locus of $G(s)=\dfrac{K}{s(s+4)(s^2+4s+20)}$ ($K\ge 0$)};
+
+  % Grid and axes
+  \draw[gray!20] (-5.2,-4.4) grid[step=1] (1.4,4.4);
+  \draw[->,gray,line width=.9pt](-5.3,0)--(1.6,0) node[right,black]{$\mathrm{Re}(s)$};
+  \draw[->,gray,line width=.9pt](0,-4.5)--(0,4.65) node[above,black]{$\mathrm{Im}(s)$};
+  \foreach \x in {-4,-2} \node[below left,font=\scriptsize,gray] at (\x,0){$\x$};
+  \foreach \y in {2,4} {
+    \node[right,font=\scriptsize,gray] at (0,\y){$j\y$};
+    \node[right,font=\scriptsize,gray] at (0,-\y){$-j\y$};
+  }
+
+  % Asymptotes from centroid (-2,0) at 45, 135, 225, 315 deg
+  \foreach \dx/\dy in {1/1, -1/1, -1/-1, 1/-1}{
+    \draw[forest,dashed,line width=.95pt] (-2,0)--($(-2,0)+(3.3*\dx,3.3*\dy)$);
+  }
+  \node[forest,above right,font=\scriptsize] at (0.6,2.65) {$45^\circ$};
+  \node[forest,above left,font=\scriptsize] at (-4.6,2.65) {$135^\circ$};
+  \node[forest,below left,font=\scriptsize] at (-4.6,-2.65) {$225^\circ$};
+  \node[forest,below right,font=\scriptsize] at (0.6,-2.65) {$315^\circ$};
+
+  % Asymptote jw-axis crossings (+/- j2)
+  \draw[forest,thick] (0,2) circle (2.2pt) node[right,font=\scriptsize]{$j2$ (asymp.)};
+  \draw[forest,thick] (0,-2) circle (2.2pt) node[right,font=\scriptsize]{$-j2$ (asymp.)};
+
+  % Root locus real axis [-4, 0] (two branches meeting at -2)
+  \draw[ink,line width=1.45pt,direction=.55] (0,0)--(-2,0);
+  \draw[ink,line width=1.45pt,direction=.55] (-4,0)--(-2,0);
+
+  % Vertical segments along Re(s) = -2:
+  % From -2 to -2 +/- j*sqrt(6) (K=64 -> 100)
+  \draw[ink,line width=1.45pt,direction=.55] (-2,0)--(-2,2.449);
+  \draw[ink,line width=1.45pt,direction=.55] (-2,0)--(-2,-2.449);
+  % From -2 +/- j4 down/up to -2 +/- j*sqrt(6) (K=0 -> 100)
+  \draw[teal,line width=1.45pt,direction=.55] (-2,4)--(-2,2.449);
+  \draw[teal,line width=1.45pt,direction=.55] (-2,-4)--(-2,-2.449);
+
+  % Four curved branches for K >= 100
+  \draw[ink,line width=1.45pt,direction=.65] plot coordinates {
+    (-2.000,2.449) (-1.831,2.455) (-1.708,2.467) (-1.590,2.483) (-1.476,2.505) (-1.345,2.536)
+    (-1.210,2.574) (-1.040,2.631) (-0.838,2.711) (-0.613,2.815) (-0.365,2.945) (-0.118,3.089)
+    (0.000,3.162) (0.201,3.293) (0.449,3.464) (0.650,3.605)
+  };
+  \draw[teal,line width=1.45pt,direction=.65] plot coordinates {
+    (-2.000,2.449) (-2.169,2.455) (-2.292,2.467) (-2.410,2.483) (-2.524,2.505) (-2.655,2.536)
+    (-2.790,2.574) (-2.960,2.631) (-3.162,2.711) (-3.387,2.815) (-3.635,2.945) (-3.882,3.089)
+    (-4.000,3.162) (-4.201,3.293) (-4.449,3.464) (-4.650,3.605)
+  };
+  \draw[ink,line width=1.45pt,direction=.65] plot coordinates {
+    (-2.000,-2.449) (-1.831,-2.455) (-1.708,-2.467) (-1.590,-2.483) (-1.476,-2.505) (-1.345,-2.536)
+    (-1.210,-2.574) (-1.040,-2.631) (-0.838,-2.711) (-0.613,-2.815) (-0.365,-2.945) (-0.118,-3.089)
+    (0.000,-3.162) (0.201,-3.293) (0.449,-3.464) (0.650,-3.605)
+  };
+  \draw[teal,line width=1.45pt,direction=.65] plot coordinates {
+    (-2.000,-2.449) (-2.169,-2.455) (-2.292,-2.467) (-2.410,-2.483) (-2.524,-2.505) (-2.655,-2.536)
+    (-2.790,-2.574) (-2.960,-2.631) (-3.162,-2.711) (-3.387,-2.815) (-3.635,-2.945) (-3.882,-3.089)
+    (-4.000,-3.162) (-4.201,-3.293) (-4.449,-3.464) (-4.650,-3.605)
+  };
+
+  % Open-loop poles
+  \pic at (0,0){pole};
+  \pic at (-4,0){pole};
+  \pic at (-2,4){pole};
+  \pic at (-2,-4){pole};
+  \node[rust,above right,font=\scriptsize] at (0.05,0.05) {$0$};
+  \node[rust,above left,font=\scriptsize] at (-4.05,0.05) {$-4$};
+  \node[rust,above right,font=\scriptsize] at (-1.92,4.02) {$-2+j4$ ($\phi_d=270^\circ$)};
+  \node[rust,below right,font=\scriptsize] at (-1.92,-4.02) {$-2-j4$ ($\phi_d=90^\circ$)};
+
+  % Breakaway & jw crossings
+  \fill[ink] (-2,0) circle (2.3pt);
+  \node[ink,below,font=\scriptsize,fill=white,inner sep=1.5pt] at (-2.0,-0.48) {$\sigma_a=-2,\;s_b=-2\;(K=64)$};
+  \fill[teal] (-2,2.449) circle (2.3pt);
+  \fill[teal] (-2,-2.449) circle (2.3pt);
+  \node[teal,left,font=\scriptsize,fill=white,inner sep=1.5pt] at (-2.18,2.08) {$-2+j\sqrt{6}$ ($K=100$)};
+  \node[teal,left,font=\scriptsize,fill=white,inner sep=1.5pt] at (-2.18,-2.08) {$-2-j\sqrt{6}$ ($K=100$)};
+  \fill[rust] (0,3.162) circle (2.3pt);
+  \fill[rust] (0,-3.162) circle (2.3pt);
+  \node[rust,right,font=\scriptsize] at (0.1,3.16) {$j\sqrt{10}\;(K=260)$};
+  \node[rust,right,font=\scriptsize] at (0.1,-3.16) {$-j\sqrt{10}\;(K=260)$};
+\end{tikzpicture}
+
+\end{document}

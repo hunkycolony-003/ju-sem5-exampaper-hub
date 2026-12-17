@@ -94,7 +94,7 @@
 \else
 \valve{3}{3}{D_1}{0}\valve{5}{3}{D_3}{0}\valve{3}{1}{D_4}{0}\valve{5}{1}{D_2}{0}
 \fi\fi
-\ifnum#1<2\freewheel\loadR{1}\else\loadR{0}\fi}
+\ifnum#1<2\freewheel\loadR{1}\else\ifnum#1=4\loadR{1}\else\loadR{0}\fi\fi}
 \newcommand{\freewheel}{\valve{6.6}{2}{D_m}{0}
 \draw(6.6,0)--(6.6,1.12)(6.6,2.88)--(6.6,4);
 \foreach \y in {0,4}\fill(6.6,\y)circle(1.8pt);}
@@ -249,5 +249,83 @@
 \foreach \x/\lab in {.63/{D_1 D_2},2.65/{S_1 S_2},4.63/{D_3 D_4},6.65/{S_3 S_4}}\node[above] at (\x,5.2){$\lab$};
 \foreach \x/\lab in {0/0,1.27/t_1,4/{T/2},8/T}\node[below] at (\x,-.3){$\lab$};
 \node[below] at (5.27,-.77){$T/2+t_1$};
+\end{tikzpicture}
+% p2_hw_iso_primary_current
+\begin{tikzpicture}
+\foreach \x/\lab in {0/0,4.5/\pi,9/2\pi}\draw[guide](\x,-.3)--(\x,-6.8)node[below,black]{$\lab$};
+\traceaxis{-1.2}{v_s}
+\draw[wave]plot[domain=0:9,samples=75](\x,{-1.2+.9*sin(40*\x)});
+\traceaxis{-3.6}{i_L}
+\draw[guide](0,{-3.6+1.35/pi})node[left,black]{$I_{\mathrm{dc}}$}--(9,{-3.6+1.35/pi});
+\draw[wave]plot[domain=0:4.5,samples=45](\x,{-3.6+1.35*sin(40*\x)})--(9,-3.6);
+\traceaxis{-6.0}{i_p}
+\draw[guide](0,{-6.0-1.35/pi})node[left,black]{$-I_{\mathrm{dc}}$}--(9,{-6.0-1.35/pi});
+\draw[wave]plot[domain=0:4.5,samples=45](\x,{-6.0+1.35*(sin(40*\x)-1/pi)})--(9,{-6.0-1.35/pi});
+\node[right] at (5.0,{-6.0+0.65}){$i_p \approx \frac{N_2}{N_1}(i_L - I_{\mathrm{dc}})$};
+\end{tikzpicture}
+% p2_fw_diode_rl
+\begin{tikzpicture}
+\bridge{4}\singlegrid{-8.6}
+\traceaxis{-3.85}{v_o}\pulsepair{-3.85}{0}
+\pgfmathsetmacro{\ip}{(.5+.5*(1)*exp(-pi))/(1-exp(-pi))}
+\pgfmathsetmacro{\ic}{\ip+.5}
+\traceaxis{-5.7}{i_o}\traceaxis{-7.5}{i_s}
+\foreach \k/\sg in {0/1,4.5/-1}{
+\draw[wave]plot[domain=0:4.5,samples=45]({\k+\x},{-5.7+1.7*(.5*(sin(40*\x)-cos(40*\x))+\ic*exp(rad(-40*\x)))});
+\draw[wave]plot[domain=0:4.5,samples=45]({\k+\x},{-7.5+\sg*1.25*(.5*(sin(40*\x)-cos(40*\x))+\ic*exp(rad(-40*\x)))});}
+\draw[wave](0,-7.5)--(0,{-7.5+1.25*\ip}) (4.5,{-7.5+1.25*\ip})--(4.5,{-7.5-1.25*\ip}) (9,{-7.5-1.25*\ip})--(9,-7.5);
+\node at (2.25,-8.95){$D_1 D_2$};\node at (6.75,-8.95){$D_3 D_4$};
+\end{tikzpicture}
+% p2_hw_rc_parallel
+\begin{tikzpicture}
+\draw(0,2)circle(.34)node{$\sim$};\node[left] at (-.34,2){$v_s$};
+\draw(0,2.34)|-(2.3,3.5)(3.5,3.5)--(7.2,3.5)(0,1.66)|-(7.2,0);
+\begin{scope}[shift={(2.9,3.5)},rotate=-90]\valve{0}{0}{}{0}\end{scope}
+\node[above] at (2.9,3.7){$D$};
+\draw[->](1.4,3.78)--node[above]{$i_D$}(2.1,3.78);
+\draw(5,3.5)--(5,1.9)(4.68,1.9)--(5.32,1.9)(4.68,1.62)--(5.32,1.62)(5,1.62)--(5,0);
+\node[right] at (5.35,1.76){$C$};
+\draw[->](5.35,3.1)--node[right]{$i_C$}(5.35,2.45);
+\draw(7.2,3.5)--(7.2,2.6)(7.02,2.6)rectangle(7.38,1.4)(7.2,1.4)--(7.2,0);
+\node[right] at (7.4,2.0){$R$};
+\draw[->](6.8,3.1)--node[left]{$i_R$}(6.8,2.45);
+\fill(5,3.5)circle(1.6pt)(5,0)circle(1.6pt);
+\node at (8.3,3.3){$+$};\node at (8.3,1.75){$v_o$};\node at (8.3,.2){$-$};
+\foreach \x/\lab in {0/0,3.2/\pi,6.4/2\pi,9.6/3\pi}\draw[guide](\x,-.4)--(\x,-6.85)node[below,black]{$\lab$};
+\draw[guide](1.92,-.4)--(1.92,-4.7)node[below,black]{$\theta_c$};
+\draw[guide](7.065,-.4)--(7.065,-4.7)node[below,black]{$2\pi+\alpha$};
+\draw[guide](8.32,-.4)--(8.32,-4.7);
+\draw[axis](0,-1.8)node[left]{$v_s,v_o$}--(10.2,-1.8)node[right]{$\omega t$};
+\draw[guide,ink!50,solid](0,-1.8)plot[domain=0:9.6,samples=90](\x,{-1.8+1.3*sin(56.25*\x)});
+\draw[wave]plot[domain=0:1.92,samples=30](\x,{-1.8+1.3*sin(56.25*\x)})
+ --plot[domain=1.92:7.065,samples=45](\x,{-1.8+1.3*sin(108)*exp(-(\x-1.92)/11.5)})
+ --plot[domain=7.065:8.32,samples=20](\x,{-1.8+1.3*sin(56.25*\x)})
+ --plot[domain=8.32:9.6,samples=20](\x,{-1.8+1.3*sin(108)*exp(-(\x-8.32)/11.5)});
+\draw[<->](9.8,{-1.8+1.3*sin(108)})--node[right]{$\Delta V_o$}(9.8,{-1.8+1.3*sin(108)*exp(-(7.065-1.92)/11.5)});
+\draw[axis](0,-4.6)node[left]{$i_D$}--(10.2,-4.6)node[right]{$\omega t$};
+\draw[wave](0,-4.6)--(0,-3.9)plot[domain=0:1.92,samples=25](\x,{-4.6+0.7*cos(46.875*\x)})--(7.065,-4.6)--(7.065,-3.85)plot[domain=7.065:8.32,samples=15](\x,{-4.6+0.75*(8.32-\x)/1.255})--(9.6,-4.6);
+\draw[axis](0,-6.4)node[left]{$i_R$}--(10.2,-6.4)node[right]{$\omega t$};
+\draw[wave]plot[domain=0:1.92,samples=25](\x,{-6.4+.95*sin(56.25*\x)})
+ --plot[domain=1.92:7.065,samples=35](\x,{-6.4+.95*sin(108)*exp(-(\x-1.92)/11.5)})
+ --plot[domain=7.065:8.32,samples=15](\x,{-6.4+.95*sin(56.25*\x)})
+ --plot[domain=8.32:9.6,samples=15](\x,{-6.4+.95*sin(108)*exp(-(\x-8.32)/11.5)});
+\end{tikzpicture}
+% p2_three_phase_hw_scr_all_vt
+\begin{tikzpicture}
+\foreach \j in {0,1,2,3}{
+\draw[guide](3*\j,1.0)--(3*\j,-7.9)node[below,black]{$\the\numexpr60+120*\j\relax^\circ$};}
+\foreach \k/\i in {0/1,3/2,6/3}\node[above] at (\k+1.5,1.0){$T_\i\;\mathrm{ON}$};
+\foreach \y/\ph/\name in {0/0/1,-3.0/120/2,-6.0/240/3}{
+\traceaxis{\y}{v_{T\name}}
+\foreach \k/\a in {0/0,3/120,6/240}{
+\ifnum\a=\ph
+\draw[wave](\k,\y)--(\k+3,\y);
+\ifnum\k<6\draw[wave](\k+3,\y)--(\k+3,{\y+sin(40*(\k+3)+60-\ph)-sin(40*(\k+3)+60-\a-120)});\fi
+\else
+\draw[wave]plot[domain=0:3,samples=45]({\k+\x},{\y+sin(40*(\k+\x)+60-\ph)-sin(40*(\k+\x)+60-\a)});
+\ifnum\k<6
+\draw[wave](\k+3,{\y+sin(40*(\k+3)+60-\ph)-sin(40*(\k+3)+60-\a)})--(\k+3,{\y+sin(40*(\k+3)+60-\ph)-sin(40*(\k+3)+60-\a-120)});
+\fi
+\fi}}
 \end{tikzpicture}
 \end{document}

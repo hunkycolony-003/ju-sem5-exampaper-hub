@@ -3,7 +3,7 @@
   "university": "Jadavpur University",
   "program": "B.E. Electrical Engineering · 3rd Year 1st Semester",
   "assetsDir": "data/assets",
-  "updatedAt": "2026-12-15T11:02:30+00:00",
+  "updatedAt": "2026-12-17T15:52:45+00:00",
   "subjects": [
     {
       "order": 1,
@@ -287,6 +287,19 @@
       "paperTitle": "LINEAR CONTROL SYSTEM",
       "papers": [
         {
+          "id": "lcs-2027",
+          "year": 2027,
+          "sortKey": 2027.0,
+          "yearLabel": "2027",
+          "examType": "Regular",
+          "sourcePdf": "2027 - Linear Control System.pdf",
+          "hasDiagram": true,
+          "hasSolutions": true,
+          "partCount": 2,
+          "questionCount": 18,
+          "path": "data/papers/lcs/2027.json"
+        },
+        {
           "id": "lcs-2026",
           "year": 2026,
           "sortKey": 2026.0,
@@ -360,6 +373,19 @@
       "name": "Power Electronics",
       "paperTitle": "POWER ELECTRONICS",
       "papers": [
+        {
+          "id": "pe-2027",
+          "year": 2027,
+          "sortKey": 2027,
+          "yearLabel": "2027",
+          "examType": "Regular",
+          "sourcePdf": "2027 - Power Electronics.pdf",
+          "hasDiagram": false,
+          "hasSolutions": true,
+          "partCount": 2,
+          "questionCount": 22,
+          "path": "data/papers/pe/2027.json"
+        },
         {
           "id": "pe-2026",
           "year": 2026,

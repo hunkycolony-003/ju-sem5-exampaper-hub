@@ -15,7 +15,7 @@
 2. Update every affected section in place, including source gaps, task map, rules, workflows and links. When papers, answers, topics or figures change, run `node skills/ju-paper-update/scripts/archive-status.cjs --write` after updating the data. This regenerates only the marked block. Verify the rows against the changed sources.
 3. Before finishing, run `node --test` and review the AGENTS.md diff with the change. Include this file in the same commit or handoff. The automated check covers the snapshot. The agent is responsible for updating the prose. Report any checks that could not run.
 
-**Latest handoff · 2026-12-15** — Persisted the selected Part filter (`topicPartBySubject`) and scroll offset (`topicScrollBySubject`, `restoreTopicIndexScroll`) per subject when navigating into and returning from topics in `By topic` (`study.js`, `index.html`), and displayed per-question marks (`nq.marks`, e.g. `4 Marks ↗`) on every question card in `renderTopicQuestionList` (`study.js`). Rebased cleanly on `origin/main` (recurring position analytics + LCS 2025 Part II). Verified with `node --test` and browser checks on `pe` and `lcs`. Known source gaps remain below.
+**Latest handoff · 2026-12-17** — Added `lcs-2027` (`Ex/EE/PC/B/T/313/2027`, 18 rows, 3 question TikZ figures in `figures/lcs/2027.tex`, 5 solution plots, and note-aligned solutions) and `pe-2027` (`Ex/EE/PC/B/T/314/2027`, 22 rows, 4 new solution TikZ figures in `figures/pe/solutions.tex`, note/class-board citations). Generalized `examSections` in `progress.js` for `"any N questions from Question nos. ..."` choice groups (`lcs-2027` Part I `Q3/4/5`), updated `data/topic-groups.json`, rebuilt `data/*.json` and `offline-files.json`, and added `data/papers/lcs/2027.json` to `sw.js`. Re-verified with `node --test` (12/12 passing). Known source gaps remain below.
 
 ## Repository skills
 
@@ -28,17 +28,17 @@ Read just the matching `SKILL.md` in this checkout, even if a local installation
 ## Archive snapshot
 
 <!-- archive:start -->
-**37 paper entries** (36 exams, 1 annotated).
-**824/824 indexed rows** have solution content. Each belongs to one of **318 topic groups**.
-Question images have **14 references across 13 paths**.
+**39 paper entries** (38 exams, 1 annotated).
+**864/864 indexed rows** have solution content. Each belongs to one of **318 topic groups**.
+Question images have **17 references across 16 paths**.
 
 | ID | Subject | Papers (S = supplementary) | Indexed rows | Figure paths |
 |---|---|---|---:|---:|
 | pspd | Power System Planning & Design | 2023, 2024, 2024S, 2025, 2026 | 140 | 5 |
 | ispm | Introduction to Statistical and Probabilistic Methods | 2022, 2023, 2023S, 2024, 2024S, 2025, 2026, 2027 | 181 | 0 |
 | em3 | Electrical Machine - III | 2023, 2024, 2024S, 2025, 2026, 2027 | 146 | 0 |
-| lcs | Linear Control System | 2023, 2024, 2024S, 2025, 2026 | 106 | 7 |
-| pe | Power Electronics | 2022, 2023, 2024, 2024S, 2025, 2026 | 112 | 0 |
+| lcs | Linear Control System | 2023, 2024, 2024S, 2025, 2026, 2027 | 124 | 10 |
+| pe | Power Electronics | 2022, 2023, 2024, 2024S, 2025, 2026, 2027 | 134 | 0 |
 | plm | Prog. Logic & Microcontroller | 2023, 2023 (Solved), 2024, 2024S, 2025, 2026, 2027 | 139 | 1 |
 <!-- archive:end -->
 

@@ -39,12 +39,15 @@ function examSections(part) {
     return [section(slots.filter(s => s.n === n), 1, 'Q' + n),
             section(slots.filter(s => s.n !== n), anyCount(text), 'Others')];
   }
-  // LCS lists one or more independent pairs in addition to compulsory slots.
-  const pairs = [...text.matchAll(/any one question from question nos\.\s*(\d+) and (\d+)/gi)];
-  if (pairs.length) {
-    const choices = pairs.map(([,a,b]) => section(slots.filter(s => s.n === +a || s.n === +b), 1, 'Q' + a + '/' + b));
+  // LCS lists one or more "any N from Question nos. ..." groups alongside any compulsory slots.
+  const groupsFromList = [...text.matchAll(/any\s+(one|two|three|four|five|six|[1-6])\s+questions?\s+from\s+question\s+nos\.\s*([\d,\s]+and\s+\d+)/gi)];
+  if (groupsFromList.length) {
+    const choices = groupsFromList.map(([full, , list]) => {
+      const nums = list.match(/\d+/g).map(Number);
+      return section(slots.filter(s => nums.includes(s.n)), anyCount(full) || 1, 'Q' + nums.join('/'));
+    });
     const fixed = slots.filter(s => !choices.some(c => c.items.includes(s)));
-    return [section(fixed, fixed.length, 'Required'), ...choices];
+    return [...(fixed.length ? [section(fixed, fixed.length, 'Required')] : []), ...choices];
   }
   return [section(slots, anyCount(text) || slots.length)];
 }
