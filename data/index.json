@@ -3,7 +3,7 @@
   "university": "Jadavpur University",
   "program": "B.E. Electrical Engineering · 3rd Year 1st Semester",
   "assetsDir": "data/assets",
-  "updatedAt": "2026-12-18T04:30:49+00:00",
+  "updatedAt": "2026-12-19T14:04:14+00:00",
   "subjects": [
     {
       "order": 1,
@@ -15,7 +15,7 @@
         {
           "id": "pspd-2026",
           "year": 2026,
-          "sortKey": 2026.0,
+          "sortKey": 2026,
           "yearLabel": "2026",
           "examType": "Regular",
           "sourcePdf": "2026 - Power System Planning and Design.pdf",
@@ -28,7 +28,7 @@
         {
           "id": "pspd-2025",
           "year": 2025,
-          "sortKey": 2025.0,
+          "sortKey": 2025,
           "yearLabel": "2025",
           "examType": "Regular",
           "sourcePdf": "2025 - Power System Planning and Design.pdf",
@@ -67,7 +67,7 @@
         {
           "id": "pspd-2023",
           "year": 2023,
-          "sortKey": 2023.0,
+          "sortKey": 2023,
           "yearLabel": "2023",
           "examType": "Regular",
           "sourcePdf": "2023 - Power System Planning and Design.pdf",
@@ -289,7 +289,7 @@
         {
           "id": "lcs-2027",
           "year": 2027,
-          "sortKey": 2027.0,
+          "sortKey": 2027,
           "yearLabel": "2027",
           "examType": "Regular",
           "sourcePdf": "2027 - Linear Control System.pdf",
@@ -302,7 +302,7 @@
         {
           "id": "lcs-2026",
           "year": 2026,
-          "sortKey": 2026.0,
+          "sortKey": 2026,
           "yearLabel": "2026",
           "examType": "Regular",
           "sourcePdf": "2026 - Linear Control System.pdf",
@@ -315,7 +315,7 @@
         {
           "id": "lcs-2025",
           "year": 2025,
-          "sortKey": 2025.0,
+          "sortKey": 2025,
           "yearLabel": "2025",
           "examType": "Regular",
           "sourcePdf": "2025 - Linear Control System.pdf",
@@ -354,7 +354,7 @@
         {
           "id": "lcs-2023",
           "year": 2023,
-          "sortKey": 2023.0,
+          "sortKey": 2023,
           "yearLabel": "2023",
           "examType": "Regular",
           "sourcePdf": "2023 - Linear Control System.pdf",
