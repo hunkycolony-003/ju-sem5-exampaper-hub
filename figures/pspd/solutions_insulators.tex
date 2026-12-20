@@ -1,0 +1,176 @@
+% PSPD Part I: Insulator solution diagrams (editable TikZ source).
+% 1: Puncture vs Flashover (2023 Q5a, 2024S Q3a, 2025 Q3a)
+% 2: Vertical String vs V-String (2023 Q3a, 2026 Q3b)
+% 3: Suspension Insulator String (2024 Q3a, 2026 Q3a)
+\documentclass[tikz,border=10pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing,calc}
+\definecolor{navy}{HTML}{0D2549}
+\definecolor{crimson}{HTML}{A31C24}
+\definecolor{dgreen}{HTML}{11693A}
+\definecolor{amber}{HTML}{B5651D}
+\definecolor{slate}{HTML}{5C6F84}
+\definecolor{porcelain}{HTML}{E9F3FB}
+\definecolor{steel}{HTML}{D8DEE6}
+\tikzset{
+  >=Stealth,
+  every node/.style={text=navy},
+  body/.style={draw=navy,line width=1.1pt,fill=porcelain,line join=round},
+  metal/.style={draw=navy,line width=1.0pt,fill=steel,line join=round},
+  guide/.style={draw=slate,dashed,line width=0.8pt},
+  punct/.style={draw=crimson,line width=1.4pt,decorate,decoration={zigzag,segment length=5pt,amplitude=2pt}},
+  flash/.style={draw=amber!90!crimson,line width=1.4pt,decorate,decoration={snake,segment length=7pt,amplitude=1.8pt}}
+}
+
+% Helper macro to draw a simplified pin-type insulator cross-section at (#1, #2)
+\newcommand{\drawPinInsulator}[2]{
+  \begin{scope}[shift={(#1,#2)}]
+    % Grounded cross-arm base
+    \draw[navy,line width=1.5pt] (-1.35,-1.55) -- (1.35,-1.55);
+    \foreach \gx in {-1.2,-0.95,...,1.2}
+      \draw[slate,line width=0.6pt] (\gx,-1.55) -- (\gx-0.14,-1.73);
+    % Steel pin
+    \draw[metal] (-0.14,-1.55) -- (-0.14,0.25) -- (0.14,0.25) -- (0.14,-1.55) -- cycle;
+    % Porcelain insulator profile with two rainsheds
+    \draw[body]
+      (-0.32,1.15) -- (0.32,1.15)
+      .. controls (0.45,1.05) and (1.15,0.75) .. (1.28,0.45)
+      .. controls (1.10,0.35) and (0.55,0.40) .. (0.42,0.45)
+      -- (0.42,0.22)
+      .. controls (0.75,0.08) and (1.42,-0.20) .. (1.55,-0.52)
+      .. controls (1.30,-0.62) and (0.62,-0.52) .. (0.38,-0.40)
+      -- (0.28,-0.80)
+      -- (0.14,-0.80) -- (0.14,0.25) -- (-0.14,0.25) -- (-0.14,-0.80) -- (-0.28,-0.80)
+      -- (-0.38,-0.40)
+      .. controls (-0.62,-0.52) and (-1.30,-0.62) .. (-1.55,-0.52)
+      .. controls (-1.42,-0.20) and (-0.75,0.08) .. (-0.42,0.22)
+      -- (-0.42,0.45)
+      .. controls (-0.55,0.40) and (-1.10,0.35) .. (-1.28,0.45)
+      .. controls (-1.15,0.75) and (-0.45,1.05) .. (-0.32,1.15) -- cycle;
+    % Top conductor sitting in groove
+    \draw[navy,fill=amber!65!white,line width=1.0pt] (0,1.25) circle (0.16);
+  \end{scope}
+}
+
+\begin{document}
+
+% Page 1: Puncture vs Flashover
+\begin{tikzpicture}[scale=1.05,font=\small]
+  % Left: Puncture
+  \drawPinInsulator{0}{0}
+  \node[above,font=\small\bfseries] at (0,1.45) {Conductor};
+  \node[below,font=\footnotesize,text=slate] at (0,-1.76) {Earthed steel pin};
+  % Puncture arc through solid body
+  \draw[punct,->] (0.04,1.08) -- (0.06,0.27);
+  \node[left,text=crimson,align=right,font=\footnotesize\bfseries] at (-1.65,0.72)
+    {Puncture arc\\[-1pt]\normalfont\footnotesize(through solid body;\\[-1pt]\normalfont\footnotesize ruins insulator)};
+  \draw[crimson,dashed,->,line width=0.7pt] (-1.62,0.72) -- (-0.06,0.72);
+  \node[below,font=\small\bfseries] at (0,-2.25) {(a) Puncture Failure};
+
+  % Right: Flashover
+  \begin{scope}[shift={(6.6,0)}]
+    \drawPinInsulator{0}{0}
+    \node[above,font=\small\bfseries] at (0,1.45) {Conductor};
+    \node[below,font=\footnotesize,text=slate] at (0,-1.76) {Earthed steel pin};
+    % Flashover arc through air around rainsheds
+    \draw[flash,->] (-0.18,1.25) .. controls (-1.55,1.10) and (-2.05,-0.25) .. (-0.16,-1.40);
+    \node[left,text=amber!85!crimson,align=right,font=\footnotesize\bfseries] at (-1.65,0.72)
+      {Flashover arc\\[-1pt]\normalfont\footnotesize(through air;\\[-1pt]\normalfont\footnotesize body stays intact)};
+    \node[right,text=dgreen,align=left,font=\footnotesize] at (1.50,-0.10)
+      {\textbf{Rainsheds}\\[-1pt]lengthen leakage\\[-1pt]path \& keep\\[-1pt]underside dry};
+    \draw[dgreen,->,line width=0.7pt] (1.46,-0.32) .. controls (1.20,-0.55) and (0.98,-0.58) .. (0.88,-0.47);
+    \node[below,font=\small\bfseries] at (0,-2.25) {(b) Flashover Failure};
+  \end{scope}
+\end{tikzpicture}
+
+% Page 2: Vertical Suspension String vs V-String
+\begin{tikzpicture}[scale=1.05,font=\small]
+  % Left: Single Vertical String with wind sway
+  % Tower cross-arm
+  \draw[metal] (-1.6,2.2) rectangle (1.6,2.45);
+  \node[above,font=\footnotesize\bfseries] at (0,2.47) {Tower cross-arm};
+  % Vertical string (normal)
+  \draw[navy,line width=1.1pt] (0,2.2) -- (0,1.95);
+  \foreach \y in {1.75,1.45,1.15,0.85}
+    \draw[body] (-0.28,\y) .. controls (-0.22,\y+0.12) and (0.22,\y+0.12) .. (0.28,\y) -- (0.22,\y-0.08) -- (-0.22,\y-0.08) -- cycle;
+  \draw[navy,line width=1.1pt] (0,0.77) -- (0,0.45);
+  \draw[navy,fill=amber!65!white,line width=1.0pt] (0,0.35) circle (0.13);
+
+  % Swung position under wind
+  \begin{scope}[rotate around={24:(0,2.2)}]
+    \draw[crimson,dashed,line width=1.0pt] (0,2.2) -- (0,0.45);
+    \foreach \y in {1.75,1.45,1.15,0.85}
+      \draw[crimson,dashed,line width=0.8pt] (-0.24,\y) -- (0.24,\y);
+    \draw[crimson,fill=crimson!20!white,line width=1.0pt] (0,0.35) circle (0.13);
+  \end{scope}
+  \draw[crimson,->,line width=1.0pt] (-1.35,0.85) -- (-0.42,0.85);
+  \node[left,text=crimson,font=\footnotesize] at (-1.35,0.85) {Wind};
+  \draw[crimson,<->,line width=0.9pt] (0.18,0.35) -- (0.76,0.52);
+  \node[right,text=crimson,align=left,font=\footnotesize] at (0.86,0.55) {Swing requires\\wider spacing};
+  \node[below,font=\small\bfseries] at (0,-0.25) {(a) Single Vertical String};
+
+  % Right: V-String
+  \begin{scope}[shift={(6.2,0)}]
+    \draw[metal] (-1.65,2.2) rectangle (1.65,2.45);
+    \node[above,font=\footnotesize\bfseries] at (0,2.47) {Shorter cross-arm};
+    % Left leg of V
+    \draw[navy,line width=1.1pt] (-1.10,2.2) -- (-0.08,0.45);
+    \foreach \t in {0.22,0.42,0.62,0.82}{
+      \path (-1.10,2.2) -- (-0.08,0.45) coordinate[pos=\t] (pL);
+      \begin{scope}[shift={(pL)},rotate=30]
+        \draw[body] (-0.24,0.05) -- (0.24,0.05) -- (0.19,-0.05) -- (-0.19,-0.05) -- cycle;
+      \end{scope}
+    }
+    % Right leg of V
+    \draw[navy,line width=1.1pt] (1.10,2.2) -- (0.08,0.45);
+    \foreach \t in {0.22,0.42,0.62,0.82}{
+      \path (1.10,2.2) -- (0.08,0.45) coordinate[pos=\t] (pR);
+      \begin{scope}[shift={(pR)},rotate=-30]
+        \draw[body] (-0.24,0.05) -- (0.24,0.05) -- (0.19,-0.05) -- (-0.19,-0.05) -- cycle;
+      \end{scope}
+    }
+    % Conductor clamped at vertex
+    \draw[navy,fill=amber!65!white,line width=1.0pt] (0,0.35) circle (0.13);
+    \node[right,text=dgreen,align=left,font=\footnotesize\bfseries] at (1.18,0.95)
+      {Restrains swing:\\[-1pt]\normalfont\footnotesize$\bullet$ Closer spacing\\[-1pt]\normalfont\footnotesize$\bullet$ Narrower ROW\\[-1pt]\normalfont\footnotesize$\bullet$ Lower $X_L$};
+    \node[below,font=\small\bfseries] at (0,-0.25) {(b) V-String Insulator};
+  \end{scope}
+\end{tikzpicture}
+
+% Page 3: Suspension Insulator String
+\begin{tikzpicture}[scale=1.08,font=\small]
+  % Grounded tower mast (left) and cross-arm
+  \draw[metal] (-3.05,2.6) -- (-3.05,-0.95) -- (-2.75,-0.95) -- (-2.75,2.6) -- cycle;
+  \draw[metal] (-2.75,2.35) -- (1.10,2.35) -- (1.10,2.60) -- (-2.75,2.60) -- cycle;
+  \node[above,font=\footnotesize\bfseries] at (-0.65,2.64) {Grounded steel cross-arm (shields lightning)};
+
+  % Suspension hardware + 4 discs (~11 kV each)
+  \draw[navy,line width=1.2pt] (0,2.35) -- (0,2.08);
+  \foreach \i/\y in {1/1.92,2/1.46,3/1.00,4/0.54}{
+    \draw[body] (-0.42,\y) .. controls (-0.32,\y+0.18) and (0.32,\y+0.18) .. (0.42,\y)
+      -- (0.32,\y-0.11) -- (-0.32,\y-0.11) -- cycle;
+    \draw[metal] (-0.11,\y+0.14) rectangle (0.11,\y+0.25);
+    \ifnum\i<4
+      \draw[navy,line width=1.1pt] (0,\y-0.11) -- (0,\y-0.25);
+    \fi
+  }
+  % Conductor clamp & conductor
+  \draw[navy,line width=1.2pt] (0,0.43) -- (0,0.16);
+  \draw[navy,fill=amber!65!white,line width=1.1pt] (0,0.04) circle (0.14);
+  \node[right,font=\footnotesize\bfseries] at (0.25,0.04) {Line conductor (lowest unit)};
+
+  % Annotations
+  \draw[dgreen,<->,line width=0.8pt] (0.70,2.06) -- (0.70,0.43);
+  \node[right,text=dgreen,align=left,font=\footnotesize] at (0.82,1.35)
+    {\textbf{Flexible string of discs}\\[-1pt]$\sim 11\text{ kV}$ per unit\\[-1pt](add/replace single discs)};
+
+  % Height / ground clearance note
+  \draw[guide] (-3.25,-0.95) -- (1.85,-0.95);
+  \node[below,text=slate,font=\footnotesize] at (-0.45,-0.98) {Ground level (requires taller tower for clearance)};
+  \draw[slate,<->,line width=0.7pt] (-1.20,0.04) -- (-1.20,-0.95);
+  \node[left,text=slate,align=right,font=\footnotesize] at (-1.26,-0.45) {Ground\\[-1pt]clearance};
+  \draw[slate,<->,line width=0.7pt] (-1.20,2.35) -- (-1.20,0.04);
+  \node[left,text=slate,align=right,font=\footnotesize] at (-1.26,1.20) {String\\[-1pt]height};
+\end{tikzpicture}
+
+\end{document}
