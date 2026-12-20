@@ -1301,8 +1301,10 @@
       "pspd-2026-p2-2b"
     ],
     "double-circuit": [
+      "pspd-2025-p1-2a"
+    ],
+    "double-circuit-p2": [
       "pspd-2023-p2-1a",
-      "pspd-2025-p1-2a",
       "pspd-2026-p2-2a"
     ],
     "double-inductance": [

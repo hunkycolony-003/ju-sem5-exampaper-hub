@@ -15,7 +15,7 @@
 2. Update every affected section in place, including source gaps, task map, rules, workflows and links. When papers, answers, topics or figures change, run `node skills/ju-paper-update/scripts/archive-status.cjs --write` after updating the data. This regenerates only the marked block. Verify the rows against the changed sources.
 3. Before finishing, run `node --test` and review the AGENTS.md diff with the change. Include this file in the same commit or handoff. The automated check covers the snapshot. The agent is responsible for updating the prose. Report any checks that could not run.
 
-**Latest handoff · 2026-12-20** — Rewrote all 4 `pspd` linear regression load-forecasting solutions (`pspd-2024-p1-8`, `pspd-2024s-p1-8b`, `pspd-2025-p1-8`, `pspd-2026-p1-8`) to use the centered-origin shortcut from `MDM/planning and design 3.pdf` pp. 21–24 ($\sum x = 0$: consecutive integers $-2,-1,0,+1,+2$ for odd $n=5$, and odd integers $-3,-1,+1,+3$ for even $n=4$), regenerated `data/*.json` via `data/rebuild_db.py`, and ran `node --test` plus local browser verification (`http://127.0.0.1:8141/`). Known source gaps remain below.
+**Latest handoff · 2026-12-20** — Simplified all 50 `pspd` Part I theoretical worked solutions into concise, exam-retainable language matching `MDM/` lecture notes (and clean exam-ready structure for indirect questions), fixed `pspd` topic-division issues in `topic-names.js` and `data/topic-groups.json` (split cross-part `double-circuit` into Part I `double-circuit` and Part II `double-circuit-p2`, moved `transposition` to `p2-inductance`, and moved `medium-capacitance` to `p2-models`), updated `pspd-2024s-p1-3` `note_refs`, rebuilt `data/*.json`, and verified with `node --test` and local browser checks (`http://127.0.0.1:8141/`). Known source gaps remain below.
 
 ## Repository skills
 
@@ -29,7 +29,7 @@ Read just the matching `SKILL.md` in this checkout, even if a local installation
 
 <!-- archive:start -->
 **39 paper entries** (38 exams, 1 annotated).
-**864/864 indexed rows** have solution content. Each belongs to one of **318 topic groups**.
+**864/864 indexed rows** have solution content. Each belongs to one of **319 topic groups**.
 Question images have **17 references across 16 paths**.
 
 | ID | Subject | Papers (S = supplementary) | Indexed rows | Figure paths |
