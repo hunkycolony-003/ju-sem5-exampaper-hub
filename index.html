@@ -761,7 +761,11 @@
         const src = img.getAttribute('src');
         if (/data\/assets\/pe\/solutions\/[^?]+\.png$/.test(src)) {
           img.src = src + '?v=6';
-        } else if (src.endsWith('data/assets/lcs/solutions/p1_bode_2025_q6.png')) {
+        } else if (
+          src.endsWith('data/assets/lcs/solutions/p1_bode_2025_q6.png') ||
+          src.endsWith('data/assets/pspd/solutions/sol_2024_p2_7b_zero_reg_phasor.png') ||
+          src.endsWith('data/assets/pspd/solutions/sol_2025_p2_4b_short_line_phasor.png')
+        ) {
           img.src = src + '?v=2';
         }
       });

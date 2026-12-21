@@ -1,0 +1,150 @@
+% PSPD Part II: Corrected phasor diagrams (editable TikZ source).
+% 1: Short line model & lagging-PF phasor diagram (2025 Q4b)
+% 2: Zero-regulation leading-PF voltage phasor & capacitor compensation (2024 Q7b)
+\documentclass[tikz,border=10pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing,calc}
+\definecolor{navy}{HTML}{0D2549}
+\definecolor{crimson}{HTML}{A31C24}
+\definecolor{dgreen}{HTML}{11693A}
+\definecolor{amber}{HTML}{B5651D}
+\definecolor{slate}{HTML}{5C6F84}
+\tikzset{
+  >=Stealth,
+  every node/.style={text=navy},
+  wire/.style={draw=navy,line width=1.1pt,line cap=round,line join=round},
+  vec/.style={->,line width=1.4pt,line cap=round},
+  guide/.style={draw=slate,dashed,line width=0.8pt},
+  coil/.style={draw=navy,line width=1.2pt,decorate,decoration={coil,aspect=0.45,segment length=4.5pt,amplitude=3.5pt}}
+}
+
+\begin{document}
+
+% Page 1: Short Line Model & Lagging-PF Phasor Diagram (2025 Q4b)
+\begin{tikzpicture}[scale=1.05,font=\small]
+  % Left: Short Line Model
+  \draw[wire] (0,1.75) -- (1.10,1.75);
+  \draw[wire,->] (0.30,1.75) -- (0.60,1.75);
+  \node[above,font=\small] at (0.45,1.84) {$I_S = I_R$};
+  % Resistor R
+  \draw[wire,fill=white] (1.10,1.53) rectangle (2.05,1.97);
+  \node[above,font=\small] at (1.58,2.02) {$R$};
+  % Wire + Inductor jXL
+  \draw[wire] (2.05,1.75) -- (2.38,1.75);
+  \draw[coil] (2.38,1.75) -- (3.40,1.75);
+  \node[above,font=\small] at (2.89,2.02) {$j X_L$};
+  \draw[wire] (3.40,1.75) -- (4.20,1.75);
+  % Return rail & port circles
+  \draw[wire] (0,0.20) -- (4.20,0.20);
+  \foreach \x/\y in {0/1.75,4.20/1.75,0/0.20,4.20/0.20}
+    \draw[wire,fill=white] (\x,\y) circle (0.065);
+  % Voltage arrows
+  \draw[wire,->] (-0.12,0.35) -- (-0.12,1.60);
+  \node[left,font=\small] at (-0.16,0.98) {$V_S$};
+  \draw[wire,->] (4.32,0.35) -- (4.32,1.60);
+  \node[right,font=\small] at (4.36,0.98) {$V_R$};
+  \node[below,font=\small\bfseries] at (2.10,-0.25) {Short Line Model};
+
+  % Right: Accurate Lagging-PF Phasor Diagram
+  % V_R horizontal: (6.3, 0.7) -> (9.8, 0.7)
+  % I_R lagging by theta_R = 26 deg
+  % I_R R parallel to I_R (-26 deg), length 1.15
+  % j I_R X_L perpendicular to I_R (+64 deg), length 1.85
+  \begin{scope}[shift={(6.2,0.85)}]
+    \coordinate (O) at (0,0);
+    \coordinate (VR) at (3.30,0);
+    \coordinate (IR) at (-26:1.95);
+    \coordinate (A) at ($(VR)+(-26:1.05)$);
+    \coordinate (VS) at ($(A)+(64:1.75)$);
+    % Projections onto horizontal axis
+    \coordinate (H1) at ($(VR)+({1.05*cos(26)},0)$);
+    \coordinate (VSx) at ($(VS |- O)$);
+
+    % Horizontal extension guide & projection drops
+    \draw[guide] (VR) -- ($(VSx)+(0.25,0)$);
+    \draw[guide] (A) -- (A |- O);
+    \draw[guide] (VS) -- (VSx);
+
+    % V_R, I_R, V_S
+    \draw[vec,navy] (O) -- (VR) node[midway,below,yshift=-1pt] {$V_R$};
+    \draw[vec,crimson] (O) -- (IR) node[below right,xshift=-2pt,yshift=2pt] {$I_R$};
+    \draw[vec,navy] (O) -- (VS) node[above left,xshift=-2pt] {$V_S$};
+
+    % Impedance drop triangle: I_R R parallel to I_R, j I_R X_L perp to I_R
+    \draw[vec,dgreen] (VR) -- (A) node[midway,below left,xshift=2pt,yshift=-1pt,font=\footnotesize] {$I_R R$};
+    \draw[vec,amber] (A) -- (VS) node[midway,right,xshift=2pt,font=\footnotesize] {$j I_R X_L$};
+
+    % Right angle mark at A between I_R R and j I_R X_L
+    \draw[slate,line width=0.7pt] ($(A)+(-26:-0.16)$) -- ($(A)+(-26:-0.16)+(64:0.16)$) -- ($(A)+(64:0.16)$);
+
+    % Angle arcs
+    \draw[crimson,line width=0.8pt] (0.72,0) arc (0:-26:0.72);
+    \node[crimson,font=\footnotesize] at (-13:0.96) {$\theta_R$};
+    \draw[navy,line width=0.8pt] (0.98,0) arc (0:18.2:0.98);
+    \node[navy,font=\footnotesize] at (9:1.22) {$\delta$};
+
+    \node[below,font=\small\bfseries] at (2.25,-1.10) {Phasor Diagram (Lagging PF)};
+  \end{scope}
+\end{tikzpicture}
+
+% Page 2: Zero-Regulation Leading-PF Voltage Phasor & Capacitor Compensation (2024 Q7b)
+\begin{tikzpicture}[scale=1.05,font=\small]
+  % Left Panel: (b) Voltage Phasor for Zero Regulation (|Vs| approx |Vr|)
+  % V_r horizontal = 3.20, leading angle phi_r' = 22 deg (exaggerated slightly for readability; exact 10.93 deg)
+  % Let's use phi_r' = 22 deg so geometry is crystal clear, labeled schematic
+  % I R along +22 deg, j I X along +112 deg, chosen so net horizontal projection ~ 0
+  % cos(22)*L_R = sin(22)*L_X => if L_R = 0.72, L_X = 0.72 * cot(22) = 1.78
+  \coordinate (O1) at (0,0);
+  \coordinate (Vr1) at (3.20,0);
+  \coordinate (I1) at (22:1.75);
+  \coordinate (B1) at ($(Vr1)+(22:0.72)$);
+  \coordinate (Vs1) at ($(B1)+(112:1.78)$);
+
+  % Circular arc |V| = |Vr| showing |Vs| approx |Vr|
+  \draw[guide] (3.20,-0.35) arc (-6.2:42:3.20);
+  \draw[guide] (Vr1) -- (4.10,0);
+
+  \draw[vec,navy] (O1) -- (Vr1) node[midway,below,yshift=-1pt] {$V_r$};
+  \draw[vec,dgreen] (O1) -- (I1) node[right,xshift=2pt,yshift=-1pt] {$I$};
+  \draw[vec,navy] (O1) -- (Vs1) node[above left] {$V_s$};
+  \draw[vec,amber] (Vr1) -- (B1);
+  \node[below,amber,font=\footnotesize] at (3.62,-0.04) {$I R$};
+  \draw[vec,crimson] (B1) -- (Vs1) node[midway,right,xshift=2pt,font=\footnotesize] {$j I X$};
+
+  % Right angle mark at B1
+  \draw[slate,line width=0.7pt] ($(B1)+(22:-0.15)$) -- ($(B1)+(22:-0.15)+(112:0.15)$) -- ($(B1)+(112:0.15)$);
+
+  % Leading angle phi_r'
+  \draw[dgreen,line width=0.8pt] (0.95,0) arc (0:22:0.95);
+  \node[dgreen,font=\footnotesize] at (11:1.22) {$\phi_r'$};
+
+  \node[below,align=center,font=\small\bfseries] at (1.85,-1.25)
+    {(b) Zero-Regulation Voltage Phasor\\[-1pt]\normalfont\footnotesize($|V_s| \approx |V_r|$ when $I R\cos\phi_r' = I X\sin\phi_r'$)};
+
+  % Right Panel: (c) Shunt Capacitor Current Compensation
+  \begin{scope}[shift={(6.4,0)}]
+    \coordinate (O2) at (0,0);
+    \coordinate (Vr2) at (3.30,0);
+    \coordinate (Ir2) at (2.40,-0.80);
+    \coordinate (I2) at (2.40,0.52);
+    \coordinate (Ic2) at (0,1.32);
+
+    \draw[guide] (Ir2) -- (I2);
+    \draw[guide] (Ic2) -- (I2);
+
+    \draw[vec,navy] (O2) -- (Vr2) node[right,font=\small] {$V_r$};
+    \draw[vec,crimson] (O2) -- (Ir2) node[below right,xshift=-12pt,yshift=-1pt,font=\footnotesize] {$I_r\text{ (old)}$};
+    \draw[vec,dgreen] (O2) -- (I2) node[above right,xshift=-6pt,yshift=2pt,font=\footnotesize] {$I\text{ (compensated)}$};
+    \draw[vec,amber] (O2) -- (Ic2) node[above,font=\small] {$I_c$};
+
+    \draw[crimson,line width=0.8pt] (0.92,0) arc (0:-18.4:0.92);
+    \node[crimson,font=\footnotesize] at (-9.5:1.18) {$\phi_r$};
+    \draw[dgreen,line width=0.8pt] (1.12,0) arc (0:12.2:1.12);
+    \node[dgreen,font=\footnotesize] at (6:1.38) {$\phi_r'$};
+
+    \node[below,align=center,font=\small\bfseries] at (1.85,-1.25)
+      {(c) Shunt Capacitor Compensation\\[-1pt]\normalfont\footnotesize($I_c = I_r\sin\phi_r + I\sin\phi_r'$)};
+  \end{scope}
+\end{tikzpicture}
+
+\end{document}

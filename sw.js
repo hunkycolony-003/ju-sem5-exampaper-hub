@@ -11,10 +11,11 @@ async function refreshPaperFigures() {
   const manifest = await fetch(new URL('offline-files.json', root), {cache:'reload'});
   if (!manifest.ok) throw Error('Cannot refresh offline figures');
   const paths = (await manifest.json()).filter(path =>
-    ['./', 'index.html', 'study.js', 'progress.js', 'study.css', 'data/index.json', 'data/questions.json', 'data/topic-groups.json',
+    ['./', 'index.html', 'study.js', 'progress.js', 'study.css', 'topic-names.js', 'data/index.json', 'data/questions.json', 'data/topic-groups.json',
      'data/papers/lcs/2025.json', 'data/papers/lcs/2027.json'].includes(path) ||
     path.startsWith('data/assets/lcs/solutions/') ||
-    /^data\/(?:papers\/pe\/.*\.json$|assets\/(?:(pspd|lcs|plm)\/\1-|pe\/solutions\/.*\.png$))/.test(path));
+    path.startsWith('data/assets/pspd/solutions/') ||
+    /^data\/(?:papers\/(?:pe|pspd)\/.*\.json$|assets\/(?:(pspd|lcs|plm)\/\1-|pe\/solutions\/.*\.png$))/.test(path));
   await library.addAll(paths.map(path => new Request(new URL(path, root), {cache:'reload'})));
 }
 
