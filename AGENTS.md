@@ -15,7 +15,7 @@
 2. Update every affected section in place, including source gaps, task map, rules, workflows and links. When papers, answers, topics or figures change, run `node skills/ju-paper-update/scripts/archive-status.cjs --write` after updating the data. This regenerates only the marked block. Verify the rows against the changed sources.
 3. Before finishing, run `node --test` and review the AGENTS.md diff with the change. Include this file in the same commit or handoff. The automated check covers the snapshot. The agent is responsible for updating the prose. Report any checks that could not run.
 
-**Latest handoff · 2026-12-20** — Added 3 editable TikZ insulator solution diagrams (`figures/pspd/solutions_insulators.tex` → `data/assets/pspd/solutions/sol_2023_p1_5a_insulator_failure.png`, `sol_2023_p1_3a_v_string.png`, `sol_2024_p1_3a_suspension_string.png`) to 7 `pspd` insulator solutions (`pspd-2023-p1-3a`, `pspd-2023-p1-5a`, `pspd-2024-p1-3a`, `pspd-2024s-p1-3`, `pspd-2025-p1-3a`, `pspd-2026-p1-3a`, `pspd-2026-p1-3b`), regenerated `offline-files.json` and `data/*.json`, and verified with `node --test` and local browser checks (`http://127.0.0.1:8141/`). Known source gaps remain below.
+**Latest handoff · 2026-12-21** — Fixed `pspd-2026-p2-5b` solution to match the printed question (computing Nominal-T charging current $I_c = 118.78\angle 89.73^\circ\text{ A}$ and transmission efficiency $\eta = 95.24\%$ instead of stopping at voltage regulation), rebuilt `data/*.json`, and verified with `node --test` and local browser checks (`http://127.0.0.1:8141/`). Known source gaps remain below.
 
 ## Repository skills
 
