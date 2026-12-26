@@ -15,7 +15,7 @@
 2. Update every affected section in place, including source gaps, task map, rules, workflows and links. When papers, answers, topics or figures change, run `node skills/ju-paper-update/scripts/archive-status.cjs --write` after updating the data. This regenerates only the marked block. Verify the rows against the changed sources.
 3. Before finishing, run `node --test` and review the AGENTS.md diff with the change. Include this file in the same commit or handoff. The automated check covers the snapshot. The agent is responsible for updating the prose. Report any checks that could not run.
 
-**Latest handoff · 2026-12-21** — Completed full 5-paper `pspd` audit (`2023`–`2026`) against source PDFs and worked solutions and fixed all 6 findings: redrew `sol_2025_p2_4b_short_line_phasor.png` (aligned $I_R R \parallel I_R$ and $j I_R X_L \perp I_R$ with coil symbol) and `sol_2024_p2_7b_zero_reg_phasor.png` (added the requested zero-regulation leading-PF voltage phasor diagram alongside capacitor current compensation) via `figures/pspd/solutions_phasors.tex` (with `?v=2` cache-bust in `renderSolution` and `sw.js` refresh), fixed transposition-averaging consistency in `pspd-2024-p2-2a`, added explicit $\text{cm}\to\text{m}$ unit conversion in `pspd-2024s-p2-3`, corrected `pspd-2024s-p2-8` intermediate $I_s$ rectangular rounding, and added an opening EMI definition + consistent telephone-wire labels ($p_1, p_2$) in `pspd-2026-p2-3a`. Rebuilt `data/*.json`, updated `offline-files.json`, and verified with `node --test` and local browser checks (`http://127.0.0.1:8141/`). Known source gaps remain below.
+**Latest handoff · 2026-12-26** — Added the `PSPD 2027` Regular paper (`data/papers/pspd/2027.json`, `29` rows across Part I & Part II), its Part II Q2(b) bundled-square TikZ question figure (`figures/pspd/questions.tex`, `render.sh`, `data/assets/pspd/pspd-2027/fig_p2_2b_bundled_square.png` with true 1:1 square spacing and `?v=tikz-3` in `index.html`), and `5` new worked solution TikZ figures (`figures/pspd/solutions_2027.tex` -> `data/assets/pspd/solutions/sol_2027_*.png`) with note-verified MDM (Part I) and SN (Part II) solutions. Mapped all `29` question IDs in `data/topic-groups.json` (adding `glass-insulator` and `short-abcd` to `topic-names.js`), rebuilt `data/*.json` and `offline-files.json`, and updated the Archive snapshot. Verified `node --test` (`12/12` passing), `git diff --check`, and local HTTP browser checks (`#/pspd/pspd-2027`, solution drawers, dark mode, Analytics, By topic, and mobile `360px` with zero KaTeX/console/overflow errors). Known source gaps remain below.
 
 ## Repository skills
 
@@ -28,13 +28,13 @@ Read just the matching `SKILL.md` in this checkout, even if a local installation
 ## Archive snapshot
 
 <!-- archive:start -->
-**39 paper entries** (38 exams, 1 annotated).
-**864/864 indexed rows** have solution content. Each belongs to one of **319 topic groups**.
-Question images have **17 references across 16 paths**.
+**40 paper entries** (39 exams, 1 annotated).
+**893/893 indexed rows** have solution content. Each belongs to one of **321 topic groups**.
+Question images have **18 references across 17 paths**.
 
 | ID | Subject | Papers (S = supplementary) | Indexed rows | Figure paths |
 |---|---|---|---:|---:|
-| pspd | Power System Planning & Design | 2023, 2024, 2024S, 2025, 2026 | 140 | 5 |
+| pspd | Power System Planning & Design | 2023, 2024, 2024S, 2025, 2026, 2027 | 169 | 6 |
 | ispm | Introduction to Statistical and Probabilistic Methods | 2022, 2023, 2023S, 2024, 2024S, 2025, 2026, 2027 | 181 | 0 |
 | em3 | Electrical Machine - III | 2023, 2024, 2024S, 2025, 2026, 2027 | 146 | 0 |
 | lcs | Linear Control System | 2023, 2024, 2024S, 2025, 2026, 2027 | 124 | 10 |

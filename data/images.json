@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
-  "updatedAt": "2026-12-21T00:13:34+00:00",
-  "totalImages": 17,
+  "updatedAt": "2026-12-26T03:39:19+00:00",
+  "totalImages": 18,
   "images": [
     {
       "imageId": "pspd-2023-p2-1b-img1",
@@ -97,6 +97,25 @@
       "caption": "Fig. 2: Power line and telephone line conductor spacing",
       "width": 1141,
       "height": 887
+    },
+    {
+      "imageId": "pspd-2027-p2-2b-img1",
+      "kind": "raster",
+      "questionId": "pspd-2027-p2-2b",
+      "subjectId": "pspd",
+      "subjectName": "Power System Planning & Design",
+      "subjectCode": "Ex/EE/PC/B/T/312",
+      "paperId": "pspd-2027",
+      "year": 2027,
+      "yearLabel": "2027",
+      "part": "PART II",
+      "qNum": "2.(b)",
+      "topic": "Inductance of Bundled 3-Phase Line (Square Bundle)",
+      "src": "data/assets/pspd/pspd-2027/fig_p2_2b_bundled_square.png",
+      "alt": "Three-phase four-subconductor square bundled line arrangement",
+      "caption": "Three-phase four-subconductor square bundled line arrangement",
+      "width": 1757,
+      "height": 596
     },
     {
       "imageId": "lcs-2023-p2-q3b-img1",

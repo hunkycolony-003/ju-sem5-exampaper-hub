@@ -1,6 +1,7 @@
 % PSPD Part II: printed question figures, in chronological order.
 % Coordinates reproduce the paper layout, not a uniform scale in metres.
 \documentclass[tikz,border=6pt]{standalone}
+\usepackage{amsmath}
 \usetikzlibrary{arrows.meta,decorations.pathreplacing}
 \tikzset{
   paper/.style={x=.5pt,y=-.5pt,line width=1.05pt,line cap=round,line join=round,
@@ -105,5 +106,34 @@
   \foreach \y in {0,184} \draw (353,\y)--(385,\y);
   \draw[open] (369,0)--node[space]{0.85m}(369,184);
   \node at (156,246){Fig.2};
+\end{tikzpicture}
+
+% 2027 Q2(b): 3-phase bundled conductor line (4 sub-conductors in square of side d = 0.5 m)
+\begin{tikzpicture}[paper,font=\bfseries\fontsize{10}{12}\selectfont,
+  dim/.style={<->,>={Stealth[length=6pt,width=5pt]}}]
+  \def\sd{46}
+  \def\bht{92}
+  \foreach \cx/\p/\q/\r/\s/\pname in {
+    0/1/2/3/4/a,
+    255/1$^{\prime}$/2$^{\prime}$/3$^{\prime}$/4$^{\prime}$/b,
+    510/1$^{\prime\prime}$/2$^{\prime\prime}$/3$^{\prime\prime}$/4$^{\prime\prime}$/c}{
+    \draw (\cx-\sd,0) circle[radius=6.5pt];
+    \draw (\cx+\sd,0) circle[radius=6.5pt];
+    \draw (\cx-\sd,\bht) circle[radius=6.5pt];
+    \draw (\cx+\sd,\bht) circle[radius=6.5pt];
+    \node[anchor=east] at (\cx-\sd-16,0){\p};
+    \node[anchor=west] at (\cx+\sd+16,0){\q};
+    \node[anchor=south] at (\cx-\sd,\bht-16){\r};
+    \node[anchor=south] at (\cx+\sd,\bht-16){\s};
+    \draw[dashed,line width=0.9pt] (\cx,-10)--(\cx,\bht+42);
+    \node at (\cx,\bht+60){Phase - \pname};
+  }
+  % d = 0.5 m top dimension on Phase - a (witness ticks stay cleanly outside circles)
+  \draw (-\sd,-16)--(-\sd,-38);
+  \draw (\sd,-16)--(\sd,-38);
+  \draw[dim] (-\sd,-28)--node[above=2pt]{$d = 0.5\text{ m}$}(\sd,-28);
+  % Inter-phase center-to-center dimensions cleanly below bottom circles
+  \draw[dim] (0,\bht+28)--node[space]{$D_{ab} = 15\text{ m}$}(255,\bht+28);
+  \draw[dim] (255,\bht+28)--node[space]{$D_{bc} = 15\text{ m}$}(510,\bht+28);
 \end{tikzpicture}
 \end{document}

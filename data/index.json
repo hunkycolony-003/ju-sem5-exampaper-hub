@@ -3,7 +3,7 @@
   "university": "Jadavpur University",
   "program": "B.E. Electrical Engineering · 3rd Year 1st Semester",
   "assetsDir": "data/assets",
-  "updatedAt": "2026-12-21T00:13:34+00:00",
+  "updatedAt": "2026-12-26T03:39:19+00:00",
   "subjects": [
     {
       "order": 1,
@@ -12,6 +12,19 @@
       "name": "Power System Planning & Design",
       "paperTitle": "POWER SYSTEM PLANNING & DESIGN",
       "papers": [
+        {
+          "id": "pspd-2027",
+          "year": 2027,
+          "sortKey": 2027.0,
+          "yearLabel": "2027",
+          "examType": "Regular",
+          "sourcePdf": "2027 - Power System Planning and Design.pdf",
+          "hasDiagram": true,
+          "hasSolutions": true,
+          "partCount": 2,
+          "questionCount": 29,
+          "path": "data/papers/pspd/2027.json"
+        },
         {
           "id": "pspd-2026",
           "year": 2026,

@@ -13,6 +13,7 @@
   "data/index.json",
   "data/questions.json",
   "data/topic-groups.json",
+  "data/papers/pspd/2027.json",
   "data/papers/pspd/2026.json",
   "data/papers/pspd/2025.json",
   "data/papers/pspd/2024.json",
@@ -280,6 +281,7 @@
   "data/assets/pspd/pspd-2025/fig_p2_2b_conductor_x_y.png",
   "data/assets/pspd/pspd-2026/fig_p2_2b_double_circuit.png",
   "data/assets/pspd/pspd-2026/fig_p2_3b_telephone_interference.png",
+  "data/assets/pspd/pspd-2027/fig_p2_2b_bundled_square.png",
   "data/assets/pspd/solutions/sol_2023_p1_1a_parabolic_sag.png",
   "data/assets/pspd/solutions/sol_2023_p1_1b_river_crossing.png",
   "data/assets/pspd/solutions/sol_2023_p1_2a_cable_grading.png",
@@ -325,5 +327,10 @@
   "data/assets/pspd/solutions/sol_2026_p2_3a_emi_transposition.png",
   "data/assets/pspd/solutions/sol_2026_p2_3b_emi_geom.png",
   "data/assets/pspd/solutions/sol_2026_p2_5b_nominal_t.png",
-  "data/assets/pspd/solutions/sol_2026_p2_7a_travelling_waves.png"
+  "data/assets/pspd/solutions/sol_2026_p2_7a_travelling_waves.png",
+  "data/assets/pspd/solutions/sol_2027_p1_2a_river_crossing.png",
+  "data/assets/pspd/solutions/sol_2027_p1_4b_belted_cable_cap.png",
+  "data/assets/pspd/solutions/sol_2027_p1_8_load_forecast.png",
+  "data/assets/pspd/solutions/sol_2027_p2_2b_bundle_square.png",
+  "data/assets/pspd/solutions/sol_2027_p2_5a_nominal_pi.png"
 ]

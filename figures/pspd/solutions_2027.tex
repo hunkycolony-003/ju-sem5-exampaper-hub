@@ -1,0 +1,232 @@
+% PSPD 2027 worked solution diagrams (Part I and Part II).
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage{amsmath}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,decorations.pathreplacing}
+\definecolor{navy}{RGB}{15,40,90}
+\definecolor{crimson}{RGB}{165,30,40}
+\definecolor{forest}{RGB}{25,115,55}
+\definecolor{amber}{RGB}{185,105,10}
+
+\begin{document}
+
+% Page 1: sol_2027_p1_2a_river_crossing.png
+% River crossing with towers 30m and 90m, span 270m, virtual vertex O at x2 = -265m
+\begin{tikzpicture}[>=Stealth, font=\small, line cap=round, line join=round]
+  % Water surface
+  \fill[blue!7] (-3.3,-0.45) rectangle (4.5,0);
+  \draw[navy, thick] (-3.3,0) -- (4.5,0);
+  \node[navy, font=\footnotesize] at (0.6,-0.24) {Water Level ($0\text{ m}$)};
+
+  % Tower A (x=0, h=30m -> y=1.35) and Tower B (x=3.6, h=90m -> y=4.05)
+  % Let x scale: 1 unit = 75 m (span 270 m = 3.6 units), vertex O at -265/75 = -3.53 -> compress left visually & label clearly!
+  % Exact scaled parabola on shifted visual axis: O at x=-2.2, A at x=0, Mid at x=1.8, B at x=3.6
+  % Using quadratic y(u) where u is coordinate along horizontal: O at (-2.2, 0.47), A at (0, 1.35), B at (3.6, 4.05)
+  % Note: quadratic through (-2.2, 0.472), (0, 1.35), (1.8, 2.47), (3.6, 4.05): y = 0.472 + 0.1815*(x+2.2)^2 -> check x=0: 0.472+0.878=1.35; x=1.8: 0.472+2.904=3.37 (Wait let's solve exact 3-pt quadratic for visual!)
+  % Actually let y(t) = 0.472 + 0.1065*(t+2.65)^2 with t in [0, 2.7], t = dist in 100m:
+  % t=-2.65 -> y=0.472; t=0 -> y=0.472+0.748=1.22 (scale*24.6=30m); t=1.35 -> y=0.472+1.704=2.176 (53.5m? wait let's match exact ratios!)
+  % Exact scale: 1 unit x = 100 m, 1 unit y = 25 m!
+  % t in [-2.65, 2.70]: h(t) = (10.493 + (t*100 + 265)^2 / 3600) / 25
+  % t = -2.65 -> y = 0.420 (10.49 m)
+  % t = 0     -> y = 1.200 (30.00 m)
+  % t = 1.35  -> y = 2.198 (54.94 m)
+  % t = 2.70  -> y = 3.600 (90.00 m)
+  \draw[navy, line width=1.4pt] (0,0) -- (0,1.20);
+  \node[navy, font=\bfseries\footnotesize, fill=white, inner sep=1pt] at (0.38,0.58) {$h_A=30\text{ m}$};
+  \draw[navy, line width=1.4pt] (2.70,0) -- (2.70,3.60);
+  \node[navy, font=\bfseries\footnotesize, right] at (2.74,1.80) {$h_B=90\text{ m}$};
+
+  % Real span A to B
+  \draw[crimson, line width=1.5pt, domain=0:2.70, samples=40]
+    plot (\x, {0.420 + ((\x + 2.65)^2)/9.0});
+  % Virtual extension O to A
+  \draw[crimson, dashed, line width=1.1pt, domain=-2.65:0, samples=30]
+    plot (\x, {0.420 + ((\x + 2.65)^2)/9.0});
+
+  % Points O, A, Mid, B
+  \fill[crimson] (-2.65,0.420) circle (2.2pt) node[below, font=\footnotesize] {Virtual vertex $O$ ($10.49\text{ m}$)};
+  \fill[navy] (0,1.20) circle (2.2pt) node[above left] {$A$};
+  \fill[forest] (1.35,2.198) circle (2.4pt) node[above left, font=\footnotesize] {Midway};
+  \fill[navy] (2.70,3.60) circle (2.2pt) node[above right] {$B$};
+
+  % Dotted horizontals at O and A
+  \draw[gray, densely dotted] (-2.65,0) -- (-2.65,0.420);
+  \draw[gray, densely dotted] (-2.65,0.420) -- (2.70,0.420);
+  \draw[gray, densely dotted] (-2.65,1.20) -- (2.70,1.20);
+  \draw[forest, line width=1.2pt, <->] (1.35,0) -- node[right, font=\bfseries\footnotesize] {$h_{\text{mid}} = 54.94\text{ m}$} (1.35,2.198);
+
+  % Dimension arrows
+  \draw[<->, amber] (-2.65,3.95) -- node[above, font=\footnotesize] {$x_2 = -265\text{ m}$ ($O$ left of $A$)} (0,3.95);
+  \draw[<->, navy] (0,3.95) -- node[above, font=\footnotesize] {$l = 270\text{ m}$} (2.70,3.95);
+  \draw[gray, thin] (0,1.20) -- (0,4.05);
+  \draw[gray, thin] (-2.65,0.420) -- (-2.65,4.05);
+  \draw[gray, thin] (2.70,3.60) -- (2.70,4.05);
+  \draw[<->, amber] (2.82,1.20) -- node[right, font=\footnotesize] {$h=60\text{ m}$} (2.82,3.60);
+\end{tikzpicture}
+
+% Page 2: sol_2027_p1_4b_belted_cable_cap.png
+\begin{tikzpicture}[>=Stealth, font=\small, line cap=round, line join=round]
+  % Left: Cross-section of 3-core belted cable
+  \draw[navy, line width=1.5pt, fill=blue!5] (0,0) circle (1.85);
+  \node[navy, anchor=east] at (-1.55,1.45) {Sheath};
+  \coordinate (A) at (0,0.95);
+  \coordinate (B) at (-0.82,-0.50);
+  \coordinate (C) at (0.82,-0.50);
+  \draw[crimson, thick] (A)--(B)--(C)--cycle;
+  \draw[forest, dashed, thick] (A) -- (0,1.85);
+  \draw[forest, dashed, thick] (B) -- (-1.60,-0.93);
+  \draw[forest, dashed, thick] (C) -- (1.60,-0.93);
+  \foreach \p/\lbl in {A/A, B/B, C/C} {
+    \filldraw[fill=orange!50, draw=navy, thick] (\p) circle (0.28);
+    \node[font=\bfseries] at (\p) {\lbl};
+  }
+  \node[crimson, font=\footnotesize] at (-0.65,0.32) {$C_c$};
+  \node[crimson, font=\footnotesize] at (0.65,0.32) {$C_c$};
+  \node[crimson, font=\footnotesize] at (0,-0.75) {$C_c$};
+  \node[forest, font=\footnotesize] at (0.28,1.48) {$C_s$};
+  \node[forest, font=\footnotesize] at (-1.15,-0.95) {$C_s$};
+  \node[forest, font=\footnotesize] at (1.15,-0.95) {$C_s$};
+  \node[navy, font=\bfseries\footnotesize] at (0,-2.2) {3-Core Belted Cable ($C_c, C_s$)};
+
+  % Top-right: Test 1
+  \begin{scope}[shift={(4.4,0.85)}]
+    \draw[navy, thick] (-0.8,0.6) node[left, font=\footnotesize]{Core $A$} -- (2.2,0.6);
+    \draw[navy, thick] (-0.8,-0.6) node[left, font=\footnotesize]{$B+C+$Sheath} -- (2.2,-0.6);
+    \fill[navy] (-0.8,0.6) circle (1.8pt) (-0.8,-0.6) circle (1.8pt);
+    % 2Cc cap
+    \draw[navy, thick] (0,0.6) -- (0,0.12) (0,-0.12) -- (0,-0.6);
+    \draw[very thick] (-0.32,0.12) -- (0.32,0.12) (-0.32,-0.12) -- (0.32,-0.12);
+    \node[right, font=\footnotesize] at (0.35,0) {$2C_c$};
+    % Cs cap
+    \draw[navy, thick] (1.6,0.6) -- (1.6,0.12) (1.6,-0.12) -- (1.6,-0.6);
+    \draw[very thick] (1.28,0.12) -- (1.92,0.12) (1.28,-0.12) -- (1.92,-0.12);
+    \node[right, font=\footnotesize] at (1.95,0) {$C_s$};
+    \node[crimson, font=\bfseries\footnotesize] at (0.7,-1.05) {Test (i): $2C_c + C_s = 4.8\;\mu\text{F}$};
+  \end{scope}
+
+  % Bottom-right: Test 2
+  \begin{scope}[shift={(4.4,-1.35)}]
+    \draw[navy, thick] (-0.8,0.5) node[left, font=\footnotesize]{$A+B+C$} -- (2.5,0.5);
+    \draw[navy, thick] (-0.8,-0.5) node[left, font=\footnotesize]{Sheath} -- (2.5,-0.5);
+    \fill[navy] (-0.8,0.5) circle (1.8pt) (-0.8,-0.5) circle (1.8pt);
+    \foreach \x in {-0.2, 0.9, 2.0} {
+      \draw[forest, thick] (\x,0.5) -- (\x,0.10) (\x,-0.10) -- (\x,-0.5);
+      \draw[very thick] (\x-0.25,0.10) -- (\x+0.25,0.10) (\x-0.25,-0.10) -- (\x+0.25,-0.10);
+      \node[right, forest, font=\footnotesize] at (\x+0.26,0) {$C_s$};
+    }
+    \node[forest, font=\bfseries\footnotesize] at (0.85,-0.92) {Test (ii): $3C_s = 7.2\;\mu\text{F}$};
+  \end{scope}
+\end{tikzpicture}
+
+% Page 3: sol_2027_p1_8_load_forecast.png
+\begin{tikzpicture}
+  \begin{axis}[
+    width=10.5cm, height=5.8cm,
+    xlabel={Year ($x = \text{Year} - 2022$)},
+    ylabel={Average Demand (MW)},
+    xmin=2021.5, xmax=2028.5,
+    ymin=70, ymax=160,
+    xtick={2022,2023,2024,2025,2026,2027,2028},
+    xticklabels={2022\\(0),2023\\(1),2024\\(2),2025\\(3),2026\\(4),2027\\(5),2028\\(6)},
+    xticklabel style={align=center, font=\scriptsize},
+    yticklabel style={font=\scriptsize},
+    grid=both, grid style={gray!20},
+    legend pos=north west, legend style={font=\scriptsize, draw=gray!50}
+  ]
+    % Actual points
+    \addplot[only marks, mark=*, mark size=2.4pt, navy] coordinates {
+      (2022,80) (2023,89) (2024,102) (2025,115) (2026,124)
+    };
+    \addlegendentry{Actual Demand (2022--2026)}
+    % 5-year fit: y = 79.2 + 11.4*(Year - 2022)
+    \addplot[crimson, thick, domain=2022:2028] {79.2 + 11.4*(x - 2022)};
+    \addlegendentry{5-Yr Fit: $y = 79.2 + 11.4x$}
+    % 4-year fit (excl 2026): y = 78.8 + 11.8*(Year - 2022)
+    \addplot[forest, dashed, thick, domain=2022:2028] {78.8 + 11.8*(x - 2022)};
+    \addlegendentry{4-Yr Fit (no 2026): $y = 78.8 + 11.8x$}
+    % Forecast markers
+    \addplot[only marks, mark=square*, mark size=2.2pt, crimson] coordinates {(2027,136.2) (2028,147.6)};
+    \addplot[only marks, mark=triangle*, mark size=2.6pt, forest] coordinates {(2027,137.8) (2028,149.6)};
+  \end{axis}
+\end{tikzpicture}
+
+% Page 4: sol_2027_p2_2b_bundle_square.png
+\begin{tikzpicture}[>=Stealth, font=\small, line cap=round, line join=round]
+  % Zoomed 4-subconductor square on left + 3-phase layout on right
+  \begin{scope}[shift={(-3.5,0)}]
+    \draw[navy, dashed] (-0.9,0.9) -- (0.9,0.9) -- (0.9,-0.9) -- (-0.9,-0.9) -- cycle;
+    \draw[crimson, thick] (-0.9,0.9) -- (0.9,-0.9);
+    \node[crimson, rotate=-45, fill=white, inner sep=1pt, font=\footnotesize] at (0,0) {$\sqrt{2}\,d$};
+    \foreach \x/\y/\n in {-0.9/0.9/1, 0.9/0.9/2, -0.9/-0.9/3, 0.9/-0.9/4} {
+      \filldraw[fill=blue!12, draw=navy, thick] (\x,\y) circle (0.18);
+      \node[font=\footnotesize\bfseries] at (\x,\y) {\n};
+    }
+    \draw[<->, forest] (-0.9,1.25) -- node[above, font=\footnotesize]{$d = 0.5\text{ m}$} (0.9,1.25);
+    \draw[<->, forest] (1.25,-0.9) -- node[right, font=\footnotesize]{$d$} (1.25,0.9);
+    \node[navy, font=\bfseries\footnotesize] at (0,-1.45) {Square Bundle ($r = 1.5\text{ cm}$)};
+  \end{scope}
+
+  % Right: 3-phase horizontal spacing
+  \begin{scope}[shift={(2.4,0)}]
+    \foreach \x/\lbl in {-2.0/a, 0/b, 2.0/c} {
+      \draw[gray, dashed] (\x,-0.9) -- (\x,1.1);
+      \filldraw[fill=blue!12, draw=navy, thick] (\x-0.24,0.24) circle (0.10) (\x+0.24,0.24) circle (0.10)
+                                              (\x-0.24,-0.24) circle (0.10) (\x+0.24,-0.24) circle (0.10);
+      \node[navy, font=\footnotesize\bfseries] at (\x,-1.25) {Phase \lbl};
+    }
+    \draw[<->, navy] (-2.0,0.8) -- node[fill=white, inner sep=1pt, font=\footnotesize]{$15\text{ m}$} (0,0.8);
+    \draw[<->, navy] (0,0.8) -- node[fill=white, inner sep=1pt, font=\footnotesize]{$15\text{ m}$} (2.0,0.8);
+    \draw[<->, amber] (-2.0,1.45) -- node[fill=white, inner sep=1pt, font=\footnotesize]{$D_{ca} = 30\text{ m}$} (2.0,1.45);
+  \end{scope}
+\end{tikzpicture}
+
+% Page 5: sol_2027_p2_5a_nominal_pi.png
+\begin{tikzpicture}[>=Stealth, font=\small, line cap=round, line join=round]
+  % Left: Nominal-pi equivalent circuit
+  \begin{scope}[shift={(-3.1,0)}]
+    \draw[navy, thick] (0,0.9) -- (0.9,0.9);
+    \draw[navy, thick] (3.1,0.9) -- (4.0,0.9);
+    \draw[navy, thick] (0,-0.9) -- (4.0,-0.9);
+    \draw[navy, thick, fill=white] (0.9,0.68) rectangle (3.1,1.12);
+    \node[navy, font=\footnotesize] at (2.0,0.9) {$Z = R + jX_L$};
+    % Shunt Y/2 left & right
+    \foreach \x/\lbl in {0.6/I_{C2}, 3.4/I_{C1}} {
+      \draw[crimson, thick] (\x,0.9) -- (\x,0.12) (\x,-0.12) -- (\x,-0.9);
+      \draw[crimson, very thick] (\x-0.24,0.12) -- (\x+0.24,0.12) (\x-0.24,-0.12) -- (\x+0.24,-0.12);
+      \fill[navy] (\x,0.9) circle (1.6pt) (\x,-0.9) circle (1.6pt);
+    }
+    \node[crimson, font=\scriptsize, left] at (0.55,0.42) {$I_{C2}$};
+    \node[crimson, font=\scriptsize, right] at (3.45,0.42) {$I_{C1}$};
+    \node[crimson, font=\scriptsize, left] at (0.35,-0.45) {$Y/2$};
+    \node[crimson, font=\scriptsize, right] at (3.65,-0.45) {$Y/2$};
+    \draw[->, forest, thick] (0.15,1.05) -- (0.52,1.05) node[above, font=\scriptsize]{$I_S$};
+    \draw[->, amber, thick] (1.65,1.32) -- (2.35,1.32) node[midway, above, font=\scriptsize]{$I_L$};
+    \draw[->, forest, thick] (3.55,1.05) -- (3.92,1.05) node[above, font=\scriptsize]{$I_R$};
+    \node[navy, font=\footnotesize] at (-0.25,0) {$V_S$};
+    \node[navy, font=\footnotesize] at (4.25,0) {$V_R$};
+    \filldraw[fill=white, draw=navy, thick] (0,0.9) circle (1.8pt) (0,-0.9) circle (1.8pt)
+                                           (4.0,0.9) circle (1.8pt) (4.0,-0.9) circle (1.8pt);
+    \node[navy, font=\bfseries\footnotesize] at (2.0,-1.35) {Nominal-$\pi$ Circuit};
+  \end{scope}
+
+  % Right: Phasor diagram (schematic, lagging pf)
+  \begin{scope}[shift={(2.7,-0.05)}]
+    \coordinate (O) at (0,0);
+    \coordinate (VR) at (2.3,0);
+    \coordinate (DROP) at (2.75,0.12);
+    \coordinate (VS) at (2.92,0.88);
+    \coordinate (IR) at (1.55,-0.95);
+    \coordinate (IL) at (1.55,-0.58);
+    \draw[->, navy, very thick] (O) -- (VR) node[midway, above, font=\footnotesize]{$V_R$};
+    \draw[->, forest, thick] (O) -- (IR) node[below left, font=\footnotesize]{$I_R$};
+    \draw[->, crimson, thick] (IR) -- (IL) node[midway, right, font=\scriptsize]{$I_{C1} = V_R\frac{Y}{2}$};
+    \draw[->, amber, thick] (O) -- (IL) node[midway, above right, font=\scriptsize]{$I_L$};
+    \draw[->, navy, thick] (VR) -- (DROP) node[midway, below right, font=\scriptsize]{$I_L R$};
+    \draw[->, navy, thick] (DROP) -- (VS) node[midway, right, font=\scriptsize]{$j I_L X_L$};
+    \draw[->, crimson, very thick] (O) -- (VS) node[midway, above, sloped, font=\footnotesize]{$V_S$};
+    \node[navy, font=\bfseries\footnotesize] at (1.45,-1.45) {Phasor Diagram (Schematic)};
+  \end{scope}
+\end{tikzpicture}
+
+\end{document}
